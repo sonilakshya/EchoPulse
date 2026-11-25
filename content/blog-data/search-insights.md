@@ -132,3 +132,8 @@ The priority queue built from these lives in `owner-priority.md`.
   agency for linkedin". Queue: refresh 1 now leads with the head term;
   refresh 3 and new post A gained queries. Baseline: "best personal branding
   agency" 28.1, "top personal branding agency" 21.2.
+  Trend for this filter: 39 impressions at 35.4 in August, 161 at 13.0 in
+  September, 210 at 9.6 in October, 433 at 9.5 in November to the 23rd. The
+  US is 67% of these impressions at 12.7 (far better than its 31.4 on short
+  price keywords); UK 12.7; Canada 4.5. This filter is the one to watch month
+  to month: it is buyers, and it is moving.
