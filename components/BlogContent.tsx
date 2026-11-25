@@ -330,9 +330,24 @@ function buildComponents(): PortableTextComponents {
     h4: ({ children }) => (
       <h4 style={blogH4Style}>{children}</h4>
     ),
-    blockquote: ({ children }) => (
-      <blockquote style={blogQuoteStyle}>{children}</blockquote>
-    ),
+    blockquote: ({ children, value }) => {
+      // The engine's "Cite this:" summary (content/BLOG-ENGINE.md) reads oddly
+      // to a person, so it renders as a "Key finding" card: the finding in
+      // normal text, the source line small underneath. The words stay the
+      // same, so the quotable sentence AI answers lift is unchanged.
+      const text = ((value?.children ?? []) as { text?: string }[]).map((c) => c.text ?? '').join('').trim();
+      const cite = text.match(/^Cite this:\s*([\s\S]*?)(?:\s+(Source:[\s\S]*))?$/);
+      if (cite) {
+        return (
+          <aside className="blog-key-finding" aria-label="Key finding">
+            <p className="blog-key-finding-label">Key finding</p>
+            <p className="blog-key-finding-text">{cite[1]}</p>
+            {cite[2] ? <p className="blog-key-finding-source">{cite[2]}</p> : null}
+          </aside>
+        );
+      }
+      return <blockquote style={blogQuoteStyle}>{children}</blockquote>;
+    },
     normal: ({ children }) => (
       <p style={blogParagraphStyle}>{children}</p>
     ),
@@ -604,12 +619,20 @@ export default function BlogContent({ value }: { value: PortableTextBlock[] }) {
         /* Long unbroken URLs pasted as link text are the other common cause. */
         .blog-prose a { overflow-wrap: anywhere; }
 
+        .blog-key-finding { margin: 36px 0; padding: 22px 24px; border-radius: 16px; background: #FBEDE5; border: 1px solid rgba(232,84,26,0.25); }
+        .blog-key-finding-label { margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #C9440F; }
+        .blog-key-finding-text { margin: 0; font-size: 18px; line-height: 1.6; font-weight: 600; color: #0C0C0B; }
+        .blog-key-finding-source { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #6E6B63; overflow-wrap: anywhere; }
+
         /* Phone reading floor. 17px/1.78 already clears the 16px minimum, so
            this only guards the two places the type dips: list items inherit
            fine, but blockquotes were set at 20px with a 20px rule inset that
            eats a chunk of a 328px content column. */
         @media (max-width: 640px) {
           .blog-prose p, .blog-prose li { font-size: 17px !important; line-height: 1.7 !important; }
+          .blog-prose .blog-key-finding-label { font-size: 11px !important; }
+          .blog-prose .blog-key-finding-source { font-size: 13px !important; line-height: 1.5 !important; }
+          .blog-prose .blog-key-finding { padding: 18px 18px; }
           .blog-prose blockquote {
             font-size: 18px !important;
             padding-left: 16px !important;
