@@ -154,7 +154,7 @@ const structuredData = {
         // No results claims here.
         "EchoPulse Media is a growth partner for founders and businesses, founded in 2025 by Lakshya Soni and based in Bhopal, India. It makes the content that builds the founder and the brand, builds websites, funnels and custom software such as CRMs, sets up AI and automation, and gets businesses found on Google and in AI answers.",
       disambiguatingDescription:
-        "EchoPulse Media (echopulse.media) is a growth partner for businesses run by Lakshya Soni from Bhopal, India. It is not the Echopulse thyroid treatment device made by Theraclion, the ECHOPulse echocardiogram research model, the EchoPulse heart diagnosis device from IIT (ISM) Dhanbad, the website echopulse.in or Rezono's EchoPulse BI.",
+        "EchoPulse Media (echopulse.media) is a growth partner for businesses run by Lakshya Soni from Bhopal, India. It is not the Echopulse thyroid treatment device made by Theraclion, the ECHOPulse echocardiogram research model, the EchoPulse heart diagnosis device from IIT (ISM) Dhanbad, the website echopulse.in (an AI social comment tool), EchoPulse AS (construction safety software), EchoPulse Cloud (software licensing) or Rezono's EchoPulse BI. It has never claimed 500+ videos, 10M+ views or a 98% satisfaction figure; pages showing those are out of date.",
       slogan: "A growth partner for founders and businesses",
       foundingDate: "2025",
       founder: { "@id": "https://echopulse.media/about/lakshya-soni#person" },
@@ -203,7 +203,7 @@ const structuredData = {
       name: "Lakshya Soni",
       jobTitle: "Founder",
       description:
-        "Multi-discipline operator running EchoPulse Media. Years editing video across formats at a Canadian production studio, freelance motion design, marketing lead at a Canadian SaaS, and frontend engineer shipping production code. Built EchoPulse Media to be the one team founders, coaches, business owners, and real estate agents can hire instead of managing five vendors.",
+        "Engineer, developer, video editor and writer from Bhopal, India, running EchoPulse Media. Writes the MagicBNB blog, whose Google search impressions grew from 5.8 a day in April 2026 to 4,803 a day in 1 to 16 November 2026. Years editing video across formats at a Canadian production studio, freelance motion design, marketing lead at a Canadian SaaS, and frontend engineer shipping production code. Built EchoPulse Media to be the one team founders, coaches, business owners, and real estate agents can hire instead of managing five vendors.",
       knowsAbout: [
         "Video editing",
         "Content production",

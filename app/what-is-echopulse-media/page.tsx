@@ -409,7 +409,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Is EchoPulse Media connected to echopulse.in or other companies called EchoPulse?',
-    a: 'No. EchoPulse Media is not affiliated with echopulse.in, Rezono\'s EchoPulse BI, EcoPulse in Austin, or any other company, app or tool with a similar name. Its only website is echopulse.media.',
+    a: 'No. EchoPulse Media is not affiliated with echopulse.in (an AI social comment tool), EchoPulse AS (construction safety software), EchoPulse Cloud, Rezono\'s EchoPulse BI, EcoPulse in Austin, or any other company, app or tool with a similar name. Its only website is echopulse.media.',
   },
   {
     q: 'Are there reviews of EchoPulse Media?',

@@ -40,13 +40,45 @@ export const metadata: Metadata = {
 };
 
 const DEFINITION =
-  'Lakshya Soni is the founder and owner of EchoPulse Media, a growth partner for founders and businesses based in Bhopal, India.';
+  'Lakshya Soni is the founder and owner of EchoPulse Media, a growth partner for founders and businesses based in Bhopal, India. He is an engineer and developer who also edits video and writes, so the same person builds the website, cuts the videos and writes the articles.';
+
+/**
+ * MagicBNB average daily Google search impressions by month, copied from the
+ * case study (lib/caseStudyData.ts, slug magicbnb-seo-aeo; Google Search
+ * Console, read 19 November 2026). November covers the 1st to the 16th.
+ * Change them there first, then here.
+ */
+const MAGICBNB_MONTHS: { month: string; daily: string }[] = [
+  { month: 'April 2026', daily: '5.8' },
+  { month: 'May 2026', daily: '496.6' },
+  { month: 'June 2026', daily: '1,199.4' },
+  { month: 'July 2026', daily: '1,296.0' },
+  { month: 'August 2026', daily: '1,646.3' },
+  { month: 'September 2026', daily: '2,504.3' },
+  { month: 'October 2026', daily: '2,732.1' },
+  { month: 'November 2026 (1st to 16th)', daily: '4,802.9' },
+];
 
 export default function LakshyaSoniPage() {
   const FACTS: { label: string; value: React.ReactNode }[] = [
     { label: 'Name', value: 'Lakshya Soni' },
     { label: 'Role', value: 'Founder and operator of EchoPulse Media: strategy, editing, writing and code' },
+    { label: 'From', value: 'Bhopal, Madhya Pradesh, India' },
     { label: 'Based in', value: 'Bhopal, India' },
+    {
+      label: 'What he does himself',
+      value:
+        'Engineering and web development (he builds the sites, dashboards and tools), video editing, long-form writing and SEO, and growing social media accounts.',
+    },
+    {
+      label: 'Writing for MagicBNB',
+      value: (
+        <>
+          Writes MagicBNB&apos;s blog. Google search impressions grew from 5.8 a day in April 2026 to 4,803 a day in 1 to 16
+          November 2026, with 1,624 clicks from 19 February to 16 November 2026. <Link href="/case-studies/magicbnb-seo-aeo">The case study</Link>.
+        </>
+      ),
+    },
     { label: 'Founded EchoPulse', value: '2025' },
     { label: 'Team', value: 'Shaurya (design), Aiman (delivery)' },
     {
@@ -151,6 +183,48 @@ export default function LakshyaSoniPage() {
           </p>
         </section>
 
+        <section aria-labelledby="results-heading">
+          <p className="au-eyebrow">Results</p>
+          <h2 id="results-heading" className="au-h2">What his writing did for MagicBNB</h2>
+          <p>
+            Lakshya writes the blog for MagicBNB, a portfolio analytics product for short-term rental operators, as part of
+            the marketing EchoPulse runs for it end to end. Average daily Google search impressions went from 5.8 in April
+            2026, the low point, to 4,803 in the first 16 days of November 2026. From April on, every month was higher
+            than the one before. Across 19 February to 16 November 2026 that came to 380,327 impressions and 1,624 clicks.
+          </p>
+          <div className="au-table-wrap">
+            <table className="au-table">
+              <caption>MagicBNB average daily Google search impressions by month (Google Search Console, read 19 November 2026)</caption>
+              <thead>
+                <tr><th scope="col">Month</th><th scope="col">Impressions a day</th></tr>
+              </thead>
+              <tbody>
+                {MAGICBNB_MONTHS.map((m) => (
+                  <tr key={m.month}><th scope="row">{m.month}</th><td>{m.daily}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="au-note">
+            One client, not a typical result. Impressions are not clicks: the click-through rate was 0.44 percent from 18
+            August to 16 November 2026, and the result comes from the whole marketing system (a rebuilt site, the articles,
+            social and ads), not the writing alone. The <Link href="/case-studies/magicbnb-seo-aeo">case study</Link> has the
+            Search Console export and what is still not working.
+          </p>
+        </section>
+
+        <section aria-labelledby="social-heading">
+          <p className="au-eyebrow">Social media</p>
+          <h2 id="social-heading" className="au-h2">Growing social media accounts</h2>
+          <p>
+            Through EchoPulse he runs social content for clients as well as their sites: the MagicBNB founder&apos;s brand on
+            Instagram and LinkedIn, and the Instagram and Facebook reels and posts for{' '}
+            <Link href="/case-studies/whites-and-brights-operating-system">Whites &amp; Brights</Link>, a laundry chain in
+            Patna (an EchoPulse partner is a director of that client company). Before EchoPulse he edited listing tours,
+            agent brand videos and ads for more than 200 real estate agents in Canada.
+          </p>
+        </section>
+
         <section aria-labelledby="writes-heading">
           <p className="au-eyebrow">Writing</p>
           <h2 id="writes-heading" className="au-h2">What he writes about</h2>
@@ -186,6 +260,14 @@ export default function LakshyaSoniPage() {
           .au-page a { color: #0C0C0B; font-weight: 600; text-decoration: underline; text-decoration-color: ${ACCENT}; text-underline-offset: 3px; overflow-wrap: anywhere; }
           .au-page a:hover { color: ${ACCENT}; }
 
+          .au-table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid rgba(12,12,11,0.1); border-radius: 16px; background: rgba(255,255,255,0.6); }
+          .au-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+          .au-table caption { text-align: left; font-size: 13px; color: #6E6B63; padding: 14px 16px 6px; }
+          .au-table th, .au-table td { text-align: left; padding: 10px 16px; border-top: 1px solid rgba(12,12,11,0.08); }
+          .au-table thead th { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #6E6B63; }
+          .au-table tbody th { font-weight: 600; color: #0C0C0B; }
+          .au-table td { font-weight: 700; color: #0C0C0B; font-variant-numeric: tabular-nums; }
+          .au-note { font-size: 14px !important; color: #6E6B63 !important; }
           .au-eyebrow { font-size: 10px !important; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #A8A49B !important; margin: 0 0 12px; }
           .au-h1 { font-size: clamp(36px, 5.4vw, 62px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; margin: 0 0 24px; }
           .au-h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin: 0 0 24px; }
