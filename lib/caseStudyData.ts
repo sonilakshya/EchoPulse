@@ -1347,7 +1347,7 @@ const founderStory: CaseStudy = {
   publishedISO: '2026-11-13',
 
   heroMedia: {
-    src: '/founder.jpg',
+    src: '/lakshya-soni-founder-echopulse-media.jpg',
     alt: 'Lakshya Soni, founder of EchoPulse Media.',
     width: 1487,
     height: 1594,

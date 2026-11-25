@@ -17,6 +17,7 @@ import { FREE_EDITS_URL } from '@/lib/links';
 import TableOfContents from '@/components/TableOfContents';
 import { getPostBySlug, getAllPostSlugs, getRelatedPosts, resolveCategory, resolveAuthor, type BlogPostSummary } from '@/lib/blog';
 import { BLOG_SEO } from '@/lib/seoOverrides';
+import { withVanityName } from '@/lib/imageSeo';
 import { SLUG_ALIASES } from '@/lib/redirects';
 import { sanityClient, urlFor } from '@/lib/sanity';
 import { extractHeadings } from '@/lib/toc';
@@ -71,9 +72,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
   const seo = BLOG_SEO[slug];
 
-  const ogImage = post.mainImage?.asset
-    ? urlFor(post.mainImage).width(1200).height(630).fit('crop').auto('format').url()
-    : post.mainImageUrl || undefined;
+  const ogImage = withVanityName(
+    post.mainImage?.asset
+      ? urlFor(post.mainImage).width(1200).height(630).fit('crop').auto('format').url()
+      : post.mainImageUrl || undefined,
+    slug,
+  );
 
   return {
     // `absolute`, not a bare string. The root layout sets
@@ -140,9 +144,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   // What the post asks for (free sample or the call), keyed off its service.
   const ask = blogAskFor(audience.service);
 
-  const headerImageSrc = post.mainImage?.asset
-    ? urlFor(post.mainImage).width(1200).height(630).fit('crop').auto('format').url()
-    : post.mainImageUrl || null;
+  const headerImageSrc = withVanityName(
+    post.mainImage?.asset
+      ? urlFor(post.mainImage).width(1200).height(630).fit('crop').auto('format').url()
+      : post.mainImageUrl || null,
+    slug,
+  ) ?? null;
 
   // The cover is the article's LCP element on a phone. It was requested at a
   // flat 1600px wide with no width/height attributes, so a 390px handset
@@ -240,8 +247,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           '@type': 'ImageObject',
           url: headerImageSrc,
           ...(headerImageDims ? { width: headerImageDims.w, height: headerImageDims.h } : {}),
-          caption: post.title,
+          name: post.title,
+          caption: `${post.title}: cover image from the EchoPulse Media blog`,
           creditText: 'EchoPulse Media',
+          copyrightNotice: 'EchoPulse Media',
           creator: { '@id': `${SITE_URL}/#organization` },
         }
       : undefined,
@@ -378,7 +387,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               // saves shipping a 789KB 1487x1594 portrait to every reader.
               // /about keeps the full-resolution founder.jpg for its 420x520
               // portrait, which this crop is far too small to serve.
-              const avatarSrc = isFounder ? '/founder-avatar.jpg' : '/logo-128.png';
+              const avatarSrc = isFounder ? '/lakshya-soni-echopulse-media.jpg' : '/logo-128.png';
               return (
                 <div
                   style={{
@@ -447,7 +456,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               headerImageOptimizable && headerImageDims ? (
                 <Image
                   src={headerImageSrc}
-                  alt={post.title}
+                  alt={`${post.title}: cover image from the EchoPulse Media blog`}
                   width={headerImageDims.w}
                   height={headerImageDims.h}
                   sizes={HEADER_SIZES}
@@ -472,7 +481,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={headerImageSrc}
-                  alt={post.title}
+                  alt={`${post.title}: cover image from the EchoPulse Media blog`}
                   width={1200}
                   height={630}
                   loading="eager"
@@ -544,7 +553,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 every post, so answer engines tie the article to a real person
                 and to what EchoPulse Media is. Facts match public/llms.txt. */}
             <aside className="blog-author" aria-label="About the author">
-              <Image src="/founder-avatar.jpg" alt="Lakshya Soni" width={56} height={56} />
+              <Image src="/lakshya-soni-echopulse-media.jpg" alt="Lakshya Soni, founder of EchoPulse Media" width={56} height={56} />
               <p>
                 <b>Written by Lakshya Soni</b>, founder of EchoPulse Media. EchoPulse Media is a
                 done-for-you content, website and AI search studio based in Bhopal, India, working with

@@ -37,7 +37,7 @@ export default function Testimonials() {
           <div className="fl-head">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/founder-avatar.jpg"
+              src="/lakshya-soni-echopulse-media.jpg"
               alt="Lakshya Soni, founder of EchoPulse Media"
               width={56}
               height={56}

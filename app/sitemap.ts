@@ -3,6 +3,7 @@ import { services } from '@/lib/serviceData';
 import { icps } from '@/lib/icpData';
 import { urlFor, sanityClient } from '@/lib/sanity';
 import { BLOG_REDIRECTS, DEAD_SLUGS, SLUG_ALIASES } from '@/lib/redirects';
+import { BRAND_LOGO, FOUNDER_PHOTO, withVanityName } from '@/lib/imageSeo';
 import { caseStudies, heroImageFor } from '@/lib/caseStudyData';
 import { NICHE_PAGES } from '@/lib/nicheServiceData';
 import { NICHE_PAGES_UPDATED_ISO } from '@/lib/siteMeta';
@@ -75,6 +76,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: now,
     changeFrequency: 'weekly',
     priority: 1.0,
+    // Image sitemap entries: the brand logo and the founder photo, under file
+    // names Google can read (lib/imageSeo.ts).
+    images: [BRAND_LOGO.url, FOUNDER_PHOTO.url],
   };
 
   // Set to the newest post's date once the posts have loaded, below.
@@ -93,6 +97,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: STATIC_PAGES_UPDATED,
     changeFrequency: 'monthly',
     priority: 0.9,
+    images: [FOUNDER_PHOTO.url],
   };
 
 
@@ -162,6 +167,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: BRAND_PAGE_UPDATED,
     changeFrequency: 'monthly',
     priority: 0.7,
+    images: [FOUNDER_PHOTO.url],
   };
 
   // Legal pages carry a fixed date. `now` on a page that has not changed tells
@@ -275,9 +281,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((post) => (renamed[post.slug] ? { ...post, slug: renamed[post.slug] } : post))
       .filter((post) => !(post.slug in BLOG_REDIRECTS))
       .map((post) => {
-        const image = post.mainImage?.asset
-          ? urlFor(post.mainImage).width(1200).height(630).fit('crop').auto('format').url()
-          : post.mainImageUrl || undefined;
+        const image = withVanityName(
+          post.mainImage?.asset
+            ? urlFor(post.mainImage).width(1200).height(630).fit('crop').auto('format').url()
+            : post.mainImageUrl || undefined,
+          post.slug,
+        );
         // Same rule as the post's dateModified schema: the stored "Last
         // checked" date when it is newer than the publish date, else the
         // publish date. Never _updatedAt: a bulk field edit on 18 Nov 2026

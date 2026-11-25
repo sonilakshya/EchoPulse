@@ -182,7 +182,7 @@ export default function AboutPage() {
       <section className="about-founder" aria-labelledby="founder-heading">
         <div className="about-founder-photo">
           <Image
-            src="/founder.jpg"
+            src="/lakshya-soni-founder-echopulse-media.jpg"
             alt="Lakshya Soni, founder of EchoPulse Media"
             width={420}
             height={520}

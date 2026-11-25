@@ -1,3 +1,4 @@
+import { FOUNDER_PHOTO, BRAND_LOGO } from "@/lib/imageSeo";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
@@ -140,11 +141,13 @@ const structuredData = {
       url: "https://echopulse.media",
       logo: {
         "@type": "ImageObject",
-        url: "https://echopulse.media/logo-512.png",
-        width: 512,
-        height: 512,
+        url: BRAND_LOGO.url,
+        contentUrl: BRAND_LOGO.url,
+        width: BRAND_LOGO.width,
+        height: BRAND_LOGO.height,
+        caption: BRAND_LOGO.caption,
       },
-      image: "https://echopulse.media/logo-512.png",
+      image: BRAND_LOGO.url,
       description:
         // Matches the first two sentences of the entity page lede
         // (/what-is-echopulse-media) and the opening block of public/llms.txt.
@@ -223,7 +226,15 @@ const structuredData = {
         "https://www.linkedin.com/in/lakshyasoni/",
         "https://x.com/Lakshya_Creates",
       ],
-      image: "https://echopulse.media/founder.jpg",
+      image: {
+        "@type": "ImageObject",
+        url: FOUNDER_PHOTO.url,
+        contentUrl: FOUNDER_PHOTO.url,
+        width: FOUNDER_PHOTO.width,
+        height: FOUNDER_PHOTO.height,
+        caption: FOUNDER_PHOTO.caption,
+        creditText: "EchoPulse Media",
+      },
     },
     {
       "@type": "Person",

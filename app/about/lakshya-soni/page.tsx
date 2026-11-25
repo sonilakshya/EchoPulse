@@ -115,7 +115,7 @@ export default function LakshyaSoniPage() {
               <p className="au-lede">{DEFINITION}</p>
             </div>
             <Image
-              src="/founder.jpg"
+              src="/lakshya-soni-founder-echopulse-media.jpg"
               alt="Lakshya Soni, founder of EchoPulse Media"
               width={1487}
               height={1594}
