@@ -11,6 +11,9 @@ Raw exports live next to this file:
   `(?i)^(who|what|when|where|why|how|which|can|does|do|is|are|should|will)\b`.
 - `gsc-prompts-*-YYYY-MM-DD.csv`: queries of 8 or more words, `^(\S+\s+){7,}\S+$`
   (AI Mode and assistant-style prompts).
+- `gsc-buyer-*-YYYY-MM-DD.csv`: queries matching
+  `(?i)^(who|what|which|how|where|best|top).*(agency|agencies|service|cost|price|pricing|hire|editor|ghostwriter|freelancer)`
+  (buyers asking who to hire or what it costs).
 - `gsc-price-*-YYYY-MM-DD.csv`: queries matching
   `(?i)(cost|costs|price|pricing|rates|how much|cheap|affordable|budget|per month|package)`.
 
@@ -72,6 +75,10 @@ The priority queue built from these lives in `owner-priority.md`.
     many are creators pricing themselves. Only the brand-side buyer
     ("ugc agency pricing", "how much do ugc ads cost") is worth a refresh, and
     it comes last in the queue.
+14. **The head term is the prize and is on page 3.** "best personal branding
+    agency" has 152 impressions at 28.1, the largest buyer query we have,
+    while its long variants rank 1 to 4 for the same page. Refreshes of the
+    cluster's main post must lead with the head term, not only the questions.
 13. **Price-query impressions are climbing fast**: 28 in August, 67 in
     September, 451 in October, 1,031 in November to the 23rd. Average position
     swings (11 to 30) because new queries keep entering on page 3; judge pages
@@ -117,3 +124,11 @@ The priority queue built from these lives in `owner-priority.md`.
   founders pricing" at 2.0); a brand-side UGC refresh last. Baseline:
   "personal branding cost" 31.5, "cheaper alternatives to a big branding
   agency" 27.3, "real estate video pricing" 64.5, "ugc rates" 58.0.
+- **25 Nov 2026** (export: buyer-question filter, last 3 months; 154 queries,
+  843 impressions, 0 clicks, page best-personal-branding-agencies 555 at 13.1).
+  Found the head term "best personal branding agency" at 28.1 (152) and
+  page-1 positions for "best content agency for startups in 2026",
+  "best always-on content agency subscription" and "best personal branding
+  agency for linkedin". Queue: refresh 1 now leads with the head term;
+  refresh 3 and new post A gained queries. Baseline: "best personal branding
+  agency" 28.1, "top personal branding agency" 21.2.
