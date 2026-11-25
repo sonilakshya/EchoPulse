@@ -11,6 +11,10 @@ Raw exports live next to this file:
   `(?i)^(who|what|when|where|why|how|which|can|does|do|is|are|should|will)\b`.
 - `gsc-prompts-*-YYYY-MM-DD.csv`: queries of 8 or more words, `^(\S+\s+){7,}\S+$`
   (AI Mode and assistant-style prompts).
+- `gsc-price-*-YYYY-MM-DD.csv`: queries matching
+  `(?i)(cost|costs|price|pricing|rates|how much|cheap|affordable|budget|per month|package)`.
+
+The priority queue built from these lives in `owner-priority.md`.
 
 ## What we know (as of 25 November 2026)
 
@@ -50,6 +54,28 @@ Raw exports live next to this file:
    Exclude with the Query filter "Doesn't match regex":
    `(?i)(site:|filetype:|phone|mobile number|najmiahmukhtar|echoflicks|vocab|vtuber|echopulsereads|celepulse)`
 9. **Search appearance is empty**: no rich results yet. Not a fix target.
+10. **Long questions rank, short price keywords do not.** The same topic sits
+    near 4 to 10 for a long question and 30 to 65 for the short keyword:
+    "what are the best affordable personal branding services?" 3.7 vs
+    "personal branding cost" 31.5 and "personal branding pricing" 47.8;
+    "how much does it cost to hire a real estate video editor?" 8.1 vs
+    "real estate video pricing" 64.5. AI Mode surfaces us for questions; the
+    classic results do not yet trust us for competitive keywords. That gap
+    closes with stronger pages AND off-site signals (reviews, listings,
+    mentions), not with more posts.
+11. **The US is where price queries are hardest.** Price queries: US position
+    31.4 and UK 20.8, against 5 to 8 in Germany, Spain, France and Italy. The
+    buyers are mostly US, so price pages must be the best page on the web for
+    a US buyer: US prices, US vendors, USD.
+12. **UGC rates is the biggest price topic and mostly the wrong searcher.**
+    About 420 impressions (26% of price impressions) at around position 55;
+    many are creators pricing themselves. Only the brand-side buyer
+    ("ugc agency pricing", "how much do ugc ads cost") is worth a refresh, and
+    it comes last in the queue.
+13. **Price-query impressions are climbing fast**: 28 in August, 67 in
+    September, 451 in October, 1,031 in November to the 23rd. Average position
+    swings (11 to 30) because new queries keep entering on page 3; judge pages
+    and query groups, not the site average.
 
 ## How to read a new export (method)
 
@@ -79,3 +105,15 @@ Raw exports live next to this file:
   impressions at 6.8; how-to-choose-a-personal-branding-agency 98 at 7.3;
   coaching automation 31 + 31 at about 35; real estate video editor cost 33 at
   8.1; all with 0 clicks.
+- **25 Nov 2026** (export: price filter, last 3 months; 274 queries, 1,577
+  impressions, 0 clicks). Groups: UGC 26% (position 52.8), personal branding,
+  PR and LinkedIn 25% (10.6), online courses 24% (10.6), real estate video 9%
+  (22.0), content agency 3% (5.7), automation 3% (11.1). Moved the queue to
+  `owner-priority.md` and added: short price keywords to the personal branding
+  cost refresh; "affordable options for linkedin personal branding services"
+  (4.8) to the LinkedIn refresh; a refresh of
+  real-estate-videographer-cost-vs-diy (26.8); a refresh of
+  marketing-automation-cost-for-founders ("marketing task automation for b2b
+  founders pricing" at 2.0); a brand-side UGC refresh last. Baseline:
+  "personal branding cost" 31.5, "cheaper alternatives to a big branding
+  agency" 27.3, "real estate video pricing" 64.5, "ugc rates" 58.0.

@@ -6,8 +6,9 @@ This is the spec for the daily unattended run that researches, writes and
 publishes blog posts to echopulse.media. The run reads, in full, this file,
 `content/blog-queue/README.md`, `lib/pricing.ts` and, in
 `content/blog-data/`: `cluster-map.md`, `style-guide.md`,
-`founder-notes.md` and `search-insights.md` (what the owner's Search Console
-exports have taught us: which intents bring buyers, what to ignore). It reads `editor-rubric.md` at gate G9,
+`founder-notes.md`, `search-insights.md` (what the owner's Search Console
+exports have taught us: which intents bring buyers, what to ignore) and
+`owner-priority.md` (the owner's ordered queue of refreshes and new posts). It reads `editor-rubric.md` at gate G9,
 `fact-check-rubric.md` at gate G9F and
 `run-report.md` before reporting. Then it follows this file top to bottom.
 To change what gets written, edit these files, not the scheduled task prompt.
