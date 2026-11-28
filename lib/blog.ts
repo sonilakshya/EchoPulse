@@ -108,9 +108,38 @@ export async function getAllPosts(): Promise<BlogPostSummary[]> {
 
 /**
  * Fetch up to `limit` other posts to show as "Related Articles" at the bottom
- * of a post. Prefers same-category posts, then fills with the most recent
- * others. Excludes the post being viewed.
+ * of a post, ranked by how much they share with it.
+ *
+ * Until Nov 2026 this ordered by "same category, then newest", so every post
+ * in a category linked the same few recent posts and older posts in the same
+ * topic were almost never linked (a crawl found 14 posts with only 1 or 2
+ * internal links). Now each candidate is scored on what it shares with the
+ * current post: the same service (the strongest topical signal), the same
+ * buyer (icp), the same category, and shared title words. Ties break on a
+ * stable hash of the two slugs rather than on date, so links spread evenly
+ * across a cluster instead of piling onto the newest posts, and the same post
+ * always shows the same related posts (stable for crawlers and caches).
  */
+const STOP_WORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'for', 'to', 'of', 'in', 'on', 'vs', 'how', 'what', 'why', 'is', 'are',
+  'your', 'you', 'it', 'do', 'does', 'much', 'with', 'from', 'by', 'real', 'best', 'guide', '2025', '2026',
+  'cost', 'costs', 'price', 'prices', 'pricing',
+]);
+function titleWords(t: string): Set<string> {
+  return new Set(
+    t.toLowerCase().split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 2 && !STOP_WORDS.has(w))
+      .map((w) => (w.length > 4 ? w.replace(/(ing|es|s)$/, '') : w)),
+  );
+}
+function pairHash(a: string, b: string): number {
+  let h = 2166136261;
+  for (const ch of `${a}|${b}`) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+type RelatedCandidate = BlogPostSummary & { icp?: string; service?: string };
+
 export async function getRelatedPosts(
   currentSlug: string,
   category: string | undefined,
@@ -119,12 +148,8 @@ export async function getRelatedPosts(
   const query = `*[
     _type == "blog" &&
     defined(slug.current) &&
-    slug.current != $currentSlug &&
     !(slug.current in $dead)
-  ] | order(
-    select(category == $category => 0, 1),
-    coalesce(publishedAt, _createdAt) desc
-  )[0...$limit]{
+  ]{
     _id,
     title,
     "slug": slug.current,
@@ -134,17 +159,44 @@ export async function getRelatedPosts(
     author,
     readTime,
     mainImage,
-    mainImageUrl
+    mainImageUrl,
+    icp,
+    service
   }`;
   // Redirected slugs are dropped in GROQ and again here, so a stale cached
   // response can never put a link that 308s into the Related strip.
   const dead = new Set(DEAD_SLUGS);
-  const rows = await sanityClient.fetch<BlogPostSummary[]>(
+  const rows = (await sanityClient.fetch<RelatedCandidate[]>(
     query,
-    { currentSlug, category: category ?? null, limit: limit + 5, dead: DEAD_SLUGS },
+    { dead: DEAD_SLUGS },
     { next: { revalidate: 60 } },
-  );
-  return rows.filter((r) => !dead.has(r.slug)).slice(0, limit);
+  )).filter((r) => !dead.has(r.slug));
+
+  const current = rows.find((r) => r.slug === currentSlug);
+  const cat = current?.category ?? category;
+  const words = titleWords(current?.title ?? '');
+
+  return rows
+    .filter((r) => r.slug !== currentSlug)
+    .map((r) => {
+      let score = 0;
+      if (current?.service && r.service === current.service) score += 3;
+      if (current?.icp && r.icp === current.icp) score += 2;
+      if (cat && r.category === cat) score += 1;
+      const theirs = titleWords(r.title);
+      let shared = 0;
+      for (const w of theirs) if (words.has(w)) shared++;
+      score += Math.min(shared, 3) * 1.5;
+      return { r, score, tie: pairHash(currentSlug, r.slug) };
+    })
+    .sort((a, b) => b.score - a.score || a.tie - b.tie)
+    .slice(0, limit)
+    .map(({ r }) => {
+      // Strip the scoring-only fields so the return type is unchanged.
+      const { icp: _icp, service: _service, ...summary } = r;
+      void _icp; void _service;
+      return summary;
+    });
 }
 
 /**

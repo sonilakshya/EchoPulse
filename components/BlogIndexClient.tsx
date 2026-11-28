@@ -1,7 +1,8 @@
 'use client';
 
 import { formatPostDate } from '@/lib/formatDate';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { track } from '@/lib/analytics';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -139,6 +140,85 @@ function Meta({ post }: { post: IndexPost }) {
  * grid for every post in that topic across all pages, so the counts on the
  * chips are the real totals and the "All" count matches the page footer.
  */
+/* ── Search ────────────────────────────────────────────────────────────
+   Runs in the browser over every post's title, summary and topic. The words
+   are normalised (case, accents, simple plurals) and every word typed must
+   match somewhere, as a whole word or the start of one, so "linkedin cost"
+   finds "LinkedIn Ghostwriting Pricing" through the synonym list below.
+   Results are ranked: title hits outweigh topic hits, which outweigh summary
+   hits, then newest first.
+
+   SEO: the query lives in ?q= on /blog only, written with replaceState, so
+   no new URL is ever navigated to or linked. /blog's canonical has no query
+   string, so Google folds any ?q= URL it meets back into /blog and never
+   indexes thin search-result pages. */
+const SYNONYMS: Record<string, string[]> = {
+  cost: ['price', 'pricing', 'rate', 'charge', 'budget', 'fee'],
+  price: ['cost', 'pricing', 'rate', 'charge', 'fee'],
+  pricing: ['cost', 'price', 'rate', 'fee'],
+  rate: ['cost', 'price', 'pricing'],
+  linkedin: ['ghostwriting', 'ghostwriter'],
+  ghostwriter: ['ghostwriting'],
+  ghostwriting: ['ghostwriter'],
+  video: ['edit', 'editing', 'editor', 'reel', 'clip'],
+  editor: ['editing', 'edit'],
+  ai: ['chatgpt', 'aeo'],
+  chatgpt: ['ai', 'aeo'],
+  aeo: ['ai', 'chatgpt'],
+  website: ['site', 'web'],
+  site: ['website'],
+  agency: ['agencies'],
+  ugc: ['creator'],
+};
+const normWord = (w: string) => {
+  const x = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return x.length > 4 ? x.replace(/(ies)$/, 'y').replace(/(es|s)$/, '') : x;
+};
+const tokenize = (t: string) => t.split(/[^a-zA-Z0-9\u00C0-\u024F$]+/).filter(Boolean).map(normWord);
+
+type SearchDoc = { post: IndexPost; title: string[]; cat: string[]; body: string[] };
+
+function wordHits(words: string[], term: string): boolean {
+  return words.some((w) => w === term || (term.length >= 3 && w.startsWith(term)));
+}
+
+function searchPosts(docs: SearchDoc[], query: string): IndexPost[] {
+  const terms = [...new Set(tokenize(query))].filter((t) => t.length > 1 || /\d/.test(t));
+  if (!terms.length) return docs.map((d) => d.post);
+  const scored: { post: IndexPost; score: number }[] = [];
+  for (const d of docs) {
+    let score = 0;
+    let all = true;
+    for (const t of terms) {
+      const variants = [t, ...(SYNONYMS[t] ?? []).map(normWord)];
+      const inTitle = variants.some((v) => wordHits(d.title, v));
+      const inCat = variants.some((v) => wordHits(d.cat, v));
+      const inBody = variants.some((v) => wordHits(d.body, v));
+      if (!inTitle && !inCat && !inBody) { all = false; break; }
+      // The exact word scores above a synonym.
+      const exactTitle = wordHits(d.title, t);
+      score += inTitle ? (exactTitle ? 6 : 4) : 0;
+      score += inCat ? 2 : 0;
+      score += inBody ? 1 : 0;
+    }
+    if (all) scored.push({ post: d.post, score });
+  }
+  // Stable sort keeps newest-first order among equal scores.
+  return scored.sort((a, b) => b.score - a.score).map((x) => x.post);
+}
+
+/** Wrap the typed words in <mark> inside a title, for scanning results. */
+function highlight(text: string, query: string): ReactNode {
+  const terms = [...new Set(query.toLowerCase().split(/\s+/).filter((t) => t.length > 1))]
+    .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!terms.length) return text;
+  const re = new RegExp(`\\b(${terms.join('|')})`, 'gi');
+  const parts = text.split(re);
+  return parts.map((part, i) => (i % 2 === 1 ? <mark key={i} className="blogx-mark">{part}</mark> : part));
+}
+
+const SUGGESTED = ['LinkedIn', 'Personal branding', 'Video editing cost', 'ChatGPT', 'Website'];
+
 export default function BlogIndexClient({
   posts,
   page,
@@ -160,6 +240,56 @@ export default function BlogIndexClient({
 }) {
   const [active, setActive] = useState<string>(ALL);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const q = query.trim();
+
+  const docs = useMemo<SearchDoc[]>(
+    () => posts.map((post) => ({
+      post,
+      title: tokenize(post.title),
+      cat: tokenize(post.resolvedCategory),
+      body: tokenize(post.excerpt ?? ''),
+    })),
+    [posts],
+  );
+
+  // A shared /blog?q= link opens with its search applied. Read after mount,
+  // so the server HTML (the plain page) and the first client render agree.
+  const urlReady = useRef(false);
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get('q');
+    // Deferred a tick (the URL is browser-only state); the sync effect below
+    // waits for this so it cannot strip ?q= before it has been read.
+    const t = window.setTimeout(() => {
+      if (initial) setQuery(initial.slice(0, 80));
+      urlReady.current = true;
+      // Arriving from an article's "Search the blog" link.
+      if (window.location.hash === '#search') inputRef.current?.focus({ preventScroll: true });
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  // Keep ?q= in step with the box without adding history entries.
+  useEffect(() => {
+    if (!urlReady.current) return;
+    const url = new URL(window.location.href);
+    if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+  }, [q]);
+
+  // "/" jumps to the search box from anywhere on the page (not while typing).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = document.activeElement as HTMLElement | null;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   // Category → count, sorted by count desc, split into the main row and the
   // long tail.
@@ -179,10 +309,22 @@ export default function BlogIndexClient({
     return { primary: main, tail: rest };
   }, [posts]);
 
-  const filtered = useMemo(
-    () => (active === ALL ? null : posts.filter((p) => p.resolvedCategory === active)),
-    [posts, active],
-  );
+  const filtered = useMemo(() => {
+    if (active === ALL && !q) return null;
+    const pool = active === ALL ? docs : docs.filter((d) => d.post.resolvedCategory === active);
+    return q ? searchPosts(pool, q) : pool.map((d) => d.post);
+  }, [docs, active, q]);
+
+  // One GA4 event per settled search (after a pause in typing), so the owner
+  // can see what readers look for and what finds nothing.
+  const resultCount = filtered?.length ?? 0;
+  useEffect(() => {
+    if (!q) return;
+    const t = window.setTimeout(() => {
+      track('blog_search', { search_term: q.slice(0, 80), results: resultCount, topic: active });
+    }, 1200);
+    return () => window.clearTimeout(t);
+  }, [q, resultCount, active]);
 
   // Unfiltered: this page's slice, led on page 1 by the newest post as the
   // "Latest" card (counted as post 1 of the page). Filtered: a plain uniform
@@ -198,6 +340,15 @@ export default function BlogIndexClient({
   function select(cat: string) {
     setActive(cat);
   }
+
+  function clearAll() {
+    setQuery('');
+    setActive(ALL);
+  }
+
+  const heading = q
+    ? `Results for \u201c${q}\u201d${active !== ALL ? ` in ${active}` : ''}`
+    : filtered ? active : 'All posts';
 
   const chip = (cat: string, count: number, small?: boolean) => (
     <button
@@ -218,6 +369,37 @@ export default function BlogIndexClient({
 
   return (
     <>
+      {/* Search */}
+      <form id="search" className="blogx-search" role="search" onSubmit={(e) => { e.preventDefault(); inputRef.current?.blur(); }}>
+        <label htmlFor="blogx-q" className="blogx-sr">Search the blog</label>
+        <svg className="blogx-search-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.75" />
+          <path d="m13 13 4.25 4.25" />
+        </svg>
+        <input
+          ref={inputRef}
+          id="blogx-q"
+          className="blogx-search-input"
+          type="search"
+          inputMode="search"
+          enterKeyHint="search"
+          autoComplete="off"
+          spellCheck={false}
+          maxLength={80}
+          placeholder={`Search ${posts.length} posts: pricing, LinkedIn, video, AI search`}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Escape') { setQuery(''); } }}
+        />
+        {query ? (
+          <button type="button" className="blogx-search-clear" aria-label="Clear search" onClick={() => { setQuery(''); inputRef.current?.focus(); }}>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" /></svg>
+          </button>
+        ) : (
+          <kbd className="blogx-search-kbd" aria-hidden="true">/</kbd>
+        )}
+      </form>
+
       {/* Category filter */}
       <div className="blogx-filters" role="group" aria-label="Filter posts by topic">
         {chip(ALL, posts.length)}
@@ -280,7 +462,7 @@ export default function BlogIndexClient({
 
       {/* Post list */}
       <div className="blogx-section-head">
-        <h2 className="blogx-section-title">{filtered ? active : 'All posts'}</h2>
+        <h2 className="blogx-section-title">{heading}</h2>
         <span className="blogx-section-count" aria-live="polite">
           {count} {count === 1 ? 'post' : 'posts'}
           {!filtered && page > 1 ? ` · Page ${page} of ${totalPages}` : null}
@@ -302,7 +484,7 @@ export default function BlogIndexClient({
             )}
             <div className="blogx-card-body">
               <span className="blogx-cat">{post.resolvedCategory}</span>
-              <h3 className="blogx-card-title">{post.title}</h3>
+              <h3 className="blogx-card-title">{q ? highlight(post.title, q) : post.title}</h3>
               {post.excerpt && <p className="blogx-card-excerpt">{post.excerpt}</p>}
               <Meta post={post} />
             </div>
@@ -310,9 +492,23 @@ export default function BlogIndexClient({
         ))}
       </div>
 
+      {filtered && filtered.length === 0 && (
+        <div className="blogx-empty" role="status">
+          <p className="blogx-empty-title">Nothing matches {q ? <>&ldquo;{q}&rdquo;</> : 'this topic'}{active !== ALL ? ` in ${active}` : ''}.</p>
+          <p className="blogx-empty-text">Try a shorter word, or one of these:</p>
+          <div className="blogx-empty-chips">
+            {SUGGESTED.map((s) => (
+              <button key={s} type="button" className="blogx-chip blogx-chip-sm" onClick={() => { setActive(ALL); setQuery(s); }}>
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {filtered ? (
         <div className="blogx-filter-foot">
-          <button type="button" className="blogx-clear" onClick={() => select(ALL)} data-cursor-hover>
+          <button type="button" className="blogx-clear" onClick={clearAll} data-cursor-hover>
             Show all {posts.length} posts
           </button>
         </div>
@@ -329,6 +525,42 @@ export default function BlogIndexClient({
         /* ── Filter ──────────────────────────────────────────────────────
            Plain chips that wrap inside the content column. Nothing scrolls
            sideways and nothing can be wider than its container. */
+        /* ── Search ── one quiet field above the topics. */
+        .blogx-search { position: relative; max-width: 560px; margin: 0 0 16px; }
+        .blogx-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #8A867D; pointer-events: none; }
+        .blogx-search-input {
+          width: 100%; height: 50px; padding: 0 48px 0 46px; border-radius: 100px;
+          border: 1px solid rgba(12,12,11,0.14); background: #FBF9F5; color: #0C0C0B;
+          font: 500 15px/1 Inter, sans-serif; outline: none; -webkit-appearance: none; appearance: none;
+          transition: border-color .15s, box-shadow .15s, background .15s;
+        }
+        .blogx-search-input::placeholder { color: #8A867D; }
+        .blogx-search-input::-webkit-search-cancel-button { display: none; }
+        .blogx-search-input:hover { border-color: rgba(12,12,11,0.24); }
+        .blogx-search-input:focus { border-color: #0C0C0B; background: #fff; box-shadow: 0 0 0 4px rgba(232,84,26,0.14); }
+        .blogx-search-kbd {
+          position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+          min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid rgba(12,12,11,0.16);
+          font: 600 12px/20px Inter, sans-serif; color: #8A867D; text-align: center; background: #F2EEE7;
+        }
+        .blogx-search-clear {
+          position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+          width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: #55524B;
+          display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .blogx-search-clear:hover { background: rgba(12,12,11,0.06); color: #0C0C0B; }
+        .blogx-mark { background: rgba(232,84,26,0.16); color: inherit; border-radius: 3px; padding: 0 1px; }
+        .blogx-empty { padding: 40px 0 8px; }
+        .blogx-empty-title { margin: 0 0 6px; font: 700 18px/1.4 Inter, sans-serif; color: #0C0C0B; }
+        .blogx-empty-text { margin: 0 0 14px; font-size: 15px; color: #55524B; }
+        .blogx-empty-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        @media (hover: none) { .blogx-search-kbd { display: none; } }
+        @media (max-width: 640px) {
+          .blogx-search { max-width: none; }
+          /* 16px stops iOS zooming the page when the field is focused. */
+          .blogx-search-input { height: 48px; font-size: 16px; }
+        }
+
         .blogx-filters {
           display: flex;
           flex-wrap: wrap;
@@ -517,8 +749,9 @@ export default function BlogIndexClient({
         /* ── Section head ── */
         .blogx-section-head {
           display: flex;
+          flex-wrap: wrap;
           align-items: baseline;
-          gap: 10px;
+          gap: 4px 10px;
           padding-bottom: 14px;
           margin-bottom: 24px;
           border-bottom: 1px solid rgba(12,12,11,0.1);
@@ -532,7 +765,7 @@ export default function BlogIndexClient({
           margin: 0;
           color: #0C0C0B;
         }
-        .blogx-section-count { font-size: 14px; color: #6E6B63; font-variant-numeric: tabular-nums; }
+        .blogx-section-count { font-size: 14px; color: #6E6B63; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
         /* ── Grid ── */
         .blogx-grid {

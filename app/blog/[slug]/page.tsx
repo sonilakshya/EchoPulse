@@ -317,6 +317,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </Link>
           <span className="blog-post-crumb-sep" aria-hidden="true">/</span>
           <span className="blog-post-crumb-current">{post.title}</span>
+          {/* One tap from any article to the blog search (/blog focuses the
+              box on #search). A plain link: no new indexable URL. */}
+          <Link href="/blog#search" className="blog-post-crumb-search" data-cursor-hover>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.75" />
+              <path d="m13 13 4.25 4.25" />
+            </svg>
+            Search the blog
+          </Link>
         </div>
 
         {/* Two-column: sticky TOC sidebar + article. Collapses to one column
@@ -623,6 +632,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             .blog-post-crumb-link { cursor: none; }
           }
           .blog-post-crumb-link:hover { text-decoration: underline; }
+          .blog-post-crumb-search {
+            margin-left: auto; flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center; gap: 6px;
+            color: #55524B; text-decoration: none; white-space: nowrap;
+          }
+          .blog-post-crumb-search:hover { color: #0C0C0B; text-decoration: underline; }
           .blog-post-crumb-sep { color: #C4BFB6; }
           .blog-post-crumb-current {
             color: #9a958c;
@@ -630,6 +644,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             overflow: hidden;
             text-overflow: ellipsis;
             max-width: 50vw;
+            min-width: 0;
           }
 
           .blog-post-layout {
@@ -755,7 +770,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             .blog-post-layout, .blog-post-breadcrumb, .blog-post-related { padding: 0 20px !important; }
             .blog-post-related { margin-top: 64px !important; }
             .blog-post-related-grid { grid-template-columns: 1fr !important; }
-            .blog-post-crumb-current { max-width: 60vw; }
+            /* The title repeats the h1 right below it; on a phone the row
+               only needs "All Articles" and "Search the blog". */
+            .blog-post-crumb-current, .blog-post-crumb-sep { display: none; }
+            .blog-post-crumb-link { white-space: nowrap; }
           }
           @media (max-width: 480px) {
             .blog-post-h1 { font-size: 30px !important; letter-spacing: -1px !important; line-height: 1.1 !important; overflow-wrap: break-word; }

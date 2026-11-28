@@ -39,9 +39,13 @@ export default function BookPageEmbed() {
     startedAt.current = Date.now();
     // Built straight after hydration: the URL depends on browser-only state
     // (first-touch attribution), so it cannot be rendered on the server.
-    const full = bookingUrl({ location: 'book_page', embed: true });
-    setTabUrl(full);
-    setUrl(toInlineEmbed(full));
+    // Deferred one tick, as the rest of the site does for browser-only state.
+    const t = window.setTimeout(() => {
+      const full = bookingUrl({ location: 'book_page', embed: true });
+      setTabUrl(full);
+      setUrl(toInlineEmbed(full));
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   // Cal.com focuses a control inside its calendar when it loads, and the
