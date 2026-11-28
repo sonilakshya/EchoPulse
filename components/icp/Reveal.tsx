@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
+import { useRevealOnce } from '@/lib/revealOnce';
 
 const noopSubscribe = () => () => {};
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,39 +28,21 @@ export default function Reveal({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  const ref = useRef<HTMLElement | null>(null);
-  const [seen, setSeen] = useState(false);
+  // Shared trigger (lib/revealOnce): also reveals anything a fast scroll or an
+  // anchor jump carried past, which a bare IntersectionObserver never reports.
+  // A bottom inset, not a ratio: a ratio can never be reached by a block
+  // taller than a few viewports, which left long lists invisible on phones.
+  const [ref, seen] = useRevealOnce<HTMLElement>({ inset: '8%' });
   // Read during render (server snapshot: false), so reduced-motion visitors
   // get the content immediately without a state update inside an effect.
   const reduced = useSyncExternalStore(noopSubscribe, reducedMotion, () => false);
   const shown = seen || reduced;
 
-  useEffect(() => {
-    if (reduced) return;
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setSeen(true);
-            obs.disconnect();
-          }
-        });
-      },
-      // threshold 0 with a bottom inset, not a ratio: a ratio of 0.15 can
-      // never be reached by a block taller than about six viewports, which
-      // left long lists invisible on phones.
-      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [reduced]);
-
   const T = Tag as React.ElementType;
   return (
     <T
       ref={ref}
+      data-reveal=""
       className={className}
       style={{
         ...style,

@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useRevealOnce } from '@/lib/revealOnce';
 
 /**
  * Motion primitives for the case study pages.
@@ -27,30 +28,17 @@ export function usePrefersReducedMotion() {
   );
 }
 
-/** True once the element has crossed into view. Never goes back to false. */
+/**
+ * True once the element has crossed into view, or has been scrolled past.
+ * Never goes back to false. Backed by the shared lib/revealOnce trigger, so a
+ * fast scroll or an anchor jump past a block can no longer leave it hidden.
+ * `rootMargin` keeps its old meaning: only its bottom inset (px or %) is used.
+ */
 export function useInViewOnce<T extends Element>(threshold = 0.2, rootMargin = '0px 0px -8% 0px') {
-  const ref = useRef<T | null>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || seen) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      const t = window.setTimeout(() => setSeen(true), 0);
-      return () => window.clearTimeout(t);
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setSeen(true);
-          obs.disconnect();
-        }
-      },
-      { threshold, rootMargin },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [seen, threshold, rootMargin]);
-  return [ref, seen] as const;
+  const bottom = rootMargin.trim().split(/\s+/)[2] ?? '0px';
+  const n = Math.abs(parseFloat(bottom)) || 0;
+  const inset = bottom.endsWith('%') ? (`${n}%` as const) : n;
+  return useRevealOnce<T>({ threshold, inset });
 }
 
 /**
@@ -79,6 +67,7 @@ export function Rise({
     <Tag
       ref={ref}
       id={id}
+      data-reveal=""
       className={`cs-rise${shown ? ' is-in' : ''}${className ? ` ${className}` : ''}`}
       style={delay && !reduced ? { transitionDelay: `${delay}s` } : undefined}
     >

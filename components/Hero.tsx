@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { BOOK_CALL_LABEL, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
 import { PRESENCE } from '@/lib/pricing';
 import HeroReel from '@/components/HeroReel';
+import { useRevealOnce } from '@/lib/revealOnce';
 import { trackPilotClick, trackCallClick } from '@/lib/analytics';
 
 /* ──────────────────────────────────────────────────────────
@@ -30,6 +31,7 @@ const BAND_STATS = [
 
 function StatsBand({ stats = BAND_STATS }: { stats?: { value: string; label: string }[] }) {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [ref, inView] = useRevealOnce<HTMLDivElement>();
 
   useEffect(() => {
     const id = setInterval(() => setActiveIdx((i) => (i + 1) % stats.length), 2400);
@@ -38,9 +40,10 @@ function StatsBand({ stats = BAND_STATS }: { stats?: { value: string; label: str
 
   return (
     <motion.div
+      ref={ref}
+      data-reveal=""
       initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
+      animate={inView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       className="stats-band"
       style={{

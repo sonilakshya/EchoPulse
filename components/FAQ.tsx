@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { HOME_FAQS, type FaqItem } from '@/lib/faqData';
+import { useRevealOnce } from '@/lib/revealOnce';
 
 /**
  * The homepage FAQ section.
@@ -32,12 +33,16 @@ function FaqCard({
   const isOpen = open === index;
   const panelId = `faq-panel-${index}`;
   const buttonId = `faq-button-${index}`;
+  // Shared reveal trigger: also fires for cards a fast scroll or #faq jump
+  // carried past, so none can stay at opacity 0.
+  const [ref, inView] = useRevealOnce<HTMLDivElement>({ inset: 40 });
 
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
+      data-reveal=""
+      animate={inView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.5, delay: Math.min(index * 0.04, 0.3) }}
       className={`faq-card${isOpen ? ' open' : ''}`}
       style={{
@@ -122,6 +127,7 @@ function FaqCard({
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
+  const [headRef, headIn] = useRevealOnce<HTMLDivElement>({ inset: 0 });
 
   // One flat list — no section grouping. The section labels ("Pricing &
   // comparison" / "Results & delivery") split 8 questions into two visually
@@ -153,12 +159,12 @@ export default function FAQ() {
       />
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Header row — eyebrow + headline on the left, description on the right */}
-        <div className="faq-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px', marginBottom: '64px', flexWrap: 'wrap' }}>
+        <div ref={headRef} className="faq-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px', marginBottom: '64px', flexWrap: 'wrap' }}>
           <div style={{ flex: '1 1 460px', minWidth: 0 }}>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              data-reveal=""
+              animate={headIn ? { opacity: 1, y: 0 } : undefined}
               style={{
                 fontSize: '10px',
                 fontWeight: 600,
@@ -178,8 +184,8 @@ export default function FAQ() {
             <motion.h2
               className="faq-h2"
               initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              data-reveal=""
+              animate={headIn ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 fontFamily: 'Inter, sans-serif',
@@ -198,8 +204,8 @@ export default function FAQ() {
           <motion.p
             className="faq-sub"
             initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            data-reveal=""
+            animate={headIn ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.7, delay: 0.1 }}
             style={{
               flex: '0 0 320px',

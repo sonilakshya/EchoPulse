@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { trackCallClick } from '@/lib/analytics';
 import Link from 'next/link';
-import { gsap } from 'gsap';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BOOK_CALL_URL, BOOK_CALL_LABEL, BOOK_CALL_LABEL_LONG } from '@/lib/links';
 
@@ -135,23 +134,12 @@ export default function Nav({
     };
   }, []);
 
-  useEffect(() => {
-    // Detect if a Loader is currently VISIBLE (homepage, desktop first visit).
-    // If so, hold the nav until it fades.
-    //
-    // Existence alone is not the right test: on phones the splash element is
-    // still rendered for the first frames (app/page.tsx unmounts it in an
-    // effect) but globals.css already hides it with `display: none` under
-    // (max-width: 767.98px). Checking only for the node made every mobile
-    // visitor stare at a nav-less page for 1.2s after hydration, waiting on a
-    // splash they never see. Read the computed display so hidden means gone.
-    const loaderEl =
-      typeof document !== 'undefined' ? document.querySelector('[data-loader="true"]') : null;
-    const loaderVisible =
-      !!loaderEl && typeof window !== 'undefined' && window.getComputedStyle(loaderEl).display !== 'none';
-    const delay = loaderVisible ? 1.2 : 0.2;
-    gsap.fromTo(navRef.current, { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay });
-  }, []);
+  // The entrance (slide down + fade in) is a CSS animation on .nav-pill, see
+  // the style block below. It used to be a GSAP tween started in an effect,
+  // with the nav server-rendered at `opacity: 0`: the nav stayed invisible
+  // until JavaScript had downloaded and hydrated, which on a phone over 4G is
+  // seconds of a blank band above the hero with no way to navigate (and
+  // forever without JavaScript). The splash it used to wait for is gone.
 
   const closeMobile = () => setMobileOpen(false);
 
@@ -219,6 +207,26 @@ export default function Nav({
         }
         .nav-link:hover { color: #0C0C0B; }
         .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+        /* Logo mark, 28px square (was a 28px-tall <img> of the 64px PNG).
+           Rounded to match the pill and button language. */
+        .nav-logo-mark {
+          display: block; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px;
+          background: url(/logo-64.png) center / cover no-repeat;
+        }
+
+        /* Entrance. Pure CSS so it never depends on hydration. Uses the
+           individual \`translate\` property so it composes with the inline
+           translateX(-50%) centring. Phones and reduced motion get the nav
+           in place from the first paint. */
+        .nav-pill { animation: navIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+        @keyframes navIn {
+          from { opacity: 0; translate: 0 -80px; }
+          to { opacity: 1; translate: 0 0; }
+        }
+        @media (max-width: 767.98px), (prefers-reduced-motion: reduce) {
+          .nav-pill { animation: none; }
+        }
 
         /* Dark-section variant: when the nav is over a section marked
            data-dark-bg="true", flip the glass to dark with cream text so
@@ -329,8 +337,8 @@ export default function Nav({
              more opaque fill; desktop keeps its lighter glass. */
           .nav-pill { background: rgba(250,248,244,0.90) !important; }
           .nav-pill.nav-on-dark { background: rgba(12,12,11,0.86) !important; }
-          /* Hide the image logo on phone to free up space; text logo stays */
-          .nav-pill > a[href="/"] > img { display: none !important; }
+          /* Hide the logo mark on phone to free up space; text logo stays */
+          .nav-pill .nav-logo-mark { display: none !important; }
           .nav-pill > a[href="/"] > span { font-size: 15px !important; }
           /* The wordmark is a real link home, so it needs a real tap target.
              Height comes from padding, not from scaling the type. */
@@ -502,11 +510,14 @@ export default function Nav({
           width: 'calc(100% - 200px)',
           maxWidth: '1100px',
           transition: 'all 0.4s cubic-bezier(0.16,1,0.3,1)',
-          opacity: 0,
         }}
       >
-        {/* Logo — image with text fallback. If /logo.png loads, the text is hidden
-           via onLoad; if it errors (404, slow connection), text stays visible. */}
+        {/* Logo: the mark plus the wordmark. The link's name is the visible
+           wordmark. The mark is decorative, so it is a CSS background on an
+           empty span, not an <img>: it used to be an <img aria-hidden> (and
+           display:none on phones), which put a hidden, nameless image on every
+           page for audits and AI browsing tools to report. As a background
+           it is also never downloaded on phones, where it is not shown. */}
         <Link
           href="/"
           style={{
@@ -517,25 +528,7 @@ export default function Nav({
             textDecoration: 'none',
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo-64.png"
-            alt="EchoPulse Media logo"
-            aria-hidden="true"
-            width={126}
-            height={28}
-            style={{
-              height: 28,
-              width: 'auto',
-              display: 'block',
-              // Rounded corners on the dark pill background of the logo png
-              // so it matches the overall nav-pill / button language on the
-              // site (rounded glass surfaces everywhere). 8px is the "card"
-              // radius standard; bump to 14 (= half height) for a full pill.
-              borderRadius: 8,
-            }}
-            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-          />
+          <span className="nav-logo-mark" aria-hidden="true" />
           <span style={{
             fontFamily: 'Inter, sans-serif',
             fontSize: '16px',

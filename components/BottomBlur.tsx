@@ -33,6 +33,7 @@ export default function BottomBlur() {
   return (
     <div
       aria-hidden="true"
+      className="ep-bottom-blur"
       style={{
         position: 'fixed',
         bottom: 0,
@@ -65,6 +66,15 @@ export default function BottomBlur() {
            softens the very top of the gradient, which is invisible on a
            phone where the sticky CTA sits over that band anyway. */
         .ep-bottom-blur-2 { display: none; }
+        /* No frosting at all on phones. On a 390x844 screen the 110px band
+           covers the first screen's last lines (the dark PORTFOLIO header
+           sits right in it on load), so headings were blurred and dimmed
+           while they scrolled up through it. The phone sticky CTA owns that
+           band once it appears, and dropping the layer also removes the
+           costliest per-frame GPU effect a phone was paying for. */
+        @media (max-width: 767.98px) {
+          .ep-bottom-blur { display: none; }
+        }
         @media (hover: hover) and (pointer: fine) {
           .ep-bottom-blur-2 { display: block; }
         }

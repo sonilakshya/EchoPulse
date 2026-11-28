@@ -289,6 +289,12 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN && (
           <meta httpEquiv="origin-trial" content={process.env.NEXT_PUBLIC_WEBMCP_OT_TOKEN} />
         )}
+        {/* Scroll reveals (lib/revealOnce) start hidden in the server HTML
+            and are shown by JavaScript. Without JavaScript nothing would ever
+            show them, so show everything marked data-reveal outright. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <link rel="dns-prefetch" href="https://cal.com" />
         <link rel="dns-prefetch" href="https://app.cal.com" />
         {/* The hero reel and work cards stream from Cloudinary on first paint. */}

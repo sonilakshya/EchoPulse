@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { revealOnce } from '@/lib/revealOnce';
 
 /**
  * Scroll reveal for the Offcut pages. Adds `is-in` once the element enters the
@@ -35,26 +36,23 @@ export default function Reveal({
       el.classList.add('is-in', 'is-visible');
       return;
     }
+    // Reveal through the shared trigger (lib/revealOnce), which also catches
+    // blocks a fast scroll or an anchor jump carried past. The observer below
+    // only drives `is-visible`, which pauses looping effects off screen.
+    const stop = revealOnce(el, () => el.classList.add('is-in'), { inset: '8%', threshold: 0.12 });
+    if (!track) return stop;
     const obs = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            el.classList.add('is-in');
-            if (track) el.classList.add('is-visible');
-            else obs.disconnect();
-          } else if (track) {
-            el.classList.remove('is-visible');
-          }
-        }
+        for (const e of entries) el.classList.toggle('is-visible', e.isIntersecting);
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     );
     obs.observe(el);
-    return () => obs.disconnect();
+    return () => { stop(); obs.disconnect(); };
   }, [track]);
 
   return (
-    <div ref={ref} className={className ? `rv ${className}` : 'rv'} style={delay ? { ...style, ['--rv-delay' as string]: `${delay}ms` } : style}>
+    <div ref={ref} data-reveal="" className={className ? `rv ${className}` : 'rv'} style={delay ? { ...style, ['--rv-delay' as string]: `${delay}ms` } : style}>
       {children}
       <style href="offcut-reveal" precedence="default">{`
         .rv { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .7s cubic-bezier(0.16, 1, 0.3, 1), transform .7s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--rv-delay, 0ms); }

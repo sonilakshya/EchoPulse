@@ -230,6 +230,40 @@ export default function WorkWall({ clips }: { clips: WallClip[] }) {
   const tileEls = useRef<Array<HTMLButtonElement | null>>([]);
   const videoEls = useRef<Array<HTMLVideoElement | null>>([]);
 
+  /**
+   * Tile i's hover preview, created the first time the tile goes live.
+   *
+   * The wall used to render a <video data-src preload="none"> with no src in
+   * every tile (~75 on a desktop wall, most of them inside aria-hidden copies
+   * that exist only to tile the plane), and fill in src later. That shipped a
+   * page full of empty media elements, which audits and AI browsing tools
+   * read as broken placeholders. Only the handful of tiles nearest the
+   * pointer ever play, so the element now exists only once it has a real
+   * src. It is appended after React's own children of .ww-in, and found again
+   * through the DOM so a tile React re-uses after a re-layout keeps its clip.
+   */
+  const previewVideo = (i: number, t: Tile | undefined): HTMLVideoElement | null => {
+    const host = tileEls.current[i]?.querySelector<HTMLElement>('.ww-in');
+    if (!host || !t?.preview) return null;
+    const cached = videoEls.current[i];
+    if (cached && cached.parentElement === host) return cached;
+    let v = host.querySelector('video');
+    if (!v) {
+      v = document.createElement('video');
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.tabIndex = -1;
+      v.setAttribute('aria-hidden', 'true');
+      v.addEventListener('playing', () => { v!.dataset.ready = '1'; }, { once: true });
+      v.src = localMedia(t.preview);
+      host.appendChild(v);
+    }
+    videoEls.current[i] = v;
+    return v;
+  };
+
   // Mutable interaction state, kept out of React on purpose.
   const s = useRef({
     mx: 0, my: 0, hover: false,           // raw pointer, stage coords
@@ -380,9 +414,8 @@ export default function WorkWall({ clips }: { clips: WallClip[] }) {
       }
       if (!intro) {
         for (const i of want) {
-          const v = videoEls.current[i];
+          const v = previewVideo(i, list[i]);
           if (!v) continue;
-          if (!v.getAttribute('src')) v.src = v.dataset.src ?? '';
           if (v.paused) v.play().catch(() => {});
           tileEls.current[i]?.classList.add('is-live');
         }
@@ -566,17 +599,8 @@ export default function WorkWall({ clips }: { clips: WallClip[] }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={localMedia(t.poster)} srcSet={`${localMedia(t.posterSm)} 320w, ${localMedia(t.poster)} 520w`} sizes="(max-width: 640px) 160px, 390px" alt={`${t.clip.label} for ${t.clip.brand}, edited by EchoPulse Media`} decoding="async" draggable={false} />
                   {t.clip.youtube && <span className="ww-yt" aria-hidden="true">YouTube</span>}
-                  {t.preview && <video
-                    ref={(el) => { videoEls.current[i] = el; }}
-                    data-src={localMedia(t.preview)}
-                    muted
-                    loop
-                    playsInline
-                    preload="none"
-                    onPlaying={(e) => { e.currentTarget.dataset.ready = '1'; }}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                  />}
+                  {/* The hover preview <video> is created by previewVideo() the
+                      first time this tile goes live, not rendered here. */}
                 </span>
               </button>
             ))}

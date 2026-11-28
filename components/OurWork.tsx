@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback, useMemo, useTransition } from 'react';
+import { useRevealOnce } from '@/lib/revealOnce';
 import { motion } from 'framer-motion';
 import { videos, previewMp4Src, type Orientation, type VideoEntry } from '@/lib/videos';
 import Link from 'next/link';
@@ -87,7 +88,18 @@ function VideoModal({ src, onClose }: { src: string; onClose: () => void }) {
 /** Give a lazily-mounted clip its real src the first time it is needed. */
 function attachSrc(v: HTMLVideoElement) {
   const src = v.dataset.src;
-  if (src && !v.getAttribute('src')) { v.src = src; v.load(); }
+  if (src && !v.getAttribute('src')) {
+    // The element is rendered with preload="none" so nothing downloads before
+    // it is wanted. Once we DO want it, say so before loading: calling load()
+    // on a preload="none" element makes Chrome open the request and then
+    // cancel it once it has decided not to buffer, which showed up as a
+    // net::ERR_ABORTED for every warmed-up clip on first load (and the same
+    // file was fetched again when it scrolled into view). The previews are
+    // small, silent 8-second renditions, so buffering one in full is cheap.
+    v.preload = 'auto';
+    v.src = src;
+    v.load();
+  }
 }
 
 export default function OurWork() {
@@ -146,6 +158,9 @@ export default function OurWork() {
   // The <section> itself, watched so the carousel does no work at all while
   // it is nowhere near the viewport (see the visibility effect below).
   const sectionRef = useRef<HTMLElement>(null);
+  // Header rise-in trigger (see the comment on .work-header below).
+  const [headRef, headIn] = useRevealOnce<HTMLDivElement>({ inset: 40 });
+  const [ctaRef, ctaIn] = useRevealOnce<HTMLDivElement>({ inset: 0 });
   // Outer clip container — used as IntersectionObserver root so only cards
   // actually visible inside the carousel rect trigger play/pause.
   const trackRef  = useRef<HTMLDivElement>(null);
@@ -551,44 +566,50 @@ export default function OurWork() {
       `}</style>
 
       {/* ── Header ── */}
-      <div className="work-header" style={{ padding: '0 max(24px, calc((100% - 1120px) / 2))', marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '32px', flexWrap: 'wrap' }}>
+      {/* Transform-only on purpose. This header is cream text on near-black,
+          and fading it in from opacity 0 meant every mid-reveal frame showed
+          dark grey text on a black ground (unreadable on phones, where it
+          enters mid-scroll). Text stays fully opaque and the header rises as
+          ONE block, so the eyebrow, headline and line under it never slide
+          over each other mid-animation. The trigger is the shared
+          lib/revealOnce, so a fast scroll past it never leaves it offset. */}
+      <div ref={headRef} className="work-header" style={{ padding: '0 max(24px, calc((100% - 1120px) / 2))', marginBottom: '32px' }}>
+        <motion.div
+          data-reveal=""
+          initial={{ y: 24 }}
+          animate={headIn ? { y: 0 } : undefined}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '32px', flexWrap: 'wrap' }}
+        >
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+            <div
               className="ow-eyebrow"
               style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '4px', textTransform: 'uppercase', color: '#B8B2A6', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '14px' }}
             >
               <span style={{ width: '22px', height: '1px', background: '#E8541A', display: 'block' }} />
               Portfolio
-            </motion.div>
-            <motion.h2
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            </div>
+            <h2
               style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(36px, 5.2vw, 64px)', fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1.05, margin: 0, color: '#F2EEE7' }}
             >
               Edits you can <span style={{ color: '#E8541A' }}>watch.</span>
-            </motion.h2>
+            </h2>
           </div>
 
-          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
+          <div>
             <p style={{ color: '#B8B2A6', fontSize: '16px', lineHeight: 1.6, margin: 0, maxWidth: '34ch' }}>
               Every clip here was cut by us. Send yours and get 2 back free.
             </p>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
 
       {/* ── Tabs ── */}
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        data-reveal=""
+        initial={{ y: 12 }}
+        animate={headIn ? { y: 0 } : undefined}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="work-tabs"
         style={{ padding: '0 max(24px, calc((100% - 1120px) / 2))', marginBottom: '28px' }}
       >
@@ -728,10 +749,11 @@ export default function OurWork() {
 
       {/* ── Bottom CTA ── */}
       <motion.div
+        ref={ctaRef}
+        data-reveal=""
         className="work-cta-wrap"
         initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        animate={ctaIn ? { opacity: 1, y: 0 } : undefined}
         style={{ display: 'flex', justifyContent: 'center', marginTop: '40px', gap: '16px', flexWrap: 'wrap', alignItems: 'center', padding: '0 56px' }}
       >
         <Link

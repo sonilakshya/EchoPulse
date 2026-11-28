@@ -264,7 +264,14 @@ export default function HeroReel() {
 
       {/* What sits around the edits: the plan before them, the path after
           them, and the one result we can prove. Decorative for assistive
-          tech (the same facts are in the page copy), and click-through. */}
+          tech (the same facts are in the page copy), and click-through.
+
+          Placement: all three sit OUTSIDE the video frames, in the empty
+          band between the headline column and the reel (the plan card above
+          the headline's level, the dock below the buttons). They used to
+          overlap the frames themselves and covered the clips' lower-third
+          captions and faces at every desktop width. Below 1200px there is no
+          such band, so they are not shown there at all. */}
       <div className="hr-float hr-plan" aria-hidden="true">
         <span className="hr-kicker">This week, planned for you</span>
         <ul>
@@ -277,25 +284,27 @@ export default function HeroReel() {
         </ul>
       </div>
 
-      <div className="hr-float hr-funnel" aria-hidden="true">
-        <span className="hr-kicker">Where the views go</span>
-        <div className="hr-steps">
-          <b>Video</b>
-          <b>Website</b>
-          <b>Booked call</b>
-          <em />
+      {/* The two lower cards share one dock beside the bottom of the reel. */}
+      <div className="hr-dock" aria-hidden="true">
+        <div className="hr-float hr-funnel">
+          <span className="hr-kicker">Where the views go</span>
+          <div className="hr-steps">
+            <b>Video</b>
+            <b>Website</b>
+            <b>Booked call</b>
+            <em />
+          </div>
         </div>
-      </div>
-
-      <div className="hr-float hr-growth" aria-hidden="true">
-        <span className="hr-kicker">MagicBNB, daily Google impressions</span>
-        <div className="hr-growth-row">
-          <strong>5.8 &rarr; 4,803</strong>
-          <svg viewBox="0 0 96 34" width="96" height="34">
-            <path d="M2 31 C 18 30, 26 28, 36 25 S 54 20, 62 15 S 80 8, 94 3" fill="none" stroke="#E8541A" strokeWidth="2.5" strokeLinecap="round" pathLength="1" />
-          </svg>
+        <div className="hr-float hr-growth">
+          <span className="hr-kicker">MagicBNB, daily Google impressions</span>
+          <div className="hr-growth-row">
+            <strong>5.8 &rarr; 4,803</strong>
+            <svg viewBox="0 0 96 34" width="96" height="34">
+              <path d="M2 31 C 18 30, 26 28, 36 25 S 54 20, 62 15 S 80 8, 94 3" fill="none" stroke="#E8541A" strokeWidth="2.5" strokeLinecap="round" pathLength="1" />
+            </svg>
+          </div>
+          <span className="hr-note">April to November 2026, from Search Console</span>
         </div>
-        <span className="hr-note">April to November 2026, from Search Console</span>
       </div>
 
       <style>{`
@@ -310,9 +319,10 @@ export default function HeroReel() {
         .hr-kicker { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #6E6B63; margin-bottom: 7px; white-space: nowrap; }
         @keyframes hrBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-        .hr-plan { left: -58px; top: 34px; animation-duration: 8s; }
-        .hr-plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-        .hr-plan li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+        /* Outside the reel, to its left, clear of the headline below it. */
+        .hr-plan { right: calc(100% + 18px); top: -22px; animation-duration: 8s; }
+        .hr-plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+        .hr-plan li { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
         .hr-plan i {
           position: relative; flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%;
           border: 1.5px solid rgba(12,12,11,0.25);
@@ -329,7 +339,10 @@ export default function HeroReel() {
           100% { background: transparent; border-color: rgba(12,12,11,0.25); }
         }
 
-        .hr-funnel { right: -46px; top: ${Math.round(WIDE_H * 0.78)}px; animation-duration: 9s; animation-delay: -3s; }
+        /* Bottom-left dock: below the hero buttons, beside the tall frames. */
+        .hr-dock { position: absolute; right: calc(100% + 18px); bottom: 0; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; }
+        .hr-dock .hr-float { position: relative; }
+        .hr-funnel { margin-bottom: 22px; animation-duration: 9s; animation-delay: -3s; }
         .hr-steps { position: relative; display: flex; align-items: center; gap: 18px; }
         .hr-steps b { position: relative; z-index: 1; font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 100px; background: #0C0C0B; color: #F2EEE7; white-space: nowrap; }
         .hr-steps b:last-of-type { background: #C9440F; color: #fff; }
@@ -341,17 +354,15 @@ export default function HeroReel() {
         }
         @keyframes hrFlow { 0% { left: 4%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { left: 94%; opacity: 0; } }
 
-        .hr-growth { left: -40px; bottom: 54px; animation-duration: 7.5s; animation-delay: -1.5s; }
+        .hr-growth { animation-duration: 7.5s; animation-delay: -1.5s; }
         .hr-growth-row { display: flex; align-items: center; gap: 12px; }
         .hr-growth strong { font-size: 19px; font-weight: 900; letter-spacing: -0.5px; white-space: nowrap; }
         .hr-growth path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hrDraw 6s ease-out infinite; }
         @keyframes hrDraw { 0% { stroke-dashoffset: 1; } 35%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
         .hr-note { display: block; font-size: 10.5px; color: #6E6B63; margin-top: 4px; white-space: nowrap; }
 
-        @media (max-width: 1180px) {
-          .hr-plan { left: -12px; }
-          .hr-growth { left: -8px; }
-          .hr-funnel { right: -10px; }
+        @media (max-width: 1199.98px) {
+          .hr-plan, .hr-dock { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
           .hr-float, .hr-plan i, .hr-steps em, .hr-growth path { animation: none; }
