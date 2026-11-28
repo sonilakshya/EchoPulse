@@ -1,7 +1,7 @@
 'use client';
 
 import { formatPostDate } from '@/lib/formatDate';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -71,13 +71,14 @@ function CoverImage({
   alt,
   className,
   sizes,
-  priority,
+  preload,
 }: {
   src: string;
   alt: string;
   className: string;
   sizes: string;
-  priority?: boolean;
+  /** The LCP image: fetched up front instead of lazily. */
+  preload?: boolean;
 }) {
   const dims = cardDims(src);
   if (!isOptimizableHost(src) || !dims) {
@@ -91,7 +92,7 @@ function CoverImage({
         alt={alt}
         width={1200}
         height={630}
-        loading={priority ? 'eager' : 'lazy'}
+        loading={preload ? 'eager' : 'lazy'}
         decoding="async"
       />
     );
@@ -104,13 +105,12 @@ function CoverImage({
       width={dims.w}
       height={dims.h}
       sizes={sizes}
-      priority={priority}
-      loading={priority ? undefined : 'lazy'}
+      preload={preload}
+      loading={preload ? undefined : 'lazy'}
     />
   );
 }
 
-const PAGE_SIZE = 12;
 // A category needs at least this many posts to sit in the main filter row.
 // Anything smaller goes behind "More topics" so a one-post category does not
 // get the same weight as one with sixty.
@@ -131,10 +131,35 @@ function Meta({ post }: { post: IndexPost }) {
   );
 }
 
-export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
+/**
+ * The interactive part of the blog index: topic filter, the "Latest" card and
+ * the post grid. The server decides which posts are on this page (start/end,
+ * from components/blog/blogIndex.ts) and renders them as real links; nothing
+ * is mounted hidden or as an empty placeholder. Choosing a topic swaps the
+ * grid for every post in that topic across all pages, so the counts on the
+ * chips are the real totals and the "All" count matches the page footer.
+ */
+export default function BlogIndexClient({
+  posts,
+  page,
+  totalPages,
+  start,
+  end,
+  pagination,
+}: {
+  /** Every post on the blog, newest first. */
+  posts: IndexPost[];
+  page: number;
+  totalPages: number;
+  /** 0-based index of the first post on this page. */
+  start: number;
+  /** 0-based index one past the last post on this page. */
+  end: number;
+  /** Server-rendered page links, shown under the unfiltered grid. */
+  pagination: ReactNode;
+}) {
   const [active, setActive] = useState<string>(ALL);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [visible, setVisible] = useState(PAGE_SIZE);
 
   // Category → count, sorted by count desc, split into the main row and the
   // long tail.
@@ -155,16 +180,16 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
   }, [posts]);
 
   const filtered = useMemo(
-    () => (active === ALL ? posts : posts.filter((p) => p.resolvedCategory === active)),
+    () => (active === ALL ? null : posts.filter((p) => p.resolvedCategory === active)),
     [posts, active],
   );
 
-  // The newest post leads the page, only when viewing "All" (a filtered view
-  // is a plain uniform list).
-  const featured = active === ALL ? filtered[0] : null;
-  const rest = featured ? filtered.slice(1) : filtered;
-  const shown = Math.min(visible, rest.length);
-  const remaining = rest.length - shown;
+  // Unfiltered: this page's slice, led on page 1 by the newest post as the
+  // "Latest" card (counted as post 1 of the page). Filtered: a plain uniform
+  // list of every post in the topic.
+  const featured = !filtered && page === 1 ? posts[0] : null;
+  const grid = filtered ?? posts.slice(featured ? start + 1 : start, end);
+  const count = filtered ? filtered.length : posts.length;
 
   // The tail stays open while one of its categories is the active filter, so
   // the pressed chip can never be hidden.
@@ -172,7 +197,6 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
 
   function select(cat: string) {
     setActive(cat);
-    setVisible(PAGE_SIZE);
   }
 
   const chip = (cat: string, count: number, small?: boolean) => (
@@ -223,14 +247,14 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
       {/* Latest post */}
       {featured && (
         <Link href={`/blog/${featured.slug}`} className="blogx-featured" data-cursor-hover>
-          {/* The LCP element on /blog for most visitors, hence `priority`. */}
+          {/* The LCP element on /blog for most visitors, hence `preload`. */}
           {featured.imageSrc && (
             <CoverImage
               className="blogx-featured-img"
               src={featured.imageSrc}
               alt={featured.title}
               sizes="(max-width: 860px) 100vw, 620px"
-              priority
+              preload
             />
           )}
           <div className="blogx-featured-body">
@@ -256,30 +280,24 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
 
       {/* Post list */}
       <div className="blogx-section-head">
-        <h2 className="blogx-section-title">{active === ALL ? 'All posts' : active}</h2>
+        <h2 className="blogx-section-title">{filtered ? active : 'All posts'}</h2>
         <span className="blogx-section-count" aria-live="polite">
-          {filtered.length} {filtered.length === 1 ? 'post' : 'posts'}
+          {count} {count === 1 ? 'post' : 'posts'}
+          {!filtered && page > 1 ? ` · Page ${page} of ${totalPages}` : null}
         </span>
       </div>
 
-      {/* Every post link is rendered into the HTML. Cards past the current
-          page carry "hidden" rather than being left out, so crawlers and
-          in-page search still reach all of them. */}
       <div className="blogx-grid">
-        {rest.map((post, i) => (
-          <Link
-            key={post._id}
-            href={`/blog/${post.slug}`}
-            className="blogx-card"
-            hidden={i >= shown}
-            data-cursor-hover
-          >
+        {grid.map((post, i) => (
+          <Link key={post._id} href={`/blog/${post.slug}`} className="blogx-card" data-cursor-hover>
             {post.imageSrc && (
               <CoverImage
                 className="blogx-card-img"
                 src={post.imageSrc}
                 alt={post.title}
                 sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px"
+                // Without a "Latest" card the first cover is the LCP image.
+                preload={!featured && !filtered && i === 0}
               />
             )}
             <div className="blogx-card-body">
@@ -292,20 +310,14 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
         ))}
       </div>
 
-      {remaining > 0 && (
-        <div className="blogx-more-wrap">
-          <button
-            type="button"
-            className="blogx-load"
-            onClick={() => setVisible((v) => v + PAGE_SIZE)}
-            data-cursor-hover
-          >
-            Show {Math.min(PAGE_SIZE, remaining)} more
+      {filtered ? (
+        <div className="blogx-filter-foot">
+          <button type="button" className="blogx-clear" onClick={() => select(ALL)} data-cursor-hover>
+            Show all {posts.length} posts
           </button>
-          <span className="blogx-load-note">
-            Showing {shown} of {rest.length}
-          </span>
         </div>
+      ) : (
+        pagination
       )}
 
       <style>{`
@@ -324,7 +336,7 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
           gap: 8px;
           margin-bottom: 28px;
         }
-        .blogx-chip, .blogx-more, .blogx-load {
+        .blogx-chip, .blogx-more, .blogx-clear {
           font-family: Inter, sans-serif;
           cursor: pointer;
           -webkit-tap-highlight-color: transparent;
@@ -395,7 +407,7 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
            display:none from a cascade layer, which the narrow-screen rule
            below could not undo. */
         .blogx-tail[data-open="false"] { display: none; }
-        .blogx-chip:focus-visible, .blogx-more:focus-visible, .blogx-load:focus-visible,
+        .blogx-chip:focus-visible, .blogx-more:focus-visible, .blogx-clear:focus-visible,
         .blogx-featured:focus-visible, .blogx-card:focus-visible {
           outline: 2px solid #E8541A;
           outline-offset: 3px;
@@ -539,7 +551,6 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
           color: inherit;
           transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
-        .blogx-card[hidden] { display: none; }
         .blogx-card:hover {
           transform: translateY(-2px);
           border-color: rgba(12,12,11,0.16);
@@ -592,34 +603,33 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
         }
         .blogx-card-body .blogx-meta { margin-top: auto; padding-top: 8px; }
 
-        /* ── Show more ── */
-        .blogx-more-wrap {
+        /* ── Filtered view: back to the paged list ── */
+        .blogx-filter-foot {
           display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 12px;
-          margin-top: 44px;
+          justify-content: center;
+          margin-top: 56px;
+          padding-top: 28px;
+          border-top: 1px solid rgba(12,12,11,0.1);
         }
-        .blogx-load {
-          height: 48px;
-          padding: 0 28px;
+        .blogx-clear {
+          height: 44px;
+          padding: 0 22px;
           border-radius: 999px;
           border: 1px solid #0C0C0B;
           background: transparent;
           color: #0C0C0B;
-          font-size: 15px;
+          font-size: 14px;
           font-weight: 600;
           transition: background-color 0.15s ease, color 0.15s ease;
         }
-        .blogx-load:hover { background: #0C0C0B; color: #fff; }
-        .blogx-load-note { font-size: 13px; color: #6E6B63; font-variant-numeric: tabular-nums; }
+        .blogx-clear:hover { background: #0C0C0B; color: #fff; }
 
         /* The site's custom dot cursor replaces the system one on these
            surfaces. Behind a pointer query, because on a touchscreen
            \`cursor: none\` cannot summon a dot cursor that never mounts (see
            Cursor.tsx, which bails on coarse pointers). */
         @media (hover: hover) and (pointer: fine) {
-          .blogx-chip, .blogx-more, .blogx-load, .blogx-featured, .blogx-card { cursor: none; }
+          .blogx-chip, .blogx-more, .blogx-clear, .blogx-featured, .blogx-card { cursor: none; }
         }
 
         /* ── Responsive ── */
@@ -675,10 +685,10 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
           .blogx-featured-excerpt, .blogx-card-excerpt { font-size: 16px; }
           .blogx-card-title { font-size: 19px !important; }
           .blogx-meta { font-size: 14px; }
-          .blogx-load { width: 100%; }
+          .blogx-clear { width: 100%; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .blogx-chip, .blogx-more, .blogx-load, .blogx-featured, .blogx-card, .blogx-read svg { transition: none; }
+          .blogx-chip, .blogx-more, .blogx-clear, .blogx-featured, .blogx-card, .blogx-read svg { transition: none; }
           .blogx-card:hover, .blogx-featured:hover .blogx-read svg { transform: none; }
         }
       `}</style>

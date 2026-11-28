@@ -7,6 +7,7 @@ import { BRAND_LOGO, FOUNDER_PHOTO, withVanityName } from '@/lib/imageSeo';
 import { caseStudies, heroImageFor } from '@/lib/caseStudyData';
 import { NICHE_PAGES } from '@/lib/nicheServiceData';
 import { NICHE_PAGES_UPDATED_ISO } from '@/lib/siteMeta';
+import { getIndexPosts, pageCount, pageHref, pageRange } from '@/components/blog/blogIndex';
 
 /**
  * Sitemap — generated at build time. Lists the homepage + every service
@@ -316,6 +317,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .reduce((a, b) => Math.max(a, b), 0);
   if (newest > 0) blogIndex.lastModified = new Date(newest);
 
+  // /blog/page/2 onwards: the rest of the blog index, the only crawl path to
+  // older posts besides this file. Page count and page contents come from the
+  // same helper the routes use, so this can never list a page that 404s.
+  // lastModified follows the same rule as the posts: a page changes when a new
+  // post is published (every post moves along by one) or when a post on it is
+  // edited, so it is the later of the newest publish date and its own posts'
+  // dates. Never `now`.
+  let blogPages: MetadataRoute.Sitemap = [];
+  try {
+    const indexPosts = await getIndexPosts();
+    const modifiedBySlug = new Map(
+      blogPosts.map((p) => [p.url.slice(`${SITE_URL}/blog/`.length), p.lastModified]),
+    );
+    const newestPublished = indexPosts
+      .map((p) => (p.publishedAt ? new Date(p.publishedAt).getTime() : 0))
+      .reduce((a, b) => Math.max(a, b), 0);
+    const pages = pageCount(indexPosts.length);
+    for (let page = 2; page <= pages; page++) {
+      const { start, end } = pageRange(page, indexPosts.length);
+      const latest = indexPosts
+        .slice(start, end)
+        .map((p) => {
+          const m = modifiedBySlug.get(p.slug);
+          return m instanceof Date ? m.getTime() : 0;
+        })
+        .reduce((a, b) => Math.max(a, b), newestPublished);
+      blogPages.push({
+        url: `${SITE_URL}${pageHref(page)}`,
+        lastModified: latest > 0 ? new Date(latest) : STATIC_PAGES_UPDATED,
+        changeFrequency: 'weekly',
+        priority: 0.5,
+      });
+    }
+  } catch {
+    // Sanity unreachable: list no index pages rather than guess at a count.
+    blogPages = [];
+  }
+
   // Search landing pages (not linked from the site's nav on purpose).
   const landingPages: MetadataRoute.Sitemap = [
     'affordable-personal-branding-for-founders',
@@ -343,6 +382,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     caseStudyIndex,
     ...caseStudyRoutes,
     blogIndex,
+    ...blogPages,
     ...icpRoutes,
     ...nicheRoutes,
     ...serviceRoutes,
