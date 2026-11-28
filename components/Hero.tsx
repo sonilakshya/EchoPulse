@@ -287,14 +287,19 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
             display:block !important;
             font-family:Inter,sans-serif;
             font-weight:800;
-            font-size: clamp(28px, 8vw, 38px) !important;
-            line-height: 1.12 !important;
+            /* Sized so each sentence sits on ONE line on every phone
+               (320 to 430px wide). At 8vw, "You run the business." broke
+               after "the" at 390px and the headline read as three ragged
+               centered lines. */
+            font-size: clamp(22px, 7.1vw, 34px) !important;
+            line-height: 1.14 !important;
             letter-spacing: -0.6px !important;
             color:#0C0C0B;
             margin: 0 auto 20px !important;
-            max-width: 340px !important;
+            max-width: none !important;
             text-align: center !important;
           }
+          .hero-h1-mobile > span{ white-space: nowrap; }
           .hero-h1-mobile .accent{
             color:#E8541A;
             font-style:italic;
@@ -309,6 +314,7 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
             margin: 0 auto 28px !important;
             max-width: 320px !important;
             text-align: center !important;
+            text-wrap: balance;
             font-weight: 400 !important;
           }
           .hero-sub strong{
@@ -487,10 +493,7 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
              on first paint at 320px. */
           .hero-inner{ padding:94px 20px 40px !important; }
           .hero-h1-mobile{
-            font-size: 27px !important;
             letter-spacing: -0.5px !important;
-            line-height: 1.14 !important;
-            max-width: 290px !important;
           }
           .hero-sub{
             /* Still at the 15px legibility floor on a 320px screen. */
