@@ -310,11 +310,16 @@ function buildComponents(): PortableTextComponents {
       );
     },
     h2: ({ children, value }) => {
-      const id = headingId(blockToPlainText(value as PortableTextBlock));
-      // scroll-margin-top keeps the heading clear of the fixed nav when an
-      // anchor link jumps to it.
+      const text = blockToPlainText(value as PortableTextBlock);
+      const id = headingId(text);
+      // A heading phrased as a question is followed by its direct 40 to 60
+      // word answer (content/BLOG-ENGINE.md, owner rule a). Marking it lets
+      // CSS set that first paragraph as the answer: the chunk a reader scans
+      // for and AI answers quote. scroll-margin-top keeps the heading clear
+      // of the fixed nav when an anchor link jumps to it.
+      const isQuestion = text.trim().endsWith('?');
       return (
-        <h2 id={id} style={{ ...blogH2Style, scrollMarginTop: '120px' }}>
+        <h2 id={id} className={isQuestion ? 'blog-q' : undefined} style={{ ...blogH2Style, scrollMarginTop: '120px' }}>
           {children}
         </h2>
       );
@@ -624,12 +629,27 @@ export default function BlogContent({ value }: { value: PortableTextBlock[] }) {
         .blog-key-finding-text { margin: 0; font-size: 18px; line-height: 1.6; font-weight: 600; color: #0C0C0B; }
         .blog-key-finding-source { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #6E6B63; overflow-wrap: anywhere; }
 
+        /* The direct answer under a question heading (the h2 is marked
+           blog-q). Set a touch larger and in ink, with a thin orange rule, so
+           the answer reads first and the detail after it reads as detail.
+           Plain paragraph markup: no label, no box. !important because the
+           paragraph's base style is inline. */
+        .blog-prose h2.blog-q + p {
+          font-size: 18.5px !important;
+          line-height: 1.65 !important;
+          color: #0C0C0B !important;
+          padding-left: 18px;
+          border-left: 2px solid rgba(232,84,26,0.7);
+          margin-bottom: 24px !important;
+        }
+
         /* Phone reading floor. 17px/1.78 already clears the 16px minimum, so
            this only guards the two places the type dips: list items inherit
            fine, but blockquotes were set at 20px with a 20px rule inset that
            eats a chunk of a 328px content column. */
         @media (max-width: 640px) {
           .blog-prose p, .blog-prose li { font-size: 17px !important; line-height: 1.7 !important; }
+          .blog-prose h2.blog-q + p { font-size: 17.5px !important; line-height: 1.62 !important; padding-left: 14px; }
           .blog-prose .blog-key-finding-label { font-size: 11px !important; }
           .blog-prose .blog-key-finding-source { font-size: 13px !important; line-height: 1.5 !important; }
           .blog-prose .blog-key-finding { padding: 18px 18px; }
