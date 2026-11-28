@@ -23,15 +23,25 @@ export default function BookPageEmbed() {
   preconnect('https://cal.com', { crossOrigin: 'anonymous' });
   preconnect('https://app.cal.com', { crossOrigin: 'anonymous' });
   const [url, setUrl] = useState('');
+  // The same booking page without /embed, for the new-tab links.
+  const [tabUrl, setTabUrl] = useState('');
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
+  // Height reported by Cal.com's embed page. Until it arrives the frame keeps
+  // the CSS height; after, it is exactly as tall as the calendar, so the
+  // month, the duration pills, the time zone and every weekday column sit in
+  // the page and nothing scrolls or clips inside the frame on a phone.
+  const [frameHeight, setFrameHeight] = useState<number | null>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
   const startedAt = useRef(0);
 
   useEffect(() => {
     startedAt.current = Date.now();
     // Built straight after hydration: the URL depends on browser-only state
     // (first-touch attribution), so it cannot be rendered on the server.
-    setUrl(bookingUrl({ location: 'book_page', embed: true }));
+    const full = bookingUrl({ location: 'book_page', embed: true });
+    setTabUrl(full);
+    setUrl(toInlineEmbed(full));
   }, []);
 
   // Cal.com focuses a control inside its calendar when it loads, and the
@@ -52,6 +62,29 @@ export default function BookPageEmbed() {
       window.removeEventListener('scroll', hold);
       window.clearTimeout(stop);
     };
+  }, []);
+
+  // Cal.com's embed protocol: the page posts CAL::__iframeReady, then
+  // CAL::__dimensionChanged with its content height whenever it changes
+  // (picking a day adds the time list). Only messages from the frame itself,
+  // from a cal.com origin, are read.
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      const frame = frameRef.current;
+      if (!frame || e.source !== frame.contentWindow) return;
+      if (!/^https:\/\/([a-z0-9-]+\.)?cal\.com$/.test(e.origin)) return;
+      const d = e.data as { originator?: string; type?: string; data?: { iframeHeight?: number } } | null;
+      if (!d || d.originator !== 'CAL') return;
+      if (d.type === '__iframeReady') {
+        frame.contentWindow?.postMessage({ originator: 'CAL', method: 'parentKnowsIframeReady' }, e.origin);
+      }
+      if (d.type === '__dimensionChanged') {
+        const h = Number(d.data?.iframeHeight);
+        if (Number.isFinite(h) && h > 200) setFrameHeight(Math.ceil(h));
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
   }, []);
 
   // Cal.com can be slow or blocked (ad blockers, strict networks). After a few
@@ -75,7 +108,7 @@ export default function BookPageEmbed() {
           </div>
           <span>{slow ? 'The calendar is taking longer than usual.' : 'Loading the calendar, in your time zone'}</span>
           <a
-            href={url || staticBookingUrl('book_page_instant')}
+            href={tabUrl || staticBookingUrl('book_page_instant')}
             data-no-modal
             data-track-location={slow ? 'book_page_slow_fallback' : 'book_page_instant_fallback'}
             target="_blank"
@@ -88,6 +121,7 @@ export default function BookPageEmbed() {
       )}
       {url && (
         <iframe
+          ref={frameRef}
           title="Book a call with EchoPulse Media"
           src={url}
           onLoad={() => {
@@ -97,7 +131,8 @@ export default function BookPageEmbed() {
           allow="autoplay; fullscreen; clipboard-write"
           loading="eager"
           className="bk-frame"
-          style={{ opacity: loaded ? 1 : 0 }}
+          scrolling={frameHeight ? 'no' : undefined}
+          style={{ opacity: loaded ? 1 : 0, ...(frameHeight ? { height: `${frameHeight}px` } : null) }}
         />
       )}
       {/* Shown once the frame has loaded: a blocked iframe still fires onLoad
@@ -106,7 +141,7 @@ export default function BookPageEmbed() {
       {url && loaded && (
         <p className="bk-fallback">
           Calendar not showing?{' '}
-          <a href={url} data-no-modal data-track-location="book_page_footer_fallback" target="_blank" rel="noopener noreferrer" className="bk-link">
+          <a href={tabUrl} data-no-modal data-track-location="book_page_footer_fallback" target="_blank" rel="noopener noreferrer" className="bk-link">
             Open it in a new tab
           </a>
         </p>
@@ -129,4 +164,20 @@ export default function BookPageEmbed() {
       `}</style>
     </div>
   );
+}
+
+/**
+ * Cal.com's inline-embed page for the same booking URL: /<user>/<event>/embed.
+ * It renders the booker without the full-page chrome and reports its height
+ * to the parent, which the plain page does not.
+ */
+function toInlineEmbed(href: string): string {
+  try {
+    const u = new URL(href);
+    if (!u.pathname.endsWith('/embed')) u.pathname = `${u.pathname.replace(/\/$/, '')}/embed`;
+    u.searchParams.set('embedType', 'inline');
+    return u.toString();
+  } catch {
+    return href;
+  }
 }
