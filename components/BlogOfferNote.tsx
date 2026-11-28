@@ -18,6 +18,7 @@ const PB = new Set([
   'how-to-choose-a-personal-branding-agency',
   'personal-branding-agency-vs-ghostwriter',
   'how-much-does-linkedin-ghostwriting-cost-2026',
+  'best-linkedin-ghostwriting-agencies-for-founders',
   'ai-linkedin-tools-vs-ghostwriter-cost',
   'linkedin-personal-profile-vs-company-page-2026',
   'how-to-build-thought-leadership-system-high-ticket-clients-2026',

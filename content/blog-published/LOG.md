@@ -6,3 +6,4 @@ Appended automatically by scripts/publish-blog.mjs. Do not edit by hand.
 | --- | --- | --- | --- |
 | 2026-11-25T07:26:29.302Z | how-to-get-cited-by-chatgpt | blog-how-to-get-cited-by-chatgpt | https://echopulse.media/blog/how-to-get-cited-by-chatgpt |
 | 2026-11-25T15:40:40.779Z | executive-branding-services-cost | blog-executive-branding-services-cost | https://echopulse.media/blog/executive-branding-services-cost |
+| 2026-11-28T02:09:58.211Z | best-linkedin-ghostwriting-agencies-for-founders | blog-best-linkedin-ghostwriting-agencies-for-founders | https://echopulse.media/blog/best-linkedin-ghostwriting-agencies-for-founders |
