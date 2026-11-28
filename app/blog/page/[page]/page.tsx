@@ -15,7 +15,6 @@ export const revalidate = 60;
 
 type Params = { params: Promise<{ page: string }> };
 
-const TITLE = 'Content Agency Pricing, Guides & Comparisons | EchoPulse';
 
 export async function generateStaticParams() {
   // If Sanity is unreachable at build time, build anyway: the pages then
@@ -40,7 +39,7 @@ async function resolvePage(raw: string): Promise<{ page: number; totalPages: num
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { page, totalPages } = await resolvePage((await params).page);
-  const title = `${TITLE} | Page ${page}`;
+  const title = `Content Agency Pricing, Guides & Comparisons, Page ${page} | EchoPulse`;
   const description = `Page ${page} of ${totalPages} of the EchoPulse blog: real agency pricing, honest comparisons, and the systems behind founder-led content.`;
   const path = pageHref(page);
   return {
