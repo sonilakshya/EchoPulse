@@ -70,10 +70,10 @@ export default function WorkPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }} />
       <main id="main">
-        {/* The page is nothing but the wall. The heading and the plain list
-            of the same clips stay in the markup for screen readers and
-            crawlers, which cannot use a canvas-like wall. */}
-        <h1 className="work-sr">Work: {clips.length} video edits by EchoPulse Media</h1>
+        {/* The page is nothing but the wall. Its visible h1 lives in the
+            wall's bottom bar (WorkWall). The plain list of the same clips
+            stays in the markup for screen readers and crawlers, which cannot
+            use a canvas-like wall. */}
         <WorkWall clips={clips} />
         <nav className="work-sr" aria-label="All videos as a list">
           <ul>

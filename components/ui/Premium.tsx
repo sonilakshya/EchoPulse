@@ -308,7 +308,7 @@ export function AnimatedNumber({
       transition={{ duration: DUR.sm, ease: EASE.out }}
       onViewportEnter={run}
     >
-      {prefix}{display.toLocaleString()}{suffix}
+      {prefix}{display.toLocaleString('en-US')}{suffix}
     </motion.span>
   );
 }

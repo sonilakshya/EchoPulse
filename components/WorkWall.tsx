@@ -614,10 +614,13 @@ export default function WorkWall({ clips }: { clips: WallClip[] }) {
       </div>
 
       <div className="ww-cta">
-        <p>
-          <strong>Want edits like these?</strong>
-          <span>Free 15-minute call. Your first 2 edits are free.</span>
-        </p>
+        <div className="ww-cta-text">
+          {/* The page's visible h1. It sits in the bar that is always on
+              screen, so the headline is above the fold on every viewport
+              without covering the wall. */}
+          <h1 className="ww-h1">{clips.length} video edits by EchoPulse Media</h1>
+          <span>Want edits like these? Free 15-minute call. Your first 2 edits are free.</span>
+        </div>
         <a
           href={staticBookingUrl('work_wall_bar')}
           data-track="work_wall_cta_click"
@@ -764,9 +767,9 @@ export default function WorkWall({ clips }: { clips: WallClip[] }) {
           -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
           box-shadow: 0 20px 60px rgba(0,0,0,0.55);
         }
-        .ww-cta p { margin: 0; display: flex; flex-direction: column; gap: 1px; font-family: Inter, sans-serif; min-width: 0; }
-        .ww-cta strong { font-size: 14px; font-weight: 800; color: #F2EEE7; letter-spacing: -0.01em; white-space: nowrap; }
-        .ww-cta p span { font-size: 12px; color: rgba(242,238,231,0.66); white-space: nowrap; }
+        .ww-cta-text { margin: 0; display: flex; flex-direction: column; gap: 1px; font-family: Inter, sans-serif; min-width: 0; }
+        .ww-cta .ww-h1 { margin: 0; font-size: 14px; line-height: 1.3; font-weight: 800; color: #F2EEE7; letter-spacing: -0.01em; white-space: nowrap; }
+        .ww-cta-text span { font-size: 12px; color: rgba(242,238,231,0.66); white-space: nowrap; }
         .ww-book {
           display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 100px;
           background: #E8541A; color: #fff; text-decoration: none; font: 800 14px Inter, sans-serif; white-space: nowrap; min-height: 46px; padding: 0 22px; flex: 0 0 auto;
@@ -837,7 +840,7 @@ export default function WorkWall({ clips }: { clips: WallClip[] }) {
 
 
         @media (max-width: 350px) {
-          .ww-cta strong { font-size: 12px !important; }
+          .ww-cta .ww-h1 { font-size: 12px !important; }
           .ww-book { padding: 0 13px !important; font-size: 13px; }
         }
         @media (max-width: 640px) {
@@ -856,13 +859,13 @@ export default function WorkWall({ clips }: { clips: WallClip[] }) {
             gap: 10px; padding: 6px 6px 6px 16px; bottom: max(14px, env(safe-area-inset-bottom));
             width: calc(100% - 20px); max-width: 420px; justify-content: space-between;
           }
-          .ww-cta strong { overflow: hidden; text-overflow: ellipsis; }
+          .ww-cta .ww-h1 { overflow: hidden; text-overflow: ellipsis; }
           .ww-lightbox { padding: 12px; }
           .ww-lightbox-actions, .ww-lightbox-actions .ww-btn { width: 100%; text-align: center; }
           .ww-lightbox-actions .ww-btn { flex: 1 1 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
           .ww-lightbox-video { max-height: calc(100dvh - 190px); }
-          .ww-cta p span { display: none; }
-          .ww-cta strong { font-size: 13px; }
+          .ww-cta-text span { display: none; }
+          .ww-cta .ww-h1 { font-size: 13px; }
           .ww-book { padding: 0 16px; min-height: 42px; }
           .ww-hint { bottom: 80px; }
           .ww-in { border-radius: 12px; }

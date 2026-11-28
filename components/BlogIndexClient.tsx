@@ -1,5 +1,6 @@
 'use client';
 
+import { formatPostDate } from '@/lib/formatDate';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -116,12 +117,7 @@ const PAGE_SIZE = 12;
 const MIN_PRIMARY_COUNT = 3;
 
 function formatDate(iso?: string): string | null {
-  if (!iso) return null;
-  return new Date(iso).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  return formatPostDate(iso, 'short');
 }
 
 function Meta({ post }: { post: IndexPost }) {

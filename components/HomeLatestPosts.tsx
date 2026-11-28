@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { formatPostDate } from '@/lib/formatDate';
 import Image from 'next/image';
 import { getAllPosts } from '@/lib/blog';
 import { urlFor } from '@/lib/sanity';
@@ -17,10 +18,7 @@ import { BLOG_REDIRECTS } from '@/lib/redirects';
  * or empty fetch we now keep the heading and a link to /blog instead.
  */
 function formatDate(iso?: string): string | null {
-  if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  return formatPostDate(iso, 'short');
 }
 
 /**

@@ -81,13 +81,20 @@ export default function Footer() {
         </p>
         <div style={{ display: 'flex', gap: '10px' }}>
           {[
-            { label: 'in', href: 'https://www.linkedin.com/in/lakshyasoni/' },
+            // Same profiles as the JSON-LD in app/layout.tsx: the company page
+            // (Organization sameAs) and the founder's X (Person sameAs, and the
+            // twitter:site handle). The founder's own LinkedIn is in Contact.
+            { label: 'in', name: 'EchoPulse Media on LinkedIn', href: 'https://www.linkedin.com/company/echopulse-media/' },
+            { label: 'X', name: 'Lakshya Soni on X', href: 'https://x.com/Lakshya_Creates' },
           ].map((s) => (
             <a
-              key={s.label}
+              key={s.href}
               href={s.href}
+              target="_blank"
+              rel="noopener noreferrer me"
               className="footer-social"
-              aria-label="EchoPulse on LinkedIn"
+              aria-label={s.name}
+              title={s.name}
               style={{
                 width: '44px',
                 height: '44px',
@@ -264,6 +271,7 @@ export default function Footer() {
             // call had to go hunting for it from a column headed "Contact".
             { label: 'lakshyasoni2703@gmail.com', href: 'mailto:lakshyasoni2703@gmail.com' },
             { label: 'Lakshya on LinkedIn', href: 'https://www.linkedin.com/in/lakshyasoni/' },
+            { label: 'Lakshya on X', href: 'https://x.com/Lakshya_Creates' },
           ].map((c) => (
             <li key={c.label}>
               <a

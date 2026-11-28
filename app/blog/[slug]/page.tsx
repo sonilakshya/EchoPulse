@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { formatPostDate } from '@/lib/formatDate';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -174,14 +175,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       }, 0)
     : 0;
 
-  const fmtDate = (iso?: string) =>
-    iso
-      ? new Date(iso).toLocaleDateString('en-US', {
-          month: 'long',
-          day: 'numeric',
-          year: 'numeric',
-        })
-      : null;
+  const fmtDate = (iso?: string) => formatPostDate(iso, 'long');
 
   const dateLabel = fmtDate(post.publishedAt);
   // Show an "Updated" date only when the post was meaningfully revised after
