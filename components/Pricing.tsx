@@ -7,6 +7,7 @@ import { type BookablePlanKey } from '@/lib/links';
 import { trackPlanSelect } from '@/lib/analytics';
 import { PRICING_CARDS, PROMISES, type Plan } from '@/lib/pricing';
 import PlanIntakeModal from './PlanIntakeModal';
+import { useRevealOnce } from '@/lib/revealOnce';
 
 /**
  * The one button on each pricing card. Plan-specific on purpose: the button
@@ -98,6 +99,12 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
   // Mobile swipe carousel — update dots indicator from scroll position.
   useMobilePricingDots();
 
+  // Scroll reveals. The shared trigger (lib/revealOnce) also reveals blocks a
+  // fast scroll or an anchor jump (#pricing) carried past; an in-view
+  // observer alone never reported those, leaving the panel or cards at 0.
+  const [panelRef, panelIn] = useRevealOnce<HTMLDivElement>({ inset: 0 });
+  const [gridRef, gridIn] = useRevealOnce<HTMLDivElement>({ inset: 0 });
+
   // Cards come from lib/pricing.ts (the one price ladder). Hidden plans never
   // render. `pricingCopy` may reword a plan's scope lines for a segment page.
   const plans = PRICING_CARDS.map((p) => ({
@@ -131,10 +138,11 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
       <div style={{ position: 'relative', zIndex: 1, maxWidth: '1180px', margin: '0 auto' }}>
         {/* Outer rounded panel — contains headline + cards as one unit */}
         <motion.div
+          ref={panelRef}
+          data-reveal=""
           className="pricing-panel"
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={panelIn ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           style={{
             background: 'rgba(255,255,255,0.32)',
@@ -148,9 +156,9 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
         >
           <motion.h2
             className="pricing-h2"
+            data-reveal=""
             initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={panelIn ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.6, delay: 0.1 }}
             style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(28px, 3.4vw, 48px)', fontWeight: 900, letterSpacing: '-1.6px', margin: '0 0 14px', lineHeight: 1.05, color: '#0C0C0B' }}
           >
@@ -158,9 +166,9 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
           </motion.h2>
           <motion.p
             className="pricing-sub"
+            data-reveal=""
             initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={panelIn ? { opacity: 1, y: 0 } : undefined}
             transition={{ delay: 0.2 }}
             style={{ color: '#6E6B63', fontSize: '14px', maxWidth: '620px', lineHeight: 1.6, margin: '0 0 16px' }}
           >
@@ -275,15 +283,15 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
             </div>
           </div>
 
-          <div className="pricing-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${plans.length}, 1fr)`, gap: '12px', alignItems: 'stretch' }}>
+          <div ref={gridRef} className="pricing-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${plans.length}, 1fr)`, gap: '12px', alignItems: 'stretch' }}>
           {plans.map((plan, i) => (
             <motion.div
               key={plan.tier}
               className="pricing-card"
               data-featured={plan.featured ? 'true' : 'false'}
+              data-reveal=""
               initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              animate={gridIn ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
               data-cursor-hover

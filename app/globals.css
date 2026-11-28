@@ -603,23 +603,15 @@ img {
   image-rendering: auto;
 }
 
-/* content-visibility: auto tells the browser to skip rendering below-fold
-   sections entirely until they scroll into view. This is one of the biggest
-   first-paint / scroll-jank wins available in modern CSS. */
-#manifesto, #testimonials, #who-we-work-with, #work,
-#services, #process, #pricing, #faq {
-  content-visibility: auto;
-  /* contain-intrinsic-size gives the browser a size hint so layout doesn't
-     jump when the section is un-skipped during scroll. 1px width + estimate
-     of section height (1000px is a safe overestimate).
-     The `auto` keyword added here makes the browser REMEMBER each section's
-     real rendered height after the first time it is painted, and use that
-     instead of the 1000px guess from then on. That matters for CLS: these
-     sections are far taller than 1000px on a 375px-wide phone, so every
-     first scroll past one was resizing it from 1000px to its true height
-     and shoving everything below it down the page. */
-  contain-intrinsic-size: auto 1000px;
-}
+/* content-visibility: auto USED to be set on #manifesto, #testimonials,
+   #who-we-work-with, #work, #services, #process, #pricing and #faq. It was
+   removed in Nov 2026. A skipped (off-screen) subtree has no rendered text,
+   so element.innerText of every heading in those sections was "" until the
+   visitor scrolled to it: the homepage read as 3 empty h2 and 22 empty h3 to
+   audits, to the text extraction AI browsing tools and agents use, and to
+   anything else reading rendered text. The server HTML always had the text;
+   it was the rendering skip that hid it. Do not re-add it to sections that
+   carry headings or copy. */
 
 /* ── Apple emoji normalization ──
    Twemoji's DOM parser walks the page and replaces every native emoji
@@ -941,4 +933,11 @@ img, video {
   html body .terms-body {
     font-size: 15px !important;
   }
+}
+
+/* Scroll reveals (lib/revealOnce, marked data-reveal): a visitor who asks for
+   reduced motion gets every block in its finished state, with no fade and no
+   travel. The no-JS fallback for the same attribute lives in app/layout.tsx. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

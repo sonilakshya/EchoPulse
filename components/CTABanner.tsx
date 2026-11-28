@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useRevealOnce } from '@/lib/revealOnce';
 import Link from 'next/link';
 import { BOOK_CALL_LABEL, BOOK_CALL_REASSURANCE, FREE_EDITS_URL } from '@/lib/links';
 import { trackCallClick, trackPilotClick } from '@/lib/analytics';
@@ -15,6 +16,9 @@ import { trackCallClick, trackPilotClick } from '@/lib/analytics';
  * padding. No gradient strips, no painterly blobs, no glass card.
  */
 export default function CTABanner() {
+  // Shared reveal trigger (lib/revealOnce): fires even when a fast scroll or
+  // an anchor jump carries the banner past the viewport between two frames.
+  const [ref, inView] = useRevealOnce<HTMLDivElement>({ inset: 100 });
   return (
     <div
       id="book-call"
@@ -22,11 +26,12 @@ export default function CTABanner() {
       style={{ margin: '64px 56px 128px', scrollMarginTop: '80px' }}
     >
       <motion.div
+        ref={ref}
         className="cta-banner-inner"
         data-dark-bg="true"
         initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-100px' }}
+        data-reveal=""
+        animate={inView ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         style={{
           background: '#0C0C0B',
@@ -71,8 +76,8 @@ export default function CTABanner() {
           <motion.div
             className="cta-banner-h"
             initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            data-reveal=""
+            animate={inView ? { opacity: 1, x: 0 } : undefined}
             transition={{ duration: 0.7, delay: 0.2 }}
             style={{
               fontFamily: 'Inter, sans-serif',
@@ -90,8 +95,8 @@ export default function CTABanner() {
           <motion.p
             className="cta-banner-p"
             initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
+            data-reveal=""
+            animate={inView ? { opacity: 1 } : undefined}
             transition={{ duration: 0.7, delay: 0.4 }}
             style={{
               fontSize: '16px',
@@ -108,8 +113,8 @@ export default function CTABanner() {
         <motion.div
           className="cta-banner-action"
           initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
+          data-reveal=""
+          animate={inView ? { opacity: 1, scale: 1 } : undefined}
           transition={{ duration: 0.6, delay: 0.3 }}
           style={{
             flexShrink: 0,
