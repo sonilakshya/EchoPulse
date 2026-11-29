@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback, useMemo, useTransition } from 'react';
 import { useRevealOnce } from '@/lib/revealOnce';
 import { motion } from 'framer-motion';
-import { videos, previewMp4Src, type Orientation, type VideoEntry } from '@/lib/videos';
+import { videos, previewMp4Src, type Orientation, type VideoEntry, videoPosterSrc } from '@/lib/videos';
 import Link from 'next/link';
 import { trackWorkVideoOpen } from '@/lib/analytics';
 import { localMedia } from '@/lib/localMedia';
@@ -698,6 +698,9 @@ export default function OurWork() {
                         // The phone-sized src is only known after mount.
                         suppressHydrationWarning
                         data-src={previewSrc}
+                        // A still frame until the clip is near the screen, so
+                        // an unloaded card shows a picture, not a black box.
+                        poster={videoPosterSrc(video.url, caps.isPhone ? 320 : 400) ?? undefined}
                         muted
                         loop
                         playsInline

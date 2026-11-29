@@ -279,14 +279,11 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
             box-shadow:0 0 8px rgba(16,185,129,0.6);
             animation:bdot 2s ease-in-out infinite;
           }
-          /* Restructure h1 into a clean 2-line stack: we hide the original
-             3-span layout and render a mobile-native 2-line version inside
-             .hero-h1-mobile (just below). */
-          .hero-h1-desktop{ display:none !important; }
-          .hero-h1-mobile{
+          /* Phone styling of the one h1: centered, one sentence per line. */
+          .hero-h1-desktop{
             display:block !important;
             font-family:Inter,sans-serif;
-            font-weight:800;
+            font-weight:800 !important;
             /* Sized so each sentence sits on ONE line on every phone
                (320 to 430px wide). At 8vw, "You run the business." broke
                after "the" at 390px and the headline read as three ragged
@@ -299,8 +296,8 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
             max-width: none !important;
             text-align: center !important;
           }
-          .hero-h1-mobile > span{ white-space: nowrap; }
-          .hero-h1-mobile .accent{
+          .hero-h1-desktop .hl-wrap{ white-space: nowrap; }
+          .hero-h1-desktop .accent{
             color:#E8541A;
             font-style:italic;
           }
@@ -492,7 +489,7 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
              and is ~56px tall on phone. 76px put the headline directly under it
              on first paint at 320px. */
           .hero-inner{ padding:94px 20px 40px !important; }
-          .hero-h1-mobile{
+          .hero-h1-desktop{
             letter-spacing: -0.5px !important;
           }
           .hero-sub{
@@ -532,7 +529,11 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
               )}
             </div>
 
-            {/* Desktop headline — original 3-line stacked structure. Hidden on phone. */}
+            {/* The page's one h1, visible at every width. Phones restyle it with
+                CSS (centered, one sentence per line, see the 767.98px query).
+                There used to be a separate aria-hidden <div> headline for
+                phones while this h1 was display:none there, so under
+                mobile-first indexing the homepage had no visible h1. */}
             <h1
               ref={headlineRef}
               className="hero-h1 hero-h1-desktop"
@@ -547,28 +548,6 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
                 </span>
               ))}
             </h1>
-
-            {/* Mobile headline — clean 2-line structure that reads naturally at 375px.
-                Each line is its own block so the italic accent on line 2 doesn't
-                pull the baseline of line 1, which made the headline look slightly
-                misaligned at the 375px viewport.
-
-                NOTE: this is a <div>, not an <h1>. It used to be a second <h1>,
-                which meant every crawler saw TWO H1s on the homepage (CSS hides
-                one visually, but the DOM still carries both). One H1 per page. */}
-            <div className="hero-h1-mobile hero-mobile-only" role="presentation" aria-hidden="true">
-              {copy ? (
-                <>
-                  <span style={{ display: 'block' }}>{copy.lines[0]}</span>
-                  <span style={{ display: 'block' }}>{copy.lines[1]}</span>
-                </>
-              ) : (
-                <>
-                  <span style={{ display: 'block' }}>You run the business.</span>
-                  <span style={{ display: 'block' }}>We run <span className="accent">the content.</span></span>
-                </>
-              )}
-            </div>
 
             {/* Keyword-bearing H2. The H1 above is pure brand copy — great for
                 humans, but it gives Google nothing to rank the homepage for.

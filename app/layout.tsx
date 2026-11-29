@@ -1,7 +1,6 @@
 import { FOUNDER_PHOTO, BRAND_LOGO } from "@/lib/imageSeo";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import ConsentGate from "@/components/ConsentGate";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -362,34 +361,10 @@ export default function RootLayout({
             on NEXT_PUBLIC_CLARITY_ID; that one is now consent-gated too, so
             there is no ungated path left. */}
         <ConsentGate gaId={GA_ID} clarityId={CLARITY_ID} />
-        {/* Shery.js is genuinely desktop-only now.
-            The previous `<Script src="...Shery.js">` was unconditional: every
-            phone downloaded and parsed the library (it bundles its own copies
-            of three.js and GSAP, so it is one of the heaviest single requests
-            on the site) purely so components/Services.tsx could call
-            Shery.makeMagnet() on hover, an effect that does not exist on a
-            touchscreen. Swapping the tag for a guarded injector means the
-            request is never made below the hover/pointer test, while desktop
-            gets exactly the same library at exactly the same point in the
-            lifecycle (still lazyOnload, i.e. after the load event). The
-            stylesheet rides along with it because it is useless on its own. */}
-        <Script id="shery-desktop-only" strategy="lazyOnload">{`
-          (function(){
-            try {
-              if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-              if (document.getElementById('shery-css')) return;
-              var css = document.createElement('link');
-              css.id = 'shery-css';
-              css.rel = 'stylesheet';
-              css.href = 'https://unpkg.com/sheryjs/dist/Shery.css';
-              document.head.appendChild(css);
-              var js = document.createElement('script');
-              js.src = 'https://unpkg.com/sheryjs/dist/Shery.js';
-              js.async = true;
-              document.body.appendChild(js);
-            } catch (e) { /* decorative only, never break the page */ }
-          })();
-        `}</Script>
+        {/* Shery.js (and its stylesheet) were removed on 29 Nov 2026: nothing
+            calls it any more (the Services hover magnet that used it is
+            gone), so desktop visitors were downloading ~100 KB of unpinned
+            third-party script from unpkg after load for no effect. */}
       </body>
     </html>
   );

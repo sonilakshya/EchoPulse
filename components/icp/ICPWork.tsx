@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { useParams } from 'next/navigation';
-import { previewMp4Src, type Orientation, type VideoEntry } from '@/lib/videos';
+import { previewMp4Src, videoPosterSrc, type Orientation, type VideoEntry } from '@/lib/videos';
+import LazyLoopVideo from '@/components/LazyLoopVideo';
 import { trackWorkVideoOpen } from '@/lib/analytics';
 import { localMedia } from '@/lib/localMedia';
 
@@ -188,7 +189,14 @@ export default function ICPWork({ videos, accent }: { videos: VideoEntry[]; acce
                 data-cursor-hover
               >
                 {previewSrc ? (
-                          <video src={previewSrc} muted loop playsInline autoPlay preload="metadata" onLoadedMetadata={(e) => handleMeta(video.url, e.currentTarget)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', background: '#0C0C0B' }} />
+                          <LazyLoopVideo
+                            src={previewSrc}
+                            poster={videoPosterSrc(video.url, orient === 'horizontal' ? 640 : 360)}
+                            width={orient === 'horizontal' ? 640 : 360}
+                            height={orient === 'horizontal' ? 360 : 640}
+                            onLoadedMetadata={(el) => handleMeta(video.url, el)}
+                            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', background: '#0C0C0B' }}
+                          />
                 ) : (
                   <div style={{ position: 'absolute', inset: 0, background: '#0C0C0B' }} />
                 )}

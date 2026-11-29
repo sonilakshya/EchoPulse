@@ -131,6 +131,18 @@ export function previewMp4Src(src: string, orientation?: Orientation): string | 
   return null;
 }
 
+/**
+ * A still frame (3s in) of a Cloudinary clip, as a JPEG/WebP at `w` px wide,
+ * for <video poster>. A card then shows a real picture before any video byte
+ * is fetched, which is what lets the clips stay unloaded until they are near
+ * the screen. Null for non-Cloudinary sources.
+ */
+export function videoPosterSrc(src: string, w = 400): string | null {
+  const p = cloudinaryParts(src);
+  if (!p) return null;
+  return `https://res.cloudinary.com/${p.cloud}/video/upload/so_3,c_scale,w_${w},q_auto,f_auto/${p.path.replace(/\.mp4$/, '.jpg')}`;
+}
+
 // ─── /work wall helpers ─────────────────────────────────────────────────────
 // The wall shows every clip once (several clips are listed twice above, once
 // per portfolio tab), with three renditions of each from Cloudinary:
