@@ -29,6 +29,7 @@ const PB = new Set([
 
 const SMM = new Set([
   'social-media-manager-cost',
+  'social-media-content-calendar-red-flags',
   'what-does-a-social-media-manager-do',
   'done-for-you-content-agency-cost',
   'done-for-you-content-agency-explained',
