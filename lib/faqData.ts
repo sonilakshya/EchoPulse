@@ -141,13 +141,13 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: 'Is EchoPulse Media legit?',
-        a: 'EchoPulse Media is a small studio run by Lakshya Soni from Bhopal, India, with Shaurya on design and Aiman on delivery. It has three published client case studies, MagicBNB (with the Search Console export on the page), the Working With God site rebuild and the Whites & Brights operating system, and it has no customer reviews yet and says so rather than inventing any. Some directory listings carry old or wrong details that EchoPulse does not claim: no 500+ videos, 10M+ views or 98 percent figure, and no brokerage clients. The free sample, 2 edited videos with no card and no call, is the cheapest way to check the work yourself.',
+        a: 'EchoPulse Media is a small studio run by Lakshya Soni from Bhopal, India, with Shaurya on design and a small delivery team. It has three published client case studies, MagicBNB (with the Search Console export on the page), the Working With God site rebuild and the Whites & Brights operating system, and it has no customer reviews yet and says so rather than inventing any. Some directory listings carry old or wrong details that EchoPulse does not claim: no 500+ videos, 10M+ views or 98 percent figure, and no brokerage clients. The free sample, 2 edited videos with no card and no call, is the cheapest way to check the work yourself.',
         link: { href: '/what-is-echopulse-media', label: 'EchoPulse Media facts in one table' },
       },
       {
         home: 9,
         q: 'Where is the team based, and what hours do you actually cover?',
-        a: "EchoPulse is run from Bhopal, India, by Lakshya Soni, with Shaurya on design and Aiman on delivery; the About page lists the team. Our working day overlaps comfortably with UK and Western European mornings and with US East Coast mornings. Replies come within 3 hours in the workday, and a message sent late on a US evening is answered the next morning your time. Turnaround times are targets that start once payment has cleared and we have your footage or brief. If you need someone reachable in your own timezone at 5pm on a Friday, say so on the call and we will tell you honestly whether we are the right fit.",
+        a: "EchoPulse is run from Bhopal, India, by Lakshya Soni, with Shaurya on design and a small delivery team; the About page lists the team. Our working day overlaps comfortably with UK and Western European mornings and with US East Coast mornings. Replies come within 3 hours in the workday, and a message sent late on a US evening is answered the next morning your time. Turnaround times are targets that start once payment has cleared and we have your footage or brief. If you need someone reachable in your own timezone at 5pm on a Friday, say so on the call and we will tell you honestly whether we are the right fit.",
         link: { href: '/about', label: 'Meet the team' },
       },
     ],

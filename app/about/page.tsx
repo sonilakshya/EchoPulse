@@ -233,7 +233,7 @@ export default function AboutPage() {
               </a>
             </li>
             <li>
-              <a href="mailto:lakshyasoni2703@gmail.com">lakshyasoni2703@gmail.com</a>
+              <a href="mailto:support@echopulse.media">support@echopulse.media</a>
             </li>
           </ul>
 
@@ -267,7 +267,7 @@ export default function AboutPage() {
       {/* ── Team: names and roles only ────────────────────────────────────── */}
       <section className="about-team" aria-labelledby="team-heading">
         <p className="about-eyebrow">The team</p>
-        <h2 id="team-heading" className="about-h2">Three people, no account managers</h2>
+        <h2 id="team-heading" className="about-h2">A small team, no account managers</h2>
         <ul className="about-team-list">
           <li>
             <strong><Link href="/about/lakshya-soni">Lakshya Soni</Link></strong>
@@ -276,10 +276,6 @@ export default function AboutPage() {
           <li>
             <strong>Shaurya</strong>
             <span>Design.</span>
-          </li>
-          <li>
-            <strong>Aiman</strong>
-            <span>Delivery.</span>
           </li>
         </ul>
       </section>

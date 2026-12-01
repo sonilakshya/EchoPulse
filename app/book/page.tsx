@@ -55,7 +55,7 @@ const FAQ = [
   { q: 'Is this a sales call?', a: 'No pitch. You get an honest read of your content, website and setup. If there is a fit, we tell you how to start, and you decide.' },
   { q: 'Which time zone are the slots in?', a: 'The calendar shows times in your own time zone automatically. We work with clients in the US, UK, Canada, Australia, Western Europe and India.' },
   { q: 'What should I have ready?', a: 'Nothing to prepare. If you want more out of the 15 minutes, have your website or main social profile open and one goal for the next 90 days.' },
-  { q: 'No time that works?', a: 'Email lakshyasoni2703@gmail.com with two or three times that suit you, or start with 2 free edited videos instead.' },
+  { q: 'No time that works?', a: 'Email support@echopulse.media with two or three times that suit you, or start with 2 free edited videos instead.' },
 ];
 
 export default function BookPage() {
@@ -105,7 +105,7 @@ export default function BookPage() {
                     <dd>
                       {f.q === 'No time that works?' ? (
                         <>
-                          Email <a href="mailto:lakshyasoni2703@gmail.com">lakshyasoni2703@gmail.com</a> with two or three times that suit you, or <Link href="/free-edits">start with 2 free edited videos</Link> instead.
+                          Email <a href="mailto:support@echopulse.media">support@echopulse.media</a> with two or three times that suit you, or <Link href="/free-edits">start with 2 free edited videos</Link> instead.
                         </>
                       ) : f.a}
                     </dd>

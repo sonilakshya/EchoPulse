@@ -87,9 +87,9 @@ export default function ICPPage({ data, videos, guides = [] }: { data: IcpData; 
     { t: 'No contracts', d: 'Month to month after the Pilot, cancel with 14 days written notice. We have to earn the next month, every month.' },
     { t: 'Redone until right', d: 'If a deliverable does not sound like you, we redo it at no charge until you would post it under your own name.' },
     { t: '48-hour turnaround', d: 'Standard on short-form edits, with senior review before anything reaches you. Owner-operated, 3-hour replies in every workday.' },
-    // Naming the three people who touch the work is verifiable and already
-    // true, which is the strongest proof a studio without testimonials has.
-    { t: 'You know who does the work', d: 'Lakshya Soni runs the studio and signs off on every deliverable before it ships. Shaurya leads design, Aiman leads delivery. Three named people, not a rotating account team you have to re-brief.' },
+    // Naming who touches the work is verifiable and true, which is the
+    // strongest proof a studio without testimonials has.
+    { t: 'You know who does the work', d: 'Lakshya Soni runs the studio and signs off on every deliverable before it ships. Shaurya leads design. Named people, not a rotating account team you have to re-brief.' },
   ];
 
   return (

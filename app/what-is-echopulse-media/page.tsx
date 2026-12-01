@@ -45,7 +45,7 @@ const LAST_VERIFIED = '20 November 2026';
 const LAST_VERIFIED_ISO = '2026-11-20';
 // The one contact email shown on this page. It is the address the site footer
 // shows (components/Footer.tsx). Keep the two in step.
-const CONTACT_EMAIL = 'lakshyasoni2703@gmail.com';
+const CONTACT_EMAIL = 'support@echopulse.media';
 
 const META_TITLE = 'EchoPulse Media: What It Is, Who Runs It, Services';
 const META_DESCRIPTION =
@@ -351,7 +351,7 @@ const FOR_TYPES = [
 
 const NOT_FOR: { title: string; body: string }[] = [
   { title: 'A one-off logo or a single graphic', body: 'EchoPulse works on the systems that bring in and serve customers. A logo on its own is better bought from a designer who does only that.' },
-  { title: 'Replacing a large in-house team', body: 'Three people do the work. A company that needs a department’s worth of headcount should hire one.' },
+  { title: 'Replacing a large in-house team', body: 'A small team does the work. A company that needs a department’s worth of headcount should hire one.' },
   { title: 'Customers from search this month', body: 'Search takes months to show results. If you need sales this month, start with content or a funnel instead.' },
   { title: 'Guaranteed leads, rankings or revenue', body: 'EchoPulse commits to the work, the turnaround and the revisions. It does not guarantee outcomes it does not control, and says so before month one.' },
 ];
@@ -397,7 +397,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Who owns EchoPulse Media?',
-    a: 'Lakshya Soni. He founded it in 2025 and owns it as a sole proprietor, trading as EchoPulse Media. Shaurya is a partner and the design lead. Aiman leads delivery.',
+    a: 'Lakshya Soni. He founded it in 2025 and owns it as a sole proprietor, trading as EchoPulse Media. Shaurya is a partner and the design lead.',
   },
   {
     q: 'Where is EchoPulse based?',
@@ -417,7 +417,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Is EchoPulse Media an agency?',
-    a: 'It is a three-person, owner-operated team, not an agency with account managers. Lakshya Soni leads every account and reviews every deliverable before it reaches you. Shaurya handles design and Aiman handles delivery.',
+    a: 'It is a small, owner-operated team, not an agency with account managers. Lakshya Soni leads every account and reviews every deliverable before it reaches you. Shaurya leads design.',
   },
   { q: 'What does EchoPulse Media cost?', a: PRICE_LADDER_SENTENCE },
   {
@@ -561,7 +561,7 @@ export default function WhatIsEchoPulseMediaPage() {
               <tr><th scope="row">Founded</th><td>2025</td></tr>
               <tr><th scope="row">Based in</th><td>Bhopal, Madhya Pradesh, India. The team works remotely.</td></tr>
               <tr><th scope="row">Clients in</th><td>United States, United Kingdom, Canada, Australia, Western Europe and India</td></tr>
-              <tr><th scope="row">Team</th><td>Lakshya Soni, founder. Shaurya, partner and design lead. Aiman, delivery.</td></tr>
+              <tr><th scope="row">Team</th><td>Lakshya Soni, founder. Shaurya, partner and design lead. A small delivery team.</td></tr>
               <tr><th scope="row">Services</th><td>Content and personal brand. Websites and funnels. Custom software and CRMs. AI and automation. Search and AI visibility.</td></tr>
               <tr>
                 <th scope="row">Prices start at</th>
@@ -808,7 +808,7 @@ export default function WhatIsEchoPulseMediaPage() {
         {/* ── 6. The team ────────────────────────────────────────────────── */}
         <section className="wi-team" aria-labelledby="team-heading">
           <p className="wi-eyebrow">The team</p>
-          <h2 id="team-heading" className="wi-h2">Three people, no account managers</h2>
+          <h2 id="team-heading" className="wi-h2">A small team, no account managers</h2>
           <ul className="wi-people">
             <li>
               <span className="wi-person-name"><Link href="/about/lakshya-soni">Lakshya Soni</Link></span>
@@ -819,11 +819,6 @@ export default function WhatIsEchoPulseMediaPage() {
               <span className="wi-person-name">Shaurya</span>
               <span className="wi-person-role">Partner and design lead</span>
               <span className="wi-person-note">Leads design across content, websites and builds, from marketing creative to app design. Also a director of WNB Cleantech, the company behind Whites &amp; Brights, which is disclosed on those case studies.</span>
-            </li>
-            <li>
-              <span className="wi-person-name">Aiman</span>
-              <span className="wi-person-role">Delivery</span>
-              <span className="wi-person-note">Leads delivery across every account, so work arrives as scoped.</span>
             </li>
           </ul>
         </section>

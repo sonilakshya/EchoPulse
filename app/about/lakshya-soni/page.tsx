@@ -80,13 +80,13 @@ export default function LakshyaSoniPage() {
       ),
     },
     { label: 'Founded EchoPulse', value: '2025' },
-    { label: 'Team', value: 'Shaurya (design), Aiman (delivery)' },
+    { label: 'Team', value: 'Shaurya (design) and a small delivery team' },
     {
       label: 'Background',
       value:
         'Before EchoPulse, an editor at a Canadian real estate media company, where he edited listing tours, agent brand videos and ads for more than 200 Canadian real estate agents. Those agents were that company\'s clients, not EchoPulse clients.',
     },
-    { label: 'Email', value: <a href="mailto:lakshyasoni2703@gmail.com">lakshyasoni2703@gmail.com</a> },
+    { label: 'Email', value: <a href="mailto:support@echopulse.media">support@echopulse.media</a> },
     { label: 'LinkedIn', value: <a href={LINKEDIN} rel="noopener noreferrer" target="_blank">{LINKEDIN}</a> },
     { label: 'Company', value: <Link href="/what-is-echopulse-media">EchoPulse Media</Link> },
   ];
@@ -246,7 +246,7 @@ export default function LakshyaSoniPage() {
 
         <section className="au-cta">
           <h2 className="au-h2">Talk to the person who runs it</h2>
-          <p>Email <a href="mailto:lakshyasoni2703@gmail.com">lakshyasoni2703@gmail.com</a> or book a call.</p>
+          <p>Email <a href="mailto:support@echopulse.media">support@echopulse.media</a> or book a call.</p>
           <div className="au-cta-row">
             <ICPBookButton label={BOOK_CALL_LABEL} location="author_page" accent={ACCENT} size="lg" fullWidthMobile />
             <Link href="/about" className="au-cta-alt">About EchoPulse Media</Link>

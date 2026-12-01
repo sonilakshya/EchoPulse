@@ -1488,7 +1488,7 @@ const founderStory: CaseStudy = {
     },
     {
       title: 'People',
-      detail: 'There: editors treated as replaceable. Here: three named people, the same three every month.',
+      detail: 'There: editors treated as replaceable. Here: a small named team, the same people every month.',
     },
     {
       title: 'Ownership',

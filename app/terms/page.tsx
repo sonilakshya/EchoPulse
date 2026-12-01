@@ -27,7 +27,7 @@ import Nav from '@/components/Nav';
  */
 
 const SITE_URL = 'https://echopulse.media';
-const CONTACT_EMAIL = 'lakshyasoni2703@gmail.com';
+const CONTACT_EMAIL = 'support@echopulse.media';
 const EFFECTIVE_DATE = '20 November 2026';
 const LAST_UPDATED = '20 November 2026';
 const LAST_UPDATED_ISO = '2026-11-20';
@@ -218,8 +218,8 @@ export default function TermsPage() {
             EchoPulse Media (&quot;<strong>EchoPulse</strong>&quot;, &quot;<strong>we</strong>&quot;, &quot;<strong>us</strong>&quot;) is the trading name of
             Lakshya Soni, an individual operating as a sole proprietor in Bhopal, Madhya Pradesh, India. EchoPulse is
             not a company, partnership or LLP. When these terms say &quot;we&quot;, the legal party to your contract is
-            Lakshya Soni, trading as EchoPulse Media. He works with a small team, including Shaurya (design) and Aiman
-            (delivery), and with vetted freelancers.
+            Lakshya Soni, trading as EchoPulse Media. He works with a small team, including Shaurya (design),
+            and with vetted freelancers.
           </p>
           <p>
             We produce video editing, LinkedIn ghostwriting, blog production, ad creatives, websites and funnels,

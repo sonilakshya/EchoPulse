@@ -86,7 +86,7 @@ export default function OffcutUpdatesCapture({ ready }: { ready: boolean }) {
       {error && <p className="slc-err" id={errId}>{error}</p>}
       {status === 'error' && (
         <p className="slc-err" role="alert">
-          That did not go through. Email <a href="mailto:lakshyasoni2703@gmail.com">lakshyasoni2703@gmail.com</a> and we will add you.
+          That did not go through. Email <a href="mailto:support@echopulse.media">support@echopulse.media</a> and we will add you.
         </p>
       )}
       <style>{`

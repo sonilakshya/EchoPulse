@@ -193,7 +193,6 @@ const structuredData = {
       },
       employee: [
         { "@id": "https://echopulse.media/#shaurya" },
-        { "@id": "https://echopulse.media/#aiman" },
       ],
     },
     {
@@ -240,13 +239,6 @@ const structuredData = {
       "@id": "https://echopulse.media/#shaurya",
       name: "Shaurya",
       jobTitle: "Partner and design lead",
-      worksFor: { "@id": "https://echopulse.media/#organization" },
-    },
-    {
-      "@type": "Person",
-      "@id": "https://echopulse.media/#aiman",
-      name: "Aiman",
-      jobTitle: "Delivery",
       worksFor: { "@id": "https://echopulse.media/#organization" },
     },
     {

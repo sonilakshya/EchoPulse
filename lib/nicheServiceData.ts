@@ -853,7 +853,7 @@ const RAW_PAGES: NichePageRaw[] = [
     serviceName: 'Personal branding',
     metaTitle: 'Personal Branding for Founders',
     metaDescription: `Personal branding for founders: LinkedIn posts, short videos and a tuned website, run by Lakshya Soni. Free 2-edit sample, ${PILOT_P} Pilot, from ${PRES_P} a month.`,
-    capsule: `EchoPulse builds a founder's personal brand by writing LinkedIn posts and carousels from a recorded interview and editing short videos from footage you already have. Lakshya Soni, the founder, runs it with Shaurya on design and Aiman on delivery. Start with a free sample of 2 edits, then the ${PILOT_P} Pilot (14 days), ${PRES_P} a month for Presence Engine, or ${GROW_P} a month for Growth. Plans are month-to-month.`,
+    capsule: `EchoPulse builds a founder's personal brand by writing LinkedIn posts and carousels from a recorded interview and editing short videos from footage you already have. Lakshya Soni, the founder, runs it with Shaurya on design and a small delivery team. Start with a free sample of 2 edits, then the ${PILOT_P} Pilot (14 days), ${PRES_P} a month for Presence Engine, or ${GROW_P} a month for Growth. Plans are month-to-month.`,
     getHeading: 'What you get',
     deliverables: [
       {
@@ -925,7 +925,7 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         q: 'Who does the work?',
-        a: 'Lakshya Soni, the founder, leads it. Shaurya handles design and Aiman handles delivery. AI helps with transcription and first outlines, and a person writes and reviews the final version against your brief.',
+        a: 'Lakshya Soni, the founder, leads it. Shaurya handles design. AI helps with transcription and first outlines, and a person writes and reviews the final version against your brief.',
       },
       {
         q: 'What does it cost?',

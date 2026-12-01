@@ -24,7 +24,7 @@ import Footer from '@/components/Footer';
  */
 
 const SITE_URL = 'https://echopulse.media';
-const CONTACT_EMAIL = 'lakshyasoni2703@gmail.com';
+const CONTACT_EMAIL = 'support@echopulse.media';
 const LAST_UPDATED = '10 November 2026';
 const LAST_UPDATED_ISO = '2026-11-10';
 
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
           <Section id="who" title="1. Who we are">
             <p>
               EchoPulse Media is a content studio operated by Lakshya Soni as a sole proprietor
-              from Bhopal, India, with Shaurya on design and Aiman on delivery. We serve clients
+              from Bhopal, India, with Shaurya on design and a small team. We serve clients
               in the United States, the United Kingdom, Canada, Australia and the European Union.
             </p>
             <p>
@@ -383,7 +383,7 @@ export default function PrivacyPage() {
             <p>
               The site is served over HTTPS only. Form submissions are rate limited and validated
               before they reach our systems. Access to Asana, Slack, the mailbox and the payment
-              dashboards is limited to the three of us. Footage
+              dashboards is limited to our core team. Footage
               is stored in shared folders with access limited to the people editing it. No system
               is perfectly secure, and if a breach affects you we will tell you without undue delay
               and, where the law requires it, within 72 hours.

@@ -80,8 +80,8 @@ export default function Testimonials() {
               the website, and the funnel that turns attention into booked calls.
             </p>
             <p>
-              There are three of us. I lead strategy, edit, write and build. Shaurya designs. Aiman runs
-              delivery. The price is on the page, and the person you talk to is the person doing the work.
+              We are a small team. I lead strategy, edit, write and build. Shaurya designs. The price is
+              on the page, and the person you talk to is the person doing the work.
             </p>
             <p>
               You do not have to take my word for it. Send footage you already have and I will send two
