@@ -194,6 +194,14 @@ export function decorateBookingUrl(href: string, location: string): string {
   q.set('metadata[ep_landing]', landing);
   q.set('metadata[ep_page]', page);
   q.set('metadata[ep_location]', location);
+  // The same facts as one readable line, pre-filled into a HIDDEN booking
+  // question on the Cal.com event (identifier "ep_ref"). Cal.com prints
+  // booking answers in its own booking email and on the booking page, so the
+  // source of every booking is visible without the webhook or any server env.
+  // An event without that question simply ignores the parameter.
+  const via = touch?.referrer_host && touch.referrer_host !== source ? `${source} (${touch.referrer_host})` : source;
+  q.set('ep_ref', [via, `landed ${landing}`, `booked on ${page}`, `button ${location}`, touch?.utm_campaign ? `campaign ${touch.utm_campaign}` : '']
+    .filter(Boolean).join(' | ').slice(0, 240));
   return url.toString();
 }
 
