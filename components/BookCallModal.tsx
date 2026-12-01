@@ -230,11 +230,8 @@ export default function BookCallModal() {
               style={{ width: '40px', height: '40px', borderRadius: '10px', flexShrink: 0, display: 'block' }}
             />
             <div style={{ minWidth: 0 }}>
-              <div id="bcm-title" style={{ fontFamily: 'Inter, sans-serif', fontSize: '16px', fontWeight: 800, color: '#0C0C0B', letterSpacing: '-0.3px', lineHeight: 1.25, marginBottom: '3px' }}>
+              <div id="bcm-title" style={{ fontFamily: 'Inter, sans-serif', fontSize: '16px', fontWeight: 800, color: '#0C0C0B', letterSpacing: '-0.3px', lineHeight: 1.25 }}>
                 Book a free 15-minute call
-              </div>
-              <div className="bcm-sub" style={{ fontSize: '12.5px', color: '#6E6B63', lineHeight: 1.45 }}>
-                15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. No pitch.
               </div>
             </div>
           </div>
@@ -285,9 +282,6 @@ export default function BookCallModal() {
         </div>
 
         <div className="bcm-footer" style={{ background: '#FBF9F5', borderTop: '1px solid rgba(12,12,11,0.06)', padding: '10px 28px', textAlign: 'center', flexShrink: 0 }}>
-          <span style={{ fontSize: '12px', color: '#6E6B63', fontFamily: 'Inter, sans-serif' }}>
-            No pitch. You keep the notes whether or not you hire us.
-          </span>
           {/* Always visible: a blocked iframe (ad blocker, strict network)
               still fires onLoad with an empty page, so the spinner's slow
               fallback alone can miss it. */}

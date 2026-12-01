@@ -21,7 +21,7 @@ const SITE_URL = 'https://echopulse.media';
 const canonical = `${SITE_URL}/book`;
 const TITLE = BOOK_CALL_LABEL;
 const DESCRIPTION =
-  'Book a free 15-minute call with Lakshya Soni, founder of EchoPulse Media. Tell him how your business runs and get the first three things he would fix. No pitch.';
+  'Book a free 15-minute call with Lakshya Soni, founder of EchoPulse Media. Tell him how your business runs and get the first three things he would fix.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -51,8 +51,8 @@ const STEPS = [
 ];
 
 const FAQ = [
-  { q: 'Is it really free?', a: 'Yes. 15 minutes, no card and no obligation. You keep the notes whether or not you hire us.' },
-  { q: 'Is this a sales call?', a: 'No pitch. You get an honest read of your content, website and setup. If there is a fit, we tell you how to start, and you decide.' },
+  { q: 'Is it really free?', a: 'Yes. 15 minutes, no card and no obligation.' },
+  { q: 'What do I get from the call?', a: 'An honest read of your content, website and setup. If there is a fit, we tell you how to start, and you decide.' },
   { q: 'Which time zone are the slots in?', a: 'The calendar shows times in your own time zone automatically. We work with clients in the US, UK, Canada, Australia, Western Europe and India.' },
   { q: 'What should I have ready?', a: 'Nothing to prepare. If you want more out of the 15 minutes, have your website or main social profile open and one goal for the next 90 days.' },
   { q: 'No time that works?', a: 'Email support@echopulse.media with two or three times that suit you, or start with 2 free edited videos instead.' },
