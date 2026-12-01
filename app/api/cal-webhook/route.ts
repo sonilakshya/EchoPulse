@@ -63,7 +63,14 @@ export async function POST(req: Request) {
   const signature = req.headers.get('x-cal-signature-256');
   const secret = process.env.CAL_WEBHOOK_SECRET;
 
-  // Signature is optional in dev (no secret set) but REQUIRED in prod.
+  // Signature is optional in dev (no secret set) but REQUIRED in prod. Before
+  // Dec 2026 a missing secret in production let any unsigned POST through, so
+  // anyone who found this URL could post fake bookings into Slack, Asana and
+  // the owner's inbox. Now production refuses everything until
+  // CAL_WEBHOOK_SECRET is set (Vercel env) and Cal.com signs with it.
+  if (!secret && process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ ok: false, error: 'webhook secret not configured' }, { status: 503 });
+  }
   if (secret && !verifySignature(rawBody, signature, secret)) {
     return NextResponse.json({ ok: false, error: 'invalid signature' }, { status: 401 });
   }
