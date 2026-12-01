@@ -60,7 +60,9 @@ export default function WorkPage() {
           description: `${c.brand} (${c.types.map((t) => TYPE_LABEL[t] ?? t).join(', ')}) edited by EchoPulse Media.`,
           thumbnailUrl: c.poster,
           ...(c.youtube ? { embedUrl: c.full.split('?')[0], url: c.youtube.watchUrl } : { contentUrl: c.full }),
-          uploadDate: '2026-11-12',
+          // Full ISO 8601 with a timezone: Google flags a bare date as invalid
+          // ("missing a timezone"). Noon IST on the day the wall went live.
+          uploadDate: '2026-11-12T12:00:00+05:30',
         },
       })),
     },
