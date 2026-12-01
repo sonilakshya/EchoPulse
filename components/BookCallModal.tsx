@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BOOK_CALL_URL, bookingUrl, staticBookingUrl } from '@/lib/links';
 import { lastBookingClick } from '@/lib/attribution';
 import { track } from '@/lib/analytics';
+import { readCalMessage, toInlineEmbed } from '@/lib/calEmbed';
 
 /**
  * Cal.com URLs come from bookingUrl() in lib/links.ts, the one builder every
@@ -33,6 +34,31 @@ export default function BookCallModal() {
   const loadedRef = useRef(false);
   const urlRef = useRef('');
   const closeRef = useRef<HTMLButtonElement>(null);
+  // The calendar loads Cal.com's inline embed (toInlineEmbed), which reports
+  // its height and, after a booking, CAL::bookingSuccessful (counted site-wide
+  // in AnalyticsProvider, so bookings register on Cal.com's free plan, which
+  // has no "Redirect on booking"). The frame grows to the reported height and
+  // the panel around it scrolls, so the embed never clips inside a fixed box.
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const [frameHeight, setFrameHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      const frame = frameRef.current;
+      if (!frame || e.source !== frame.contentWindow) return;
+      const d = readCalMessage(e);
+      if (!d) return;
+      if (d.type === '__iframeReady') {
+        frame.contentWindow?.postMessage({ originator: 'CAL', method: 'parentKnowsIframeReady' }, e.origin);
+      }
+      if (d.type === '__dimensionChanged') {
+        const h = Number(d.data?.iframeHeight);
+        if (Number.isFinite(h) && h > 200) setFrameHeight(Math.ceil(h));
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
 
   // Closed without the calendar ever appearing is a different failure from
   // closed after looking at the slots, so the close event says which.
@@ -65,6 +91,7 @@ export default function BookCallModal() {
         loadedRef.current = false;
         setLoaded(false);
         setSlow(false);
+        setFrameHeight(null);
         setUrl(next);
       }
       openedAt.current = Date.now();
@@ -222,7 +249,7 @@ export default function BookCallModal() {
           >×</button>
         </header>
 
-        <div style={{ flex: 1, minHeight: 0, background: '#F2EEE7', position: 'relative' }}>
+        <div style={{ flex: 1, minHeight: 0, background: '#F2EEE7', position: 'relative', overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch' }}>
           {!loaded && (
             <div role="status" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px', padding: '24px', textAlign: 'center', background: '#F2EEE7', zIndex: 1 }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '50%', border: '3px solid rgba(12,12,11,0.1)', borderTop: '3px solid #E8541A', animation: 'bcm-spin 0.8s linear infinite' }} />
@@ -242,14 +269,16 @@ export default function BookCallModal() {
             </div>
           )}
           <iframe
+            ref={frameRef}
             title="Book a call · EchoPulse"
-            src={url}
+            src={url ? toInlineEmbed(url) : undefined}
             onLoad={() => {
               if (!loaded) track('book_call_calendar_loaded', { seconds: Math.round((Date.now() - openedAt.current) / 1000) });
               loadedRef.current = true;
               setLoaded(true);
             }}
-            style={{ width: '100%', height: '100%', border: 0, display: 'block', colorScheme: 'light', opacity: loaded ? 1 : 0, transition: 'opacity 0.3s ease' }}
+            scrolling={frameHeight ? 'no' : undefined}
+            style={{ width: '100%', height: frameHeight ? `${frameHeight}px` : '100%', minHeight: '100%', border: 0, display: 'block', colorScheme: 'light', opacity: loaded ? 1 : 0, transition: 'opacity 0.3s ease' }}
             allow="autoplay; fullscreen; clipboard-write"
             loading="eager"
           />

@@ -158,7 +158,19 @@ export const trackWorkVideoOpen = (video: string, brand: string) =>
  * whose button was clicked, taken from the click remembered by
  * book_call_click, never "/booked". First-touch fields ride along.
  */
-export function trackBookingConfirmed(via: 'modal' | 'new_tab', fallbackPage?: string) {
+export function trackBookingConfirmed(via: 'modal' | 'new_tab' | 'embed', fallbackPage?: string, bookingUid?: string) {
+  // One booking can now be reported twice: by Cal.com's embed message
+  // (CAL::bookingSuccessful, every plan) and, on a paid Cal.com plan, by the
+  // /booked redirect as well. Count it once: same Cal.com booking uid, or any
+  // second report within ten minutes of the first.
+  try {
+    const raw = sessionStorage.getItem('ep_booking_counted');
+    const prev = raw ? (JSON.parse(raw) as { at: number; uid?: string }) : null;
+    if (prev && ((bookingUid && prev.uid === bookingUid) || Date.now() - prev.at < 10 * 60 * 1000)) return;
+    sessionStorage.setItem('ep_booking_counted', JSON.stringify({ at: Date.now(), uid: bookingUid }));
+  } catch {
+    /* storage blocked: count it */
+  }
   const click = lastBookingClick();
   track('booking_confirmed', {
     via,

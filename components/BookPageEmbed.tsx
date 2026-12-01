@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { preconnect } from 'react-dom';
 import { bookingUrl, staticBookingUrl } from '@/lib/links';
 import { track } from '@/lib/analytics';
+import { readCalMessage, toInlineEmbed } from '@/lib/calEmbed';
 
 /**
  * The Cal.com calendar, inline, for /book. Same URL builder and the same
@@ -76,9 +77,8 @@ export default function BookPageEmbed() {
     const onMessage = (e: MessageEvent) => {
       const frame = frameRef.current;
       if (!frame || e.source !== frame.contentWindow) return;
-      if (!/^https:\/\/([a-z0-9-]+\.)?cal\.com$/.test(e.origin)) return;
-      const d = e.data as { originator?: string; type?: string; data?: { iframeHeight?: number } } | null;
-      if (!d || d.originator !== 'CAL') return;
+      const d = readCalMessage(e);
+      if (!d) return;
       if (d.type === '__iframeReady') {
         frame.contentWindow?.postMessage({ originator: 'CAL', method: 'parentKnowsIframeReady' }, e.origin);
       }
@@ -168,20 +168,4 @@ export default function BookPageEmbed() {
       `}</style>
     </div>
   );
-}
-
-/**
- * Cal.com's inline-embed page for the same booking URL: /<user>/<event>/embed.
- * It renders the booker without the full-page chrome and reports its height
- * to the parent, which the plain page does not.
- */
-function toInlineEmbed(href: string): string {
-  try {
-    const u = new URL(href);
-    if (!u.pathname.endsWith('/embed')) u.pathname = `${u.pathname.replace(/\/$/, '')}/embed`;
-    u.searchParams.set('embedType', 'inline');
-    return u.toString();
-  } catch {
-    return href;
-  }
 }

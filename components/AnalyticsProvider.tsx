@@ -17,6 +17,7 @@ import { useEffect, useRef } from 'react';
 import Script from 'next/script';
 import { trackBookingConfirmed, trackScrollDepth } from '@/lib/analytics';
 import AttributionTracker from './AttributionTracker';
+import { readCalMessage, isCalBookingSuccess } from '@/lib/calEmbed';
 
 
 export default function AnalyticsProvider() {
@@ -83,8 +84,22 @@ export default function AnalyticsProvider() {
         trackBookingConfirmed('modal', window.location.pathname);
       }
     };
+    // Cal.com's embed (the /book calendar and the booking modal) reports a
+    // booking itself, on every plan. Cal.com's free plan does not include
+    // "Redirect on booking", so without this no booking made on the site was
+    // counted. trackBookingConfirmed drops the duplicate when both fire.
+    const onCal = (e: MessageEvent) => {
+      const m = readCalMessage(e);
+      if (!m || !isCalBookingSuccess(m)) return;
+      const uid = typeof m.data?.uid === 'string' ? m.data.uid : undefined;
+      trackBookingConfirmed('embed', window.location.pathname, uid);
+    };
+    window.addEventListener('message', onCal);
     window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
+    return () => {
+      window.removeEventListener('message', onMessage);
+      window.removeEventListener('message', onCal);
+    };
   }, []);
 
   // No custom page_view: GA4 sends its own on every page, so the extra event
