@@ -207,8 +207,8 @@ export const services: ServiceData[] = [
     heroSub: 'Static and video creative built for one job: stopping the scroll and getting the click. Six ad creatives a month on Growth, with new hooks cut from whatever is working, so your CPA stops creeping up and your ad spend keeps working. We ship the angle that converts, not the one that wins design contests.',
     metaDescription: 'Ad creative on subscription: 6 ads a month on Growth, 4 static and 2 video, 48-hour turnaround, so creative fatigue stops eating your ad spend.',
     accentColor: '#3b82f6',
-    problemHeadline: 'Your ad creative goes stale every 14 days.',
-    problemBody: 'You launch new ads, they perform for two weeks, then CPMs creep up and ROAS tanks. The fix is fresh creative. But your in-house designer is overwhelmed and your freelancer is slow, so the same three variations keep running long after they stopped working, and the budget keeps going out the door behind them.',
+    problemHeadline: 'Your best ad will wear out. Have the next one ready.',
+    problemBody: 'An ad that works keeps getting the spend until its results slip, and Meta now groups near-identical ads together as one creative, so new headlines on the same video do not count as new ideas. The fix is genuinely new creative. But your in-house designer is overwhelmed and your freelancer is slow, so the same three variations keep running long after they stopped working, and the budget keeps going out the door behind them.',
     problemPoints: [
       'Same 3 ad variations running for 6+ weeks while CPAs creep up',
       'No fresh hooks, no new angles, no new visual language',
@@ -229,7 +229,7 @@ export const services: ServiceData[] = [
       { icon: '✨', title: 'Motion Graphic Ads', desc: 'Animated kinetic-text ads, product showcases, and explainer ads built in After Effects.' },
       { icon: '🎯', title: 'Hook Variations', desc: 'Each top-performing ad gets 3 to 5 hook variations to fight fatigue and find new audience pockets.' },
       { icon: '📊', title: 'Performance Pack', desc: 'Monthly report on which creatives won, why they won, and what to test next.' },
-      { icon: '🚀', title: 'Rapid Iteration', desc: 'Fresh creative in your account every week. No more 6-week-old ads bleeding budget.' },
+      { icon: '🚀', title: 'Rapid Iteration', desc: 'New creative lands through the month, so your account is never waiting on one tired ad.' },
     ],
     result: {
       client: 'Subscription Model',

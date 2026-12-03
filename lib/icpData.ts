@@ -731,7 +731,7 @@ export const icps: IcpData[] = [
     },
     deliverables: [
       { title: 'Stop CPA creep before it starts', desc: 'Fresh static and video variants ship weekly, so a replacement is live before the current winner fatigues. The account never coasts on decaying creative again.' },
-      { title: 'Convert colder audiences', desc: 'UGC-style and creator-format edits, the look that consistently beats polished brand content on CPM and conversion, because it reads as a person and not an ad.' },
+      { title: 'Convert colder audiences', desc: 'UGC-style and creator-format edits that read as a person, not an ad, mixed with product and offer creative so you test genuinely different ideas.' },
       { title: 'Give the algorithm enough to optimise', desc: 'Multiple hooks, captions, and platform-correct ratios per concept. Testing needs volume; one or two ads in-market is not a test, it is a coin flip.' },
       { title: 'Protect the click you paid for', desc: 'Landing pages and store sections built to convert the traffic your ads earn, so a rising ad budget stops leaking at the last step.' },
       { title: 'Recover the revenue you already earned', desc: 'Abandoned-cart and post-purchase email and SMS flows. This is the highest-margin revenue in DTC because the acquisition cost is already paid.' },
@@ -750,7 +750,7 @@ export const icps: IcpData[] = [
     starterStack: 'Start with the Ad Creatives subscription + Video Editing. Add Email/SMS automations to lift LTV.',
     faq: [
       { q: 'How many ad variants do I get per month?', a: 'On Growth, 6 a month: 4 static and 2 video, plus 3 to 5 hook variations cut from whichever ad is working. Ads are not in the Presence Engine. If you need more volume than that, it is a Custom scope, agreed in writing on a call before you pay.' },
-      { q: 'Do you do UGC-style ads or only polished brand content?', a: 'Both, and we lean into UGC-style for performance because it consistently beats polished brand content on CPM and conversion. We mix formats and let the testing data decide what scales.' },
+      { q: 'Do you do UGC-style ads or only polished brand content?', a: 'Both. UGC-style is quicker and cheaper to make in volume, so we use it to test more ideas, and we keep polished work for the concepts that prove themselves. We mix formats and let your own results decide what scales.' },
       { q: 'Can you edit the footage we already have from creators?', a: 'Yes. Send us raw UGC, product footage, or creator clips and we cut them into multiple ad variants with different hooks, captions, and formats for each platform.' },
       { q: 'Do you actually understand performance marketing, or are you just editors?', a: 'We are not media buyers and we do not run your ad account. That stays with you or your buyer. What we own is the creative pipeline: the hooks, formats and variants built around what performs on Meta and TikTok rather than what looks good in a portfolio. We work from your account data and test results, not guesses.' },
       { q: 'Do you manage the ad spend too?', a: 'Our core is the creative engine, the assets that beat fatigue. We work alongside your media buyer (or can advise on structure), but the subscription is built to keep your creative pipeline full, not to run your ad account.' },
