@@ -181,7 +181,7 @@ export default function ContentShowcase() {
           >
             <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#10b981', animation:'bdot 2s ease-in-out infinite', flexShrink:0 }} />
             <span style={{ fontSize:'12px', color:'#A8A49B', fontWeight:500 }}>
-              <strong style={{ color:'#0C0C0B' }}>Now booking</strong> 15-minute calls. Free, no pitch.
+              <strong style={{ color:'#0C0C0B' }}>Now booking</strong> 15-minute calls. Free.
             </span>
           </motion.div>
         </div>
@@ -270,7 +270,7 @@ export default function ContentShowcase() {
             </a>
             <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'6px', marginTop:'14px' }}>
               <div style={{ width:'5px', height:'5px', borderRadius:'50%', background:'#10b981' }} />
-              <span style={{ fontSize:'10px', color:'#A8A49B', fontWeight:500 }}>No commitment. No pitch. Just clarity.</span>
+              <span style={{ fontSize:'10px', color:'#A8A49B', fontWeight:500 }}>No commitment. Just clarity.</span>
             </div>
           </motion.div>
         </motion.div>

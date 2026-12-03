@@ -105,7 +105,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'What happens on the call?',
-        a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. No pitch. If you want to know which step fits (the free sample, the Pilot or a monthly plan), ask him then.',
+        a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. If you want to know which step fits (the free sample, the Pilot or a monthly plan), ask him then.',
       },
     ],
   },

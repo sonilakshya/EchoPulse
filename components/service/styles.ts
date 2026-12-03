@@ -82,6 +82,7 @@ export const SERVICE_SECTIONS_CSS = `
 .sp-proof-site { font-size: 14px; font-weight: 600; color: var(--fn-muted); text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; }
 .sp-proof-industry { margin: 4px 0 0; font-size: 14px; color: var(--fn-muted); }
 .sp-proof-result { margin: 20px 0 0; font-size: 17px; line-height: 1.55; font-weight: 600; color: var(--fn-ink); }
+.sp-proof-context { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--fn-muted); }
 .sp-proof-metrics { margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; border-top: 1px solid var(--fn-line); }
 .sp-proof-metric { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--fn-line); }
 .sp-proof-metric dt { order: 2; font-size: 13.5px; line-height: 1.45; color: var(--fn-text); }

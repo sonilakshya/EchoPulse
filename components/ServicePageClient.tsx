@@ -15,6 +15,7 @@ import Nav from './Nav';
 import Footer from './Footer';
 import { BOOK_CALL_LABEL, BOOK_CALL_REASSURANCE, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
 import { PILOT, PRESENCE, PROMISES } from '@/lib/pricing';
+import { AUTOMATION_AUDIT, BUILD_BLUEPRINT } from '@/lib/serviceContent';
 import { PAGES_UPDATED_LABEL, PAGES_UPDATED_ISO } from '@/lib/siteMeta';
 
 /**
@@ -46,214 +47,222 @@ type ComparisonRow = { feature: string; us: string; them: string };
  * drops the section and shouts in the dev console instead of inventing content.
  */
 const comparisonsByService: Record<string, ComparisonRow[]> = {
+  // The right-hand column states no figures about other agencies: none of
+  // them was sourced. Where a row compares, it says what to check instead.
+  // Sourced provider prices live on the /compare pages (lib/compareData.ts).
   'video-editing': [
-    { feature: 'Turnaround',          us: '48 hours on short-form edits',                            them: '5 to 7 business days' },
-    { feature: 'Shot grammar',        us: 'Retention-engineered, mobile-first',             them: 'Aesthetic-led, desktop preview' },
-    { feature: 'Captions',            us: 'Burned-in, animated, brand-styled',              them: 'Auto-generated CapCut style' },
-    { feature: 'Color grade',         us: 'Per-platform tuned LUT',                         them: 'Single grade for everything' },
-    { feature: 'Sound design',        us: 'Music + SFX + audio mastering',                  them: 'Music drop, no mastering' },
-    { feature: 'Format exports',      us: 'Reels + TikTok + Shorts + listing-site MP4',     them: 'One master file' },
-    { feature: 'Revisions',           us: 'Unlimited until you are satisfied',              them: 'One round, then per-hour' },
-    { feature: 'Onboarding',          us: '2 free edits, then a 14-day Pilot',              them: 'Pay full retainer upfront' },
+    { feature: 'Turnaround',          us: '48 hours on short-form edits',                   them: 'Varies; often quoted per project' },
+    { feature: 'Format exports',      us: 'Exported for each platform you post to',         them: 'Varies; ask how many exports you get' },
+    { feature: 'Revisions',           us: 'No cap on rounds, re-done until you would ship it', them: 'Varies; often a set number of rounds' },
+    { feature: 'Who you talk to',     us: 'Lakshya, the founder, on your calls',            them: 'Varies; often an account manager' },
+    { feature: 'Start',               us: '2 free edits, then a 14-day Pilot',              them: 'Varies; often the first month paid upfront' },
   ],
   'linkedin-ghostwriting': [
-    { feature: 'Onboarding',          us: 'Recorded onboarding interview, about an hour',   them: 'Onboarding form, 5 questions' },
-    { feature: 'Brief fidelity audit', us: 'Scored 8/10 minimum before ship',               them: 'No audit, no scoring' },
-    { feature: 'Anti-AI tells',       us: 'Banned-phrase list, manual scrub on every post', them: '"Delve into the tapestry"' },
-    { feature: 'Story sourcing',      us: 'Pulled from your story bank',                    them: 'Generic templates' },
-    { feature: 'Posting',             us: 'Scheduled and posted for you after approval',    them: 'Drafts in a doc for you to post' },
-    { feature: 'Weekly call',         us: 'With the founder, every week on Presence Engine', them: 'Monthly check-in with an account manager' },
-    { feature: 'Revisions',           us: 'Unlimited until you are satisfied',              them: 'One round, then per-post fees' },
-    { feature: 'Pilot',               us: 'Two-week paid Pilot, see work first',            them: 'Pay full retainer upfront' },
+    { feature: 'Where posts start',   us: 'Your own words, from recorded calls',            them: 'Varies; often a written questionnaire' },
+    { feature: 'Brief check',         us: 'Scored 8/10 against your brand brief before you see it', them: 'Varies; ask how drafts are checked' },
+    { feature: 'Editing',             us: 'A person edits every post and removes AI tells', them: 'Varies; ask who edits the drafts' },
+    { feature: 'Posting',             us: 'Scheduled and posted for you on Presence Engine', them: 'Varies; often drafts sent for you to post' },
+    { feature: 'Weekly call',         us: 'With the founder, every week on Presence Engine', them: 'Varies; often a monthly check-in' },
+    { feature: 'Revisions',           us: 'No cap on rounds',                               them: 'Varies; often a set number of rounds' },
+    { feature: 'Start',               us: '14-day paid Pilot, see the work first',          them: 'Varies; often the first month paid upfront' },
   ],
   'seo-aeo': [
-    { feature: 'Starting point',      us: 'Your pages, structured data and Google Business Profile', them: 'Blogs published onto an unchanged site' },
-    { feature: 'Sources',             us: 'Working source link on every statistic',         them: 'Unsourced claims' },
-    { feature: 'Editing',             us: 'A person edits every piece before you see it',   them: 'Unreviewed AI drafts' },
-    { feature: 'Reporting',           us: 'Monthly review of impressions, clicks and positions', them: 'Rankings screenshot' },
-    { feature: 'Guarantees',          us: 'The work, not a position or a citation count',   them: 'A promised page-one ranking' },
-    { feature: 'Contract',            us: 'Month-to-month, 14 days notice',                 them: '6 to 12 month terms' },
+    { feature: 'Starting point',      us: 'Your pages, structured data and Google Business Profile', them: 'Varies; ask what changes on your site in month one' },
+    { feature: 'Sources',             us: 'Working source link on every statistic',         them: 'Varies; ask to see the sources' },
+    { feature: 'Editing',             us: 'A person edits every piece before you see it',   them: 'Varies; ask who edits the drafts' },
+    { feature: 'Reporting',           us: 'Impressions, clicks and positions, weekly on Presence Engine or monthly on Growth', them: 'Varies by agency' },
+    { feature: 'Guarantees',          us: 'The work, not a position or a citation count',   them: 'Varies; a promised ranking is a reason to ask more questions' },
+    { feature: 'Contract',            us: 'Month-to-month, 14 days notice',                 them: 'Varies by agency; check for a minimum term' },
   ],
   'blog-production': [
-    { feature: 'Research depth',      us: 'AI-assisted research, a person checks every source', them: 'ChatGPT one-shot, no review' },
-    { feature: 'Sources',             us: 'Real verifiable links on every stat',            them: 'Unsourced statistics' },
-    { feature: 'Outline approval',    us: 'Required before drafting',                       them: 'Skipped. Drafts arrive cold' },
-    { feature: 'Brief fidelity',      us: 'Scored 8/10 against brand brief',                them: 'No fidelity audit' },
-    { feature: 'Anti-AI tells',       us: '"Delve / navigate / tapestry" banned',           them: 'Industry standard' },
-    { feature: 'Review',              us: 'Monthly performance review on Growth',           them: 'None' },
-    { feature: 'SEO + schema',        us: 'Full meta pack + structured data + internal links', them: 'Title and meta description' },
-    { feature: 'Onboarding',          us: 'Two-week paid Pilot, see work first',            them: 'Pay full retainer upfront' },
+    { feature: 'Research',            us: 'AI-assisted research, a person checks every source', them: 'Varies; ask who checks the sources' },
+    { feature: 'Sources',             us: 'Working source link on every statistic',         them: 'Varies; ask to see the sources' },
+    { feature: 'Outline approval',    us: 'Required before drafting',                       them: 'Varies; ask whether you see outlines first' },
+    { feature: 'Brief check',         us: 'Scored 8/10 against your brand brief before you see it', them: 'Varies; ask how drafts are checked' },
+    { feature: 'With each post',      us: 'Title, meta description, slug and internal link suggestions', them: 'Varies; ask what comes with each post' },
+    { feature: 'Review',              us: 'Monthly performance review on Growth',           them: 'Varies by agency' },
+    { feature: 'Start',               us: '14-day paid Pilot with 1 sourced blog',          them: 'Varies; often the first month paid upfront' },
   ],
   'ad-creatives': [
-    { feature: 'Output cadence',      us: '6 a month on Growth (4 static, 2 video)',        them: '2 to 3 per month' },
-    { feature: 'Refresh cycle',       us: 'New creative through the month, as ads tire',    them: 'Every 4 to 6 weeks' },
-    { feature: 'Hook variations',     us: '3 to 5 per top performer',                       them: 'None. One and done' },
-    { feature: 'Turnaround',          us: '48 hours per creative',                          them: '5 to 14 days' },
-    { feature: 'Cost model',          us: 'Flat monthly subscription',                      them: 'Per-piece + per-hour fees' },
-    { feature: 'Performance review',  us: 'Monthly with iteration brief',                   them: 'None, or quarterly only' },
-    { feature: 'Platforms covered',   us: 'Meta + TikTok + Google + LinkedIn + Pinterest',  them: 'One or two platforms' },
-    { feature: 'Revisions',           us: 'Unlimited until you are satisfied',              them: 'One round per piece' },
+    { feature: 'Output',              us: '6 a month on Growth (4 static, 2 video)',        them: 'Varies; often sold by hours a day or active requests' },
+    { feature: 'Refresh',             us: 'New creative through the month, as ads tire',    them: 'Varies by provider' },
+    { feature: 'Versions of winners', us: 'Made within your 6 creatives a month',           them: 'Varies; ask whether extra versions cost more' },
+    { feature: 'Cost model',          us: 'Part of the Growth plan, month to month',        them: 'Varies; per piece, per hour or by ad spend' },
+    { feature: 'Performance review',  us: 'Monthly, with what to test next',                them: 'Varies by provider' },
+    { feature: 'Revisions',           us: 'Revised until you would run it',                 them: 'Varies; often a set number of rounds' },
   ],
   'websites-funnels': [
-    { feature: 'Build time',          us: '3 to 4 weeks for a full site',                   them: '8 to 12 weeks' },
-    { feature: 'Mobile load time',    us: 'Under 2 seconds',                                them: '4 to 6 seconds' },
-    { feature: 'Copywriting',         us: 'Conversion copy included',                       them: 'Placeholder, you write' },
-    { feature: 'Stack flexibility',   us: 'Next.js, Framer, Webflow, GoHighLevel, custom',  them: 'WordPress only' },
-    { feature: 'Conversion tracking', us: 'GA4 + Meta Pixel + events configured',           them: 'Basic GA4 install' },
-    { feature: 'Pre-launch QA',       us: 'Tested on real phones before launch',            them: 'Desktop preview only' },
-    { feature: 'Post-launch support', us: '14 days of free fixes after launch',             them: 'Not included' },
-    { feature: 'Revisions',           us: 'Unlimited until you are satisfied',              them: 'One round, then per-hour' },
+    { feature: 'Build time',          us: '3 to 4 weeks for a brand site, in writing',      them: 'Varies; often quoted per project' },
+    { feature: 'Copywriting',         us: 'Copy written together with the design',          them: 'Varies; ask whether you supply the copy' },
+    { feature: 'Platforms',           us: 'Next.js, Framer, Webflow, WordPress, GoHighLevel and more', them: 'Varies by agency' },
+    { feature: 'Conversion tracking', us: 'GA4, Meta Pixel and events set up at launch',    them: 'Varies; ask what is tracked at launch' },
+    { feature: 'Pre-launch testing',  us: 'Tested on real phones before launch',            them: 'Varies by agency' },
+    { feature: 'After launch',        us: '14 days of free fixes after launch',             them: 'Varies; ask what is covered after launch' },
+    { feature: 'Revisions',           us: 'No cap on rounds within the agreed scope',       them: 'Varies; often a set number of rounds' },
   ],
   'automations': [
-    { feature: 'Setup time',          us: '10 to 14 business days',                         them: '30+ days' },
-    { feature: 'Platforms covered',   us: 'Make + ManyChat + GoHighLevel + your CRM',       them: 'Zapier only' },
-    { feature: 'On-brand messages',   us: 'Written from your brand brief',                  them: 'Robotic templates' },
-    { feature: 'Lead qualification',  us: 'Scoring rules + filters built-in',               them: 'Extra setup fee' },
-    { feature: 'Calendar integration', us: 'Two-way sync, qualified leads only',            them: 'One-way embed' },
-    { feature: 'Performance dashboard', us: 'Live reporting included',                      them: 'Not included' },
-    { feature: 'After launch',        us: '30 days monitored, 14 days of free fixes',       them: 'Separate retainer' },
-    { feature: 'Onboarding',          us: 'Automation Audit at the Pilot price, first automation live in 14 days', them: 'Pay full setup upfront' },
+    { feature: 'Setup time',          us: '10 to 14 business days for a typical stack',     them: 'Varies; often quoted per project' },
+    { feature: 'Tools',               us: 'Make, ManyChat, GoHighLevel, Zapier or your CRM', them: 'Varies; ask whether you must switch tools' },
+    { feature: 'Messages',            us: 'Written for your business and tested end to end', them: 'Varies; ask who writes the messages' },
+    { feature: 'Lead qualification',  us: 'Scoring rules and filters built in',             them: 'Varies; ask whether it is included' },
+    { feature: 'After launch',        us: '30 days monitored, 14 days of free fixes',       them: 'Varies; ask what is covered after launch' },
+    { feature: 'Start',               us: `The ${AUTOMATION_AUDIT.name} at the Pilot price, first automation live within 14 days`, them: 'Varies by agency' },
   ],
-  // Rows from the copy owner's report (3 Dec 2026); the price cell is built
-  // from lib/pricing.ts.
+  // The price cell is built from lib/pricing.ts.
   'personal-branding': [
-    { feature: 'Who you talk to',     us: 'Lakshya Soni, the founder, every week',          them: 'An account manager' },
-    { feature: 'Scope',               us: 'Posts, short videos, website and search, together', them: 'One channel, usually LinkedIn posts' },
-    { feature: 'Price',               us: `Published: free sample, ${PILOT.priceLabel} Pilot, ${PRESENCE.priceLabel} a month`, them: 'Quoted after a sales call' },
-    { feature: 'Posting',             us: 'Scheduled and posted for you after approval',    them: 'Drafts sent for you to post' },
-    { feature: 'Website',             us: 'Tune-up in month one, then ongoing upgrades',    them: 'Not included' },
-    { feature: 'Contract',            us: 'Month to month, 14 days notice',                 them: '3 to 12 month terms' },
-    { feature: 'Start',               us: '2 free edits, then a 14-day Pilot',              them: 'First month paid upfront' },
+    { feature: 'Who you talk to',     us: 'Lakshya Soni, the founder, every week on Presence Engine', them: 'Varies; often an account manager' },
+    { feature: 'Scope',               us: 'Posts, short videos, website and search, together', them: 'Varies; some cover one channel only' },
+    { feature: 'Price',               us: `Published: free sample, ${PILOT.priceLabel} Pilot, ${PRESENCE.priceLabel} a month`, them: 'Varies; some publish prices, others quote after a call' },
+    { feature: 'Posting',             us: 'Scheduled and posted for you on Presence Engine', them: 'Varies; ask who posts' },
+    { feature: 'Website',             us: 'Tune-up in month one, then ongoing upgrades',    them: 'Varies; ask whether the website is included' },
+    { feature: 'Contract',            us: 'Month to month, 14 days notice',                 them: 'Varies by agency; check for a minimum term' },
+    { feature: 'Start',               us: '2 free edits, then a 14-day Pilot',              them: 'Varies; often the first month paid upfront' },
   ],
-  // Every row below is drawn from this page's own steps, deliverables and FAQ.
-  // Nothing here is a new claim.
+  // Every row below is drawn from this page's own steps, FAQ and the Terms.
   'apps-software': [
-    { feature: 'Scoping',             us: 'Fixed price and delivery date in writing before work starts', them: 'Hourly billing, scope grows as it goes' },
-    { feature: 'Build visibility',    us: 'Working screens you can click, every week',      them: 'Status decks and Figma mockups' },
-    { feature: 'Feedback loop',       us: 'Slack, with updates shipped in days',            them: 'Weekly call, changes next sprint' },
-    { feature: 'Code ownership',      us: 'In your GitHub, yours once paid',       them: 'Stays in the agency repo' },
-    { feature: 'Hosting',             us: 'Your account, no lock-in, no monthly rent',      them: 'Their platform, monthly fee forever' },
-    { feature: 'Post-launch',         us: '14 days of free fixes, then your call',          them: 'Handover, then per-hour support' },
-    { feature: 'Honest scoping',      us: 'We say so when a build will not pay for itself', them: 'Quotes the biggest build the budget allows' },
-    { feature: 'Handover pack',       us: 'Code, documentation, walkthrough video, team training', them: 'A login and a thank you' },
+    { feature: 'Scoping',             us: 'Fixed price and delivery date in writing before work starts', them: 'Varies; often hourly billing' },
+    { feature: 'Build visibility',    us: 'Working screens you can click, every week',      them: 'Varies; ask what you will see each week' },
+    { feature: 'Code ownership',      us: 'In your GitHub, yours once paid',                them: 'Varies; ask where the code lives' },
+    { feature: 'Hosting',             us: 'Your account, paid by you directly',             them: 'Varies; some host it on their own account' },
+    { feature: 'After launch',        us: '14 days of free fixes, then changes quoted in writing', them: 'Varies; ask what is covered after launch' },
+    { feature: 'Handover',            us: 'Code, documentation, a walkthrough and team training', them: 'Varies; ask what the handover includes' },
   ],
 };
 
 type Promise = { stat: string; statLabel: string; headline: string; body: string };
 
-// Default promises used by most service pages (content retainers).
-const promisesDefault: Promise[] = [
-  {
-    stat: '8/10',
-    statLabel: 'Min brief fidelity',
-    headline: 'Fits your business, or we rewrite.',
-    body: 'Every deliverable is scored against your brand brief. Below 8 out of 10, we rewrite at no charge. No invoicing for our miss.',
-  },
-  {
-    stat: '∞',
-    statLabel: 'Revisions until satisfied',
-    headline: 'Refine until it is right.',
-    body: 'No round caps. No per-hour invoicing. If it takes one revision or five, we keep going. We retain you on output we are proud of, not on a clock.',
-  },
-  {
-    stat: '14d',
-    statLabel: 'Cancel notice',
-    headline: 'Month to month. No lock-in.',
-    body: 'No 12-month minimums, no exit fees. We retain you on output, not contracts. If we are not delivering value you can see, you should walk.',
-  },
-  {
-    // Placeholder — the actual price token is patched per-locale by
-    // localizePromises() at render time.
-    stat: '__PILOT_PRICE__',
-    statLabel: 'Pilot to start',
-    headline: 'Try first. Commit when convinced.',
-    // Scope mirrors PILOT.scope in lib/pricing.ts (6 edits, 2 posts, 1 blog,
-    // onboarding session, audit and 30-day plan). Keep it in step with that file.
-    body: 'Send footage and get 2 edited videos free within 48 hours. Then a two-week Pilot at __PILOT_PRICE__: an onboarding session, 6 short-form videos, 2 posts, 1 sourced SEO blog, a content audit and a 30-day plan. See the quality before any monthly plan.',
-  },
-];
+/*
+ * Promise cards. Every line here is backed by lib/pricing.ts or the Terms
+ * (app/terms/page.tsx, "Revisions and our promises", "Fixed-price builds").
+ * The 8/10 brief score is a Terms promise for content Deliverables only, so
+ * it is not shown on the build pages.
+ */
+const promiseBrief: Promise = {
+  stat: '8/10',
+  statLabel: 'Min brief fidelity',
+  headline: 'Fits your brief, or we rewrite.',
+  body: 'For content, every piece is scored against your brand brief before we send it. Below 8 out of 10, we rewrite it at no charge before you see it.',
+};
+
+const promiseRevisions: Promise = {
+  stat: '∞',
+  statLabel: 'Revisions until right',
+  headline: 'Revised until it meets the brief.',
+  body: 'No cap on rounds and no per-hour invoicing. We keep revising each piece until it meets the agreed brief and you would publish it under your own name.',
+};
+
+const promiseCancel: Promise = {
+  stat: '14d',
+  statLabel: 'Cancel notice',
+  headline: 'Month to month. No lock-in.',
+  body: 'No 12-month minimums, no exit fees. We retain you on output, not contracts. If we are not delivering value you can see, you should walk.',
+};
+
+const promiseFixedPrice: Promise = {
+  stat: 'Fixed',
+  statLabel: 'Price in writing first',
+  headline: 'You see the price before we start.',
+  body: 'Every build is quoted in writing before work begins: the scope, a fixed price and a delivery date. The price only changes if you approve a change request.',
+};
+
+// Placeholders (__PILOT_PRICE__, __GROWTH_PRICE__) are patched per locale by
+// localizePromises() at render time.
+const pilotContent: Promise = {
+  stat: '__PILOT_PRICE__',
+  statLabel: 'Pilot to start',
+  headline: 'See the work before a monthly plan.',
+  // Scope mirrors PILOT.scope in lib/pricing.ts (6 edits, 2 posts, 1 blog,
+  // onboarding session, audit and 30-day plan). Keep it in step with that file.
+  body: 'Send footage and get 2 edited videos free within 48 hours. Then a two-week Pilot at __PILOT_PRICE__: an onboarding session, 6 short-form videos, 2 posts, 1 sourced SEO blog, a content audit and a 30-day plan.',
+};
+
+/** Blog page: the part of the Pilot this visitor came for is the blog. */
+const pilotBlog: Promise = {
+  stat: '__PILOT_PRICE__',
+  statLabel: 'Pilot to start',
+  headline: 'Read a sourced blog first.',
+  body: 'A two-week Pilot at __PILOT_PRICE__ includes 1 long-form SEO blog (1,500 words, sourced), a content audit and a 30-day plan, alongside an onboarding session, 6 short-form edits and 2 posts. Nothing recurs unless you choose a monthly plan.',
+};
+
+/** SEO page: the audit and plan come first. */
+const pilotSeo: Promise = {
+  stat: '__PILOT_PRICE__',
+  statLabel: 'Pilot to start',
+  headline: 'Start with an audit and a plan.',
+  body: 'A two-week Pilot at __PILOT_PRICE__ includes a content audit, a 30-day plan and 1 long-form SEO blog (1,500 words, sourced), alongside an onboarding session, 6 short-form edits and 2 posts. Nothing recurs unless you choose a monthly plan.',
+};
+
+/** Ad creatives: neither the free sample nor the Pilot includes ads. */
+const growthAds: Promise = {
+  stat: '6',
+  statLabel: 'Ad creatives a month',
+  headline: 'Part of Growth, month to month.',
+  body: 'Growth, at __GROWTH_PRICE__ a month, includes 6 ad creatives a month, 4 static and 2 video, made by the team that makes your content and website. The free sample and the Pilot do not include ads.',
+};
 
 /**
- * Pilot overrides for the two services where a content Pilot makes no sense.
- *
- * The default Pilot is the content Pilot (PILOT in lib/pricing.ts: 6 video edits,
- * 2 posts, 1 blog, a strategy session, an audit and a plan). Selling that to someone who
- * came to the page for an automation build or a custom app is answering a
- * question they did not ask, and it was the same block on all seven services.
- * Both of these describe the same $299, the same 14 days and the same
- * keep-it-either-way terms, applied to the thing that page is actually about.
+ * The build services start with their own one-off product at the Pilot price,
+ * defined in the Terms. The scope words come from lib/serviceContent.ts, so
+ * the card, the process, the price table and the FAQ say the same thing.
  */
 const pilotAutomations: Promise = {
   stat: '__PILOT_PRICE__',
-  statLabel: 'Automation Audit to start',
+  statLabel: `${AUTOMATION_AUDIT.name} to start`,
   headline: 'Find the leaks before you commit.',
-  body: 'A __PILOT_PRICE__ Automation Audit to start. We map your full lead flow end to end, show you every place a lead currently goes cold, and ship your first automation live within 14 days. You keep the blueprint whether you continue or not.',
+  body: `A one-off ${AUTOMATION_AUDIT.name} at __PILOT_PRICE__, the Pilot price. It ${AUTOMATION_AUDIT.scope}. You keep the plan whether or not you continue.`,
 };
 
 const pilotApps: Promise = {
   stat: '__PILOT_PRICE__',
-  statLabel: 'Build Blueprint to start',
+  statLabel: `${BUILD_BLUEPRINT.name} to start`,
   headline: 'Scope it properly before anyone writes code.',
-  body: 'A __PILOT_PRICE__ Build Blueprint to start. A 30-minute scoping call, a written fixed-price scope with a delivery date, and clickable prototype direction within 14 days. You keep the spec whether you continue or not, and if a custom build is not right for your stage we will say so in it.',
+  body: `A one-off ${BUILD_BLUEPRINT.name} at __PILOT_PRICE__, the Pilot price. It includes ${BUILD_BLUEPRINT.scope}. You keep the written scope whether or not you continue, and if a custom build is not right for your stage, we will say so in it.`,
 };
 
-/** Patch the __PILOT_PRICE__ placeholder so non-US visitors see the right currency. */
-function localizePromises(list: Promise[], pilotPrice: string): Promise[] {
-  return list.map((p) => ({
-    ...p,
-    stat: p.stat.replace(/__PILOT_PRICE__/g, pilotPrice),
-    body: p.body.replace(/__PILOT_PRICE__/g, pilotPrice),
-  }));
+/** Patch the price placeholders so non-US visitors see the right currency. */
+function localizePromises(list: Promise[], pilotPrice: string, growthPrice: string): Promise[] {
+  const patch = (s: string) => s.replace(/__PILOT_PRICE__/g, pilotPrice).replace(/__GROWTH_PRICE__/g, growthPrice);
+  return list.map((p) => ({ ...p, stat: patch(p.stat), body: patch(p.body) }));
 }
 
-// Website builds are one-off projects, not content retainers. Generic
-// promises (brief fidelity, monthly cancel, the content Pilot) do not fit.
-// Swapped for website-specific commitments that pull at the buyer's actual
-// pain: a price fixed in writing, speed, no-cap iteration, post-launch safety.
-//
-// The first card used to sell on price ("Sites start at $699 and cap at
-// $1,500 ... Dev agencies quote 8x that"). None of those figures is in
-// lib/pricing.ts, which is the only place a price may come from, and the
-// "8x" was never sourced. It now states the commitment without a number;
-// the number is set on the call and written into the scope.
+// Website builds are one-off projects, not content retainers. Every card is
+// backed by the Terms ("Fixed-price builds") or this page's own process.
 const promisesWebsites: Promise[] = [
   {
     stat: 'Fixed',
     statLabel: 'Price in writing first',
     headline: 'You see the price before we start.',
-    // Copy from the copy owner's report (3 Dec 2026).
     body: 'Every build is quoted in writing before any work begins: the scope, a fixed price and a delivery date. The price only changes if you approve a change request, and nothing extra is invoiced without your sign-off. On Presence Engine and Growth, website work is part of the monthly plan.',
   },
   {
-    stat: '<2s',
-    statLabel: 'Mobile load time',
-    headline: 'Fast enough to keep buyers reading.',
-    body: 'We build every site to load in under 2 seconds on mobile. A slow page loses visitors before they read a word, and Google treats page speed as one of its signals.',
+    stat: 'Phones',
+    statLabel: 'Tested before launch',
+    headline: 'Checked where your buyers read it.',
+    body: 'Every page is tested on real phones before launch, and conversion tracking is set up at launch, so you can see what visitors do from the first day.',
   },
   {
     stat: '∞',
     statLabel: 'Revisions until you are happy',
     headline: 'We refine until you sign off.',
-    body: 'No cap on rounds and no charge for the fifth. We keep working on the copy, layout, and flow until the site is the one you want. The build is done when you say it is done.',
+    body: 'No cap on rounds within the agreed scope. We keep refining the copy, layout and flow until you sign off. New pages or features beyond the scope are quoted in writing first.',
   },
   {
     stat: '14d',
     statLabel: 'Free fixes after launch',
-    headline: 'We do not ghost after handoff.',
-    body: 'Two weeks of free fixes after the site goes live so any rough edges get cleaned while you are still publishing. After that, hire any developer in the world to extend it, or keep us on a small monthly retainer. The code sits in your own GitHub from day one and is yours once paid.',
+    headline: 'Fixes are free for 14 days.',
+    body: 'For 14 days after launch we fix, free of charge, anything that does not work as the scope describes. After that, hire any developer to extend it, or keep us on Presence Engine or Growth. The code goes to your own GitHub at handover and is yours once paid.',
   },
 ];
 
 function getPromisesForSlug(slug: string): Promise[] {
   if (slug === 'websites-funnels') return promisesWebsites;
-  // Same three guarantees, service-appropriate fourth card. The default
-  // fourth card sells the content Pilot, which is not what someone on the
-  // automations or apps page is buying.
-  if (slug === 'automations') return [...promisesDefault.slice(0, 3), pilotAutomations];
-  if (slug === 'apps-software') return [...promisesDefault.slice(0, 3), pilotApps];
-  return promisesDefault;
+  if (slug === 'automations') return [promiseFixedPrice, promiseRevisions, promiseCancel, pilotAutomations];
+  if (slug === 'apps-software') return [promiseFixedPrice, promiseRevisions, promiseCancel, pilotApps];
+  if (slug === 'ad-creatives') return [promiseBrief, promiseRevisions, promiseCancel, growthAds];
+  if (slug === 'blog-production') return [promiseBrief, promiseRevisions, promiseCancel, pilotBlog];
+  if (slug === 'seo-aeo') return [promiseBrief, promiseRevisions, promiseCancel, pilotSeo];
+  return [promiseBrief, promiseRevisions, promiseCancel, pilotContent];
 }
-
 
 function Icon({ d, size = 16 }: { d: string; size?: number }) {
   return (
@@ -405,6 +414,7 @@ export default function ServicePageClient({
   const localizedPromises = localizePromises(
     getPromisesForSlug(service.slug),
     `${localCurrency}${localPrices.pilot}`,
+    `${localCurrency}${localPrices.growth}`,
   );
 
   // Every booking button opens the same booking modal (BookCallModal).
@@ -414,9 +424,13 @@ export default function ServicePageClient({
   };
 
   // The free sample is two edited videos, so it is the primary ask only on the
-  // two services where that is what the visitor came for. Everywhere else the
-  // call is. Whichever it is, it is the same ask at the hero, mid-page and end.
-  const offersFreeEdits = service.slug === 'video-editing' || service.slug === 'ad-creatives';
+  // video editing page, where that is what the visitor came for. Neither the
+  // sample nor the Pilot includes ads, so ad creatives leads with the call like
+  // every other page. Whichever it is, it is the same ask at the hero,
+  // mid-page and end.
+  const offersFreeEdits = service.slug === 'video-editing';
+  // One-off builds are fixed price in writing, not month to month.
+  const isBuild = service.slug === 'apps-software' || service.slug === 'websites-funnels' || service.slug === 'automations';
 
   const primary = (where: string, className = 'fn-btn') =>
     offersFreeEdits ? (
@@ -462,7 +476,7 @@ export default function ServicePageClient({
             <div className="fn-actions">{primary('hero')}</div>
             {altAsk('hero')}
             <ul className="fn-proof" aria-label="On every plan">
-              <li><Icon d={CHECK_PATH} />{service.slug === 'apps-software' || service.slug === 'websites-funnels' ? 'Fixed price in writing' : 'Month to month'}</li>
+              <li><Icon d={CHECK_PATH} />{isBuild ? 'Fixed price in writing' : 'Month to month'}</li>
               <li><Icon d={CHECK_PATH} />Revised until right</li>
               <li><Icon d={CHECK_PATH} />Founder reviews every piece</li>
             </ul>
@@ -490,7 +504,7 @@ export default function ServicePageClient({
         <div className="fn-container fn-split">
           <Reveal className="fn-split-sticky">
             <p className="fn-eyebrow" style={{ color: accent }}>What you get</p>
-            <h2 className="fn-h2">Every piece you receive, <span style={{ color: accent }}>built to ship.</span></h2>
+            <h2 className="fn-h2">What the work <span style={{ color: accent }}>includes.</span></h2>
             {subRest ? <p className="fn-body svc-sub-rest">{subRest}</p> : null}
           </Reveal>
           <ol className="fn-rows fn-rows-2">
@@ -519,6 +533,7 @@ export default function ServicePageClient({
             <Reveal className="fn-head">
               <p className="fn-eyebrow" style={{ color: accent }}>EchoPulse vs a generic agency</p>
               <h2 className="fn-h2">The difference, line by <span style={{ color: accent }}>line.</span></h2>
+              <p className="fn-lead">Terms vary from one agency to the next, so the right-hand column says what to check rather than what every agency does.</p>
             </Reveal>
             <Reveal>
               <div className="fn-cmp" role="table" aria-label="EchoPulse compared with a generic agency">
@@ -535,7 +550,7 @@ export default function ServicePageClient({
                       <span><span className="svc-sr">EchoPulse: </span>{row.us}</span>
                     </div>
                     <div className="fn-cmp-them" role="cell">
-                      <span className="fn-cmp-mark" style={{ color: '#B3412E' }} aria-hidden="true">✕</span>
+                      <span className="fn-cmp-mark" style={{ color: '#6E6B63' }} aria-hidden="true">?</span>
                       <span><span className="svc-sr">Generic agency: </span>{row.them}</span>
                     </div>
                   </div>
@@ -551,8 +566,8 @@ export default function ServicePageClient({
         <div className="fn-container">
           <Reveal className="fn-head">
             <p className="fn-eyebrow" style={{ color: accent }}>Our promise</p>
-            <h2 className="fn-h2">If you are not delighted, <span style={{ color: accent }}>you do not pay</span> for the rework.</h2>
-            <p className="fn-lead">Four commitments that come with the work, at no extra cost.</p>
+            <h2 className="fn-h2">What we <span style={{ color: accent }}>commit to.</span></h2>
+            <p className="fn-lead">Rework to bring a piece to the agreed brief is never invoiced. These commitments come with the work.</p>
           </Reveal>
           <div className="fn-grid fn-grid-4">
             {localizedPromises.map((p, i) => (
@@ -583,7 +598,7 @@ export default function ServicePageClient({
 
       {/* ── GUIDES ── */}
       <GuidesSection
-        heading={`Guides on ${service.name.toLowerCase()}`}
+        heading={`Guides on ${service.name}`}
         intro="What it costs, how to choose, and how we do it. Sourced and dated."
         guides={guides}
       />
@@ -600,16 +615,20 @@ export default function ServicePageClient({
         <div aria-hidden="true" className="svc-wash" style={{ background: `radial-gradient(ellipse 55% 60% at 50% 35%, ${accent}12 0%, ${accent}00 70%)` }} />
         <div className="fn-container">
           <Reveal className="fn-final">
-            <h2 className="fn-h2">Let us build this <span style={{ color: accent }}>for you.</span></h2>
+            {offersFreeEdits ? (
+              <h2 className="fn-h2">Judge the edits on <span style={{ color: accent }}>your own footage.</span></h2>
+            ) : (
+              <h2 className="fn-h2">Talk to <span style={{ color: accent }}>Lakshya first.</span></h2>
+            )}
             <p className="fn-lead">
               {offersFreeEdits
                 ? 'Send footage you already have and get 2 edited videos back within 48 hours, free. No card, no call.'
-                : '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. No pitch.'}
+                : '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.'}
             </p>
             <div className="fn-actions">{primary('final')}</div>
             {offersFreeEdits ? altAsk('final') : (
               <p className="fn-alt-ask">
-                {PROMISES.noContract} <Link href="/services">Or see all services</Link>.
+                {isBuild ? 'Fixed price in writing before you pay.' : PROMISES.noContract} <Link href="/services">Or see all services</Link>.
               </p>
             )}
           </Reveal>

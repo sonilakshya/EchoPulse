@@ -200,6 +200,7 @@ export function ProofBlock({ cards }: { cards: ProofCard[] }) {
               </header>
               <p className="sp-proof-industry">{c.industry}</p>
               <p className="sp-proof-result">{c.result}</p>
+              {c.context ? <p className="sp-proof-context">{c.context}</p> : null}
               <dl className="sp-proof-metrics">
                 {c.metrics.map((m) => (
                   <div key={`${m.value}-${m.label}`} className="sp-proof-metric">

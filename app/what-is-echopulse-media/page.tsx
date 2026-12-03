@@ -767,7 +767,7 @@ export default function WhatIsEchoPulseMediaPage() {
               <li>You talk to Lakshya, the founder, not a sales rep.</li>
               <li>He looks at your site and your last few posts and tells you the first three things he would fix.</li>
               <li>If a build or automation fits, you get a written scope, a fixed price and a delivery date afterwards. If it does not fit your stage, he says so.</li>
-              <li>No pitch, and no obligation to buy anything.</li>
+              <li>No obligation to buy anything.</li>
             </ul>
           </div>
         </section>

@@ -84,6 +84,24 @@ function sampleClips(): SampleClip[] {
     }));
 }
 
+/**
+ * Shortens a guide excerpt on a word boundary, with an ellipsis. GuidesSection
+ * cuts anything over 120 characters at character 117, mid-word ("published
+ * tu..."), so excerpts arrive here already short enough to be shown whole.
+ */
+function shortExcerpt(text: string | undefined, max = 120): string | undefined {
+  if (!text) return text;
+  const clean = text.trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  // Prefer whole sentences when the first ones are long enough to say something.
+  const atStop = cut.lastIndexOf('. ');
+  if (atStop > 50) return clean.slice(0, atStop + 1);
+  const atSpace = cut.lastIndexOf(' ');
+  const head = (atSpace > 40 ? cut.slice(0, atSpace) : cut).replace(/[\s,;:.]+$/, '');
+  return `${head}…`;
+}
+
 /** Guides the copy owner named first, then the keyword-matched ones, no repeats. */
 function mergeGuides(named: { slug: string; anchor: string }[], matched: Guide[], limit = 6): Guide[] {
   const out: Guide[] = named.map((g) => {
@@ -91,7 +109,7 @@ function mergeGuides(named: { slug: string; anchor: string }[], matched: Guide[]
     return { slug: g.slug, title: g.anchor, excerpt: hit?.excerpt };
   });
   for (const m of matched) if (!out.some((g) => g.slug === m.slug)) out.push(m);
-  return out.slice(0, limit);
+  return out.slice(0, limit).map((g) => ({ ...g, excerpt: shortExcerpt(g.excerpt) }));
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -102,7 +120,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const content = serviceContent[slug];
   const view = resolveServiceView(service, content);
   const matched = await getGuidesFor({ service: service.slug as ServiceSlug }, 6);
-  const guides = mergeGuides(view.guides, matched);
+  // Fewer than 3 guides reads as a thin, half-built section (apps-software had
+  // 2, one about automations), so the section is left out until there are 3.
+  const merged = mergeGuides(view.guides, matched);
+  const guides = merged.length >= 3 ? merged : [];
   const accent = service.accentColor;
 
   // One @graph: Service (with Offers from lib/pricing.ts where the price table
@@ -130,7 +151,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             fit: <FitSection view={view} />,
             process: <ProcessTimeline view={view} />,
             pricing: <PriceTable view={view} />,
-            proof: <ProofBlock cards={proofCards(view.proof)} />,
+            proof: <ProofBlock cards={proofCards(view.proof, service.slug)} />,
             faq: <ServiceFAQ view={view} />,
           }}
         />

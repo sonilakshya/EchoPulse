@@ -8,7 +8,7 @@ import { icps } from '@/lib/icpData';
 import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH } from '@/lib/pricing';
 import { BOOK_CALL_LABEL, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
 import { ogImages } from '@/lib/ogImages';
-import { serviceContent } from '@/lib/serviceContent';
+import { AUTOMATION_AUDIT, BUILD_BLUEPRINT, serviceContent } from '@/lib/serviceContent';
 import { faqNode, ldJson } from '@/components/service/schema';
 import { FUNNEL_CSS } from '@/components/icp/funnelStyles';
 import GuidesSection from '@/components/GuidesSection';
@@ -22,8 +22,9 @@ import type { ServiceView } from '@/components/service/resolve';
  * the eight service pages had no hub linking them together.
  *
  * The matrix and the "Where it is included" lines are built ONLY from the
- * scope lines in lib/pricing.ts, plus the apps tier floor stated on the
- * apps-software service page itself. Change a plan there, then here.
+ * scope lines in lib/pricing.ts, plus the Build Blueprint and Automation
+ * Audit, which the Terms define at the Pilot price (their wording lives in
+ * lib/serviceContent.ts). Change a plan there, then here.
  */
 
 const SITE_URL = 'https://echopulse.media';
@@ -78,12 +79,12 @@ const INCLUDED: Record<string, string> = {
   'blog-production': `1 sourced blog in the ${PI} Pilot. ${G} a month: 4 long-form blogs.`,
   'ad-creatives': `${G} a month: 6 ad creatives, 4 static and 2 video.`,
   'websites-funnels': `${P} a month: tune-up in month one, then upgrades. ${G} a month: rebuilt in month one. New builds scoped on a call.`,
-  automations: 'Scoped and priced on a call, in writing before you pay.',
+  automations: `Starts with the ${PI} ${AUTOMATION_AUDIT.name}, a one-off at the Pilot price. Full builds at a fixed price in writing.`,
   // No floor price here: $4,997 is not in lib/pricing.ts (it was the retired
   // Full System card), and every price on this page must come from that file.
-  'apps-software': `Fixed price in writing, starting with the ${PI} Build Blueprint. 20% off on ${G} a month.`,
-  'personal-branding': `2 free edits to start. ${P} a month: weekly call, 8 to 9 videos, 8 posts, posting and your website. ${G} a month: every channel.`,
-  'seo-aeo': `${P} a month: pages, Google Business Profile, structured data. ${G} a month adds 4 blogs and funnel tracking.`,
+  'apps-software': `Starts with the ${PI} ${BUILD_BLUEPRINT.name}, a one-off at the Pilot price. Builds at a fixed price in writing, 20% off on ${G} a month.`,
+  'personal-branding': `2 free edits to start. ${P} a month: weekly call, 8 to 9 videos, 8 posts, posting and your website. ${G} a month: 20 posts, 4 blogs, 12 edits, 6 ads and a website rebuild.`,
+  'seo-aeo': `${P} a month: pages, Google Business Profile, structured data. ${G} a month: 4 blogs, a website rebuild and funnel tracking.`,
 };
 
 /**
@@ -113,7 +114,7 @@ const MATRIX: { what: string; cells: [string, string, string, string] }[] = [
   { what: 'Long-form SEO blogs', cells: ['', '1', '', '4 a month'] },
   { what: 'Ad creatives', cells: ['', '', '', '6 a month'] },
   { what: 'Website', cells: ['', '', 'Tune-up, then upgrades', 'Rebuilt in month one'] },
-  { what: 'Google Business Profile and structured data', cells: ['', '', 'Yes', 'Yes'] },
+  { what: 'Google Business Profile and structured data', cells: ['', '', 'Yes', ''] },
   { what: 'Strategy call', cells: ['', '60 min onboarding', 'Every week, 20 to 30 min', 'Monthly'] },
 ];
 
@@ -241,7 +242,7 @@ export default function ServicesPage() {
                 </tbody>
               </table>
             </div>
-            <p className="sv-small">Automations, apps and bigger builds are scoped on a call, with a written scope, a fixed price and a delivery date before you pay.</p>
+            <p className="sv-small">Automations start with the {AUTOMATION_AUDIT.name} and apps with the {BUILD_BLUEPRINT.name}, each a one-off {PI} at the Pilot price. Builds are then quoted with a written scope, a fixed price and a delivery date before you pay.</p>
           </div>
         </section>
 

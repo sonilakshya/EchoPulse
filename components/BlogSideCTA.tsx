@@ -37,7 +37,7 @@ export default function BlogSideCTA({ icp, service, slug }: { icp: IcpKey; servi
   const lead: React.CSSProperties = { ...card, borderLeft: '3px solid #E8541A' };
   const callSub = (
     <p style={sub}>
-      No pitch. For{' '}
+      For{' '}
       <Link href={nichePageFor(icp, service)} style={{ color: '#6E6B63', textDecoration: 'underline', textUnderlineOffset: 2 }}>
         {ICP_LABEL[icp]}
       </Link>

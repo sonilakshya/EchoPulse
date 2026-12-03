@@ -727,7 +727,7 @@ const magicbnb: CaseStudy = {
   },
   timelineAnswer:
     'The rebuilt site went live on 5 May 2026, 75 days into the window. Impressions went from 13 on 4 May to 209 on 5 May. The daily average was 496.6 in May, 1,199.4 in June, and 4,802.9 in the first 16 days of November 2026, about six months after launch.',
-  relatedService: { slug: 'seo-aeo', label: 'How the SEO and AEO service works' },
+  relatedService: { slug: 'seo-aeo', label: 'How the SEO and AI Search service works' },
   fit: {
     suits: [
       'You can give search months to work. The first two months here produced nothing visible.',

@@ -397,7 +397,7 @@ export default function ICPPage({ data, videos, guides = [] }: { data: IcpData; 
             <Reveal>
               <h2 className="fn-h2">Ready to stop doing it all yourself?</h2>
               <p className="fn-lead">
-                15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. No pitch.
+                15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.
               </p>
               <div className="fn-actions">
                 <ICPBookButton label={BOOK_CALL_LABEL_LONG} location="icp_final" accent={accent} className="fn-btn" />

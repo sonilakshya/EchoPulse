@@ -176,7 +176,7 @@ export type BlogAsk = {
 };
 
 const CALL_SUB =
-  '15 minutes with Lakshya, the founder. He looks at your site and tells you the first three things he would fix. No pitch.';
+  '15 minutes with Lakshya, the founder. He looks at your site and tells you the first three things he would fix.';
 
 export function blogAskFor(service: ServiceSlug): BlogAsk {
   if (service === 'video-editing' || service === 'ad-creatives') {
@@ -212,7 +212,7 @@ export function blogAskFor(service: ServiceSlug): BlogAsk {
       short: `Want this done for you, in your own voice? Book 15 minutes, or look at the ${PILOT.priceLabel} Pilot.`,
       closeHead: 'Want this done for you, in your own voice?',
       closeSub:
-        '15 minutes with Lakshya, the founder. He looks at your profile and your last few posts and tells you the first three things he would fix. No pitch.',
+        '15 minutes with Lakshya, the founder. He looks at your profile and your last few posts and tells you the first three things he would fix.',
     };
   }
   // Websites, automations, apps: builds, quoted in writing before any payment.
@@ -225,7 +225,7 @@ export function blogAskFor(service: ServiceSlug): BlogAsk {
     short: `${website ? 'Pricing a website?' : 'Want this built for you?'} Book 15 minutes. Written scope and a fixed price before you pay anything.`,
     closeHead: website ? 'Want a fixed price for your own site?' : 'Want a fixed price for your own build?',
     closeSub:
-      '15 minutes with Lakshya, the founder. You get a written scope and a fixed price before you pay anything. No pitch.',
+      '15 minutes with Lakshya, the founder. You get a written scope and a fixed price before you pay anything.',
   };
 }
 

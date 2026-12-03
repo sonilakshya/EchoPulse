@@ -60,7 +60,7 @@ export function pilotCtaLabel(localizedPrice: string): string {
  * Sub-line under the CTA. Answers the two questions that stop the click: how
  * long this costs me, and whether I am about to be sold to.
  */
-export const BOOK_CALL_REASSURANCE = '15 minutes with Lakshya, the founder. No pitch.';
+export const BOOK_CALL_REASSURANCE = '15 minutes with Lakshya, the founder.';
 
 // Anchor target for in-page CTAs that should scroll to the bottom CTA
 // section instead of leaving the page.

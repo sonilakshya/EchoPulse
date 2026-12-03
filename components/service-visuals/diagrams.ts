@@ -28,20 +28,20 @@ const DIAGRAMS: Record<string, Diagram> = {
     stages: [
       { label: 'Cut for retention', detail: 'Hook first, then pacing and pattern interrupts', status: 'Cutting' },
       { label: 'Captions and sound', detail: 'Burned-in captions, music and sound design', status: 'Captioning' },
-      { label: 'Colour and exports', detail: 'Graded, then sized for each platform', status: 'Exporting' },
+      { label: 'Color and exports', detail: 'Graded, then sized for each platform', status: 'Exporting' },
     ],
     output: { label: 'You post', items: ['Reels', 'TikTok', 'Shorts', 'YouTube', 'Podcast clips'] },
     done: 'Ready to post',
   },
   'linkedin-ghostwriting': {
     title: 'From one interview to posts in your voice',
-    input: { label: 'You give', items: ['A recorded interview', 'Your stories', 'Your opinions'] },
+    input: { label: 'You give', items: ['Your recorded words', 'Your stories', 'Your opinions'] },
     stages: [
-      { label: 'Brand brief', detail: 'Your voice, your stories, your banned phrases', status: 'Briefing' },
+      { label: 'Your words', detail: 'Stories and opinions from recorded calls', status: 'Listening' },
       { label: 'Editorial calendar', detail: 'Topics planned before anything is written', status: 'Planning' },
       { label: 'Write, edit, ship', detail: 'Drafts scrubbed of AI tells, approved by you', status: 'Writing' },
     ],
-    output: { label: 'You get', items: ['Short-form posts', 'Carousels', 'Profile refresh', 'Monthly review'] },
+    output: { label: 'You get', items: ['Posts', 'Carousels', 'Scheduled and posted'] },
     done: 'Approved',
   },
   'blog-production': {
@@ -50,9 +50,9 @@ const DIAGRAMS: Record<string, Diagram> = {
     stages: [
       { label: 'Topic and outline', detail: 'You approve the outline before drafting', status: 'Outlining' },
       { label: 'Research and draft', detail: 'A working source on every statistic', status: 'Researching' },
-      { label: 'Edit and ship', detail: 'A person edits it, then SEO and schema', status: 'Editing' },
+      { label: 'Edit and ship', detail: 'A person edits it, then title, meta and slug', status: 'Editing' },
     ],
-    output: { label: 'You get', items: ['Long-form blog', 'SEO and meta pack', 'Distribution pack', 'Image briefs'] },
+    output: { label: 'You get', items: ['Long-form blog', 'Sourced statistics', 'Title, meta and slug'] },
     done: 'Published',
   },
   'ad-creatives': {
@@ -61,9 +61,9 @@ const DIAGRAMS: Record<string, Diagram> = {
     stages: [
       { label: 'Strategy and hook lab', detail: 'Angles and hooks worth testing', status: 'Testing hooks' },
       { label: 'Production', detail: 'Static, video and motion graphic ads', status: 'Producing' },
-      { label: 'Iterate on the data', detail: 'New hook variations on what is working', status: 'Iterating' },
+      { label: 'Iterate on the data', detail: 'New versions of what is working', status: 'Iterating' },
     ],
-    output: { label: 'You run', items: ['Static ads', 'Video ads', 'Hook variations', 'Performance pack'] },
+    output: { label: 'You run', items: ['Static ads', 'Video ads', 'New versions of winners', 'Monthly review'] },
     done: 'Live',
   },
   'websites-funnels': {
@@ -72,7 +72,7 @@ const DIAGRAMS: Record<string, Diagram> = {
     stages: [
       { label: 'Strategy and wireframe', detail: 'Every page mapped to one action', status: 'Wireframing' },
       { label: 'Design and copywriting', detail: 'Conversion copy written by people', status: 'Designing' },
-      { label: 'Build, launch, optimize', detail: 'Fast on mobile, tracked from day one', status: 'Building' },
+      { label: 'Build, launch, optimize', detail: 'Tested on phones, tracked from launch', status: 'Building' },
     ],
     output: { label: 'You get', items: ['Website', 'Landing pages', 'Sales funnel', 'Analytics and tracking'] },
     done: 'Live',
@@ -115,7 +115,7 @@ const DIAGRAMS: Record<string, Diagram> = {
     title: 'From what you know to a brand people find',
     input: { label: 'You bring', items: ['Your story', 'Your expertise', 'Your footage'] },
     stages: [
-      { label: 'Brand brief', detail: 'Your positioning, voice and topics', status: 'Briefing' },
+      { label: 'Plan the month', detail: 'Topics, shot list and calendar', status: 'Planning' },
       { label: 'Content every week', detail: 'Videos and posts made from your ideas', status: 'Producing' },
       { label: 'Posted and reviewed', detail: 'Scheduled for you, numbers read together', status: 'Posting' },
     ],

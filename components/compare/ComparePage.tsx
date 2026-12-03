@@ -54,7 +54,7 @@ export default function ComparePage({ data }: { data: ComparePageData }) {
           '@type': 'ListItem',
           position: i + 1,
           name: p.name,
-          url: p.url,
+          url: p.url.startsWith('/') ? `${SITE_URL}${p.url}` : p.url,
           ...(p.isEchoPulse ? { item: { '@id': `${SITE_URL}/#organization` } } : {}),
         })),
       },
@@ -160,7 +160,11 @@ export default function ComparePage({ data }: { data: ComparePageData }) {
                 {data.providers.map((p) => (
                   <tr key={p.name} className={p.isEchoPulse ? 'cp-row-us' : undefined}>
                     <th scope="row" data-label="Provider">
-                      <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
+                      {p.url.startsWith('/') ? (
+                        <Link href={p.url}>{p.name}</Link>
+                      ) : (
+                        <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
+                      )}
                       <span className="cp-type">{p.type}</span>
                       {p.isEchoPulse ? <span className="cp-us-tag">Our row. We sell this.</span> : null}
                     </th>
@@ -220,7 +224,7 @@ export default function ComparePage({ data }: { data: ComparePageData }) {
               ))}
               <p>
                 <Link href={data.breadcrumbService.href} data-track-location={`${t}_service`}>
-                  See how the {data.breadcrumbService.label.toLowerCase()} service works
+                  See how the {data.breadcrumbService.label} service works
                 </Link>{' '}
                 or <Link href="/pricing">see every plan and price</Link>.
               </p>

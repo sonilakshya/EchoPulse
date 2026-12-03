@@ -159,7 +159,7 @@ const AD_PROVIDERS: Provider[] = [
     forWho: 'Brands running UGC and influencer campaigns, including Meta partnership ads.',
     price: 'Brand from $500/mo, billed quarterly ($1,500). Creator payments are not included.',
     published: true,
-    included: 'Platform access: unlimited campaigns and creators to hire, dedicated support. Creators are paid separately, with a 10% marketplace fee on the Brand plan. Its FAQ puts UGC at from $100 per video.',
+    included: 'Platform access: unlimited campaigns and creators to hire, dedicated support. Creators are paid separately, with a 10% marketplace fee on the Brand plan. Its FAQ puts UGC from $100 per video.',
     term: 'Quarterly (renews every 3 months) or annual. A one-month trial at $650 upgrades to the Brand plan unless cancelled.',
   },
   {
@@ -204,7 +204,7 @@ const AD_PROVIDERS: Provider[] = [
   },
   {
     name: 'EchoPulse Media',
-    url: 'https://echopulse.media/pricing',
+    url: '/pricing',
     type: 'Content studio retainer',
     forWho: 'Founders and service businesses that want ad creative made by the same small team that makes their content and site, with the founder on the account.',
     price: `${GROWTH.priceLabel}/month (Growth). Ad creatives are not in the ${PRESENCE.priceLabel} Presence Engine or the ${PILOT.priceLabel} Pilot.`,
@@ -263,7 +263,7 @@ const AD_FAQ: FaqItem[] = [
   },
   {
     q: 'Is UGC cheaper than an ad creative agency?',
-    a: 'Per video, often yes: Billo states videos start at $99 and Insense puts UGC at from $100 per video. The total is higher than it looks because the platform fee, extra hooks, captions and edits are added, and someone on your side still writes the brief and picks the winners.',
+    a: 'Per video, often yes: Billo states videos start at $99 and Insense puts UGC from $100 per video. The total is higher than it looks because the platform fee, extra hooks, captions and edits are added, and someone on your side still writes the brief and picks the winners.',
   },
   {
     q: 'How many ad creatives do I need a month?',
@@ -290,13 +290,13 @@ const AD_FAQ: FaqItem[] = [
 export const AD_CREATIVE_COMPARE: ComparePageData = {
   slug: 'ad-creative-agencies',
   path: '/compare/ad-creative-agencies',
-  metaTitle: 'Best Ad Creative Agencies 2026: Pricing for 12 Compared',
+  metaTitle: 'Ad Creative Agencies 2026: Pricing and Terms, 12 Compared',
   metaDescription:
     '12 ad creative agencies, subscriptions and UGC platforms read on their own sites on 3 Dec 2026: prices from $499 to $7,000+ a month, terms and inclusions.',
   h1: 'Ad creative agencies compared: prices, terms and what you get',
   eyebrow: `Comparison, read ${READ_DATE}`,
   quickAnswer: `Across 12 ad creative providers we read on their own websites on ${READ_DATE}, design subscriptions publish $699 to $6K a month (ManyPixels to Superside Teams), performance creative agencies start at $7,000 a month (Creative Milkshake), UGC platforms start at $500 a month before creator fees and AI tools at $14, and 3 of the 12 publish no figure. Superside's $499 a month Pro plan covers its app only, with creative bought on top, so compare what each fee includes, not the headline number.`,
-  breadcrumbService: { href: '/services/ad-creatives', label: 'Ad creatives' },
+  breadcrumbService: { href: '/services/ad-creatives', label: 'Ad Creatives' },
   method: [
     `We read each provider's own pricing or service page on ${READ_DATE}. No listicle, directory or other vendor's blog was used for any figure.`,
     'Prices are copied as the page states them. Where a page prints no number in its text, the row says Not published, even if a sales call would give one.',
@@ -332,7 +332,7 @@ export const AD_CREATIVE_COMPARE: ComparePageData = {
     { href: '/blog/ad-creative-subscription-published-prices', label: 'Ad creative subscriptions: who publishes a price', note: 'The September 2026 read of four subscription services.' },
     { href: '/blog/meta-andromeda-explained-2026', label: 'Meta Andromeda explained', note: 'Why Meta now rewards different creatives, not more of the same.' },
     { href: '/blog/ad-creative-fatigue-meta-ads-2026', label: 'Ad creative fatigue on Meta', note: 'How to tell when an ad has tired and what to replace it with.' },
-    { href: '/services/ad-creatives', label: 'How the EchoPulse ad creatives service works', note: 'Formats, turnaround and what Growth includes.' },
+    { href: '/services/ad-creatives', label: 'How the EchoPulse Ad Creatives service works', note: 'Formats, delivery and what Growth includes.' },
   ],
   faq: AD_FAQ,
   ctaHeading: 'Not sure which type you need?',
@@ -467,12 +467,12 @@ const AI_PROVIDERS: Provider[] = [
   },
   {
     name: 'EchoPulse Media',
-    url: 'https://echopulse.media/pricing',
+    url: '/pricing',
     type: 'Content studio retainer',
     forWho: 'Founders and service businesses that want search basics done as part of a wider presence, with the founder on the account.',
     price: `${PRESENCE.priceLabel}/month (Presence Engine). Sourced blogs from ${GROWTH.priceLabel}/month (Growth).`,
     published: true,
-    included: `Presence Engine: ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, with weekly video and posts. Growth adds ${GROWTH_BLOG_LINE.charAt(0).toLowerCase()}${GROWTH_BLOG_LINE.slice(1)}.`,
+    included: `Presence Engine: ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, with weekly video and posts. Growth includes ${GROWTH_BLOG_LINE.charAt(0).toLowerCase()}${GROWTH_BLOG_LINE.slice(1)}.`,
     term: 'Month to month.',
     isEchoPulse: true,
   },
@@ -489,7 +489,7 @@ const AI_TYPES: ProviderType[] = [
     key: 'AI search specialist',
     label: 'AI search specialists',
     forWho: 'Larger brands where AI answers already affect revenue, with the budget for research, content and PR at scale.',
-    watch: 'Few publish prices, and the ones that do start well into five figures.',
+    watch: 'Few publish prices. The one on this page that does, iPullRank, starts at a $30K investment range.',
   },
   {
     key: 'AI visibility tool',
@@ -535,8 +535,8 @@ const AI_FAQ: FaqItem[] = [
     a: 'It builds on it. AI tools draw on pages that search engines can already crawl and trust, so the SEO basics come first. AEO adds answer-first writing, structured data, entity work (making it clear who you are) and mentions on other sites, because AI answers lean on what others say about you.',
   },
   {
-    q: 'What does EchoPulse include for SEO and AEO?',
-    a: `The ${PRESENCE.priceLabel} a month Presence Engine includes ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, alongside weekly video and posts. The ${GROWTH.priceLabel} a month Growth plan adds ${GROWTH_BLOG_LINE.charAt(0).toLowerCase()}${GROWTH_BLOG_LINE.slice(1)}. Both are month to month, and you work 1:1 with Lakshya Soni, the founder.`,
+    q: 'What does EchoPulse include for SEO and AI Search?',
+    a: `The ${PRESENCE.priceLabel} a month Presence Engine includes ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, alongside weekly video and posts. The ${GROWTH.priceLabel} a month Growth plan includes ${GROWTH_BLOG_LINE.charAt(0).toLowerCase()}${GROWTH_BLOG_LINE.slice(1)}. Both are month to month, and you work 1:1 with Lakshya Soni, the founder.`,
   },
   {
     q: 'How did you compare these AI search providers?',
@@ -553,7 +553,7 @@ export const AI_SEARCH_COMPARE: ComparePageData = {
   h1: 'AI search optimization services compared: AEO and GEO agencies and tools',
   eyebrow: `Comparison, read ${READ_DATE}`,
   quickAnswer: `Of 12 AI search (AEO and GEO) providers we read on their own websites on ${READ_DATE}, agencies that publish a price start at $2,000 to $3,000 a month (The Marketing Agency, WebFX, SEO.com) and tracking tools cost $95 to $495 a month, while 6 of the 12 publish no price at all. A tool only measures whether AI answers mention you; the fee for an agency pays for the work that changes the answer: pages, structured data, sourced content and mentions on other sites.`,
-  breadcrumbService: { href: '/services/seo-aeo', label: 'SEO and AI search' },
+  breadcrumbService: { href: '/services/seo-aeo', label: 'SEO and AI Search' },
   method: [
     `We read each provider's own service or pricing page on ${READ_DATE}. No listicle, directory or other vendor's blog was used for any figure.`,
     'Prices are copied as the page states them. Where a page prints no number, the row says Not published, even if a proposal would give one.',
@@ -568,18 +568,18 @@ export const AI_SEARCH_COMPARE: ComparePageData = {
     { title: 'How is visibility measured?', text: 'Which prompts, which AI tools, how often, and who chose the prompts. Prompts you would never be asked are easy to win.' },
     { title: 'Is off-site work included?', text: 'AI answers lean on what other sites say about you. Ask whether PR, reviews and community mentions are in the fee or extra.' },
     { title: 'Is anything guaranteed?', text: 'A guaranteed ChatGPT placement is a reason to walk away. No one controls the answer.' },
-    { title: 'What is the minimum term?', text: 'Several providers ask for six months or more. Know the commitment before the audit fee.' },
+    { title: 'What is the minimum term?', text: 'Siege Media asks for a 6+ month horizon; most others on this page do not state a term. Know the commitment before the audit fee.' },
     { title: 'Is the price on the page?', text: 'Half of the providers here publish none. A published price is the same for everyone; a proposal is not.' },
   ],
   echoPulse: {
     heading: 'Where EchoPulse fits, honestly',
     paragraphs: [
-      `EchoPulse Media is a small content studio, not a GEO specialist. Search is part of the ${PRESENCE.priceLabel} a month Presence Engine: ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, run alongside your weekly video and posts. Growth, at ${GROWTH.priceLabel} a month, adds sourced long-form blogs that answer what your buyers ask.`,
+      `EchoPulse Media is a small content studio, not a GEO specialist. Search is part of the ${PRESENCE.priceLabel} a month Presence Engine: ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, run alongside your weekly video and posts. Growth, at ${GROWTH.priceLabel} a month, includes sourced long-form blogs that answer what your buyers ask.`,
       'You work 1:1 with Lakshya Soni, the founder. The aim is long-term: building the presence and credibility that make Google and AI tools trust you enough to show and quote you. That takes months. If you need enterprise prompt tracking across many markets, a specialist or a tool on this page will suit you better.',
       'Our one published search case is MagicBNB, a software client: average daily Google impressions went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026, measured in Google Search Console. That is one client, not a typical result, and it measures impressions, not AI answers.',
     ],
     facts: [
-      { label: 'Plan with SEO and AEO basics', value: `Presence Engine, ${PRESENCE.priceLabel}/month, month to month` },
+      { label: 'Plan with SEO and AI Search basics', value: `Presence Engine, ${PRESENCE.priceLabel}/month, month to month` },
       { label: 'Plan with sourced blogs', value: `Growth, ${GROWTH.priceLabel}/month, month to month` },
       { label: 'Who you work with', value: 'Lakshya Soni, the founder, 1:1' },
       { label: 'Published search case', value: 'MagicBNB: 5.8 to 4,803 Google impressions a day (April to November 2026)' },
@@ -588,7 +588,7 @@ export const AI_SEARCH_COMPARE: ComparePageData = {
   related: [
     { href: '/blog/how-to-get-cited-by-chatgpt', label: 'How to get cited by ChatGPT', note: 'What makes a page quotable, with sources.' },
     { href: '/case-studies/magicbnb-seo-aeo', label: 'MagicBNB case study', note: 'The full search data, method and what was not counted.' },
-    { href: '/services/seo-aeo', label: 'How the EchoPulse SEO and AEO service works', note: 'What is fixed first and what runs every month.' },
+    { href: '/services/seo-aeo', label: 'How the EchoPulse SEO and AI Search service works', note: 'What is fixed first and what runs every month.' },
   ],
   faq: AI_FAQ,
   ctaHeading: 'Not sure where to start?',
