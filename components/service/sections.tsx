@@ -49,24 +49,54 @@ export function HeroCopy({ view, tagline, accent }: { view: ServiceView; tagline
   );
 }
 
-/* ── Quick Answer band, straight under the hero ──────────────────────────
-   Server-rendered and near the top of the page so search and AI tools read
-   the definition first, but kept out of the hero so the hero stays short. */
+/* ── At a glance, straight under the hero ────────────────────────────────
+   For the buyer: three facts (who it suits, what it costs to start, who you
+   work with), no definitions of the obvious. Server-rendered
+   near the top. The full definition lives in the Service schema and the FAQ. */
+
+function startFacts(view: ServiceView): { big: string; small: string } | null {
+  const rows = view.priceTable.filter((r) => !/^not included/i.test(r.includes.trim()));
+  const first = rows.find((r) => /\$\d/.test(r.price));
+  if (!first) return null;
+  const big = first.price.split(', ')[0].trim();
+  const oneOff = /one-off/.test(first.price);
+  const free = rows.some((r) => /free/i.test(r.plan));
+  const isScoping = /blueprint|audit/i.test(first.plan);
+  let small = `${first.plan}${oneOff ? ', one-off' : ''}`;
+  if (isScoping) {
+    small += ', then the build at a fixed price, in writing.';
+  } else {
+    const monthly = rows.find((r) => r !== first && /a month/.test(r.price) && !/% off/.test(r.includes));
+    small += monthly && oneOff ? `, then from ${monthly.price}.` : '.';
+    if (free) small += ' Free sample first if you like.';
+  }
+  return { big, small };
+}
 
 export function QuickAnswerBand({ view }: { view: ServiceView }) {
+  const start = startFacts(view);
+  const who = view.whoFor[0];
   return (
-    <section data-dark-bg="true" className="sp-qa-band fn-ink" aria-labelledby="quick-answer-h">
-      <div className="fn-container sp-qa-grid">
-        <div className="sp-qa" id="quick-answer">
-          <h2 id="quick-answer-h" className="sp-qa-label">Quick answer</h2>
-          <p className="sp-qa-text">{view.quickAnswer}</p>
-        </div>
-        {view.lede ? (
-          <div className="sp-qa-side">
-            <p className="sp-qa-label">How we work</p>
-            <p className="sp-qa-lede">{view.lede}</p>
+    <section data-dark-bg="true" className="sp-qa-band fn-ink" aria-label={`${view.name} at a glance`}>
+      <div className="fn-container">
+        <dl className="sp-facts" id="quick-answer">
+          {who ? (
+            <div className="sp-fact">
+              <dt>Built for</dt>
+              <dd className="sp-fact-text">{who}</dd>
+            </div>
+          ) : null}
+          {start ? (
+            <div className="sp-fact">
+              <dt>To start</dt>
+              <dd><span className="sp-fact-big">{start.big}</span><span className="sp-fact-small">{start.small}</span></dd>
+            </div>
+          ) : null}
+          <div className="sp-fact">
+            <dt>You work with</dt>
+            <dd><span className="sp-fact-big">Lakshya, 1:1</span><span className="sp-fact-small">The founder takes your calls and reads the numbers with you.</span></dd>
           </div>
-        ) : null}
+        </dl>
       </div>
     </section>
   );

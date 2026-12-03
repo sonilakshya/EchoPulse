@@ -844,7 +844,7 @@ export const serviceContent: Record<string, ServiceContent> = {
   'seo-aeo': {
     title: 'SEO and AI Search Services for Founders | EchoPulse',
     metaDescription: `SEO and AI search for founders: pages, structured data and sourced blogs so Google and ChatGPT can find you. From ${P} a month. See the MagicBNB numbers.`,
-    h1: 'SEO and AI search services for founders',
+    h1: 'SEO and AI search services for founders and business owners',
     quickAnswer: [
       'SEO and AI search, also called AEO, is the work of getting your site shown in Google results and quoted in answers from tools like ChatGPT, through clear pages, structured data and sourced content.',
       `It is for founders and small businesses with a real offer who want buyers to find them over the long run, starting at ${P} a month on Presence Engine, with blogs on Growth at ${G} a month.`,

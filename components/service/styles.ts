@@ -28,22 +28,22 @@ export const SERVICE_SECTIONS_CSS = `
 .sp-hero-sub { margin: 20px 0 36px; max-width: 30em; font-size: 19px; line-height: 1.5; color: rgba(242,238,231,0.72); }
 @media (max-width: 768px) { .sp-hero-sub { font-size: 17px; margin: 16px 0 28px; } }
 
-/* Quick Answer band: under the hero, same container, two columns */
-.sp-qa-band { padding: 0 0 72px; }
-.sp-qa-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: start; padding-top: 24px; }
-.sp-qa { position: relative; margin: 0; padding: 0 0 0 20px; max-width: 38em; }
-.sp-qa::before { content: ''; position: absolute; left: 0; top: 2px; bottom: 2px; width: 2px; border-radius: 2px; background: var(--fn-accent, #E8541A); opacity: 0.85; }
-.sp-qa-label { display: block; margin: 0 0 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,238,231,0.5); line-height: 1.4; }
-.sp-qa-text { margin: 0; font-size: 17px; line-height: 1.65; color: rgba(242,238,231,0.9); }
-.sp-qa-side { max-width: 30em; }
-.sp-qa-lede { margin: 0; font-size: 15px; line-height: 1.65; color: rgba(242,238,231,0.66); }
-@media (max-width: 960px) {
-  .sp-qa-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-}
+/* At a glance band: one plain definition, then three fact tiles */
+.sp-qa-band { padding: 0 0 80px; }
+.sp-qa-def { margin: 0 0 32px; max-width: 46em; font-size: 20px; line-height: 1.55; font-weight: 500; color: rgba(242,238,231,0.92); letter-spacing: -0.005em; }
+.sp-facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sp-fact { padding: 22px 24px; border-radius: 16px; border: 1px solid rgba(242,238,231,0.1); background: rgba(255,255,255,0.03); display: grid; align-content: start; gap: 10px; }
+.sp-fact dt { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fn-accent, #E8541A); }
+.sp-fact dd { margin: 0; display: grid; gap: 6px; }
+.sp-fact-text { font-size: 16px; line-height: 1.5; font-weight: 600; color: #F2EEE7; }
+.sp-fact-big { font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #F2EEE7; }
+.sp-fact-small { font-size: 14px; line-height: 1.5; color: rgba(242,238,231,0.62); }
+@media (max-width: 960px) { .sp-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 @media (max-width: 768px) {
   .sp-qa-band { padding: 0 0 56px; }
-  .sp-qa-grid { padding-top: 8px; }
-  .sp-qa-text { font-size: 16px; }
+  .sp-qa-def { font-size: 17px; margin-bottom: 24px; }
+  .sp-fact { padding: 18px 20px; }
+  .sp-fact-big { font-size: 24px; }
 }
 
 /* Fit */

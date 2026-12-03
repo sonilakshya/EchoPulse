@@ -169,17 +169,11 @@ export default function ServicesPage() {
             ) : (
               <h1 className="sv-h1">Everything a founder needs to be seen, <span>run by one team.</span></h1>
             )}
-            {HUB?.quickAnswer?.length ? (
-              <div className="sv-qa" id="quick-answer">
-                <span className="sv-qa-label">Quick answer</span>
-                <p className="sv-qa-text">{HUB.quickAnswer.join(' ')}</p>
-              </div>
-            ) : null}
-            <p className="sv-lede">
-              {HUB?.lede?.trim() || (
+            <p className="sv-lede" id="quick-answer">
+              {HUB?.quickAnswer?.[0]?.trim() || (
                 <>
                   Video, posts, blogs, ads, your website, the systems behind it and the search work that gets it found.
-                  Each service below has its own page. Most clients get several of them in one plan from {P} a month, month to month.
+                  Most clients get several of them in one plan from {P} a month, month to month.
                 </>
               )}
             </p>

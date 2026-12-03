@@ -31,8 +31,8 @@ const RESET = 93;
 const pct = (n: number) => `${Math.round(n * 10) / 10}%`;
 
 /** Keyframes for a diagram with `n` stages and `m` outputs. Names carry n and m, so two diagrams never collide. */
-function keyframes(n: number, m: number): string {
-  const id = `${n}-${m}`;
+function keyframes(n: number, m: number, k: number): string {
+  const id = `${n}-${m}-${k}`;
   const span = n > 1 ? (RAIL_END - RAIL_START) / (n - 1) : 0;
   const on = (i: number) => RAIL_START + i * span;
   const rules: string[] = [];
@@ -54,7 +54,13 @@ function keyframes(n: number, m: number): string {
   rules.push(`@keyframes sd-st-done-${id} { 0%, ${pct(OUT_START - 0.5)} { opacity: 0; transform: translateY(6px); } ${pct(OUT_START + 1)}, ${pct(RESET)} { opacity: 1; transform: translateY(0); } 97%, 100% { opacity: 0; transform: translateY(-6px); } }`);
   for (let j = 0; j < m; j++) {
     const a = OUT_START + j * OUT_STEP;
-    rules.push(`@keyframes sd-out-${id}-${j} { 0%, ${pct(a)} { color: rgba(242,238,231,0.5); border-color: rgba(242,238,231,0.12); background-color: rgba(255,255,255,0.03); } ${pct(a + 2)}, ${pct(RESET)} { color: #F2EEE7; border-color: var(--sd-acc); background-color: color-mix(in srgb, var(--sd-acc) 16%, transparent); } 99%, 100% { color: rgba(242,238,231,0.5); border-color: rgba(242,238,231,0.12); background-color: rgba(255,255,255,0.03); } }`);
+    rules.push(`@keyframes sd-out-${id}-${j} { 0%, ${pct(a)} { color: rgba(242,238,231,0.5); border-color: rgba(242,238,231,0.12); background-color: rgba(255,255,255,0.03); } ${pct(a + 1)} { transform: scale(1.08); } ${pct(a + 2.5)}, ${pct(RESET)} { transform: scale(1); color: #F2EEE7; border-color: var(--sd-acc); background-color: color-mix(in srgb, var(--sd-acc) 16%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--sd-acc) 30%, transparent); } 99%, 100% { color: rgba(242,238,231,0.5); border-color: rgba(242,238,231,0.12); background-color: rgba(255,255,255,0.03); } }`);
+  }
+
+  // Inputs light one by one before the rail starts, then settle.
+  for (let j = 0; j < k; j++) {
+    const a = 0.5 + j * 1.6;
+    rules.push(`@keyframes sd-in-${id}-${j} { 0%, ${pct(a)} { border-color: rgba(242,238,231,0.12); color: rgba(242,238,231,0.78); transform: translateY(0); } ${pct(a + 1)} { border-color: var(--sd-acc); color: #F2EEE7; transform: translateY(-2px); } ${pct(RAIL_START + 4)} { border-color: color-mix(in srgb, var(--sd-acc) 45%, transparent); color: #F2EEE7; transform: translateY(0); } ${pct(RESET)} { border-color: color-mix(in srgb, var(--sd-acc) 45%, transparent); color: #F2EEE7; } 99%, 100% { border-color: rgba(242,238,231,0.12); color: rgba(242,238,231,0.78); } }`);
   }
 
   const bind: string[] = [];
@@ -72,11 +78,22 @@ function keyframes(n: number, m: number): string {
   }
   bind.push(`.sd[data-k="${id}"] .sd-st-done { ${anim(`sd-st-done-${id}`)} }`);
   for (let j = 0; j < m; j++) bind.push(`.sd[data-k="${id}"] .sd-o${j} { ${anim(`sd-out-${id}-${j}`)} }`);
+  for (let j = 0; j < k; j++) bind.push(`.sd[data-k="${id}"] .sd-i${j} { ${anim(`sd-in-${id}-${j}`)} }`);
 
   return `@media (prefers-reduced-motion: no-preference) {\n${rules.join('\n')}\n${bind.join('\n')}\n}`;
 }
 
 const BASE_CSS = `
+@property --sd-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.sd-frame { position: relative; border-radius: 21px; padding: 1px; background: rgba(242,238,231,0.1); }
+.sd-frame > .sd-card { border: 0; border-radius: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sd-frame { background: conic-gradient(from var(--sd-a), rgba(242,238,231,0.08) 0deg, rgba(242,238,231,0.08) 250deg, var(--sd-acc) 320deg, #F2EEE7 340deg, rgba(242,238,231,0.08) 360deg); animation: sd-spin 6s linear infinite, sd-float 7s ease-in-out infinite; }
+  .sd-status-dot { animation: sd-dot 1.6s ease-in-out infinite; }
+  @keyframes sd-spin { to { --sd-a: 360deg; } }
+  @keyframes sd-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes sd-dot { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--sd-acc) 25%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--sd-acc) 0%, transparent); } }
+}
 .sd { position: relative; margin: 0; width: 100%; max-width: 480px; font-family: Inter, sans-serif; color: #F2EEE7; isolation: isolate; }
 .sd::before { content: ''; position: absolute; inset: -12% -10% -8% -10%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 55% 50% at 55% 45%, color-mix(in srgb, var(--sd-acc) 22%, transparent) 0%, transparent 70%); filter: blur(8px); }
 .sd-card { border-radius: 20px; border: 1px solid rgba(242,238,231,0.12); background: linear-gradient(180deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%), #121211; box-shadow: 0 24px 64px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06); overflow: hidden; }
@@ -119,7 +136,8 @@ export default function ServiceDiagram({ diagram, accent, id }: { diagram: Diagr
   const n = Math.min(diagram.stages.length, 5);
   const stages = diagram.stages.slice(0, n);
   const outputs = diagram.output.items.slice(0, 6);
-  const key = `${n}-${outputs.length}`;
+  const inputs = diagram.input.items.slice(0, 6);
+  const key = `${n}-${outputs.length}-${inputs.length}`;
   const capId = `sd-cap-${id}`;
 
   return (
@@ -129,6 +147,7 @@ export default function ServiceDiagram({ diagram, accent, id }: { diagram: Diagr
       aria-labelledby={capId}
       style={{ ['--sd-acc' as string]: accent } as CSSProperties}
     >
+      <div className="sd-frame">
       <div className="sd-card">
         <figcaption className="sd-bar">
           <span id={capId} className="sd-title">{diagram.title}</span>
@@ -146,8 +165,8 @@ export default function ServiceDiagram({ diagram, accent, id }: { diagram: Diagr
           <div className="sd-io sd-in">
             <p className="sd-io-label">{diagram.input.label}</p>
             <ul className="sd-chips">
-              {diagram.input.items.map((item) => (
-                <li key={item} className="sd-chip">{item}</li>
+              {inputs.map((item, j) => (
+                <li key={item} className={`sd-chip sd-i${j}`}>{item}</li>
               ))}
             </ul>
           </div>
@@ -184,7 +203,8 @@ export default function ServiceDiagram({ diagram, accent, id }: { diagram: Diagr
           </div>
         </div>
       </div>
-      <style>{BASE_CSS + keyframes(n, outputs.length)}</style>
+      </div>
+      <style>{BASE_CSS + keyframes(n, outputs.length, inputs.length)}</style>
     </figure>
   );
 }
