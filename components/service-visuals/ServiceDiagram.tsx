@@ -186,7 +186,6 @@ export default function ServiceDiagram({ diagram, accent, id }: { diagram: Diagr
                   </span>
                   <span className="sd-stage-text">
                     <span className="sd-stage-label">{s.label}</span>
-                    <span className="sd-stage-detail">{s.detail}</span>
                     <span className="sd-prog" aria-hidden="true"><span className="sd-prog-fill" /></span>
                   </span>
                 </li>

@@ -37,7 +37,6 @@ export function HeroCopy({ view, tagline, accent }: { view: ServiceView; tagline
           {words.slice(0, -1).join(' ')} <span style={{ color: accent }}>{words[words.length - 1]}</span>
         </h1>
       )}
-      {view.h1 ? <p className="sp-hero-sub">{tagline}</p> : null}
     </>
   );
 }

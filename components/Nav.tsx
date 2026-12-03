@@ -337,9 +337,10 @@ export default function Nav({
              more opaque fill; desktop keeps its lighter glass. */
           .nav-pill { background: rgba(250,248,244,0.90) !important; }
           .nav-pill.nav-on-dark { background: rgba(12,12,11,0.86) !important; }
-          /* Hide the logo mark on phone to free up space; text logo stays */
-          .nav-pill .nav-logo-mark { display: none !important; }
-          .nav-pill > a[href="/"] > span { font-size: 15px !important; }
+          /* Phones show the logo mark only; the wordmark is hidden and the
+             link keeps its name through aria-label. */
+          .nav-pill .nav-logo-mark { display: block !important; width: 36px; height: 36px; border-radius: 10px; }
+          .nav-pill .nav-logo-word { display: none !important; }
           /* The wordmark is a real link home, so it needs a real tap target.
              Height comes from padding, not from scaling the type. */
           .nav-pill > a[href="/"] {
@@ -520,6 +521,7 @@ export default function Nav({
            it is also never downloaded on phones, where it is not shown. */}
         <Link
           href="/"
+          aria-label="EchoPulse Media, home"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -529,7 +531,7 @@ export default function Nav({
           }}
         >
           <span className="nav-logo-mark" aria-hidden="true" />
-          <span style={{
+          <span className="nav-logo-word" style={{
             fontFamily: 'Inter, sans-serif',
             fontSize: '16px',
             fontWeight: 800,

@@ -5,7 +5,7 @@ import { trackCallClick, trackPilotClick } from '@/lib/analytics';
 import GuidesSection from '@/components/GuidesSection';
 import NicheLinks from '@/components/niche/NicheLinks';
 import Reveal from '@/components/icp/Reveal';
-import { FUNNEL_CSS, CHECK_PATH, ARROW_PATH } from '@/components/icp/funnelStyles';
+import { FUNNEL_CSS, ARROW_PATH } from '@/components/icp/funnelStyles';
 import type { Guide } from '@/lib/blogLinks';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
@@ -477,11 +477,6 @@ export default function ServicePageClient({
             {slots.heroCopy}
             <div className="fn-actions">{primary('hero')}</div>
             {altAsk('hero')}
-            <ul className="fn-proof svc-hero-ticks" aria-label="On every plan">
-              <li><Icon d={CHECK_PATH} />{isBuild ? 'Fixed price in writing' : 'Month to month'}</li>
-              <li><Icon d={CHECK_PATH} />Revised until right</li>
-              <li><Icon d={CHECK_PATH} />Founder reviews every piece</li>
-            </ul>
           </div>
           {slots.heroVisual ? <div className="svc-hero-visual">{slots.heroVisual}</div> : null}
         </div>
@@ -653,7 +648,10 @@ export default function ServicePageClient({
         .svc-wash { position: absolute; inset: 0; pointer-events: none; }
 
         /* Hero */
-        .svc-hero { position: relative; overflow: hidden; padding: 152px 0 72px; }
+        .svc-hero { position: relative; overflow: hidden; padding: 128px 0 72px; min-height: min(88svh, 760px); display: flex; align-items: center; }
+        .svc-hero > .fn-container { width: 100%; }
+        .svc-hero .sp-h1 { margin: 0 0 40px; }
+        .svc-hero .fn-alt-ask { margin-top: 20px; }
         .svc-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
         .svc-h1 { max-width: 15ch; }
         .svc-hero-copy .sp-qa:last-child, .svc-hero-copy .sp-qa:has(+ .fn-actions) { margin-bottom: 40px; }
@@ -698,8 +696,11 @@ export default function ServicePageClient({
           .svc-hero-visual { justify-self: start; }
         }
         @media (max-width: 768px) {
-          .svc-hero { padding: 112px 0 56px !important; }
+          .svc-hero { padding: 136px 0 72px !important; min-height: 0; display: block; }
           .svc-h1 { font-size: 36px; }
+          .svc-hero .sp-h1 { margin: 0 0 32px !important; }
+          .svc-hero .fn-actions .fn-btn { width: 100%; justify-content: center; }
+          .svc-hero .fn-alt-ask { margin-top: 18px; }
           .svc-hero-copy .sp-qa:last-child, .svc-hero-copy .sp-qa:has(+ .fn-actions) { margin-bottom: 32px; }
           /* The diagram is real text at readable sizes (13px and up), so it
              stays on phones, under the ask. The old product mocks were
