@@ -35,6 +35,8 @@ B. **DONE 28 Nov 2026: live at /blog/best-linkedin-ghostwriting-agencies-for-fou
 
 C. **DONE 30 Nov 2026: live at /blog/social-media-content-calendar-red-flags (do not write again; refresh after 90 days).** Owner's take: a fully scripted 30-day calendar on day one is a hiring red flag; plan the frame monthly, pick posts weekly from data. Built for questions buyers ask AI (no GSC demand yet): "do content calendars work", "questions to ask when hiring a social media manager", "how far in advance to plan social media content", "how to jump on trends", "how long before social media works". Watch for these queries in the next export.
 
+D. **DONE 3 Dec 2026: live at /blog/meta-andromeda-explained-2026 (owner-requested exception to rule f; refresh after 90 days or when Meta ships the next Andromeda/GenRecs change).** Pillar explainer: dated timeline Dec 2024 to Dec 2026 from Meta's own sources, myths, Advantage+ vs manual (Haus), creative plan by Motion spend tier. Follow-up owed: /blog/ad-creative-fatigue-meta-ads-2026 credits Motion with "31% lower CPA" and "UGC beat polished video by 27% CTR / 19% conversion", which Motion does not publish: remove or source them in its next refresh. Site copy: serviceData ad-creatives "creative goes stale every 14 days" has no source.
+
 ## What every piece must do
 
 - **(a)** For each question it can answer truthfully, a question H2 in the buyer's words, then a 40 to 60 word answer with named options, published prices and the date read, then the detail. Merge questions with the same answer. Never stuff the exact string elsewhere. If a question cannot be answered from verified sources, leave it out and say so in the report.
