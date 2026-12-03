@@ -2,8 +2,9 @@ import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ICPBookButton from '@/components/icp/ICPBookButton';
-import { BOOK_CALL_LABEL, BOOK_CALL_REASSURANCE, staticBookingUrl } from '@/lib/links';
-import { READ_DATE, READ_DATE_ISO, READ_DATE_SHORT, type ComparePageData } from '@/lib/compareData';
+import { BOOK_CALL_LABEL } from '@/lib/links';
+import { FUNNEL_CSS } from '@/components/icp/funnelStyles';
+import { READ_DATE, READ_DATE_ISO, type ComparePageData } from '@/lib/compareData';
 
 /**
  * One comparison page (/compare/ad-creative-agencies, /compare/ai-search-services).
@@ -13,9 +14,10 @@ import { READ_DATE, READ_DATE_ISO, READ_DATE_SHORT, type ComparePageData } from 
  * ink type, orange accent, hairline rules), scoped under `cp-` so it cannot
  * collide with that page's `wi-` classes.
  *
- * Order matters for answer engines: the H1 is followed directly by a
- * two-sentence quick answer with the numbers and the read date, then the
- * method, then the table. Every row's figure lives in lib/compareData.ts.
+ * Buyer first: H1 and one ask, then the table, then how to choose. The quick
+ * answer stays in the WebPage schema description. Every row's figure lives in
+ * lib/compareData.ts. Layout classes come from the shared funnel layer
+ * (components/icp/funnelStyles.ts), so the left edge matches the service pages.
  */
 
 const SITE_URL = 'https://echopulse.media';
@@ -88,148 +90,123 @@ export default function ComparePage({ data }: { data: ComparePageData }) {
     <>
       <Nav />
 
-      <main id="main" className="cp-page">
+      <main id="main" className="fn cp-page" style={{ ['--fn-accent' as string]: ACCENT }}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        <style>{FUNNEL_CSS}</style>
+        <style>{CSS}</style>
 
-        {/* ── Answer first ───────────────────────────────────────────────── */}
+        {/* Hero: the H1, one ask, one quiet link. The short answer lives in the
+            schema description; the table below is the answer on the page. */}
         <section className="cp-hero">
-          <nav aria-label="Breadcrumb" className="cp-crumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/services">Services</Link>
-            <span aria-hidden="true">/</span>
-            <Link href={data.breadcrumbService.href}>{data.breadcrumbService.label}</Link>
-            <span aria-hidden="true">/</span>
-            <span>Compared</span>
-          </nav>
-          <p className="cp-eyebrow">{data.eyebrow}</p>
-          <h1 className="cp-h1">{data.h1}</h1>
-          <div className="cp-answer" role="note" aria-label="Quick answer">
-            <p className="cp-answer-label">Quick answer</p>
-            <p className="cp-answer-text">{data.quickAnswer}</p>
+          <div className="fn-container">
+            <h1 className="fn-h1 cp-h1">{data.h1}</h1>
+            <div className="cp-asks">
+              <ICPBookButton label={BOOK_CALL_LABEL} location={`${t}_hero`} accent={ACCENT} className="fn-btn" />
+              <a href="#table" className="cp-quiet">Jump to the table</a>
+            </div>
           </div>
-          <ul className="cp-stats" aria-label="At a glance">
-            <li><strong>{otherCount}</strong><span>providers read on their own sites</span></li>
-            <li><strong>{publishedCount}</strong><span>print a price on the page</span></li>
-            <li><strong>{otherCount - publishedCount}</strong><span>publish no figure</span></li>
-            <li><strong>{READ_DATE_SHORT}</strong><span>date every page was read</span></li>
-          </ul>
-          <div className="cp-cta-row">
-            <a href="#table" className="cp-ghost-btn">See the table</a>
-            <ICPBookButton label={BOOK_CALL_LABEL} location={`${t}_hero`} accent={ACCENT} size="lg" fullWidthMobile />
-          </div>
-          <p className="cp-reassure">{BOOK_CALL_REASSURANCE}</p>
-          <p className="cp-meta">
-            By <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of EchoPulse Media. Prices read on {READ_DATE}.
-          </p>
         </section>
 
-        {/* ── Method ─────────────────────────────────────────────────────── */}
-        <section className="cp-method" aria-labelledby="method-heading">
-          <p className="cp-eyebrow">Method</p>
-          <h2 id="method-heading" className="cp-h2">How we compared</h2>
-          <ol className="cp-steps">
-            {data.method.map((m) => (
-              <li key={m}>{m}</li>
-            ))}
-          </ol>
-        </section>
-
-        {/* ── Table ──────────────────────────────────────────────────────── */}
-        <section className="cp-table-sec" id="table" aria-labelledby="table-heading">
-          <p className="cp-eyebrow">The comparison</p>
-          <h2 id="table-heading" className="cp-h2">Every provider, as its own site states it</h2>
-          <p className="cp-intro">
-            Not a ranking. Each name links to the exact page we read on {READ_DATE}. Prices change, so check the page before you buy.
-          </p>
-          <div className="cp-table-wrap">
-            <table className="cp-table">
-              <caption className="cp-sr">
-                {data.h1}. Read on {READ_DATE}.
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Provider</th>
-                  <th scope="col">Who it is for</th>
-                  <th scope="col">Published price</th>
-                  <th scope="col">What is included</th>
-                  <th scope="col">Minimum term</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.providers.map((p) => (
-                  <tr key={p.name} className={p.isEchoPulse ? 'cp-row-us' : undefined}>
-                    <th scope="row" data-label="Provider">
-                      {p.url.startsWith('/') ? (
-                        <Link href={p.url}>{p.name}</Link>
-                      ) : (
-                        <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
-                      )}
-                      <span className="cp-type">{p.type}</span>
-                      {p.isEchoPulse ? <span className="cp-us-tag">Our row. We sell this.</span> : null}
-                    </th>
-                    <td data-label="Who it is for">{p.forWho}</td>
-                    <td data-label="Published price" className={p.published ? 'cp-price' : 'cp-price cp-price-none'}>{p.price}</td>
-                    <td data-label="What is included">{p.included}</td>
-                    <td data-label="Minimum term">{p.term}</td>
+        {/* Table first: it is what the buyer came for. */}
+        <section className="cp-sec cp-table-sec" id="table" aria-labelledby="table-heading">
+          <div className="fn-container">
+            <h2 id="table-heading" className="fn-h2 cp-h2">{otherCount} providers, side by side</h2>
+            <p className="cp-intro">
+              {publishedCount} of {otherCount} print a price. Each name links to the page we read on {READ_DATE}. Not a ranking.
+            </p>
+            <div className="cp-table-wrap">
+              <table className="cp-table">
+                <caption className="cp-sr">
+                  {data.h1}. Read on {READ_DATE}.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Provider</th>
+                    <th scope="col">Published price</th>
+                    <th scope="col">Minimum term</th>
+                    <th scope="col">Who it is for</th>
+                    <th scope="col">What is included</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.providers.map((p) => (
+                    <tr key={p.name} className={p.isEchoPulse ? 'cp-row-us' : undefined}>
+                      <th scope="row">
+                        {p.url.startsWith('/') ? (
+                          <Link href={p.url}>{p.name}</Link>
+                        ) : (
+                          <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
+                        )}
+                        <span className="cp-type">{p.isEchoPulse ? `${p.type}. Our row, we sell this.` : p.type}</span>
+                      </th>
+                      <td data-label="Price" className={p.published ? 'cp-price' : 'cp-price cp-price-none'}>{p.price}</td>
+                      <td data-label="Term">{p.term}</td>
+                      <td data-label="Who it is for">{p.forWho}</td>
+                      <td data-label="What is included">{p.included}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="cp-note">
+              Read by <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of EchoPulse Media, on {READ_DATE}. Figures are as each provider writes them; where a page used a dash between two numbers we wrote &quot;to&quot;.
+            </p>
           </div>
-          <p className="cp-note">All pages read on {READ_DATE}. Figures are as written by each provider; where a page used a dash between two numbers we wrote &quot;to&quot;.</p>
         </section>
 
-        {/* ── Types ──────────────────────────────────────────────────────── */}
-        <section className="cp-types" aria-labelledby="types-heading">
-          <p className="cp-eyebrow">Who each type is for</p>
-          <h2 id="types-heading" className="cp-h2">Pick the type before the provider</h2>
-          <ul className="cp-type-grid">
-            {data.types.map((ty) => {
-              const names = data.providers.filter((p) => p.type === ty.key).map((p) => p.name);
-              return (
-                <li key={ty.key}>
-                  <h3>{ty.label}</h3>
-                  <p>{ty.forWho}</p>
-                  <p className="cp-watch"><b>Watch for:</b> {ty.watch}</p>
-                  {names.length ? <p className="cp-type-names">On this page: {names.join(', ')}</p> : null}
+        {/* Types */}
+        <section className="cp-sec" aria-labelledby="types-heading">
+          <div className="fn-container">
+            <h2 id="types-heading" className="fn-h2 cp-h2">Pick the type before the provider</h2>
+            <ul className="cp-rows">
+              {data.types.map((ty) => {
+                const names = data.providers.filter((p) => p.type === ty.key).map((p) => p.name);
+                return (
+                  <li key={ty.key}>
+                    <h3 className="cp-h3">{ty.label}</h3>
+                    <div>
+                      <p>{ty.forWho}</p>
+                      <p><b>Watch for:</b> {ty.watch}</p>
+                      {names.length ? <p className="cp-names">{names.join(', ')}</p> : null}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* Checklist */}
+        <section className="cp-sec" aria-labelledby="check-heading">
+          <div className="fn-container">
+            <h2 id="check-heading" className="fn-h2 cp-h2">Before you sign</h2>
+            <ol className="cp-check">
+              {data.checklist.map((c) => (
+                <li key={c.title}>
+                  <h3 className="cp-h3">{c.title}</h3>
+                  <p>{c.text}</p>
                 </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        {/* ── Checklist ──────────────────────────────────────────────────── */}
-        <section className="cp-check" aria-labelledby="check-heading">
-          <p className="cp-eyebrow">How to choose</p>
-          <h2 id="check-heading" className="cp-h2">A {data.checklist.length}-point checklist before you sign</h2>
-          <ol className="cp-check-list">
-            {data.checklist.map((c) => (
-              <li key={c.title}>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* ── EchoPulse, honestly ────────────────────────────────────────── */}
-        <section className="cp-us" aria-labelledby="us-heading">
-          <p className="cp-eyebrow">EchoPulse Media</p>
-          <h2 id="us-heading" className="cp-h2">{data.echoPulse.heading}</h2>
-          <div className="cp-us-grid">
-            <div className="cp-us-copy">
-              {data.echoPulse.paragraphs.map((para) => (
-                <p key={para}>{para}</p>
               ))}
-              <p>
+            </ol>
+          </div>
+        </section>
+
+        {/* EchoPulse */}
+        <section className="cp-sec" aria-labelledby="us-heading">
+          <div className="fn-container cp-us">
+            <div>
+              <h2 id="us-heading" className="fn-h2 cp-h2">{data.echoPulse.heading}</h2>
+              {data.echoPulse.paragraphs.map((para) => (
+                <p key={para} className="cp-p">{para}</p>
+              ))}
+              <p className="cp-p">
                 <Link href={data.breadcrumbService.href} data-track-location={`${t}_service`}>
-                  See how the {data.breadcrumbService.label} service works
+                  See the {data.breadcrumbService.label} service
                 </Link>{' '}
-                or <Link href="/pricing">see every plan and price</Link>.
+                or <Link href="/pricing">every plan and price</Link>.
               </p>
             </div>
-            <dl className="cp-us-facts">
+            <dl className="cp-facts">
               {data.echoPulse.facts.map((f) => (
                 <div key={f.label}>
                   <dt>{f.label}</dt>
@@ -240,172 +217,171 @@ export default function ComparePage({ data }: { data: ComparePageData }) {
           </div>
         </section>
 
-        {/* ── Related ────────────────────────────────────────────────────── */}
-        <section className="cp-related" aria-labelledby="related-heading">
-          <p className="cp-eyebrow">Read next</p>
-          <h2 id="related-heading" className="cp-h2">Related guides</h2>
-          <ul className="cp-related-list">
-            {data.related.map((r) => (
-              <li key={r.href}>
-                <Link href={r.href}>{r.label}</Link>
-                <span>{r.note}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ── FAQ ────────────────────────────────────────────────────────── */}
-        <section className="cp-faq" aria-labelledby="faq-heading">
-          <p className="cp-eyebrow">Questions</p>
-          <h2 id="faq-heading" className="cp-h2">Frequently asked questions</h2>
-          <dl className="cp-faq-list">
-            {data.faq.map((f) => (
-              <div key={f.q}>
-                <dt>{f.q}</dt>
-                <dd>{f.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        {/* ── CTA ────────────────────────────────────────────────────────── */}
-        <section className="cp-cta">
-          <h2 className="cp-h2">{data.ctaHeading}</h2>
-          <p>{data.ctaText}</p>
-          <div className="cp-cta-row">
-            <ICPBookButton label={BOOK_CALL_LABEL} location={`${t}_footer`} accent={ACCENT} size="lg" fullWidthMobile />
-            <Link href="/pricing" className="cp-text-link">See prices</Link>
+        {/* Method */}
+        <section className="cp-sec" aria-labelledby="method-heading">
+          <div className="fn-container">
+            <h2 id="method-heading" className="fn-h2 cp-h2">How we compared</h2>
+            <ol className="cp-method">
+              {data.method.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ol>
           </div>
-          <p className="cp-reassure cp-reassure-dark">
-            Prefer a direct link?{' '}
-            <a href={staticBookingUrl(`${t}_footer_link`)} data-track-location={`${t}_footer_link`} rel="noopener noreferrer" target="_blank">
-              Open the booking page
-            </a>
-            .
-          </p>
         </section>
 
-        <style>{`
-          .cp-page { background: #F2EEE7; color: #0C0C0B; font-family: Inter, sans-serif; overflow-x: clip; }
-          .cp-page > section { max-width: 960px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid rgba(12,12,11,0.08); }
-          .cp-page > section.cp-table-sec { max-width: 1200px; }
-          .cp-page p, .cp-page li, .cp-page dd { line-height: 1.7; color: #4A4740; font-size: 16px; }
-          .cp-page a { color: #0C0C0B; font-weight: 600; text-decoration: underline; text-decoration-color: ${ACCENT}; text-underline-offset: 3px; overflow-wrap: anywhere; }
-          .cp-page a:hover { color: ${ACCENT}; }
-          .cp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        {/* FAQ: native details, so every answer is in the HTML and the schema. */}
+        <section className="cp-sec" aria-labelledby="faq-heading">
+          <div className="fn-container">
+            <h2 id="faq-heading" className="fn-h2 cp-h2">Questions</h2>
+            <div className="fn-faq cp-faq">
+              {data.faq.map((f) => (
+                <details key={f.q}>
+                  <summary><h3 className="cp-faq-q">{f.q}</h3></summary>
+                  <div><p>{f.a}</p></div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
 
-          .cp-eyebrow { font-size: 10px !important; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #8A867D !important; margin: 0 0 12px; }
-          .cp-h1 { font-size: clamp(34px, 5vw, 58px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.04; margin: 0 0 28px; max-width: 900px; }
-          .cp-h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin: 0 0 20px; }
-          .cp-intro { max-width: 720px; margin: 0 0 24px; }
+        {/* Related */}
+        <section className="cp-sec" aria-labelledby="related-heading">
+          <div className="fn-container">
+            <h2 id="related-heading" className="fn-h2 cp-h2">Read next</h2>
+            <ul className="cp-related">
+              {data.related.map((r) => (
+                <li key={r.href}>
+                  <Link href={r.href}>{r.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-          .cp-hero { padding-top: 140px !important; border-top: none !important; }
-          .cp-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: #8A867D; margin-bottom: 32px; }
-          .cp-crumb a { color: #6E6B63; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
-          .cp-answer { max-width: 820px; padding: 22px 24px; border-radius: 18px; background: #fff; border: 1px solid rgba(12,12,11,0.1); border-left: 4px solid ${ACCENT}; margin: 0 0 24px; }
-          .cp-answer-label { font-size: 11px !important; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: ${ACCENT} !important; margin: 0 0 6px; }
-          .cp-answer-text { font-size: 18px !important; color: #2E2C28 !important; margin: 0; line-height: 1.65 !important; }
-          .cp-stats { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 820px; }
-          .cp-stats li { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border: 1px solid rgba(12,12,11,0.1); border-radius: 16px; background: rgba(255,255,255,0.5); }
-          .cp-stats strong { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; color: #0C0C0B; line-height: 1.15; }
-          .cp-stats span { font-size: 13.5px; line-height: 1.45; color: #6E6B63; }
-          .cp-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-          .cp-page a.cp-ghost-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border: 1.5px solid #0C0C0B; border-radius: 999px; color: #0C0C0B; font-weight: 700; font-size: 15px; text-decoration: none; }
-          .cp-page a.cp-ghost-btn:hover { background: #0C0C0B; color: #F2EEE7; }
-          .cp-reassure { font-size: 14px !important; color: #6E6B63 !important; margin: 12px 0 0; }
-          .cp-meta { font-size: 13.5px !important; color: #8A867D !important; margin: 24px 0 0; }
-          .cp-meta a { font-weight: 500; color: #6E6B63; }
-
-          .cp-steps { margin: 0; padding: 0; list-style: none; counter-reset: cp; display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
-          .cp-steps li { counter-increment: cp; position: relative; padding: 16px 18px 16px 62px; border: 1px solid rgba(12,12,11,0.1); border-radius: 16px; background: rgba(255,255,255,0.5); font-size: 15.5px; }
-          .cp-steps li::before { content: counter(cp); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: #0C0C0B; color: #F2EEE7; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
-
-          .cp-table-wrap { border: 1px solid rgba(12,12,11,0.1); border-radius: 20px; background: #fff; overflow: hidden; }
-          .cp-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-          .cp-table thead th { background: #0C0C0B; color: #F2EEE7; font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; text-align: left; padding: 14px 16px; }
-          .cp-table thead th:nth-child(1) { width: 17%; }
-          .cp-table thead th:nth-child(2) { width: 20%; }
-          .cp-table thead th:nth-child(3) { width: 19%; }
-          .cp-table thead th:nth-child(4) { width: 28%; }
-          .cp-table thead th:nth-child(5) { width: 16%; }
-          .cp-table tbody th, .cp-table tbody td { text-align: left; vertical-align: top; padding: 18px 16px; border-top: 1px solid rgba(12,12,11,0.08); font-size: 14px; line-height: 1.6; color: #4A4740; overflow-wrap: anywhere; }
-          .cp-table tbody th { font-weight: 700; color: #0C0C0B; }
-          .cp-table tbody th a { font-size: 15.5px; font-weight: 800; }
-          .cp-type { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; color: #8A867D; letter-spacing: 0.2px; }
-          .cp-price { color: #0C0C0B !important; font-weight: 700; }
-          .cp-price-none { color: #8A867D !important; font-weight: 600; }
-          .cp-row-us { background: #FBEDE5; }
-          .cp-us-tag { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: ${ACCENT}; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.4px; }
-          .cp-note { font-size: 13.5px !important; color: #8A867D !important; margin: 14px 0 0; }
-
-          .cp-type-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-          .cp-type-grid li { padding: 24px; border: 1px solid rgba(12,12,11,0.1); border-radius: 20px; background: rgba(255,255,255,0.5); display: flex; flex-direction: column; gap: 8px; }
-          .cp-type-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-          .cp-type-grid h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 0; color: #0C0C0B; }
-          .cp-type-grid p { margin: 0; font-size: 15px; line-height: 1.6; }
-          .cp-watch b { color: #0C0C0B; }
-          .cp-type-names { margin-top: auto !important; padding-top: 10px; border-top: 1px solid rgba(12,12,11,0.08); font-size: 13.5px !important; color: #6E6B63 !important; }
-
-          .cp-check-list { margin: 0; padding: 0; list-style: none; counter-reset: ck; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
-          .cp-check-list li { counter-increment: ck; position: relative; padding: 18px 18px 18px 60px; border-radius: 16px; background: #fff; border: 1px solid rgba(12,12,11,0.08); }
-          .cp-check-list li::before { content: counter(ck); position: absolute; left: 18px; top: 18px; width: 28px; height: 28px; border-radius: 8px; background: ${ACCENT}; color: #fff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
-          .cp-check-list h3 { font-size: 16.5px; font-weight: 800; margin: 0 0 4px; color: #0C0C0B; letter-spacing: -0.01em; }
-          .cp-check-list p { margin: 0; font-size: 15px; line-height: 1.6; }
-
-          .cp-us-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-          .cp-us-copy p { margin: 0 0 16px; }
-          .cp-us-facts { margin: 0; padding: 22px; border-radius: 20px; background: #0C0C0B; display: flex; flex-direction: column; gap: 14px; }
-          .cp-us-facts dt { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: ${ACCENT}; }
-          .cp-us-facts dd { margin: 2px 0 0; color: #F2EEE7 !important; font-size: 15px; line-height: 1.55; }
-
-          .cp-related-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
-          .cp-related-list li { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border: 1px solid rgba(12,12,11,0.1); border-radius: 16px; background: rgba(255,255,255,0.5); }
-          .cp-related-list a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
-          .cp-related-list span { font-size: 14px; color: #6E6B63; line-height: 1.5; }
-
-          .cp-faq-list { margin: 0; }
-          .cp-faq-list > div { padding: 20px 0; border-bottom: 1px solid rgba(12,12,11,0.08); }
-          .cp-faq-list > div:last-child { border-bottom: none; }
-          .cp-faq-list dt { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
-          .cp-faq-list dd { margin: 0; }
-
-          .cp-page > .cp-cta { max-width: none; background: #0C0C0B; border-top: none; padding: 80px max(24px, calc((100% - 912px) / 2)) 120px; }
-          .cp-cta .cp-h2 { color: #F2EEE7; }
-          .cp-cta p { max-width: 640px; color: rgba(242,238,231,0.75); margin: 0 0 24px; }
-          .cp-page .cp-cta a.cp-text-link, .cp-page .cp-reassure-dark a { color: #F2EEE7; }
-          .cp-text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
-          .cp-page .cp-reassure-dark { color: rgba(242,238,231,0.6) !important; margin: 16px 0 0; }
-
-          @media (max-width: 900px) {
-            .cp-table-wrap { border: none; background: transparent; border-radius: 0; }
-            .cp-table, .cp-table tbody, .cp-table tr, .cp-table th, .cp-table td { display: block; width: 100% !important; }
-            .cp-table thead { display: none; }
-            .cp-table tbody tr { margin: 0 0 14px; padding: 18px; border: 1px solid rgba(12,12,11,0.1); border-radius: 18px; background: #fff; }
-            .cp-table tbody tr.cp-row-us { background: #FBEDE5; }
-            .cp-table tbody th, .cp-table tbody td { padding: 10px 0 0; border-top: none; font-size: 15px; }
-            .cp-table tbody th { padding-top: 0; padding-bottom: 6px; border-bottom: 1px solid rgba(12,12,11,0.08); }
-            .cp-table tbody td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #8A867D; margin-bottom: 2px; }
-            .cp-us-grid { grid-template-columns: 1fr; }
-          }
-          @media (max-width: 760px) {
-            .cp-page > section { padding: 48px 16px; }
-            .cp-hero { padding-top: 110px !important; }
-            .cp-answer { padding: 18px; }
-            .cp-answer-text { font-size: 16.5px !important; }
-            .cp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .cp-type-grid, .cp-check-list, .cp-related-list { grid-template-columns: 1fr; }
-            .cp-type-grid li:last-child:nth-child(odd) { grid-column: auto; }
-            .cp-type-grid li { padding: 18px; }
-            .cp-steps li { padding: 14px 14px 14px 56px; }
-            .cp-steps li::before { left: 14px; top: 14px; }
-            .cp-cta-row { align-items: stretch; flex-direction: column; gap: 8px; }
-            .cp-text-link { justify-content: center; }
-            .cp-page > .cp-cta { padding: 56px 16px 112px; }
-          }
-        `}</style>
+        {/* CTA */}
+        <section className="cp-sec cp-cta" data-dark-bg="true">
+          <div className="fn-container">
+            <h2 className="fn-h2 cp-h2">{data.ctaHeading}</h2>
+            <p className="cp-cta-p">{data.ctaText}</p>
+            <div className="cp-asks">
+              <ICPBookButton label={BOOK_CALL_LABEL} location={`${t}_footer`} accent={ACCENT} className="fn-btn" />
+              <Link href="/pricing" className="cp-quiet">See prices</Link>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />
     </>
   );
 }
+
+/* Global CSS gives every <section> padding with !important on phones, so the
+   section paddings here carry !important too; the side gutter lives on
+   .fn-container alone, the same edge as the service pages. */
+const CSS = `
+.cp-page { background: #F2EEE7; color: #0C0C0B; overflow-x: clip; }
+.cp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cp-page a { color: #0C0C0B; font-weight: 600; text-decoration: underline; text-decoration-color: ${ACCENT}; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.cp-page a:hover { color: #C9440F; }
+
+.cp-hero { padding: 200px 0 112px !important; }
+.cp-h1 { max-width: 18ch; margin: 0; }
+.cp-asks { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
+.cp-page a.cp-quiet { font-size: 15px; font-weight: 600; color: #4A4740; text-decoration-color: rgba(12,12,11,0.3); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.cp-page a.cp-quiet:hover { color: #0C0C0B; text-decoration-color: ${ACCENT}; }
+
+.cp-sec { padding: 112px 0 !important; }
+.cp-h2 { margin: 0 0 40px; max-width: 22ch; }
+.cp-h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; margin: 0; }
+.cp-intro { margin: -24px 0 32px; font-size: 17px; line-height: 1.6; color: #3E3D3A; max-width: 64ch; }
+.cp-p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: #3E3D3A; max-width: 60ch; }
+.cp-note { margin: 20px 0 0; font-size: 14px; line-height: 1.6; color: #6E6B63; max-width: 80ch; }
+.cp-page .cp-note a { font-weight: 500; color: #4A4740; }
+
+/* Table: name, price and term first, so the eye can run down the money. */
+.cp-table-wrap { border: 1px solid rgba(12,12,11,0.12); border-radius: 16px; background: #fff; overflow: hidden; }
+.cp-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cp-table thead th { background: rgba(12,12,11,0.04); font-size: 13px; font-weight: 800; text-align: left; padding: 14px 18px; }
+.cp-table thead th:nth-child(1) { width: 17%; }
+.cp-table thead th:nth-child(2) { width: 18%; }
+.cp-table thead th:nth-child(3) { width: 16%; }
+.cp-table thead th:nth-child(4) { width: 20%; }
+.cp-table thead th:nth-child(5) { width: 29%; }
+.cp-table tbody th, .cp-table tbody td { text-align: left; vertical-align: top; padding: 18px; border-top: 1px solid rgba(12,12,11,0.08); font-size: 14px; line-height: 1.55; color: #4A4740; overflow-wrap: anywhere; }
+.cp-table tbody th a { font-size: 16px; font-weight: 800; }
+.cp-type { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: #6E6B63; }
+.cp-price { color: #0C0C0B !important; font-weight: 700; }
+.cp-price-none { color: #6E6B63 !important; font-weight: 500; }
+.cp-row-us { background: #FBEDE5; }
+
+/* Types: ruled rows, label left, text right */
+.cp-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(12,12,11,0.12); }
+.cp-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 48px; padding: 28px 0; border-bottom: 1px solid rgba(12,12,11,0.12); }
+.cp-rows p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; color: #3E3D3A; max-width: 64ch; }
+.cp-rows p:last-child { margin-bottom: 0; }
+.cp-rows b { color: #0C0C0B; }
+.cp-page .cp-rows .cp-names { font-size: 14px; color: #6E6B63; }
+
+/* Checklist: two ruled columns */
+.cp-check { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; border-top: 1px solid rgba(12,12,11,0.12); }
+.cp-check > li { padding: 24px 0; border-bottom: 1px solid rgba(12,12,11,0.12); }
+.cp-check p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: #3E3D3A; }
+
+.cp-us { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
+.cp-facts { margin: 0; padding: 28px; border-radius: 16px; background: #0C0C0B; display: flex; flex-direction: column; gap: 18px; }
+.cp-facts dt { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: ${ACCENT}; }
+.cp-facts dd { margin: 4px 0 0; color: #F2EEE7; font-size: 16px; line-height: 1.5; }
+
+.cp-method { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.cp-method li { font-size: 16px; line-height: 1.6; color: #3E3D3A; padding-left: 4px; }
+
+.cp-faq { max-width: 860px; }
+.cp-faq-q { margin: 0; font: inherit; letter-spacing: inherit; }
+
+.cp-related { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(12,12,11,0.12); max-width: 860px; }
+.cp-related li { border-bottom: 1px solid rgba(12,12,11,0.12); }
+.cp-page .cp-related a { display: flex; align-items: center; min-height: 60px; font-size: 17px; text-decoration: none; }
+.cp-page .cp-related a::after { content: '\\2192'; margin-left: auto; padding-left: 16px; color: ${ACCENT}; }
+
+.cp-cta { background: #0C0C0B; color: #F2EEE7; }
+.cp-cta .cp-h2 { color: #F2EEE7; margin-bottom: 16px; }
+.cp-cta-p { margin: 0; font-size: 18px; line-height: 1.6; color: rgba(242,238,231,0.72); max-width: 56ch; }
+.cp-page .cp-cta a.cp-quiet { color: rgba(242,238,231,0.8); text-decoration-color: rgba(242,238,231,0.35); }
+
+@media (max-width: 1024px) {
+  .cp-hero { padding: 168px 0 88px !important; }
+  .cp-sec { padding: 88px 0 !important; }
+  .cp-us { grid-template-columns: minmax(0, 1fr); }
+}
+/* Phones and small tablets: one card per provider. Name, then the price
+   large, then term, who it is for and what is included, each labelled. */
+@media (max-width: 900px) {
+  .cp-table-wrap { border: none; background: transparent; border-radius: 0; overflow: visible; }
+  .cp-table, .cp-table tbody, .cp-table tr, .cp-table th, .cp-table td { display: block; width: 100% !important; }
+  .cp-table thead { display: none; }
+  .cp-table tbody tr { margin: 0 0 12px; padding: 20px; border: 1px solid rgba(12,12,11,0.12); border-radius: 16px; background: #fff; }
+  .cp-table tbody tr.cp-row-us { background: #FBEDE5; }
+  .cp-table tbody th, .cp-table tbody td { padding: 0; border-top: none; font-size: 15px; }
+  .cp-table tbody th { margin-bottom: 12px; }
+  .cp-table tbody td { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding-top: 10px; }
+  .cp-table tbody td::before { content: attr(data-label); font-size: 13px; font-weight: 600; color: #6E6B63; line-height: 1.6; }
+  .cp-table tbody td.cp-price { font-size: 17px; padding-top: 0; }
+  /* The long cells stack under a small label, full card width, quieter. */
+  .cp-table tbody td:nth-child(4), .cp-table tbody td:nth-child(5) { display: block; font-size: 14px; color: #6E6B63; padding-top: 14px; }
+  .cp-table tbody td:nth-child(4)::before, .cp-table tbody td:nth-child(5)::before { display: block; color: #0C0C0B; font-weight: 700; line-height: 1.5; }
+  .cp-table tbody td:nth-child(4) { margin-top: 14px; border-top: 1px solid rgba(12,12,11,0.08); }
+}
+@media (max-width: 768px) {
+  .cp-hero { padding: 136px 0 64px !important; }
+  .cp-sec { padding: 64px 0 !important; }
+  .cp-h2 { margin-bottom: 28px; }
+  .cp-intro { margin: -12px 0 24px; font-size: 16px; }
+  .cp-asks { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 32px; }
+  .cp-asks .fn-btn { width: 100%; }
+  .cp-page a.cp-quiet { align-self: flex-start; }
+  .cp-rows > li { grid-template-columns: minmax(0, 1fr); padding: 24px 0; }
+  .cp-check { grid-template-columns: minmax(0, 1fr); }
+  .cp-facts { padding: 24px; }
+}
+`;

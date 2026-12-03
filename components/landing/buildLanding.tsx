@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import OfferLanding from '@/components/landing/OfferLanding';
-import { LandingDetails, LandingIntro } from '@/components/landing/LandingSections';
+import { LandingDetails, LandingHero, LandingIntro } from '@/components/landing/LandingSections';
 import type { LandingPage } from '@/lib/landingPages';
 import { PRESENCE } from '@/lib/pricing';
 import { AREA_SERVED } from '@/lib/schema';
@@ -21,7 +21,7 @@ export function landingMetadata(page: LandingPage): Metadata {
   };
 }
 
-/** The page: same hero and sections as the homepage, plus Service, Offer and FAQPage schema that match the visible text. */
+/** The page: H1 and one ask, the homepage work wall and pricing, plus Service, Offer and FAQPage schema that match the visible text. */
 export function LandingPageView({ page }: { page: LandingPage }) {
   const url = `${SITE_URL}/${page.slug}`;
   const graph = {
@@ -62,26 +62,10 @@ export function LandingPageView({ page }: { page: LandingPage }) {
     ],
   };
 
-  const hero = {
-    eyebrow: page.hero.eyebrow,
-    lines: [
-      <>{page.hero.line1}</>,
-      <>{page.hero.line2Plain}<span className="hl-accent">{page.hero.line2Accent}</span></>,
-    ] as [React.ReactNode, React.ReactNode],
-    sub: (
-      <>
-        <span>{page.hero.sub}</span>{' '}
-        <strong style={{ color: '#0C0C0B', fontWeight: 600 }}>{page.hero.subStrong}</strong>
-      </>
-    ),
-    trackPrefix: page.track,
-    stats: page.hero.stats,
-  };
-
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
-      <OfferLanding hero={hero} intro={<LandingIntro page={page} />} details={<LandingDetails page={page} />} />
+      <OfferLanding hero={<LandingHero page={page} />} intro={<LandingIntro page={page} />} details={<LandingDetails page={page} />} />
     </>
   );
 }

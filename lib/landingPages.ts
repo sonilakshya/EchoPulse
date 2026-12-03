@@ -45,6 +45,8 @@ export type LandingPage = {
   notIncluded: string[];
   compare: {
     question: string;
+    /** One or two short sentences shown under the comparison heading. */
+    summary: string;
     intro: string;
     checked: string;
     rows: CompareRow[];
@@ -137,6 +139,7 @@ export const PERSONAL_BRANDING: LandingPage = {
   ],
   compare: {
     question: 'How do personal branding services for founders compare on price?',
+    summary: `Published prices run from $650 a month to $21,000 a project. EchoPulse is ${P} a month, month to month.`,
     intro: 'Prices below were read on each company\'s own website. Where a company does not publish a price, the table says so instead of guessing.',
     checked: '25 November 2026',
     rows: [
@@ -264,6 +267,7 @@ export const SOCIAL_MEDIA: LandingPage = {
   ],
   compare: {
     question: 'How do done-for-you social media management prices compare?',
+    summary: `Published prices run from $99 a month to $3,150 a month and up. EchoPulse is ${P} a month for video and posts, month to month.`,
     intro: 'Monthly package prices below were read on each company\'s own website. Check what each includes: some count every platform separately, some include replying to comments, some lock you in.',
     checked: '25 November 2026',
     rows: [

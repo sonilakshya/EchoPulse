@@ -315,11 +315,10 @@ export const AD_CREATIVE_COMPARE: ComparePageData = {
     { title: 'Is the price on the page?', text: 'A published price is the same for everyone. A quote is not. Neither is wrong, but you should know which you are getting.' },
   ],
   echoPulse: {
-    heading: 'Where EchoPulse fits, honestly',
+    heading: 'Where EchoPulse fits',
     paragraphs: [
       `EchoPulse Media is a small content studio, not an ad creative factory. Ad creatives are part of the ${GROWTH.priceLabel} a month Growth plan: ${GROWTH_AD_LINE.charAt(0).toLowerCase()}${GROWTH_AD_LINE.slice(1)}, made by the same team that makes your social content, blogs and website, so the ads say what the rest of your presence says.`,
-      'You work 1:1 with Lakshya Soni, the founder, not an account manager. The aim is long-term growth: building the presence and credibility that make an ad believable when someone clicks it and checks who you are. If you want the lowest price per ad, or 50 new concepts a week, a design subscription or a performance creative agency on this page will suit you better, and we will say so on the call.',
-      'We do not publish ad-account results such as ROAS or CPA for clients, so we make no performance claim here. Ask to see samples on the call.',
+      'If you want the lowest price per ad, or 50 new concepts a week, a design subscription or a performance creative agency on this page will suit you better. We publish no ad-account results such as ROAS or CPA, so ask to see samples on the call.',
     ],
     facts: [
       { label: 'Plan with ad creatives', value: `Growth, ${GROWTH.priceLabel}/month, month to month` },
@@ -336,7 +335,7 @@ export const AD_CREATIVE_COMPARE: ComparePageData = {
   ],
   faq: AD_FAQ,
   ctaHeading: 'Not sure which type you need?',
-  ctaText: 'Book a free 15-minute call. Tell Lakshya your ad spend and what you run today, and he will tell you which kind of provider on this page fits, even when it is not EchoPulse.',
+  ctaText: 'Tell Lakshya your ad spend and what you run today. He will tell you which type on this page fits, even when it is not EchoPulse.',
   trackPrefix: 'compare_ads',
 };
 
@@ -572,10 +571,10 @@ export const AI_SEARCH_COMPARE: ComparePageData = {
     { title: 'Is the price on the page?', text: 'Half of the providers here publish none. A published price is the same for everyone; a proposal is not.' },
   ],
   echoPulse: {
-    heading: 'Where EchoPulse fits, honestly',
+    heading: 'Where EchoPulse fits',
     paragraphs: [
       `EchoPulse Media is a small content studio, not a GEO specialist. Search is part of the ${PRESENCE.priceLabel} a month Presence Engine: ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, run alongside your weekly video and posts. Growth, at ${GROWTH.priceLabel} a month, includes sourced long-form blogs that answer what your buyers ask.`,
-      'You work 1:1 with Lakshya Soni, the founder. The aim is long-term: building the presence and credibility that make Google and AI tools trust you enough to show and quote you. That takes months. If you need enterprise prompt tracking across many markets, a specialist or a tool on this page will suit you better.',
+      'Search work takes months. If you need enterprise prompt tracking across many markets, a specialist or a tool on this page will suit you better.',
       'Our one published search case is MagicBNB, a software client: average daily Google impressions went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026, measured in Google Search Console. That is one client, not a typical result, and it measures impressions, not AI answers.',
     ],
     facts: [
@@ -592,6 +591,6 @@ export const AI_SEARCH_COMPARE: ComparePageData = {
   ],
   faq: AI_FAQ,
   ctaHeading: 'Not sure where to start?',
-  ctaText: 'Book a free 15-minute call. Lakshya will look at how Google and ChatGPT see your business today and tell you the first three things he would fix, even if you do them yourself.',
+  ctaText: 'Lakshya will look at how Google and ChatGPT see your business today and tell you the first three things he would fix, even if you do them yourself.',
   trackPrefix: 'compare_ai',
 };

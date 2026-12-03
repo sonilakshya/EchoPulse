@@ -3,7 +3,6 @@
 import { useEffect, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import Nav from '@/components/Nav';
-import Hero, { type HeroCopy } from '@/components/Hero';
 import BottomBlur from '@/components/BottomBlur';
 
 // Same sections, same code-splitting and same server rendering as the
@@ -15,22 +14,24 @@ const Footer = dynamic(() => import('@/components/Footer'));
 
 /**
  * Search landing pages (/affordable-personal-branding-for-founders,
- * /done-for-you-social-media-management). Built from the homepage parts so
- * the reel, the animation and the work wall are identical; only the copy and
+ * /done-for-you-social-media-management). The work wall, pricing and closing
+ * banner are the homepage parts; the hero is a plain H1 and one ask, like the
+ * service pages. Only the copy and
  * the middle sections change.
  *
  * These pages are deliberately NOT linked from the nav, the footer or the
  * homepage. They are reached from search and AI answers (sitemap, llms.txt).
  *
- * `intro` renders between the hero and the work wall (the answer, what you
- * get, the comparison); `details` renders after it (proof, process, fit, FAQ).
+ * `hero` is the server-rendered H1 and one ask (components/landing/LandingSections).
+ * `intro` renders between the hero and the work wall (what you get, the
+ * comparison); `details` renders after it (process, proof, fit, FAQ).
  */
 export default function OfferLanding({
   hero,
   intro,
   details,
 }: {
-  hero: HeroCopy;
+  hero: ReactNode;
   intro: ReactNode;
   details: ReactNode;
 }) {
@@ -43,7 +44,7 @@ export default function OfferLanding({
     <div suppressHydrationWarning>
       <Nav />
       <main id="main">
-        <Hero copy={hero} />
+        {hero}
         {intro}
         <OurWork />
         {details}

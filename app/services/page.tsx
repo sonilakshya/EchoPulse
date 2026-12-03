@@ -6,14 +6,14 @@ import ICPBookButton from '@/components/icp/ICPBookButton';
 import { services } from '@/lib/serviceData';
 import { icps } from '@/lib/icpData';
 import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH } from '@/lib/pricing';
-import { BOOK_CALL_LABEL, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
+import { BOOK_CALL_LABEL, FREE_EDITS_URL } from '@/lib/links';
 import { ogImages } from '@/lib/ogImages';
 import { AUTOMATION_AUDIT, BUILD_BLUEPRINT, serviceContent } from '@/lib/serviceContent';
 import { faqNode, ldJson } from '@/components/service/schema';
 import { FUNNEL_CSS } from '@/components/icp/funnelStyles';
 import GuidesSection from '@/components/GuidesSection';
 import { SERVICE_SECTIONS_CSS } from '@/components/service/styles';
-import { PriceTable, ProcessTimeline, ProofBlock } from '@/components/service/sections';
+import { ProcessTimeline, ProofBlock } from '@/components/service/sections';
 import { proofCards } from '@/components/service/proof';
 import type { ServiceView } from '@/components/service/resolve';
 
@@ -154,45 +154,36 @@ export default function ServicesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(graph) }} />
-      <style>{CSS}</style>
       <style>{FUNNEL_CSS}</style>
       <style>{SERVICE_SECTIONS_CSS}</style>
+      <style>{CSS}</style>
       <Nav />
-      <main id="main" className="sv">
-        <section className="sv-hero">
-          <div className="sv-wrap">
-            {HUB?.h1?.trim() ? (
-              <h1 className="sv-h1">{HUB.h1}</h1>
-            ) : (
-              <h1 className="sv-h1">Everything a founder needs to be seen, <span>run by one team.</span></h1>
-            )}
-            <p className="sv-lede" id="quick-answer">
-              {HUB?.quickAnswer?.[0]?.trim() || (
-                <>
-                  Video, posts, blogs, ads, your website, the systems behind it and the search work that gets it found.
-                  Most clients get several of them in one plan from {P} a month, month to month.
-                </>
-              )}
-            </p>
-            <div className="sv-asks">
-              <ICPBookButton label={BOOK_CALL_LABEL} location="services_hero_book" accent="#E8541A" className="sv-btn" />
-              <a href={FREE_EDITS_URL} className="sv-btn-o" data-track-location="services_hero_free_edits">{FREE_EDITS_LABEL}</a>
+      <main id="main" className="fn sh" style={{ ['--fn-accent' as string]: '#E8541A' }}>
+        {/* Hero: the H1, one ask, one quiet link. Nothing else. */}
+        <section className="sh-hero">
+          <div className="fn-container">
+            <h1 className="fn-h1 sh-h1">{HUB?.h1?.trim() || 'Video, social, websites, SEO and software for founders'}</h1>
+            <div className="sh-hero-asks">
+              <ICPBookButton label={BOOK_CALL_LABEL} location="services_hero_book" accent="#E8541A" className="fn-btn" />
+              <a href={FREE_EDITS_URL} className="sh-quiet" data-track-location="services_hero_free_edits">Or start with 2 free edits</a>
             </div>
           </div>
         </section>
 
-        <section className="sv-sec" aria-labelledby="sv-list-h">
-          <div className="sv-wrap">
-            <h2 id="sv-list-h" className="sv-h2">The services</h2>
-            <ul className="sv-grid">
+        {/* The services: name, what it is in a line, where it sits in a plan. */}
+        <section className="sh-sec" aria-labelledby="sh-list-h">
+          <div className="fn-container">
+            <h2 id="sh-list-h" className="fn-h2 sh-h2">Pick a service</h2>
+            <ul className="sh-list">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="sv-card" data-track-location={`services_card_${s.slug}`}>
-                    <span className="sv-name">{s.name}</span>
-                    <span className="sv-tag">{s.tagline}</span>
-                    <span className="sv-desc">{serviceContent[s.slug]?.quickAnswer?.[0] || s.metaDescription}</span>
-                    <span className="sv-inc"><strong>Where it is included:</strong> {includedLine(s.slug)}</span>
-                    <span className="sv-more" aria-hidden="true">See the service →</span>
+                  <Link href={`/services/${s.slug}`} className="sh-row" data-track-location={`services_card_${s.slug}`}>
+                    <span className="sh-row-head">
+                      <span className="sh-name">{s.name}</span>
+                      <span className="sh-arrow" aria-hidden="true">→</span>
+                    </span>
+                    <span className="sh-tag">{s.tagline}</span>
+                    <span className="sh-inc">{includedLine(s.slug)}</span>
                   </Link>
                 </li>
               ))}
@@ -200,22 +191,16 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* Process, plan table and proof from serviceContent.hub, drawn with
-            the same server components as the service pages. */}
-        <div className="fn sv-fn" style={{ ['--fn-accent' as string]: '#E8541A' }}>
-          <ProcessTimeline view={HUB_VIEW} />
-          <PriceTable view={HUB_VIEW} />
-        </div>
+        <ProcessTimeline view={HUB_VIEW} />
 
-        <section className="sv-sec" aria-labelledby="sv-matrix-h">
-          <div className="sv-wrap">
-            <h2 id="sv-matrix-h" className="sv-h2">What each plan includes</h2>
-            <p className="sv-p">The same numbers as the <Link href="/pricing">pricing page</Link>. Blank means not included in that plan.</p>
-            <div className="sv-table-wrap" role="region" aria-labelledby="sv-matrix-h" tabIndex={0}>
-              <table className="sv-table">
+        <section className="sh-sec" aria-labelledby="sh-matrix-h">
+          <div className="fn-container">
+            <h2 id="sh-matrix-h" className="fn-h2 sh-h2">What each plan includes</h2>
+            <div className="sh-table-wrap" role="region" aria-labelledby="sh-matrix-h" tabIndex={0}>
+              <table className="sh-table">
                 <thead>
                   <tr>
-                    <th scope="col">Service</th>
+                    <th scope="col"><span className="sh-sr">Service</span></th>
                     {PLANS.map((p) => (
                       <th scope="col" key={p.name}>{p.name}<span>{p.price}</span></th>
                     ))}
@@ -226,32 +211,31 @@ export default function ServicesPage() {
                     <tr key={r.what}>
                       <th scope="row">{r.what}</th>
                       {r.cells.map((c, i) => (
-                        <td key={i} data-label={PLANS[i].name}>{c || <span className="sv-dash" aria-label="Not included">·</span>}</td>
+                        <td key={i} data-label={PLANS[i].name} className={c ? undefined : 'sh-empty'}>
+                          {c || <span className="sh-dash" aria-label="Not included">·</span>}
+                        </td>
                       ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="sv-small">Automations start with the {AUTOMATION_AUDIT.name} and apps with the {BUILD_BLUEPRINT.name}, each a one-off {PI} at the Pilot price. Builds are then quoted with a written scope, a fixed price and a delivery date before you pay.</p>
+            <p className="sh-small">
+              Same numbers as the <Link href="/pricing">pricing page</Link>. Automations start with the {AUTOMATION_AUDIT.name} and apps with the {BUILD_BLUEPRINT.name}, each {PI} one-off; builds get a fixed price in writing before you pay.
+            </p>
           </div>
         </section>
 
-        {HUB_VIEW.proof.length ? (
-          <div className="fn sv-fn" style={{ ['--fn-accent' as string]: '#E8541A' }}>
-            <ProofBlock cards={proofCards(HUB_VIEW.proof)} />
-          </div>
-        ) : null}
+        {HUB_VIEW.proof.length ? <ProofBlock cards={proofCards(HUB_VIEW.proof)} /> : null}
 
-        <section className="sv-sec" aria-labelledby="sv-who-h">
-          <div className="sv-wrap">
-            <h2 id="sv-who-h" className="sv-h2">Who we do it for</h2>
-            <ul className="sv-who">
+        <section className="sh-sec" aria-labelledby="sh-who-h">
+          <div className="fn-container">
+            <h2 id="sh-who-h" className="fn-h2 sh-h2">Who we work with</h2>
+            <ul className="sh-who">
               {icps.map((i) => (
                 <li key={i.key}>
-                  <Link href={`/${i.key}`} className="sv-who-link" data-track-location={`services_icp_${i.key}`}>
-                    <span className="sv-name">{i.name}</span>
-                    <span className="sv-tag">{i.metaTitle}</span>
+                  <Link href={`/${i.key}`} className="sh-who-link" data-track-location={`services_icp_${i.key}`}>
+                    {i.name}<span aria-hidden="true"> →</span>
                   </Link>
                 </li>
               ))}
@@ -260,14 +244,14 @@ export default function ServicesPage() {
         </section>
 
         {HUB_FAQ.length ? (
-          <section className="sv-sec" aria-labelledby="sv-faq-h">
-            <div className="sv-wrap">
-              <h2 id="sv-faq-h" className="sv-h2">Questions about our services</h2>
-              <div className="sv-faq">
-                {HUB_FAQ.map((f, i) => (
-                  <details key={f.q} open={i === 0}>
-                    <summary><h3 className="sv-faq-q">{f.q}</h3></summary>
-                    <p>{f.a}</p>
+          <section className="sh-sec" aria-labelledby="sh-faq-h">
+            <div className="fn-container">
+              <h2 id="sh-faq-h" className="fn-h2 sh-h2">Questions</h2>
+              <div className="fn-faq sh-faq">
+                {HUB_FAQ.map((f) => (
+                  <details key={f.q}>
+                    <summary><h3 className="sh-faq-q">{f.q}</h3></summary>
+                    <div><p>{f.a}</p></div>
                   </details>
                 ))}
               </div>
@@ -276,18 +260,18 @@ export default function ServicesPage() {
         ) : null}
 
         <GuidesSection
-          heading="Guides before you choose a service"
-          intro="What it costs, how to choose, and how we work. Sourced and dated."
+          heading="Guides"
+          intro="What it costs, how to choose and how we work."
           guides={HUB_VIEW.guides.map((g) => ({ slug: g.slug, title: g.anchor }))}
         />
 
-        <section className="sv-sec sv-end">
-          <div className="sv-wrap sv-end-in">
-            <h2 className="sv-h2">Not sure which you need?</h2>
-            <p className="sv-p">Tell us what you sell and who buys it. In 15 minutes you will know which of these matters first, and what it costs.</p>
-            <div className="sv-asks">
-              <ICPBookButton label={BOOK_CALL_LABEL} location="services_end_book" accent="#E8541A" className="sv-btn" />
-              <a href={FREE_EDITS_URL} className="sv-btn-o" data-track-location="services_end_free_edits">{FREE_EDITS_LABEL}</a>
+        <section className="sh-sec sh-end" data-dark-bg="true">
+          <div className="fn-container">
+            <h2 className="fn-h2 sh-h2">Not sure which you need?</h2>
+            <p className="sh-end-p">Tell us what you sell. In 15 minutes you will know what to do first and what it costs.</p>
+            <div className="sh-hero-asks">
+              <ICPBookButton label={BOOK_CALL_LABEL} location="services_end_book" accent="#E8541A" className="fn-btn" />
+              <a href={FREE_EDITS_URL} className="sh-quiet" data-track-location="services_end_free_edits">Or start with 2 free edits</a>
             </div>
           </div>
         </section>
@@ -298,84 +282,82 @@ export default function ServicesPage() {
 }
 
 const CSS = `
-.sv { background: #F2EEE7; color: #0C0C0B; }
-.sv-wrap { max-width: 1168px; margin: 0 auto; }
-.sv-fn { background: transparent; }
-.sv-fn .fn-section { padding: 88px 0; }
-.sv-fn .fn-container { max-width: 1280px; }
-.sv-fn .fn-cream { background: transparent; }
-.sv-hero { padding: 150px 56px 56px; background-image: linear-gradient(rgba(12,12,11,0.03) 1px,transparent 1px), linear-gradient(90deg,rgba(12,12,11,0.03) 1px,transparent 1px); background-size: 68px 68px; }
-.sv-crumbs { display: flex; gap: 8px; font-size: 13px; color: #6E6B63; margin-bottom: 22px; }
-.sv-crumbs a { color: #6E6B63; text-decoration: underline; text-underline-offset: 3px; }
-.sv-h1 { font-size: clamp(34px, 4.6vw, 62px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.04; margin: 0 0 22px; max-width: 900px; }
-.sv-h1 span { color: #E8541A; font-style: italic; }
-.sv-lede { font-size: 17px; line-height: 1.7; color: #4A4740; max-width: 680px; margin: 0; }
-.sv-qa { position: relative; margin: 0 0 20px; padding: 2px 0 2px 20px; max-width: 720px; }
-.sv-qa::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: #E8541A; }
-.sv-qa-label { display: block; margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6B63; }
-.sv-qa-text { margin: 0; font-size: 18px; line-height: 1.6; color: #0C0C0B; }
-.sv-faq { max-width: 860px; border-top: 1px solid rgba(12,12,11,0.12); }
-.sv-faq details { border-bottom: 1px solid rgba(12,12,11,0.12); }
-.sv-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 18px 0; }
-.sv-faq summary::-webkit-details-marker { display: none; }
-.sv-faq summary::after { content: '+'; flex: 0 0 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(12,12,11,0.14); display: grid; place-items: center; font-weight: 600; transition: transform .25s; }
-.sv-faq details[open] summary::after { transform: rotate(45deg); }
-.sv-faq summary:focus-visible { outline: 3px solid #E8541A; outline-offset: 2px; }
-.sv-faq-q { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
-.sv-faq details p { margin: 0 0 20px; font-size: 16px; line-height: 1.7; color: #3E3D3A; max-width: 68ch; }
-.sv-asks { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-.sv-btn { background: #0C0C0B; color: #F2EEE7 !important; border: none; padding: 15px 28px; border-radius: 100px; font: 700 14px Inter, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 48px; transition: background .25s; }
-.sv-btn:hover { background: #E8541A; }
-.sv-btn-o { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 100px; border: 1px solid rgba(12,12,11,0.16); color: #0C0C0B; font: 700 14px Inter, sans-serif; text-decoration: none; }
-.sv-btn-o:hover { background: #0C0C0B; color: #F2EEE7; }
-.sv-sec { padding: 56px 56px; }
-.sv-h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 900; letter-spacing: -0.03em; margin: 0 0 22px; }
-.sv-p { font-size: 15.5px; line-height: 1.65; color: #4A4740; margin: 0 0 22px; max-width: 720px; }
-.sv-p a { color: #0C0C0B; text-decoration-color: #E8541A; text-underline-offset: 3px; }
-.sv-small { font-size: 13px; color: #6E6B63; margin-top: 16px; }
-.sv-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.sv-card { display: flex; flex-direction: column; gap: 10px; height: 100%; box-sizing: border-box; padding: 28px; border-radius: 22px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.08); box-shadow: 0 6px 24px rgba(12,12,11,0.04); color: inherit; text-decoration: none; transition: transform .25s, border-color .25s, box-shadow .25s; }
-.sv-card:hover { transform: translateY(-2px); border-color: rgba(232,84,26,0.35); box-shadow: 0 14px 40px rgba(12,12,11,0.08); }
-.sv-name { font-size: 21px; font-weight: 900; letter-spacing: -0.02em; }
-.sv-tag { font-size: 14.5px; font-weight: 600; color: #C9440F; }
-.sv-desc { font-size: 15px; line-height: 1.6; color: #4A4740; }
-.sv-inc { font-size: 14px; line-height: 1.55; color: #2C2A26; background: rgba(12,12,11,0.04); border-radius: 12px; padding: 10px 12px; }
-.sv-more { margin-top: auto; font-weight: 800; font-size: 14px; }
-.sv-table-wrap { overflow-x: auto; border-radius: 22px; border: 1px solid rgba(12,12,11,0.1); background: rgba(255,255,255,0.7); }
-.sv-table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14.5px; }
-.sv-table th, .sv-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(12,12,11,0.08); vertical-align: top; }
-.sv-table thead th { font-size: 12px; font-weight: 800; background: rgba(12,12,11,0.03); }
-.sv-table thead th span { display: block; font-weight: 600; color: #6E6B63; margin-top: 2px; }
-.sv-table tbody th { font-weight: 700; }
-.sv-table tbody tr:last-child th, .sv-table tbody tr:last-child td { border-bottom: none; }
-.sv-dash { color: #B8B3A9; }
-.sv-who { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.sv-who-link { display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; padding: 20px; border-radius: 18px; border: 1px solid rgba(12,12,11,0.1); color: inherit; text-decoration: none; background: rgba(255,255,255,0.5); }
-.sv-who-link:hover { border-color: #E8541A; }
-.sv-who-link .sv-name { font-size: 16px; }
-.sv-who-link .sv-tag { font-size: 13px; color: #6E6B63; font-weight: 500; }
-.sv-end { padding-bottom: 110px; }
-.sv-end-in { background: #0C0C0B; color: #F2EEE7; border-radius: 28px; padding: 48px; }
-.sv-end-in .sv-p { color: rgba(242,238,231,0.75); }
-.sv-end-in .sv-btn { background: #E8541A; }
-.sv-end-in .sv-btn-o { color: #F2EEE7; border-color: rgba(242,238,231,0.3); }
-@media (max-width: 1000px) { .sv-who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) {
-  .sv-fn .fn-container { padding-left: 16px; padding-right: 16px; }
-  .sv-hero { padding: 120px 16px 40px; }
-  .sv-sec { padding: 40px 16px; }
-  .sv-grid, .sv-who { grid-template-columns: 1fr; }
-  .sv-asks { flex-direction: column; align-items: stretch; }
-  .sv-btn, .sv-btn-o { justify-content: center; }
-  .sv-end-in { padding: 32px 22px; }
-  .sv-table-wrap { overflow: visible; border: none; background: none; }
-  .sv-table { min-width: 0; }
-  .sv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .sv-table, .sv-table tbody, .sv-table tr, .sv-table th, .sv-table td { display: block; width: 100%; box-sizing: border-box; }
-  .sv-table tr { background: rgba(255,255,255,0.7); border: 1px solid rgba(12,12,11,0.1); border-radius: 16px; margin-bottom: 10px; padding: 6px 0; }
-  .sv-table tbody th { border: none; padding: 12px 16px 6px; font-size: 15.5px; }
-  .sv-table td { border: none; padding: 4px 16px; display: flex; justify-content: space-between; gap: 12px; }
-  .sv-table td::before { content: attr(data-label); font-weight: 700; color: #6E6B63; font-size: 13px; }
-  .sv-table td:last-child { padding-bottom: 12px; }
+.sh { background: #F2EEE7; color: #0C0C0B; }
+.sh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sh-hero { padding: 200px 0 120px !important; }
+.sh-h1 { max-width: 16ch; margin: 0; }
+.sh-hero-asks { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
+.sh-quiet { font-size: 15px; font-weight: 600; color: #4A4740; text-decoration: underline; text-decoration-color: rgba(12,12,11,0.3); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.sh-quiet:hover { color: #0C0C0B; text-decoration-color: #E8541A; }
+.sh-sec { padding: 112px 0 !important; }
+.sh-h2 { margin: 0 0 40px; }
+.sh-small { font-size: 14px; line-height: 1.6; color: #6E6B63; margin: 20px 0 0; max-width: 72ch; }
+.sh-small a { color: #0C0C0B; text-decoration-color: #E8541A; text-underline-offset: 3px; }
+
+/* Services: ruled rows in two columns, every row on the same left edge. */
+.sh-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; border-top: 1px solid rgba(12,12,11,0.12); }
+.sh-list > li { border-bottom: 1px solid rgba(12,12,11,0.12); }
+.sh-row { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 28px 0 32px; color: inherit; text-decoration: none; }
+.sh-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.sh-name { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; }
+.sh-arrow { font-weight: 700; color: #E8541A; transition: transform .2s; }
+.sh-row:hover .sh-name { color: #C9440F; }
+.sh-row:hover .sh-arrow { transform: translateX(4px); }
+.sh-row:focus-visible { outline: 3px solid #E8541A; outline-offset: 4px; border-radius: 4px; }
+.sh-tag { font-size: 16px; line-height: 1.5; color: #3E3D3A; }
+.sh-inc { font-size: 14px; line-height: 1.55; color: #6E6B63; }
+
+/* Plan matrix */
+.sh-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid rgba(12,12,11,0.12); background: rgba(255,255,255,0.62); }
+.sh-table-wrap:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
+.sh-table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 15px; }
+.sh-table th, .sh-table td { padding: 16px 20px; text-align: left; border-bottom: 1px solid rgba(12,12,11,0.08); vertical-align: top; line-height: 1.45; }
+.sh-table thead th { font-size: 15px; font-weight: 800; background: rgba(12,12,11,0.03); }
+.sh-table thead th span { display: block; font-size: 13px; font-weight: 600; color: #6E6B63; margin-top: 2px; }
+.sh-table tbody th { font-weight: 700; width: 26%; }
+.sh-table tbody tr:last-child th, .sh-table tbody tr:last-child td { border-bottom: none; }
+.sh-dash { color: #B8B3A9; }
+
+.sh-who { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.sh-who-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(12,12,11,0.16); color: #0C0C0B; font-size: 15px; font-weight: 700; text-decoration: none; }
+.sh-who-link:hover { border-color: #E8541A; color: #C9440F; }
+
+.sh-faq { max-width: 860px; }
+.sh-faq-q { margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
+
+.sh-end { background: #0C0C0B; color: #F2EEE7; }
+.sh-end .sh-h2 { margin-bottom: 16px; color: #F2EEE7; }
+.sh-end-p { margin: 0; font-size: 18px; line-height: 1.6; color: rgba(242,238,231,0.72); max-width: 52ch; }
+.sh-end .sh-quiet { color: rgba(242,238,231,0.8); text-decoration-color: rgba(242,238,231,0.35); }
+.sh-end .sh-quiet:hover { color: #F2EEE7; }
+
+/* The shared guides block, pulled onto the same left edge. */
+.sh .guides-section { padding: 112px 0 !important; }
+
+@media (max-width: 1024px) {
+  .sh-hero { padding: 168px 0 96px !important; }
+  .sh-sec, .sh .guides-section { padding: 88px 0 !important; }
+}
+@media (max-width: 768px) {
+  .sh-hero { padding: 136px 0 72px !important; }
+  .sh-sec, .sh .guides-section { padding: 64px 0 !important; }
+  .sh-h2 { margin-bottom: 28px; }
+  .sh-hero-asks { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 32px; }
+  .sh-hero-asks .fn-btn { width: 100%; }
+  .sh-quiet { align-self: flex-start; }
+  .sh-list { grid-template-columns: minmax(0, 1fr); }
+  .sh-row { padding: 24px 0 26px; }
+  .sh-name { font-size: 20px; }
+  /* Plan matrix becomes one card per service on phones: no sideways scroll,
+     and empty plan cells are dropped so each card lists only what is there. */
+  .sh-table-wrap { overflow: visible; border: none; background: none; border-radius: 0; }
+  .sh-table { min-width: 0; }
+  .sh-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sh-table, .sh-table tbody, .sh-table tr, .sh-table th, .sh-table td { display: block; width: 100% !important; }
+  .sh-table tr { background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.12); border-radius: 16px; margin-bottom: 12px; padding: 18px 20px; }
+  .sh-table tbody th { border: none; padding: 0 0 10px; font-size: 17px; }
+  .sh-table td { border: none; padding: 6px 0; display: flex; justify-content: space-between; gap: 16px; text-align: right; }
+  .sh-table td::before { content: attr(data-label); font-weight: 600; color: #6E6B63; text-align: left; flex-shrink: 0; }
+  .sh-table td.sh-empty { display: none; }
 }
 `;
