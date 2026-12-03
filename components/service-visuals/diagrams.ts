@@ -19,11 +19,13 @@ export type Diagram = {
   output: { label: string; items: string[] };
   /** Status word once the run has finished. */
   done: string;
+  /** One plain sentence: what the founder has at the end. No numbers or promises. */
+  result: string;
 };
 
 const DIAGRAMS: Record<string, Diagram> = {
   'video-editing': {
-    title: 'From raw footage to every feed',
+    title: 'Your footage, edited for every feed',
     input: { label: 'You send', items: ['Raw footage', 'Podcast episode', 'Talking head', 'Course module'] },
     stages: [
       { label: 'Cut for retention', detail: 'Hook first, then pacing and pattern interrupts', status: 'Cutting' },
@@ -32,9 +34,10 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     output: { label: 'You post', items: ['Reels', 'TikTok', 'Shorts', 'YouTube', 'Podcast clips'] },
     done: 'Ready to post',
+    result: 'Edited videos ready to post on every platform, without you opening an editor.',
   },
   'linkedin-ghostwriting': {
-    title: 'From one interview to posts in your voice',
+    title: 'Your ideas, written as LinkedIn posts',
     input: { label: 'You give', items: ['Your recorded words', 'Your stories', 'Your opinions'] },
     stages: [
       { label: 'Your words', detail: 'Stories and opinions from recorded calls', status: 'Listening' },
@@ -43,9 +46,10 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     output: { label: 'You get', items: ['Posts', 'Carousels', 'Scheduled and posted'] },
     done: 'Approved',
+    result: 'Posts in your voice every week, approved by you and posted for you.',
   },
   'blog-production': {
-    title: 'From a buyer question to a sourced article',
+    title: 'Buyer questions, answered in articles',
     input: { label: 'Starts with', items: ['A buyer question', 'Your expertise', 'Search data'] },
     stages: [
       { label: 'Topic and outline', detail: 'You approve the outline before drafting', status: 'Outlining' },
@@ -54,9 +58,10 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     output: { label: 'You get', items: ['Long-form blog', 'Sourced statistics', 'Title, meta and slug'] },
     done: 'Published',
+    result: 'Sourced articles that answer what your buyers search, ready to publish.',
   },
   'ad-creatives': {
-    title: 'From one insight to ads that keep working',
+    title: 'Ads made, tested and refreshed',
     input: { label: 'Starts with', items: ['Your offer', 'Your buyers', "Last month's numbers"] },
     stages: [
       { label: 'Strategy and hook lab', detail: 'Angles and hooks worth testing', status: 'Testing hooks' },
@@ -65,9 +70,10 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     output: { label: 'You run', items: ['Static ads', 'Video ads', 'New versions of winners', 'Monthly review'] },
     done: 'Live',
+    result: 'Fresh ads every month, built from what your numbers say is working.',
   },
   'websites-funnels': {
-    title: 'From a blank page to a site that books calls',
+    title: 'A website built to book calls',
     input: { label: 'Starts with', items: ['Your offer', 'Your buyers', 'Your current site'] },
     stages: [
       { label: 'Strategy and wireframe', detail: 'Every page mapped to one action', status: 'Wireframing' },
@@ -76,9 +82,10 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     output: { label: 'You get', items: ['Website', 'Landing pages', 'Sales funnel', 'Analytics and tracking'] },
     done: 'Live',
+    result: 'A fast, tracked site where every page points visitors to one action.',
   },
   automations: {
-    title: 'From a new lead to a booked call',
+    title: 'Every lead followed up for you',
     input: { label: 'A lead arrives', items: ['Instagram DM', 'Website form', 'Ad lead'] },
     stages: [
       { label: 'Captured', detail: 'Every enquiry lands in your CRM', status: 'Capturing' },
@@ -88,9 +95,10 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     output: { label: 'You see', items: ['CRM', 'Calendar', 'Live dashboard'] },
     done: 'Call booked',
+    result: 'Every lead captured and followed up. Only serious buyers reach your calendar.',
   },
   'apps-software': {
-    title: 'From an idea to software you own',
+    title: 'Software built around how you work',
     input: { label: 'Starts with', items: ['A workflow that hurts', 'A product idea', 'Tools that do not fit'] },
     stages: [
       { label: 'Map the value', detail: 'Fixed price and delivery date in writing', status: 'Scoping' },
@@ -99,20 +107,22 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     output: { label: 'You own', items: ['Client portal', 'Internal dashboard', 'AI tools', 'Web app'] },
     done: 'Handed over',
+    result: 'Working software you own, with the code in your GitHub and documented.',
   },
   'seo-aeo': {
-    title: 'From pages search skips to pages it quotes',
+    title: 'Getting found on Google and in AI answers',
     input: { label: 'Starts with', items: ['Your site', 'Google Business Profile', 'Search Console'] },
     stages: [
-      { label: 'Look at what is there', detail: 'Pages, structured data and search data', status: 'Auditing' },
-      { label: 'Fix the pages and publish', detail: 'Pages built to be quoted, sourced writing', status: 'Publishing' },
-      { label: 'Read the numbers and adjust', detail: 'A monthly review of impressions and clicks', status: 'Reviewing' },
+      { label: 'Audit your site', detail: 'Pages, structured data and what people search', status: 'Auditing' },
+      { label: 'Fix pages and publish', detail: 'Clear answers, sourced writing, clean markup', status: 'Publishing' },
+      { label: 'Review every month', detail: 'Impressions and clicks read with you, then adjust', status: 'Reviewing' },
     ],
     output: { label: 'Built for', items: ['Google search', 'AI answers', 'Google Maps'] },
     done: 'Reviewed',
+    result: 'Pages Google can rank and AI tools can quote, with the numbers read every month.',
   },
   'personal-branding': {
-    title: 'From what you know to a brand people find',
+    title: 'Your expertise, turned into content',
     input: { label: 'You bring', items: ['Your story', 'Your expertise', 'Your footage'] },
     stages: [
       { label: 'Plan the month', detail: 'Topics, shot list and calendar', status: 'Planning' },
@@ -121,6 +131,7 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     output: { label: 'Where it goes', items: ['LinkedIn', 'Instagram', 'YouTube', 'Your website'] },
     done: 'Posted',
+    result: 'Content going out under your name every week, without you running it.',
   },
 };
 
@@ -153,5 +164,6 @@ export function diagramFor(service: ServiceData): Diagram {
     })),
     output: { label: 'You get', items: service.deliverables.slice(0, 4).map((d) => firstClause(d.title, 28)) },
     done: 'Delivered',
+    result: firstClause(service.deliverables[0]?.desc ?? 'Delivered, then reviewed with you', 90),
   };
 }

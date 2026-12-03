@@ -768,30 +768,32 @@ export default function OurWork() {
           #work { padding: 56px 0 56px !important; }
           .work-arrow { display:none !important; }
 
-          .work-tabs { padding: 0 14px !important; margin-bottom: 16px !important; }
+          .work-tabs { padding: 0 20px !important; margin-bottom: 20px !important; }
           /* The five tabs used to be squeezed into one row at 9.5px (8.5px
              under 380px) with overflow hidden, which cut "Talking head" off
              mid-word and left a 24px tap target. They now keep their natural
              width at 12px, 44px tall, and the row scrolls sideways, the same
              pattern the /work filter pills use. */
           .work-tabs .tab-bar {
-            display: flex !important; width: 100% !important;
-            max-width: 100% !important; box-sizing: border-box !important;
-            padding: 3px !important; gap: 2px !important;
-            overflow-x: auto !important; overflow-y: hidden !important;
-            -webkit-overflow-scrolling: touch;
-            overscroll-behavior-x: contain;
-            border-radius: 12px !important;
+            display: flex !important; flex-wrap: wrap !important;
+            width: 100% !important; max-width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 0 !important; gap: 8px !important;
+            background: none !important; border: 0 !important;
+            overflow: visible !important; border-radius: 0 !important;
           }
           .tab-btn {
             flex: 0 0 auto !important;
-            padding: 0 14px !important; min-height: 44px !important;
-            font-size: 12px !important;
-            letter-spacing: 0.6px !important; text-align: center !important;
+            padding: 0 16px !important; min-height: 40px !important;
+            font-size: 11.5px !important;
+            letter-spacing: 0.8px !important; text-align: center !important;
             white-space: nowrap !important;
-            border-radius: 9px !important;
+            border-radius: 999px !important;
+            border: 1px solid rgba(242,238,231,0.2) !important;
+            background: rgba(242,238,231,0.05) !important;
           }
-          .tab-pill-bg { border-radius: 9px !important; }
+          .tab-btn.active { border-color: #F2EEE7 !important; }
+          .tab-pill-bg { border-radius: 999px !important; }
           .tab-count   { display: none !important; }
 
           .work-track { padding: 0 16px !important; }

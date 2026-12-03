@@ -17,7 +17,7 @@ import { FUNNEL_CSS } from '@/components/icp/funnelStyles';
 
 const ACCENT = '#E8541A';
 
-/** The hero: the H1, one ask and one quiet link. Same treatment as the service pages. */
+/** The hero: the H1, one line on what we do and the booking button. Centred on phones. */
 export function LandingHero({ page }: { page: LandingPage }) {
   return (
     <section className="lp-hero">
@@ -28,19 +28,27 @@ export function LandingHero({ page }: { page: LandingPage }) {
           {page.hero.line1}{' '}
           <span className="lp-h1-2">{page.hero.line2Plain}<span className="lp-acc">{page.hero.line2Accent}</span></span>
         </h1>
+        <p className="lp-lede">{page.hero.sub}</p>
         <Asks page={page} where="hero" />
       </div>
     </section>
   );
 }
 
-function Asks({ page, where, dark = false }: { page: LandingPage; where: string; dark?: boolean }) {
+function Asks({ page, where }: { page: LandingPage; where: string }) {
   return (
-    <div className={dark ? 'lp-asks lp-asks-dark' : 'lp-asks'}>
+    <div className={where === 'hero' ? 'lp-asks lp-hero-asks' : 'lp-asks'}>
       <ICPBookButton label={BOOK_CALL_LABEL} location={where === 'hero' ? `${page.track}_hero_primary` : `${page.track}_${where}_book`} accent={ACCENT} className="fn-btn" />
-      <a href={FREE_EDITS_URL} className="lp-quiet" data-track-location={`${page.track}_${where}_free_edits`}>
-        Or start with {FREE_EDITS_LABEL.replace(/^Get /, '')}
-      </a>
+    </div>
+  );
+}
+
+/** The free sample, offered once, under "How it runs". Never in the hero. */
+function FreeEdits({ page }: { page: LandingPage }) {
+  return (
+    <div className="lp-free">
+      <p className="lp-free-p">Not ready for a call? Send us footage and we will edit 2 videos free. They come back within 48 hours, and you keep the files.</p>
+      <a href={FREE_EDITS_URL} className="lp-free-link" data-track-location={`${page.track}_steps_free_edits`}>{FREE_EDITS_LABEL}</a>
     </div>
   );
 }
@@ -123,6 +131,7 @@ export function LandingDetails({ page }: { page: LandingPage }) {
               </li>
             ))}
           </ol>
+          <FreeEdits page={page} />
         </div>
       </section>
 
@@ -189,9 +198,14 @@ const CSS = `
 .lp-h1 { margin: 0; max-width: 15ch; }
 .lp-h1-2 { display: block; }
 .lp-acc { color: ${ACCENT}; }
+.lp-lede { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #3E3D3A; max-width: 56ch; }
 .lp-asks { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
-.lp-quiet { font-size: 15px; font-weight: 600; color: #4A4740; text-decoration: underline; text-decoration-color: rgba(12,12,11,0.3); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
-.lp-quiet:hover { color: #0C0C0B; text-decoration-color: ${ACCENT}; }
+
+.lp-free { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 28px 32px; border-radius: 16px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.12); }
+.lp-free-p { margin: 0; font-size: 17px; line-height: 1.6; color: #3E3D3A; max-width: 60ch; }
+.lp-free-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #0C0C0B; color: #0C0C0B; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.lp-free-link:hover { border-color: ${ACCENT}; color: #C9440F; }
+.lp-free-link:focus-visible { outline: 3px solid ${ACCENT}; outline-offset: 3px; }
 
 .lp-sec { padding: 112px 0 !important; }
 .lp-h2 { margin: 0 0 40px; max-width: 22ch; }
@@ -241,15 +255,21 @@ const CSS = `
   .lp-gets, .lp-proof-grid, .lp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
-  .lp-hero { padding: 136px 0 64px !important; }
+  /* Hero centred on phones; every section below keeps the left edge. */
+  .lp-hero { padding: 128px 0 72px !important; text-align: center; }
+  .lp-h1 { margin: 0 auto; }
+  .lp-lede { margin: 20px auto 0; font-size: 17px; }
   .lp-sec { padding: 64px 0 !important; }
   .lp-h2 { margin-bottom: 28px; }
   .lp-intro { margin: -12px 0 24px; font-size: 16px; }
   .lp-gets, .lp-proof-grid, .lp-steps, .lp-fit { grid-template-columns: minmax(0, 1fr); }
   .lp-proof-card { padding: 24px; }
-  .lp-asks { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 32px; }
+  .lp-asks { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 32px; }
   .lp-asks .fn-btn { width: 100%; }
-  .lp-quiet { align-self: flex-start; }
+  .lp-hero-asks { align-items: center; margin-top: 36px; }
+  .lp-hero-asks .fn-btn { max-width: 340px; min-height: 58px; padding: 0 28px; white-space: normal; text-align: center; line-height: 1.25; }
+  .lp-free { margin-top: 32px; padding: 24px 20px; flex-direction: column; align-items: stretch; }
+  .lp-free-p { font-size: 16px; }
   /* The table becomes one card per service on phones: no sideways scroll. */
   .lp-table-wrap { overflow: visible; border: none; background: none; border-radius: 0; }
   .lp-table { min-width: 0; }

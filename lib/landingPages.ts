@@ -77,20 +77,20 @@ const echoRow: CompareRow = {
 
 const sharedSteps = [
   {
-    title: 'See the work first',
-    body: 'Send footage you already have and get 2 edited videos back within 48 hours of us receiving the footage, free, with no card. Or book 15 minutes with Lakshya, the founder.',
+    title: 'A free 15-minute call',
+    body: 'You talk to Lakshya Soni, the founder. He looks at your site and recent posts and tells you the first three things he would fix.',
+  },
+  {
+    title: 'Plan the month',
+    body: 'We agree what you post and where. You get a monthly content calendar, a weekly shot list and help filming.',
+  },
+  {
+    title: 'We make it and post it',
+    body: 'You film from the list or send what you already recorded. We edit, write, schedule and post. Nothing goes out until you approve it.',
   },
   {
     title: 'A call every week',
-    body: 'A 20 to 30 minute call plans the week, goes over the numbers and decides what to improve. You get a shot list for the week.',
-  },
-  {
-    title: 'Every week after',
-    body: 'You film from the list or send what you already recorded. We edit, write, schedule and post. You approve before anything goes out.',
-  },
-  {
-    title: 'Between calls',
-    body: 'Replies come within 3 hours in the workday, so a question never waits for the next call.',
+    body: 'A 20 to 30 minute call to plan the week, go over the numbers and decide what to change. Between calls, replies come within 3 hours in the workday.',
   },
 ];
 
@@ -106,7 +106,7 @@ export const PERSONAL_BRANDING: LandingPage = {
     line1: 'Personal branding',
     line2Plain: 'for founders, ',
     line2Accent: `${P} a month.`,
-    sub: 'Every week we plan what you film, edit it, write your posts, publish them and keep your website current.',
+    sub: 'Every week we plan what you film, edit your videos, write your posts, publish what you approve and keep your website current. You work 1:1 with Lakshya Soni, the founder.',
     subStrong: 'Start with 2 free edits.',
     stats: [
       { value: P, label: 'a month, month to month' },
@@ -122,14 +122,14 @@ export const PERSONAL_BRANDING: LandingPage = {
       `The gap is mostly scope. The higher prices buy strategy, PR, speaking or outbound. ${P} buys the weekly work that makes a founder visible: a planning call, 8 to 9 short videos, 8 photo or carousel posts, posting, and a website that is kept current.`,
     ],
   },
-  getEyebrow: `What ${P} a month covers`,
+  getEyebrow: 'What we do every month',
   getHeading: 'The whole job, every week, by one team.',
   gets: [
     { title: 'A weekly call', body: '20 to 30 minutes to plan the week, go over the numbers and decide what to change.' },
-    { title: 'What to film, decided for you', body: 'A monthly content calendar, a weekly shot list and help filming, so you never sit in front of a camera wondering what to say.' },
-    { title: '8 to 9 short videos', body: 'Short-form videos edited to perform, every month. Plus up to 5 extra clips a month cut from footage you already have, free.' },
+    { title: 'A plan for what to film', body: 'A monthly content calendar, a weekly shot list and help filming, so you know what to say before you press record.' },
+    { title: '8 to 9 short videos', body: 'Short videos edited with hooks, captions and pacing, every month. Plus up to 5 extra clips a month cut from footage you already have, at no extra cost.' },
     { title: '8 photo or carousel posts', body: 'Photo or carousel posts with captions ready, so your feed is not only video.' },
-    { title: 'Posted for you', body: 'A posting plan for what goes where and when, and we schedule and post every piece you approve. You do not touch a scheduler.' },
+    { title: 'Posted for you', body: 'A posting plan for what goes where and when. We schedule and post every piece you approve.' },
     { title: 'Your website and Google profile', body: 'A free website tune-up in month one, then ongoing upgrades, plus pages, your Google Business Profile and structured data so you show up on Google and ChatGPT.' },
   ],
   notIncluded: [
@@ -231,10 +231,10 @@ export const SOCIAL_MEDIA: LandingPage = {
   audience: 'Business owners, founders and coaches',
   hero: {
     eyebrow: 'Done-for-you social media management',
-    line1: 'Your social media,',
-    line2Plain: 'handled. ',
+    line1: 'Social media management',
+    line2Plain: 'for small businesses, ',
     line2Accent: `${P} a month.`,
-    sub: 'We plan it, help you film it, edit it, write it and post it. 8 to 9 short videos and 8 posts every month, plus your website kept current. Month to month.',
+    sub: 'We plan your content, help you film, edit 8 to 9 short videos and write 8 posts a month, then post everything you approve. Your website is kept current too.',
     subStrong: 'Start with 2 free edits.',
     stats: [
       { value: P, label: 'a month, month to month' },
@@ -250,12 +250,12 @@ export const SOCIAL_MEDIA: LandingPage = {
       `EchoPulse is ${P} a month, month to month, for 8 to 9 short videos and 8 photo or carousel posts, scheduled and posted for you, plus your website kept current. Replying to comments and DMs is not included.`,
     ],
   },
-  getEyebrow: `What ${P} a month covers`,
+  getEyebrow: 'What we do every month',
   getHeading: 'From an idea to a posted video, without you in the middle.',
   gets: [
-    { title: 'A plan every month', body: 'A monthly content calendar and a weekly shot list, so every week starts with a plan instead of a blank page.' },
-    { title: 'Help filming', body: 'The weekly shot list says what to film, and we help you film it. You do not have to work out what to say.' },
-    { title: '8 to 9 short videos', body: 'Short-form videos edited to perform, every month. Plus up to 5 extra clips a month cut from footage you already have, free.' },
+    { title: 'A plan every month', body: 'A monthly content calendar and a weekly shot list, so every week starts with a plan.' },
+    { title: 'Help filming', body: 'The weekly shot list says what to film, and we help you film it.' },
+    { title: '8 to 9 short videos', body: 'Short videos edited with hooks, captions and pacing, every month. Plus up to 5 extra clips a month cut from footage you already have, at no extra cost.' },
     { title: '8 photo or carousel posts', body: 'Photo or carousel posts with captions ready, so the feed is not only video.' },
     { title: 'Scheduled and posted', body: 'We schedule and post every piece you approve, on a posting plan that says what goes where and when.' },
     { title: 'Your website kept current', body: 'A free tune-up in month one and ongoing upgrades, plus your Google Business Profile, so people who find you on social find a site that works.' },

@@ -95,12 +95,15 @@ export default function ComparePage({ data }: { data: ComparePageData }) {
         <style>{FUNNEL_CSS}</style>
         <style>{CSS}</style>
 
-        {/* Hero: the H1, one ask, one quiet link. The short answer lives in the
-            schema description; the table below is the answer on the page. */}
+        {/* Hero: the H1, one line on what the page is, the booking button and a
+            jump link. Centred on phones. The free sample is not offered here. */}
         <section className="cp-hero">
           <div className="fn-container">
             <h1 className="fn-h1 cp-h1">{data.h1}</h1>
-            <div className="cp-asks">
+            <p className="cp-lede">
+              We read {otherCount} providers&apos; own websites on {READ_DATE} and put their prices, terms and what you get side by side. EchoPulse is one labelled row.
+            </p>
+            <div className="cp-asks cp-hero-asks">
               <ICPBookButton label={BOOK_CALL_LABEL} location={`${t}_hero`} accent={ACCENT} className="fn-btn" />
               <a href="#table" className="cp-quiet">Jump to the table</a>
             </div>
@@ -287,6 +290,7 @@ const CSS = `
 
 .cp-hero { padding: 200px 0 112px !important; }
 .cp-h1 { max-width: 18ch; margin: 0; }
+.cp-lede { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #3E3D3A; max-width: 56ch; }
 .cp-asks { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
 .cp-page a.cp-quiet { font-size: 15px; font-weight: 600; color: #4A4740; text-decoration-color: rgba(12,12,11,0.3); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
 .cp-page a.cp-quiet:hover { color: #0C0C0B; text-decoration-color: ${ACCENT}; }
@@ -373,7 +377,13 @@ const CSS = `
   .cp-table tbody td:nth-child(4) { margin-top: 14px; border-top: 1px solid rgba(12,12,11,0.08); }
 }
 @media (max-width: 768px) {
-  .cp-hero { padding: 136px 0 64px !important; }
+  /* Hero centred on phones; every section below keeps the left edge. */
+  .cp-hero { padding: 128px 0 72px !important; text-align: center; }
+  .cp-h1 { margin: 0 auto; }
+  .cp-lede { margin: 20px auto 0; font-size: 17px; }
+  .cp-hero-asks { align-items: center !important; gap: 12px !important; margin-top: 36px !important; }
+  .cp-hero-asks .fn-btn { max-width: 340px; min-height: 58px; padding: 0 28px; white-space: normal; text-align: center; line-height: 1.25; }
+  .cp-page .cp-hero-asks a.cp-quiet { align-self: center; }
   .cp-sec { padding: 64px 0 !important; }
   .cp-h2 { margin-bottom: 28px; }
   .cp-intro { margin: -12px 0 24px; font-size: 16px; }

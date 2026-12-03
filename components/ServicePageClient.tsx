@@ -475,8 +475,12 @@ export default function ServicePageClient({
         <div className="fn-container svc-hero-grid">
           <div className="svc-hero-copy">
             {slots.heroCopy}
-            <div className="fn-actions">{primary('hero')}</div>
-            {altAsk('hero')}
+            <div className="fn-actions">
+              <button type="button" data-cursor-hover className="fn-btn" onClick={() => bookCall('hero')}>
+                {BOOK_CALL_LABEL}
+                <Icon d={ARROW_PATH} size={15} />
+              </button>
+            </div>
           </div>
           {slots.heroVisual ? <div className="svc-hero-visual">{slots.heroVisual}</div> : null}
         </div>
@@ -699,7 +703,10 @@ export default function ServicePageClient({
           .svc-hero { padding: 136px 0 72px !important; min-height: 0; display: block; }
           .svc-h1 { font-size: 36px; }
           .svc-hero .sp-h1 { margin: 0 0 32px !important; }
-          .svc-hero .fn-actions .fn-btn { width: 100%; justify-content: center; }
+          .svc-hero-copy { text-align: center; }
+          .svc-hero .sp-h1 { margin-left: auto !important; margin-right: auto !important; max-width: 13em; text-wrap: balance; }
+          .svc-hero .fn-actions { justify-content: center; }
+          .svc-hero .fn-actions .fn-btn { width: 100%; max-width: 340px; min-height: 56px; padding: 0 28px; justify-content: center; margin: 0 auto; }
           .svc-hero .fn-alt-ask { margin-top: 18px; }
           .svc-hero-copy .sp-qa:last-child, .svc-hero-copy .sp-qa:has(+ .fn-actions) { margin-bottom: 32px; }
           /* The diagram is real text at readable sizes (13px and up), so it

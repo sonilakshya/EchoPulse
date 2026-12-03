@@ -109,19 +109,18 @@ export const serviceContent: Record<string, ServiceContent> = {
   hub: {
     title: 'Done-for-You Marketing Services for Founders | EchoPulse',
     metaDescription: `Video editing, LinkedIn posts, websites, SEO and custom software for founders, run 1:1 by founder Lakshya Soni. 2 free edits, then from ${PI}.`,
-    h1: 'Marketing services for founders and small businesses',
+    h1: 'Content, websites and software for founders and small businesses',
     quickAnswer: [
       'EchoPulse is a small studio that helps founders and their businesses look credible and get found online, through short videos, LinkedIn posts, websites, search visibility, automations and custom software.',
       `It is for founders, coaches and business owners who want one partner for the long run, and it starts with 2 free edited videos, then a ${PI} 14-day Pilot or ${P} a month.`,
     ],
-    lede: 'You work with Lakshya Soni, the founder, directly: Lakshya takes the calls, and on Presence Engine you speak every week about what to make next and what the numbers say.',
+    lede: 'We edit your videos, write your posts, keep your website and Google profile current, and build the tools your business runs on. You work 1:1 with Lakshya Soni, the founder.',
     whoFor: [],
     notFor: [],
     process: [
       { days: 'Day 1', title: 'A free 15-minute call', body: 'You talk to Lakshya, the founder. He looks at your site and recent posts and tells you the first three things he would fix.' },
-      { days: 'Within 48 hours', title: 'A free sample, if you want one', body: 'Send footage you already have and get 2 edited short videos back within 48 hours. No card, and you keep the files.' },
-      { days: 'Days 1 to 14', title: 'The Pilot', body: `A one-off ${PI}: a recorded 60-minute strategy session, 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan.` },
-      { days: 'Every week after', title: 'Presence Engine', body: 'A 20 to 30 minute call each week to plan, go over the numbers and decide what to improve, with replies within 3 hours in the workday.' },
+      { days: 'Days 1 to 14', title: 'The Pilot', body: 'A recorded 60-minute strategy session and brand brief, then 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan. No monthly plan unless you choose one.' },
+      { days: 'Every week after', title: 'Presence Engine', body: 'A 20 to 30 minute call each week to plan, go over the numbers and decide what to improve. We make and post the work, and reply within 3 hours in the workday.' },
     ],
     priceTable: [
       rowFree('2 short-form videos edited from footage you already have, back within 48 hours. You keep the files.'),
@@ -139,11 +138,11 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'How much does EchoPulse cost?',
-        a: `The first 2 edited videos are free. The Pilot is ${PI} for 14 days. Presence Engine is ${P} a month and Growth is ${G} a month, both month to month. Websites, automations and software builds are quoted at a fixed price, with the scope and delivery date in writing before you pay anything.`,
+        a: 'Every plan and its price is in the plan table on this page and on the pricing page: a free sample, a 14-day Pilot, then Presence Engine or Growth, both month to month. Websites, automations and software builds are quoted at a fixed price, with the scope and delivery date in writing before you pay anything.',
       },
       {
         q: 'Why work with EchoPulse instead of a bigger agency?',
-        a: 'Because you work with the founder. Lakshya Soni takes the calls and, on Presence Engine, speaks with you every week. Prices are published, scope is in writing, and the goal is a presence that keeps building trust in you and your business for years, rather than a monthly batch of deliverables sent because the contract says so.',
+        a: 'Because you work with the founder. Lakshya Soni takes the calls and, on Presence Engine, speaks with you every week. Prices are published and scope is in writing. The goal is a presence that keeps building trust in you and your business for years, so the work is planned around what your buyers need to see, month after month.',
       },
       {
         q: 'Who is on the team?',
@@ -151,13 +150,16 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'Where should I start?',
-        a: `With the free sample if you have footage, or the free 15-minute call if you would rather talk first. The Pilot is the next step: 14 days of real work on your brand for a one-off ${PI}, with no monthly plan unless you choose one afterwards. Everything made in the Pilot is yours to keep.`,
+        a: 'With the free 15-minute call, or the free sample if you have footage and would rather see the work first. The Pilot is the next step: 14 days of real work on your brand for a one-off fee, with no monthly plan unless you choose one afterwards. Everything made in the Pilot is yours to keep.',
       },
       {
         q: 'Can I buy one service on its own?',
-        a: `Yes. Websites, automations and software are quoted as standalone builds, and automations and software can start with the ${AUTOMATION_AUDIT.name} or the ${BUILD_BLUEPRINT.name}, each a one-off ${PI} at the Pilot price. Content services sit inside the plans: Presence Engine covers short videos, posts, posting and your website, and Growth includes blogs, ad creatives and long-form edits. Each service page shows what every plan includes.`,
+        a: `Yes. Websites, automations and software are quoted as standalone builds, and automations and software can start with the ${AUTOMATION_AUDIT.name} or the ${BUILD_BLUEPRINT.name}, each a one-off at the Pilot price. Content services sit inside the plans: Presence Engine covers short videos, posts, posting and your website, and Growth includes blogs, ad creatives and long-form edits. Each service page shows what every plan includes.`,
       },
-      FAQ_CANCEL,
+      {
+        q: 'Am I locked into a contract?',
+        a: 'No. The free sample and the Pilot carry no commitment, and nothing recurs after the Pilot. Presence Engine and Growth are month to month, with no minimum term and no exit fee. You keep everything we made for you.',
+      },
       {
         q: 'What results can you show?',
         a: 'Two published case studies. MagicBNB: daily Google impressions went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026, one client and not a typical result. Whites & Brights: one operating system for every outlet, with more than US$3,400 saved in running costs and losses, by our estimate with the client.',

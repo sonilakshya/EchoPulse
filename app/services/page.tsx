@@ -6,7 +6,7 @@ import ICPBookButton from '@/components/icp/ICPBookButton';
 import { services } from '@/lib/serviceData';
 import { icps } from '@/lib/icpData';
 import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH } from '@/lib/pricing';
-import { BOOK_CALL_LABEL, FREE_EDITS_URL } from '@/lib/links';
+import { BOOK_CALL_LABEL, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
 import { ogImages } from '@/lib/ogImages';
 import { AUTOMATION_AUDIT, BUILD_BLUEPRINT, serviceContent } from '@/lib/serviceContent';
 import { faqNode, ldJson } from '@/components/service/schema';
@@ -21,10 +21,10 @@ import type { ServiceView } from '@/components/service/resolve';
  * /services overview. It used to 404 (nothing lived at the folder root), and
  * the eight service pages had no hub linking them together.
  *
- * The matrix and the "Where it is included" lines are built ONLY from the
- * scope lines in lib/pricing.ts, plus the Build Blueprint and Automation
- * Audit, which the Terms define at the Pilot price (their wording lives in
- * lib/serviceContent.ts). Change a plan there, then here.
+ * Owner's rule (Dec 2026): the service rows say what we do, not what it
+ * costs. Prices appear once, in the plan matrix, which is built ONLY from the
+ * scope lines in lib/pricing.ts. The free sample appears once, as a block
+ * under the services list, never in the hero. Change a plan there, then here.
  */
 
 const SITE_URL = 'https://echopulse.media';
@@ -72,32 +72,32 @@ const P = PRESENCE.priceLabel;
 const G = GROWTH.priceLabel;
 const PI = PILOT.priceLabel;
 
-/** Where each service sits in the plans, in plain words. */
-const INCLUDED: Record<string, string> = {
-  'video-editing': `2 free edits to start. ${P} a month: 8 to 9 short videos. ${G} a month: 12 edits, 12 clips and 2 long-form edits.`,
-  'linkedin-ghostwriting': `${P} a month: 8 photo or carousel posts, scheduled and posted for you. ${G} a month: 20 social posts.`,
-  'blog-production': `1 sourced blog in the ${PI} Pilot. ${G} a month: 4 long-form blogs.`,
-  'ad-creatives': `${G} a month: 6 ad creatives, 4 static and 2 video.`,
-  'websites-funnels': `${P} a month: tune-up in month one, then upgrades. ${G} a month: rebuilt in month one. New builds scoped on a call.`,
-  automations: `Starts with the ${PI} ${AUTOMATION_AUDIT.name}, a one-off at the Pilot price. Full builds at a fixed price in writing.`,
-  // No floor price here: $4,997 is not in lib/pricing.ts (it was the retired
-  // Full System card), and every price on this page must come from that file.
-  'apps-software': `Starts with the ${PI} ${BUILD_BLUEPRINT.name}, a one-off at the Pilot price. Builds at a fixed price in writing, 20% off on ${G} a month.`,
-  'personal-branding': `2 free edits to start. ${P} a month: weekly call, 8 to 9 videos, 8 posts, posting and your website. ${G} a month: 20 posts, 4 blogs, 12 edits, 6 ads and a website rebuild.`,
-  'seo-aeo': `${P} a month: pages, Google Business Profile, structured data. ${G} a month: 4 blogs, a website rebuild and funnel tracking.`,
-};
-
 /**
- * "Where it is included" for a card. A service with no line above (a new slug
- * such as personal-branding) uses its own price table from serviceContent,
- * whose labels are built from lib/pricing.ts, before falling back to the call.
+ * What we actually do in each service, in one or two plain sentences: the
+ * work, what you get, and what it does for you. Every line restates scope
+ * already written in lib/serviceData.ts, lib/serviceContent.ts or
+ * lib/pricing.ts. No prices here: they appear once, in the plan table below.
  */
-function includedLine(slug: string): string {
-  if (INCLUDED[slug]) return INCLUDED[slug];
-  const rows = serviceContent[slug]?.priceTable ?? [];
-  if (rows.length) return `${rows.map((r) => `${r.plan} (${r.price})`).join(', ')}. Details on the service page.`;
-  return 'Scoped on a call, in writing before you pay.';
-}
+const WHAT_WE_DO: Record<string, string> = {
+  'personal-branding':
+    'We plan what you post, edit your short videos, write your LinkedIn posts from what you tell us, and publish everything you approve. Your website and Google profile are kept in step, so people who look you up find one clear story.',
+  'video-editing':
+    'We edit Reels, TikToks and Shorts with hooks, captions, pacing and music, and cut YouTube videos and podcast episodes into full edits and clips. Short-form edits come back within 48 hours.',
+  'linkedin-ghostwriting':
+    'We interview you for about an hour, then write LinkedIn posts and carousels from your own stories and opinions. You approve every post before it goes out, and we can schedule and publish it for you.',
+  'blog-production':
+    'We research, outline and write long-form blogs that answer what your buyers search for, with a working source link for every statistic. You approve the outline first, and a person edits every draft before you see it.',
+  'ad-creatives':
+    'We make static and video ads for Facebook, Instagram and LinkedIn from your own content, plus new versions of the ones that work. A monthly review shows which ads won and what to test next.',
+  'websites-funnels':
+    'We write and design your website, landing pages and funnels together, so every page leads to one next step. Each page is tested on real phones, and tracking is set up at launch so you can see where enquiries come from.',
+  automations:
+    'We set up instant replies to comments, DMs and form leads, follow-up emails and booking, using ManyChat, Make.com and your CRM. Leads that pass the rules you agree land on your calendar.',
+  'apps-software':
+    'We build the dashboards, CRMs, client portals and AI assistants your business runs on, shaped around how you already work. You get a written scope, a fixed price and a delivery date before you pay, and the code in your own GitHub.',
+  'seo-aeo':
+    'We fix your pages, structured data and Google Business Profile, then publish sourced content that answers what your buyers ask. The aim is to show up in Google results and be quoted in answers from tools like ChatGPT.',
+};
 
 const PLANS = [
   { name: FREE_SAMPLE.name, price: FREE_SAMPLE.priceLabel },
@@ -159,21 +159,21 @@ export default function ServicesPage() {
       <style>{CSS}</style>
       <Nav />
       <main id="main" className="fn sh" style={{ ['--fn-accent' as string]: '#E8541A' }}>
-        {/* Hero: the H1, one ask, one quiet link. Nothing else. */}
+        {/* Hero: the H1, one line on what we do, one ask. Centred on phones. */}
         <section className="sh-hero">
           <div className="fn-container">
-            <h1 className="fn-h1 sh-h1">{HUB?.h1?.trim() || 'Video, social, websites, SEO and software for founders'}</h1>
+            <h1 className="fn-h1 sh-h1">{HUB?.h1?.trim() || 'Content, websites and software for founders and small businesses'}</h1>
+            {HUB?.lede ? <p className="sh-lede">{HUB.lede}</p> : null}
             <div className="sh-hero-asks">
               <ICPBookButton label={BOOK_CALL_LABEL} location="services_hero_book" accent="#E8541A" className="fn-btn" />
-              <a href={FREE_EDITS_URL} className="sh-quiet" data-track-location="services_hero_free_edits">Or start with 2 free edits</a>
             </div>
           </div>
         </section>
 
-        {/* The services: name, what it is in a line, where it sits in a plan. */}
+        {/* The services: name, then what we actually do in it. No prices here. */}
         <section className="sh-sec" aria-labelledby="sh-list-h">
           <div className="fn-container">
-            <h2 id="sh-list-h" className="fn-h2 sh-h2">Pick a service</h2>
+            <h2 id="sh-list-h" className="fn-h2 sh-h2">What we do in each service</h2>
             <ul className="sh-list">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -182,12 +182,16 @@ export default function ServicesPage() {
                       <span className="sh-name">{s.name}</span>
                       <span className="sh-arrow" aria-hidden="true">→</span>
                     </span>
-                    <span className="sh-tag">{s.tagline}</span>
-                    <span className="sh-inc">{includedLine(s.slug)}</span>
+                    <span className="sh-tag">{WHAT_WE_DO[s.slug] ?? s.tagline}</span>
+                    <span className="sh-more">Read the {s.name} page</span>
                   </Link>
                 </li>
               ))}
             </ul>
+            <div className="sh-free">
+              <p className="sh-free-p">Not ready for a call? Send us footage and we will edit 2 videos free. They come back within 48 hours, and you keep the files.</p>
+              <a href={FREE_EDITS_URL} className="sh-free-link" data-track-location="services_free_edits">{FREE_EDITS_LABEL}</a>
+            </div>
           </div>
         </section>
 
@@ -221,7 +225,7 @@ export default function ServicesPage() {
               </table>
             </div>
             <p className="sh-small">
-              Same numbers as the <Link href="/pricing">pricing page</Link>. Automations start with the {AUTOMATION_AUDIT.name} and apps with the {BUILD_BLUEPRINT.name}, each {PI} one-off; builds get a fixed price in writing before you pay.
+              Same numbers as the <Link href="/pricing">pricing page</Link>. Automations start with the {AUTOMATION_AUDIT.name} and apps with the {BUILD_BLUEPRINT.name}, each a one-off at the Pilot price. Builds get a fixed price in writing before you pay.
             </p>
           </div>
         </section>
@@ -268,10 +272,9 @@ export default function ServicesPage() {
         <section className="sh-sec sh-end" data-dark-bg="true">
           <div className="fn-container">
             <h2 className="fn-h2 sh-h2">Not sure which you need?</h2>
-            <p className="sh-end-p">Tell us what you sell. In 15 minutes you will know what to do first and what it costs.</p>
+            <p className="sh-end-p">Tell Lakshya what you sell and who buys it. In 15 minutes you will know which service to start with and what it costs.</p>
             <div className="sh-hero-asks">
               <ICPBookButton label={BOOK_CALL_LABEL} location="services_end_book" accent="#E8541A" className="fn-btn" />
-              <a href={FREE_EDITS_URL} className="sh-quiet" data-track-location="services_end_free_edits">Or start with 2 free edits</a>
             </div>
           </div>
         </section>
@@ -286,9 +289,8 @@ const CSS = `
 .sh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sh-hero { padding: 200px 0 120px !important; }
 .sh-h1 { max-width: 16ch; margin: 0; }
+.sh-lede { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #3E3D3A; max-width: 56ch; }
 .sh-hero-asks { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
-.sh-quiet { font-size: 15px; font-weight: 600; color: #4A4740; text-decoration: underline; text-decoration-color: rgba(12,12,11,0.3); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
-.sh-quiet:hover { color: #0C0C0B; text-decoration-color: #E8541A; }
 .sh-sec { padding: 112px 0 !important; }
 .sh-h2 { margin: 0 0 40px; }
 .sh-small { font-size: 14px; line-height: 1.6; color: #6E6B63; margin: 20px 0 0; max-width: 72ch; }
@@ -305,7 +307,14 @@ const CSS = `
 .sh-row:hover .sh-arrow { transform: translateX(4px); }
 .sh-row:focus-visible { outline: 3px solid #E8541A; outline-offset: 4px; border-radius: 4px; }
 .sh-tag { font-size: 16px; line-height: 1.5; color: #3E3D3A; }
-.sh-inc { font-size: 14px; line-height: 1.55; color: #6E6B63; }
+.sh-more { margin-top: 4px; font-size: 14px; font-weight: 700; color: #0C0C0B; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
+
+/* The free sample: one quiet block under the list, not in the hero. */
+.sh-free { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 28px 32px; border-radius: 16px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.12); }
+.sh-free-p { margin: 0; font-size: 17px; line-height: 1.6; color: #3E3D3A; max-width: 60ch; }
+.sh-free-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #0C0C0B; color: #0C0C0B; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.sh-free-link:hover { border-color: #E8541A; color: #C9440F; }
+.sh-free-link:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
 
 /* Plan matrix */
 .sh-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid rgba(12,12,11,0.12); background: rgba(255,255,255,0.62); }
@@ -328,8 +337,6 @@ const CSS = `
 .sh-end { background: #0C0C0B; color: #F2EEE7; }
 .sh-end .sh-h2 { margin-bottom: 16px; color: #F2EEE7; }
 .sh-end-p { margin: 0; font-size: 18px; line-height: 1.6; color: rgba(242,238,231,0.72); max-width: 52ch; }
-.sh-end .sh-quiet { color: rgba(242,238,231,0.8); text-decoration-color: rgba(242,238,231,0.35); }
-.sh-end .sh-quiet:hover { color: #F2EEE7; }
 
 /* The shared guides block, pulled onto the same left edge. */
 .sh .guides-section { padding: 112px 0 !important; }
@@ -339,12 +346,18 @@ const CSS = `
   .sh-sec, .sh .guides-section { padding: 88px 0 !important; }
 }
 @media (max-width: 768px) {
-  .sh-hero { padding: 136px 0 72px !important; }
+  /* Hero centred on phones; everything below stays on the left edge. */
+  .sh-hero { padding: 128px 0 72px !important; text-align: center; }
+  .sh-h1 { margin: 0 auto; }
+  .sh-lede { margin: 20px auto 0; font-size: 17px; }
+  .sh-hero-asks { flex-direction: column; align-items: center; gap: 12px; margin-top: 36px; }
+  .sh-hero-asks .fn-btn { width: 100%; max-width: 340px; min-height: 58px; padding: 0 28px; white-space: normal; text-align: center; line-height: 1.25; }
+  .sh-end .sh-hero-asks { align-items: stretch; }
+  .sh-end .sh-hero-asks .fn-btn { max-width: none; }
   .sh-sec, .sh .guides-section { padding: 64px 0 !important; }
   .sh-h2 { margin-bottom: 28px; }
-  .sh-hero-asks { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 32px; }
-  .sh-hero-asks .fn-btn { width: 100%; }
-  .sh-quiet { align-self: flex-start; }
+  .sh-free { margin-top: 32px; padding: 24px 20px; flex-direction: column; align-items: stretch; }
+  .sh-free-p { font-size: 16px; }
   .sh-list { grid-template-columns: minmax(0, 1fr); }
   .sh-row { padding: 24px 0 26px; }
   .sh-name { font-size: 20px; }
