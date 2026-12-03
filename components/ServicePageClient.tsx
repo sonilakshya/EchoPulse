@@ -346,7 +346,6 @@ function RelatedServices({ currentSlug }: { currentSlug: string }) {
     .filter((s, i, arr) => s && s.slug !== currentSlug && arr.findIndex((x) => x.slug === s.slug) === i);
   return (
     <div className="svc-related">
-      <p className="fn-eyebrow">Related services</p>
       <div className="fn-grid fn-grid-3">
         {list.map((s) => (
           <Link key={s.slug} href={`/services/${s.slug}`} data-cursor-hover className="fn-card svc-related-card">
@@ -505,7 +504,6 @@ export default function ServicePageClient({
       <section id="deliverables" className="fn-section fn-cream">
         <div className="fn-container fn-split">
           <Reveal className="fn-split-sticky">
-            <p className="fn-eyebrow" style={{ color: accent }}>What you get</p>
             <h2 className="fn-h2">What the work <span style={{ color: accent }}>includes.</span></h2>
             {subRest ? <p className="fn-body svc-sub-rest">{subRest}</p> : null}
           </Reveal>
@@ -533,7 +531,6 @@ export default function ServicePageClient({
         <section className="fn-section fn-paper">
           <div className="fn-container">
             <Reveal className="fn-head">
-              <p className="fn-eyebrow" style={{ color: accent }}>EchoPulse vs a generic agency</p>
               <h2 className="fn-h2">The difference, line by <span style={{ color: accent }}>line.</span></h2>
               <p className="fn-lead">Terms vary from one agency to the next, so the right-hand column says what to check rather than what every agency does.</p>
             </Reveal>
@@ -567,7 +564,6 @@ export default function ServicePageClient({
       <section className="fn-section fn-cream">
         <div className="fn-container">
           <Reveal className="fn-head">
-            <p className="fn-eyebrow" style={{ color: accent }}>Our promise</p>
             <h2 className="fn-h2">What we <span style={{ color: accent }}>commit to.</span></h2>
             <p className="fn-lead">Rework to bring a piece to the agreed brief is never invoiced. These commitments come with the work.</p>
           </Reveal>
@@ -589,7 +585,7 @@ export default function ServicePageClient({
                 {offersFreeEdits ? (
                   <><strong>Judge the work first.</strong> Send footage you already have and get 2 edited videos back within 48 hours, free. No card, no call.</>
                 ) : (
-                  <><strong>Free 15-minute call.</strong> Lakshya looks at your site and your last few posts and tells you the first three things he would fix, whether or not you hire us.</>
+                  <><strong>Free 15-minute call.</strong> Lakshya looks at your site and your last few posts and tells you the first three things to fix, whether or not you hire us.</>
                 )}
               </p>
               {primary('mid')}
@@ -601,7 +597,6 @@ export default function ServicePageClient({
       {/* ── GUIDES ── */}
       <GuidesSection
         heading={`Guides on ${service.name}`}
-        intro="What it costs, how to choose, and how we do it. Sourced and dated."
         guides={guides}
       />
 
@@ -625,7 +620,7 @@ export default function ServicePageClient({
             <p className="fn-lead">
               {offersFreeEdits
                 ? 'Send footage you already have and get 2 edited videos back within 48 hours, free. No card, no call.'
-                : '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.'}
+                : '15 minutes with Lakshya, the founder. You get the first three things to fix on your site and your posts, whether or not you hire us.'}
             </p>
             <div className="fn-actions">{primary('final')}</div>
             {offersFreeEdits ? altAsk('final') : (

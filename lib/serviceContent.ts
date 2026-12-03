@@ -109,12 +109,12 @@ export const serviceContent: Record<string, ServiceContent> = {
   hub: {
     title: 'Done-for-You Marketing Services for Founders | EchoPulse',
     metaDescription: `Video editing, LinkedIn posts, websites, SEO and custom software for founders, run 1:1 by founder Lakshya Soni. 2 free edits, then from ${PI}.`,
-    h1: 'Content, websites and software for founders and small businesses',
+    h1: 'Marketing and software for founders',
     quickAnswer: [
       'EchoPulse is a small studio that helps founders and their businesses look credible and get found online, through short videos, LinkedIn posts, websites, search visibility, automations and custom software.',
       `It is for founders, coaches and business owners who want one partner for the long run, and it starts with 2 free edited videos, then a ${PI} 14-day Pilot or ${P} a month.`,
     ],
-    lede: 'We edit your videos, write your posts, keep your website and Google profile current, and build the tools your business runs on. You work 1:1 with Lakshya Soni, the founder.',
+    lede: 'We make your content, run your website and build your tools. You work with Lakshya, the founder.',
     whoFor: [],
     notFor: [],
     process: [

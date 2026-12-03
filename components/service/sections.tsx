@@ -7,6 +7,7 @@
  * printed once by the route. The `fn-` classes come from the shared funnel
  * layer (components/icp/funnelStyles.ts) that ServicePageClient prints.
  */
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ServiceView } from './resolve';
 import type { ProofCard } from './proof';
@@ -102,7 +103,6 @@ export function FitSection({ view }: { view: ServiceView }) {
     <section className="fn-section fn-paper sp-fit" aria-labelledby="sp-fit-h">
       <div className="fn-container">
         <div className="fn-head">
-          <p className="fn-eyebrow sp-eyebrow">Fit</p>
           <h2 id="sp-fit-h" className="fn-h2">Is this the right service for you?</h2>
         </div>
         <div className="sp-fit-grid">
@@ -144,14 +144,10 @@ export function FitSection({ view }: { view: ServiceView }) {
 
 export function ProcessTimeline({ view }: { view: ServiceView }) {
   if (!view.process.length) return null;
-  const eyebrow = view.processHasDays
-    ? `Process: ${view.process.length} steps`
-    : `Process: ${view.process.length} steps, ${view.methodTimeline.toLowerCase()}`;
   return (
     <section data-dark-bg="true" className="fn-section fn-ink sp-process" aria-labelledby="sp-process-h">
       <div className="fn-container fn-split">
         <div className="fn-split-sticky">
-          <p className="fn-eyebrow">{eyebrow}</p>
           <h2 id="sp-process-h" className="fn-h2">From first call to <span className="sp-acc">shipped.</span></h2>
           <p className="fn-body sp-process-intro">
             What happens, in order, and when. You see work at every step and nothing ships without your sign-off.
@@ -175,37 +171,28 @@ export function ProcessTimeline({ view }: { view: ServiceView }) {
 /* ── Price table ───────────────────────────────────────────────────────── */
 
 export function PriceTable({ view }: { view: ServiceView }) {
-  if (!view.priceTable.length) return null;
+  // A plan that does not include this service is not a choice on this page.
+  const rows = view.priceTable.filter((r) => !/^not included/i.test(r.includes.trim()));
+  if (!rows.length) return null;
   return (
     <section className="fn-section fn-cream sp-price" aria-labelledby="sp-price-h">
       <div className="fn-container">
         <div className="fn-head">
-          <p className="fn-eyebrow sp-eyebrow">Price</p>
-          <h2 id="sp-price-h" className="fn-h2">What it costs, <span className="sp-acc">plan by plan.</span></h2>
+          <h2 id="sp-price-h" className="fn-h2">What it costs, <span className="sp-acc">and what you get.</span></h2>
         </div>
-        <div className="sp-table-wrap">
-          <table className="sp-table">
-            <caption className="sp-sr">{view.name}: what each plan includes and what it costs</caption>
-            <thead>
-              <tr>
-                <th scope="col">Plan</th>
-                <th scope="col">Price</th>
-                <th scope="col">What you get</th>
-              </tr>
-            </thead>
-            <tbody>
-              {view.priceTable.map((row) => (
-                <tr key={row.plan}>
-                  <th scope="row">
-                    {row.href ? <Link href={row.href}>{row.plan}</Link> : row.plan}
-                  </th>
-                  <td className="sp-table-price" data-label="Price">{row.price}</td>
-                  <td data-label="Includes">{row.includes}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul className={`sp-plans sp-plans-${Math.min(rows.length, 4)}`}>
+          {rows.map((row) => {
+            const feat = row.plan === 'Growth';
+            return (
+              <li key={row.plan} className={feat ? 'sp-plan sp-plan-feat' : 'sp-plan'}>
+                {feat ? <span className="sp-plan-badge">Everything handled</span> : null}
+                <h3 className="sp-plan-name">{row.href ? <Link href={row.href}>{row.plan}</Link> : row.plan}</h3>
+                <p className="sp-plan-price">{row.price}</p>
+                <p className="sp-plan-inc">{row.includes}</p>
+              </li>
+            );
+          })}
+        </ul>
         <div className="sp-price-foot">
           {view.priceNote ? <p className="sp-price-note">{view.priceNote}</p> : null}
           <Link href="/pricing" className="sp-arrow-link">
@@ -224,41 +211,48 @@ export function ProofBlock({ cards }: { cards: ProofCard[] }) {
   return (
     <section className="fn-section fn-cream sp-proof" aria-labelledby="sp-proof-h">
       <div className="fn-container">
-        <div className="fn-head">
-          <p className="fn-eyebrow sp-eyebrow">Proof you can check</p>
-          <h2 id="sp-proof-h" className="fn-h2">Published work, with the sources.</h2>
-          <p className="fn-lead">Each case study names the client, links the live site and says where every number comes from.</p>
+        <div className="fn-head sp-proof-top">
+          <h2 id="sp-proof-h" className="fn-h2">What we built for real clients.</h2>
+          <p className="fn-lead">Two businesses we work with, what we did for them and what changed. Every number links to its case study and says where it comes from.</p>
         </div>
         <div className={cards.length > 1 ? 'sp-proof-grid sp-proof-grid-2' : 'sp-proof-grid'}>
           {cards.map((c) => (
             <article key={c.key} className="sp-proof-card" aria-labelledby={`sp-proof-${c.key}`}>
-              <header className="sp-proof-head">
-                <h3 id={`sp-proof-${c.key}`} className="sp-proof-client">{c.client}</h3>
-                <a href={c.clientUrl} className="sp-proof-site" target="_blank" rel="noopener noreferrer">
-                  {c.clientHost}
-                  <span className="sp-sr"> (opens in a new tab)</span>
-                </a>
-              </header>
-              <p className="sp-proof-industry">{c.industry}</p>
-              <p className="sp-proof-result">{c.result}</p>
-              {c.context ? <p className="sp-proof-context">{c.context}</p> : null}
-              <dl className="sp-proof-metrics">
-                {c.metrics.map((m) => (
-                  <div key={`${m.value}-${m.label}`} className="sp-proof-metric">
-                    <dt>{m.label}</dt>
-                    <dd className="sp-proof-value">{m.value}</dd>
-                    {m.note ? <dd className="sp-proof-mnote">{m.note}</dd> : null}
-                  </div>
-                ))}
-              </dl>
-              <div className="sp-proof-links">
-                {c.links.map((l) => (
-                  <Link key={l.href} href={l.href} className="sp-arrow-link">
-                    {l.label} <Mark d={ARROW} size={15} />
-                  </Link>
-                ))}
+              {c.shot ? (
+                <figure className="sp-proof-shot">
+                  <Image src={c.shot.src} alt={c.shot.alt} width={c.shot.width} height={c.shot.height} sizes="(max-width: 768px) 100vw, 560px" />
+                  {c.shot.caption ? <figcaption className="sp-sr">{c.shot.caption}</figcaption> : null}
+                </figure>
+              ) : null}
+              <div className="sp-proof-body">
+                <header className="sp-proof-head">
+                  <h3 id={`sp-proof-${c.key}`} className="sp-proof-client">{c.client}</h3>
+                  <a href={c.clientUrl} className="sp-proof-site" target="_blank" rel="noopener noreferrer">
+                    {c.clientHost} <Mark d={ARROW} size={12} />
+                    <span className="sp-sr"> (opens in a new tab)</span>
+                  </a>
+                </header>
+                <p className="sp-proof-industry">{c.industry}</p>
+                <p className="sp-proof-did"><strong>What we did.</strong> {c.did}</p>
+                {c.context ? <p className="sp-proof-context">{c.context}</p> : null}
+                <dl className="sp-proof-metrics">
+                  {c.metrics.map((m) => (
+                    <div key={`${m.value}-${m.label}`} className="sp-proof-metric">
+                      <dt>{m.label}</dt>
+                      <dd className="sp-proof-value">{m.value}</dd>
+                      {m.note ? <dd className="sp-proof-mnote">{m.note}</dd> : null}
+                    </div>
+                  ))}
+                </dl>
+                <div className="sp-proof-links">
+                  {c.links.map((l) => (
+                    <Link key={l.href} href={l.href} className="sp-arrow-link">
+                      {l.label} <Mark d={ARROW} size={15} />
+                    </Link>
+                  ))}
+                </div>
+                {c.note ? <p className="sp-proof-disclosure"><strong>Disclosure:</strong> {c.note}</p> : null}
               </div>
-              {c.note ? <p className="sp-proof-disclosure"><strong>Disclosure:</strong> {c.note}</p> : null}
             </article>
           ))}
         </div>
@@ -275,7 +269,6 @@ export function ServiceFAQ({ view }: { view: ServiceView }) {
     <section className="fn-section fn-cream sp-faq" aria-labelledby="sp-faq-h">
       <div className="fn-container fn-split">
         <div className="fn-split-sticky">
-          <p className="fn-eyebrow sp-eyebrow">{`FAQ: ${view.faq.length} answers`}</p>
           <h2 id="sp-faq-h" className="fn-h2">Things to know before you book.</h2>
         </div>
         <div className="fn-faq">

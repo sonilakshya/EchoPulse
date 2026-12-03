@@ -23,6 +23,16 @@ export type ProofCard = {
    * it is on, when the case study is not about that service alone. No figures.
    */
   context?: string;
+  /** What we did for this client, one plain line restating the case study's workstreams. */
+  did: string;
+  /** The case study's hero screenshot, from the delivered work. */
+  shot?: { src: string; alt: string; width: number; height: number; caption?: string };
+};
+
+/** One line per client on what we did, restating the workstreams in lib/caseStudyData.ts. */
+const DID: Record<ProofKey, string> = {
+  magicbnb: 'We rebuilt the site, planned and wrote the article library, ran the founder videos and the ads, and set up the tracking.',
+  'whites-and-brights': 'We designed and built the operating system the outlets run on, and the Android app customers order from.',
 };
 
 /**
@@ -123,6 +133,8 @@ function cardFor(key: ProofKey, slug?: string): ProofCard | null {
     })),
     note: lead.measurement.extra?.find((e) => e.label === 'Disclosure')?.value,
     context: slug ? CONTEXT[key][slug] : undefined,
+    did: DID[key],
+    shot: lead.heroShot ? { src: lead.heroShot.src, alt: lead.heroShot.alt, width: lead.heroShot.width, height: lead.heroShot.height, caption: lead.heroShot.caption } : undefined,
   };
 }
 

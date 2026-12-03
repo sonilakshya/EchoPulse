@@ -16,6 +16,7 @@
  * exist at all.
  */
 import { getAllPosts, type BlogPostSummary } from '@/lib/blog';
+import { urlFor } from '@/lib/sanity';
 import { NICHE_INDEX } from '@/lib/nicheIndex';
 import { BOOK_CALL_URL } from '@/lib/links';
 import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH } from '@/lib/pricing';
@@ -237,7 +238,32 @@ export function isPricingPost(slug: string): boolean {
 /** Where EchoPulse sits in a price range, built from lib/pricing.ts. */
 export const BLOG_PRICE_LINE = `Where EchoPulse sits in this range: ${FREE_SAMPLE.cta.replace(/^Get /, '')}, ${PILOT.priceLabel} Pilot, ${PRESENCE.priceLabel} a month, ${GROWTH.priceLabel} a month. Month-to-month.`;
 
-export type Guide = { title: string; slug: string; excerpt?: string };
+export type Guide = { title: string; slug: string; excerpt?: string; cover?: string };
+
+function coverOf(p: BlogPostSummary): string | undefined {
+  try {
+    if (p.mainImage?.asset) return urlFor(p.mainImage).width(720).height(378).fit('crop').auto('format').url();
+  } catch {
+    /* fall through to the typed URL */
+  }
+  return p.mainImageUrl || undefined;
+}
+
+/** Fills in each guide's blog cover from Sanity. A failed fetch leaves guides as they are. */
+export async function withCovers(guides: Guide[]): Promise<Guide[]> {
+  if (!guides.length) return guides;
+  let posts: BlogPostSummary[] = [];
+  try {
+    posts = await getAllPosts();
+  } catch {
+    return guides;
+  }
+  const bySlug = new Map(posts.map((p) => [p.slug, p]));
+  return guides.map((g) => {
+    const p = bySlug.get(g.slug);
+    return p ? { ...g, cover: g.cover ?? coverOf(p), excerpt: g.excerpt ?? p.excerpt } : g;
+  });
+}
 
 /**
  * Posts to list on a money page. Scores by keyword hits for the ICP and/or
@@ -276,5 +302,6 @@ export async function getGuidesFor(
     title: p.title,
     slug: p.slug,
     excerpt: p.excerpt,
+    cover: coverOf(p),
   }));
 }

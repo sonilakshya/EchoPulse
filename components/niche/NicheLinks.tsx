@@ -18,17 +18,15 @@ export default function NicheLinks({
   const entries = mode === 'icp' ? nicheEntriesForIcp(value) : nicheEntriesForService(value);
   if (!entries.length) return null;
 
-  const eyebrow = mode === 'icp' ? 'By service' : 'For your niche';
   const lead =
     mode === 'icp'
-      ? 'The same studio, written up for the one thing you came to buy.'
-      : 'This service, written up for one kind of buyer.';
+      ? 'Each service, set up for your kind of business.'
+      : 'The same service, set up for your industry.';
 
   return (
     <section className="nl-wrap" aria-labelledby={`nl-${mode}-heading`}>
       <div className="nl-inner">
         <div>
-          <p className="nl-eyebrow">{eyebrow}</p>
           <h2 id={`nl-${mode}-heading`} className="nl-h">{lead}</h2>
         </div>
         <ul className="nl-list">

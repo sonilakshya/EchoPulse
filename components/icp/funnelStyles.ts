@@ -150,12 +150,8 @@ export const FUNNEL_CSS = `
    grid from the outside, so its left edge lines up with every other section. */
 .fn .guides-section { padding: 128px 0 !important; }
 .fn .guides-section > div { max-width: 1200px !important; padding: 0 56px; }
-.fn .guides-section .gd-eyebrow { font-size: 12px !important; letter-spacing: 0.14em !important; margin-bottom: 16px !important; }
-.fn .guides-section h2 { font-size: clamp(30px, 3.2vw, 46px) !important; letter-spacing: -0.03em !important; margin-bottom: 16px !important; }
-.fn .guides-section ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; margin-top: 40px !important; }
-.fn .guides-section ul a { padding: 24px !important; }
-.fn .guides-section .gd-excerpt { font-size: 15px !important; margin-top: 8px; }
-.fn .guides-section .gd-more { font-size: 14px !important; margin-top: 16px !important; }
+.fn .guides-section h2 { font-size: clamp(30px, 3.2vw, 46px) !important; letter-spacing: -0.03em !important; }
+.fn .guides-section ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
 
 /* The shared pricing block's region note is 10.5px inline; funnel pages
    hold it to the 12px label floor. */

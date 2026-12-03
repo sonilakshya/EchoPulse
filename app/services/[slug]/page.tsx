@@ -6,7 +6,7 @@ import { ogImages } from '@/lib/ogImages';
 import { wallClips } from '@/lib/videos';
 import { localMedia } from '@/lib/localMedia';
 import ServicePageClient from '@/components/ServicePageClient';
-import { getGuidesFor, type Guide, type ServiceSlug } from '@/lib/blogLinks';
+import { getGuidesFor, type Guide, type ServiceSlug, withCovers } from '@/lib/blogLinks';
 import { resolveServiceView } from '@/components/service/resolve';
 import { proofCards } from '@/components/service/proof';
 import { ldJson, serviceGraph, SITE_URL } from '@/components/service/schema';
@@ -107,7 +107,7 @@ function shortExcerpt(text: string | undefined, max = 120): string | undefined {
 function mergeGuides(named: { slug: string; anchor: string }[], matched: Guide[], limit = 6): Guide[] {
   const out: Guide[] = named.map((g) => {
     const hit = matched.find((m) => m.slug === g.slug);
-    return { slug: g.slug, title: g.anchor, excerpt: hit?.excerpt };
+    return { slug: g.slug, title: g.anchor, excerpt: hit?.excerpt, cover: hit?.cover };
   });
   for (const m of matched) if (!out.some((g) => g.slug === m.slug)) out.push(m);
   return out.slice(0, limit).map((g) => ({ ...g, excerpt: shortExcerpt(g.excerpt) }));
@@ -124,7 +124,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   // Fewer than 3 guides reads as a thin, half-built section (apps-software had
   // 2, one about automations), so the section is left out until there are 3.
   const merged = mergeGuides(view.guides, matched);
-  const guides = merged.length >= 3 ? merged : [];
+  const guides = merged.length >= 3 ? await withCovers(merged) : [];
   const accent = service.accentColor;
 
   // One @graph: Service (with Offers from lib/pricing.ts where the price table

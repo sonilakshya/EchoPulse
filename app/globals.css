@@ -140,7 +140,6 @@ button:focus-visible {
   border-radius: 8px;
   transition: top 0.2s ease;
 }
-.skip-to-content:focus,
 .skip-to-content:focus-visible {
   top: 16px;
   outline: 2px solid var(--orange);

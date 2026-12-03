@@ -9,7 +9,7 @@ import { localMedia } from '@/lib/localMedia';
  * each with a real poster from one of that niche's sample clips. No badges,
  * icon tiles or gradients. Sentences describe only what lib/pricing.ts offers.
  */
-const DESC: Record<string, string> = {
+export const ICP_DESC: Record<string, string> = {
   'real-estate': 'Listing reels and agent videos edited from the footage you shoot on your phone at a showing.',
   founders: 'Short videos and posts cut from the calls, talks and podcasts you already record.',
   coaches: 'Short clips from your podcast, workshops and client calls, with captions, ready to post.',
@@ -25,7 +25,7 @@ const PICKS: Record<string, string> = {
   'business-owners': 'Untitled_video',
 };
 
-function pickPosters(): Record<string, WallClip | undefined> {
+export function pickPosters(): Record<string, WallClip | undefined> {
   const clips = wallClips();
   const used = new Set<string>();
   const out: Record<string, WallClip | undefined> = {};
@@ -96,7 +96,7 @@ export default function WhoWeWorkWith() {
                   )}
                   <div className="ww-body">
                     <h3 className="ww-name">{icp.name}</h3>
-                    <p className="ww-desc">{DESC[icp.key]}</p>
+                    <p className="ww-desc">{ICP_DESC[icp.key]}</p>
                     <Link href={`/${icp.key}`} className="ww-link">
                       See {icp.name} work and pricing
                     </Link>
