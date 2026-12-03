@@ -9,3 +9,5 @@ Appended automatically by scripts/publish-blog.mjs. Do not edit by hand.
 | 2026-11-28T02:09:58.211Z | best-linkedin-ghostwriting-agencies-for-founders | blog-best-linkedin-ghostwriting-agencies-for-founders | https://echopulse.media/blog/best-linkedin-ghostwriting-agencies-for-founders |
 | 2026-11-30T20:06:50.319Z | social-media-content-calendar-red-flags | blog-social-media-content-calendar-red-flags | https://echopulse.media/blog/social-media-content-calendar-red-flags |
 | 2026-12-03T10:22:46.308Z | meta-andromeda-explained-2026 | blog-meta-andromeda-explained-2026 | https://echopulse.media/blog/meta-andromeda-explained-2026 |
+| 2026-12-03T15:10:18.295Z | ad-creative-fatigue-meta-ads-2026 (refresh) | mDk5f7opNV671LGAduuWAe | https://echopulse.media/blog/ad-creative-fatigue-meta-ads-2026 |
+| 2026-12-03T15:10:27.813Z | ad-creative-fatigue-meta-ads-2026 (refresh) | mDk5f7opNV671LGAduuWAe | https://echopulse.media/blog/ad-creative-fatigue-meta-ads-2026 |
