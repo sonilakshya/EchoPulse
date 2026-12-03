@@ -581,26 +581,11 @@ export default function OurWork() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '32px', flexWrap: 'wrap' }}
         >
-          <div>
-            <div
-              className="ow-eyebrow"
-              style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '4px', textTransform: 'uppercase', color: '#B8B2A6', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '14px' }}
-            >
-              <span style={{ width: '22px', height: '1px', background: '#E8541A', display: 'block' }} />
-              Portfolio
-            </div>
-            <h2
-              style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(36px, 5.2vw, 64px)', fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1.05, margin: 0, color: '#F2EEE7' }}
-            >
-              Edits you can <span style={{ color: '#E8541A' }}>watch.</span>
-            </h2>
-          </div>
-
-          <div>
-            <p style={{ color: '#B8B2A6', fontSize: '16px', lineHeight: 1.6, margin: 0, maxWidth: '34ch' }}>
-              Every clip here was cut by us. Send yours and get 2 back free.
-            </p>
-          </div>
+          <h2
+            style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(36px, 5.2vw, 64px)', fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1.05, margin: 0, color: '#F2EEE7' }}
+          >
+            Work we&apos;ve <span style={{ color: '#E8541A' }}>shipped.</span>
+          </h2>
         </motion.div>
       </div>
 
@@ -818,7 +803,6 @@ export default function OurWork() {
           /* ── App-UI: tighter header block ─────────────────────── */
           .work-header { padding: 0 20px !important; margin-bottom: 20px !important; }
           .work-header > div { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
-          .work-header > div > div > div:first-child { margin-bottom: 12px !important; } /* eyebrow margin */
           .work-header h2 { font-size: 32px !important; letter-spacing: -0.035em !important; line-height: 1.08 !important; }
           .work-header p  { max-width: none !important; font-size: 15px !important; line-height: 1.5 !important; margin-top: 12px !important; }
           .work-cta-wrap  { margin-top: 24px !important; padding: 0 20px !important; }
