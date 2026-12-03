@@ -14,6 +14,7 @@ import { SERVICE_SECTIONS_CSS } from '@/components/service/styles';
 import {
   FitSection,
   HeroCopy,
+  QuickAnswerBand,
   PriceTable,
   ProcessTimeline,
   ProofBlock,
@@ -146,6 +147,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           subRest={view.subRest}
           slots={{
             heroCopy: <HeroCopy view={view} tagline={service.tagline} accent={accent} />,
+            quickAnswer: <QuickAnswerBand view={view} />,
             heroVisual: <ServiceDiagram diagram={diagramFor(service)} accent={accent} id={service.slug} />,
             work: samples.length ? <WorkSamples clips={samples} accent={accent} /> : undefined,
             fit: <FitSection view={view} />,

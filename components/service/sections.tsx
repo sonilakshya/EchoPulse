@@ -44,12 +44,31 @@ export function HeroCopy({ view, tagline, accent }: { view: ServiceView; tagline
           {words.slice(0, -1).join(' ')} <span style={{ color: accent }}>{words[words.length - 1]}</span>
         </h1>
       )}
-      <div className="sp-qa" id="quick-answer">
-        <span className="sp-qa-label">Quick answer</span>
-        <p className="sp-qa-text">{view.quickAnswer}</p>
-      </div>
-      {view.lede ? <p className="fn-lead sp-lede">{view.lede}</p> : null}
+      {view.h1 ? <p className="sp-hero-sub">{tagline}</p> : null}
     </>
+  );
+}
+
+/* ── Quick Answer band, straight under the hero ──────────────────────────
+   Server-rendered and near the top of the page so search and AI tools read
+   the definition first, but kept out of the hero so the hero stays short. */
+
+export function QuickAnswerBand({ view }: { view: ServiceView }) {
+  return (
+    <section data-dark-bg="true" className="sp-qa-band fn-ink" aria-labelledby="quick-answer-h">
+      <div className="fn-container sp-qa-grid">
+        <div className="sp-qa" id="quick-answer">
+          <h2 id="quick-answer-h" className="sp-qa-label">Quick answer</h2>
+          <p className="sp-qa-text">{view.quickAnswer}</p>
+        </div>
+        {view.lede ? (
+          <div className="sp-qa-side">
+            <p className="sp-qa-label">How we work</p>
+            <p className="sp-qa-lede">{view.lede}</p>
+          </div>
+        ) : null}
+      </div>
+    </section>
   );
 }
 

@@ -373,6 +373,8 @@ function RelatedServices({ currentSlug }: { currentSlug: string }) {
 export type ServiceSlots = {
   /** Breadcrumb, H1, Quick Answer and lede. */
   heroCopy: ReactNode;
+  /** Quick Answer and lede, rendered as a band directly under the hero. */
+  quickAnswer?: ReactNode;
   /** The hero motion graphic (components/service-visuals/ServiceDiagram). */
   heroVisual?: ReactNode;
   /** Playable work samples, video editing only. */
@@ -484,6 +486,7 @@ export default function ServicePageClient({
           {slots.heroVisual ? <div className="svc-hero-visual">{slots.heroVisual}</div> : null}
         </div>
       </section>
+      {slots.quickAnswer}
 
       {/* ── WORK (ink), straight under the hero, where there is work to show ── */}
       {slots.work ? (
@@ -650,7 +653,7 @@ export default function ServicePageClient({
         .svc-wash { position: absolute; inset: 0; pointer-events: none; }
 
         /* Hero */
-        .svc-hero { position: relative; overflow: hidden; padding: 152px 0 96px; }
+        .svc-hero { position: relative; overflow: hidden; padding: 152px 0 72px; }
         .svc-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
         .svc-h1 { max-width: 15ch; }
         .svc-hero-copy .sp-qa:last-child, .svc-hero-copy .sp-qa:has(+ .fn-actions) { margin-bottom: 40px; }
