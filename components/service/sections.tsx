@@ -28,13 +28,6 @@ export function HeroCopy({ view, tagline, accent }: { view: ServiceView; tagline
   const words = tagline.split(' ');
   return (
     <>
-      <nav className="sp-crumbs" aria-label="Breadcrumb">
-        <ol>
-          <li><Link href="/">Home</Link></li>
-          <li><Link href="/services">Services</Link></li>
-          <li aria-current="page">{view.name}</li>
-        </ol>
-      </nav>
       {view.h1 ? (
         <h1 className="fn-h1 svc-h1 sp-h1">{view.h1}</h1>
       ) : (

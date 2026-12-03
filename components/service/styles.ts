@@ -29,7 +29,7 @@ export const SERVICE_SECTIONS_CSS = `
 @media (max-width: 768px) { .sp-hero-sub { font-size: 17px; margin: 16px 0 28px; } }
 
 /* At a glance band: one plain definition, then three fact tiles */
-.sp-qa-band { padding: 0 0 80px; }
+.svc .sp-qa-band { padding: 0 0 80px !important; }
 .sp-qa-def { margin: 0 0 32px; max-width: 46em; font-size: 20px; line-height: 1.55; font-weight: 500; color: rgba(242,238,231,0.92); letter-spacing: -0.005em; }
 .sp-facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .sp-fact { padding: 22px 24px; border-radius: 16px; border: 1px solid rgba(242,238,231,0.1); background: rgba(255,255,255,0.03); display: grid; align-content: start; gap: 10px; }
@@ -40,7 +40,7 @@ export const SERVICE_SECTIONS_CSS = `
 .sp-fact-small { font-size: 14px; line-height: 1.5; color: rgba(242,238,231,0.62); }
 @media (max-width: 960px) { .sp-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 @media (max-width: 768px) {
-  .sp-qa-band { padding: 0 0 56px; }
+  .svc .sp-qa-band { padding: 0 0 56px !important; }
   .sp-qa-def { font-size: 17px; margin-bottom: 24px; }
   .sp-fact { padding: 18px 20px; }
   .sp-fact-big { font-size: 24px; }

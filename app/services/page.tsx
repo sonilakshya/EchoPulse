@@ -161,9 +161,6 @@ export default function ServicesPage() {
       <main id="main" className="sv">
         <section className="sv-hero">
           <div className="sv-wrap">
-            <nav className="sv-crumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Services</span>
-            </nav>
             {HUB?.h1?.trim() ? (
               <h1 className="sv-h1">{HUB.h1}</h1>
             ) : (

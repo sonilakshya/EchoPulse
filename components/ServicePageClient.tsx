@@ -477,7 +477,7 @@ export default function ServicePageClient({
             {slots.heroCopy}
             <div className="fn-actions">{primary('hero')}</div>
             {altAsk('hero')}
-            <ul className="fn-proof" aria-label="On every plan">
+            <ul className="fn-proof svc-hero-ticks" aria-label="On every plan">
               <li><Icon d={CHECK_PATH} />{isBuild ? 'Fixed price in writing' : 'Month to month'}</li>
               <li><Icon d={CHECK_PATH} />Revised until right</li>
               <li><Icon d={CHECK_PATH} />Founder reviews every piece</li>
@@ -704,7 +704,8 @@ export default function ServicePageClient({
           /* The diagram is real text at readable sizes (13px and up), so it
              stays on phones, under the ask. The old product mocks were
              hidden here because their labels dropped to 7 to 9px. */
-          .svc-hero-visual { max-width: none; }
+          .svc-hero-visual { display: none; }
+          .svc-hero-ticks { display: none !important; }
           .svc-work { padding: 0 0 72px !important; }
           .svc-work-head { padding-top: 40px; }
           .svc-mid-ask { padding: 24px; }
