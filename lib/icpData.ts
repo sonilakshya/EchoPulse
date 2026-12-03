@@ -420,14 +420,14 @@ export const icps: IcpData[] = [
     transformTo:
       'One team ships your LinkedIn, video, blog, and ads. You review, you do not produce. The pipeline runs whether you post that day or not.',
     services: [
-      { slug: 'linkedin-ghostwriting', name: 'LinkedIn & Social',  why: 'The engine. LinkedIn pushes personal profiles far harder than company pages, so founder-led content is where pipeline starts.', weight: 'Core' },
+      { slug: 'linkedin-ghostwriting', name: 'LinkedIn Ghostwriting',  why: 'The engine. LinkedIn pushes personal profiles far harder than company pages, so founder-led content is where pipeline starts.', weight: 'Core' },
       { slug: 'video-editing',         name: 'Short-Form Video',   why: 'Face-to-camera clips build the trust that closes long B2B cycles, and video out-pulls text on the feed.',                weight: 'High' },
       { slug: 'blog-production',       name: 'Blog Production',     why: 'The SEO layer buyers hit when they research you mid-cycle. Ranks, compounds, feeds the pre-call research habit.',          weight: 'High' },
       { slug: 'automations',           name: 'Automations',        why: 'DM flows and CRM glue so inbound interest gets routed and nothing leaks.',                                              weight: 'High' },
       { slug: 'ad-creatives',          name: 'Ad Creatives',       why: 'Amplify the winners once organic proves what resonates.',                                                               weight: 'Medium' },
       { slug: 'websites-funnels',      name: 'Websites & Funnels', why: 'The destination that converts the attention into booked calls.',                                                        weight: 'Medium' },
     ],
-    starterStack: 'Start with LinkedIn & Social + Short-Form Video + Blog. Add Automations once volume justifies it.',
+    starterStack: 'Start with LinkedIn Ghostwriting + Short-Form Video + Blog. Add Automations once volume justifies it.',
     faq: [
       { q: 'Will the content actually sound like me, not a generic ghostwriter?', a: 'That is the whole point. We open with a recorded onboarding session of about an hour to pull your actual words, opinions, and hot takes, then build a brand brief every writer and editor reads before touching a draft. If the first batch does not sound like you, we redo it at no charge.' },
       { q: 'Can a small team actually handle a full content pipeline?', a: 'The studio is owner-operated. Lakshya Soni runs it, Shaurya leads design, and every deliverable gets senior review before it reaches you. The volume in Growth is scoped to what the team ships on a 48-hour cycle, not stretched past what it can actually review.' },

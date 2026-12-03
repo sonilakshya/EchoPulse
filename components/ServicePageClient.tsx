@@ -1,47 +1,21 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { trackCallClick, trackPilotClick } from '@/lib/analytics';
 import GuidesSection from '@/components/GuidesSection';
 import NicheLinks from '@/components/niche/NicheLinks';
-import ICPWork from '@/components/icp/ICPWork';
 import Reveal from '@/components/icp/Reveal';
-import { sentences } from '@/components/icp/Prose';
 import { FUNNEL_CSS, CHECK_PATH, ARROW_PATH } from '@/components/icp/funnelStyles';
 import type { Guide } from '@/lib/blogLinks';
-import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { type ServiceData, services as ALL_SERVICES } from '@/lib/serviceData';
-import { videos as ALL_VIDEOS } from '@/lib/videos';
 import { useGeoPrice } from '@/lib/useGeoPrice';
 import Nav from './Nav';
 import Footer from './Footer';
 import { BOOK_CALL_LABEL, BOOK_CALL_REASSURANCE, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
-import { PROMISES } from '@/lib/pricing';
+import { PILOT, PRESENCE, PROMISES } from '@/lib/pricing';
 import { PAGES_UPDATED_LABEL, PAGES_UPDATED_ISO } from '@/lib/siteMeta';
-
-// ServiceHeroVisual holds the animated product mock for each service.
-// Lazy-loading it keeps that code off the initial chunk so the route renders
-// fast, then the visual fades in. The placeholder has the frame's exact
-// height (440px) and radius so nothing moves during the swap.
-const ServiceHeroVisual = dynamic(() => import('./ServiceHeroVisual'), {
-  ssr: false,
-  loading: () => (
-    <div
-      aria-hidden="true"
-      style={{
-        width: '100%',
-        height: '440px',
-        borderRadius: '16px',
-        background:
-          'linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 100%)',
-        backgroundSize: '200% 100%',
-        animation: 'svc-shimmer 1.4s ease-in-out infinite',
-      }}
-    />
-  ),
-});
 
 /**
  * Zero-padded list index, 1-based.
@@ -80,15 +54,15 @@ const comparisonsByService: Record<string, ComparisonRow[]> = {
     { feature: 'Sound design',        us: 'Music + SFX + audio mastering',                  them: 'Music drop, no mastering' },
     { feature: 'Format exports',      us: 'Reels + TikTok + Shorts + listing-site MP4',     them: 'One master file' },
     { feature: 'Revisions',           us: 'Unlimited until you are satisfied',              them: 'One round, then per-hour' },
-    { feature: 'Onboarding',          us: 'Two-week paid Pilot, see work first',            them: 'Pay full retainer upfront' },
+    { feature: 'Onboarding',          us: '2 free edits, then a 14-day Pilot',              them: 'Pay full retainer upfront' },
   ],
   'linkedin-ghostwriting': [
     { feature: 'Onboarding',          us: 'Recorded onboarding interview, about an hour',   them: 'Onboarding form, 5 questions' },
     { feature: 'Brief fidelity audit', us: 'Scored 8/10 minimum before ship',               them: 'No audit, no scoring' },
     { feature: 'Anti-AI tells',       us: 'Banned-phrase list, manual scrub on every post', them: '"Delve into the tapestry"' },
     { feature: 'Story sourcing',      us: 'Pulled from your story bank',                    them: 'Generic templates' },
-    { feature: 'Engagement support',  us: '5 daily comment drafts in your style',           them: 'None' },
-    { feature: 'Profile optimization', us: 'Headline + About + Featured refreshed quarterly', them: 'One-time setup' },
+    { feature: 'Posting',             us: 'Scheduled and posted for you after approval',    them: 'Drafts in a doc for you to post' },
+    { feature: 'Weekly call',         us: 'With the founder, every week on Presence Engine', them: 'Monthly check-in with an account manager' },
     { feature: 'Revisions',           us: 'Unlimited until you are satisfied',              them: 'One round, then per-post fees' },
     { feature: 'Pilot',               us: 'Two-week paid Pilot, see work first',            them: 'Pay full retainer upfront' },
   ],
@@ -101,18 +75,18 @@ const comparisonsByService: Record<string, ComparisonRow[]> = {
     { feature: 'Contract',            us: 'Month-to-month, 14 days notice',                 them: '6 to 12 month terms' },
   ],
   'blog-production': [
-    { feature: 'Research depth',      us: 'Multi-agent + human source verification',        them: 'ChatGPT one-shot, no review' },
-    { feature: 'Sources',             us: 'Real verifiable links on every stat',            them: 'Fabricated metrics' },
+    { feature: 'Research depth',      us: 'AI-assisted research, a person checks every source', them: 'ChatGPT one-shot, no review' },
+    { feature: 'Sources',             us: 'Real verifiable links on every stat',            them: 'Unsourced statistics' },
     { feature: 'Outline approval',    us: 'Required before drafting',                       them: 'Skipped. Drafts arrive cold' },
     { feature: 'Brief fidelity',      us: 'Scored 8/10 against brand brief',                them: 'No fidelity audit' },
     { feature: 'Anti-AI tells',       us: '"Delve / navigate / tapestry" banned',           them: 'Industry standard' },
-    { feature: 'Distribution pack',   us: 'LinkedIn + thread + newsletter + 3 quote graphics', them: 'Blog file only' },
+    { feature: 'Review',              us: 'Monthly performance review on Growth',           them: 'None' },
     { feature: 'SEO + schema',        us: 'Full meta pack + structured data + internal links', them: 'Title and meta description' },
     { feature: 'Onboarding',          us: 'Two-week paid Pilot, see work first',            them: 'Pay full retainer upfront' },
   ],
   'ad-creatives': [
     { feature: 'Output cadence',      us: '6 a month on Growth (4 static, 2 video)',        them: '2 to 3 per month' },
-    { feature: 'Refresh cycle',       us: 'Weekly hook variations',                         them: 'Every 4 to 6 weeks' },
+    { feature: 'Refresh cycle',       us: 'New creative through the month, as ads tire',    them: 'Every 4 to 6 weeks' },
     { feature: 'Hook variations',     us: '3 to 5 per top performer',                       them: 'None. One and done' },
     { feature: 'Turnaround',          us: '48 hours per creative',                          them: '5 to 14 days' },
     { feature: 'Cost model',          us: 'Flat monthly subscription',                      them: 'Per-piece + per-hour fees' },
@@ -126,7 +100,7 @@ const comparisonsByService: Record<string, ComparisonRow[]> = {
     { feature: 'Copywriting',         us: 'Conversion copy included',                       them: 'Placeholder, you write' },
     { feature: 'Stack flexibility',   us: 'Next.js, Framer, Webflow, GoHighLevel, custom',  them: 'WordPress only' },
     { feature: 'Conversion tracking', us: 'GA4 + Meta Pixel + events configured',           them: 'Basic GA4 install' },
-    { feature: 'Pre-launch QA',       us: 'Real-device testing + accessibility audit',      them: 'Desktop preview only' },
+    { feature: 'Pre-launch QA',       us: 'Tested on real phones before launch',            them: 'Desktop preview only' },
     { feature: 'Post-launch support', us: '14 days of free fixes after launch',             them: 'Not included' },
     { feature: 'Revisions',           us: 'Unlimited until you are satisfied',              them: 'One round, then per-hour' },
   ],
@@ -137,8 +111,19 @@ const comparisonsByService: Record<string, ComparisonRow[]> = {
     { feature: 'Lead qualification',  us: 'Scoring rules + filters built-in',               them: 'Extra setup fee' },
     { feature: 'Calendar integration', us: 'Two-way sync, qualified leads only',            them: 'One-way embed' },
     { feature: 'Performance dashboard', us: 'Live reporting included',                      them: 'Not included' },
-    { feature: 'Maintenance',         us: 'Monthly tune-ups included',                      them: 'Separate retainer' },
-    { feature: 'Onboarding',          us: 'Two-week paid Pilot, see work first',            them: 'Pay full setup upfront' },
+    { feature: 'After launch',        us: '30 days monitored, 14 days of free fixes',       them: 'Separate retainer' },
+    { feature: 'Onboarding',          us: 'Automation Audit at the Pilot price, first automation live in 14 days', them: 'Pay full setup upfront' },
+  ],
+  // Rows from the copy owner's report (3 Dec 2026); the price cell is built
+  // from lib/pricing.ts.
+  'personal-branding': [
+    { feature: 'Who you talk to',     us: 'Lakshya Soni, the founder, every week',          them: 'An account manager' },
+    { feature: 'Scope',               us: 'Posts, short videos, website and search, together', them: 'One channel, usually LinkedIn posts' },
+    { feature: 'Price',               us: `Published: free sample, ${PILOT.priceLabel} Pilot, ${PRESENCE.priceLabel} a month`, them: 'Quoted after a sales call' },
+    { feature: 'Posting',             us: 'Scheduled and posted for you after approval',    them: 'Drafts sent for you to post' },
+    { feature: 'Website',             us: 'Tune-up in month one, then ongoing upgrades',    them: 'Not included' },
+    { feature: 'Contract',            us: 'Month to month, 14 days notice',                 them: '3 to 12 month terms' },
+    { feature: 'Start',               us: '2 free edits, then a 14-day Pilot',              them: 'First month paid upfront' },
   ],
   // Every row below is drawn from this page's own steps, deliverables and FAQ.
   // Nothing here is a new claim.
@@ -222,15 +207,22 @@ function localizePromises(list: Promise[], pilotPrice: string): Promise[] {
 }
 
 // Website builds are one-off projects, not content retainers. Generic
-// promises (brief fidelity, monthly cancel, $299 content pilot) do not fit.
+// promises (brief fidelity, monthly cancel, the content Pilot) do not fit.
 // Swapped for website-specific commitments that pull at the buyer's actual
-// pain: pricing transparency, speed, no-cap iteration, post-launch safety.
+// pain: a price fixed in writing, speed, no-cap iteration, post-launch safety.
+//
+// The first card used to sell on price ("Sites start at $699 and cap at
+// $1,500 ... Dev agencies quote 8x that"). None of those figures is in
+// lib/pricing.ts, which is the only place a price may come from, and the
+// "8x" was never sourced. It now states the commitment without a number;
+// the number is set on the call and written into the scope.
 const promisesWebsites: Promise[] = [
   {
-    stat: '$699',
-    statLabel: 'Fixed pricing, $699 to $1.5K',
+    stat: 'Fixed',
+    statLabel: 'Price in writing first',
     headline: 'You see the price before we start.',
-    body: 'Quoted in writing before a single pixel moves. Sites start at $699 and cap at $1,500 for a full conversion-built marketing site. Dev agencies quote 8x that for the same scope and timeline. Same outcome, fraction of the cost, zero surprise invoices.',
+    // Copy from the copy owner's report (3 Dec 2026).
+    body: 'Every build is quoted in writing before any work begins: the scope, a fixed price and a delivery date. The price only changes if you approve a change request, and nothing extra is invoiced without your sign-off. On Presence Engine and Growth, website work is part of the monthly plan.',
   },
   {
     stat: '<2s',
@@ -333,9 +325,16 @@ function StickyBottomCTA({ accentColor, children }: { accentColor: string; child
 
 /**
  * Cross-links to three sibling services, so no service page is a dead end.
+ *
+ * The three services that follow this one in lib/serviceData.ts, wrapping
+ * round. Taking the first three of the list meant a service added at the end
+ * (personal-branding, Dec 2026) was never linked from any sibling.
  */
 function RelatedServices({ currentSlug }: { currentSlug: string }) {
-  const list = ALL_SERVICES.filter((s) => s.slug !== currentSlug).slice(0, 3);
+  const at = Math.max(0, ALL_SERVICES.findIndex((s) => s.slug === currentSlug));
+  const list = [1, 2, 3]
+    .map((k) => ALL_SERVICES[(at + k) % ALL_SERVICES.length])
+    .filter((s, i, arr) => s && s.slug !== currentSlug && arr.findIndex((x) => x.slug === s.slug) === i);
   return (
     <div className="svc-related">
       <p className="fn-eyebrow">Related services</p>
@@ -355,17 +354,39 @@ function RelatedServices({ currentSlug }: { currentSlug: string }) {
   );
 }
 
-/** Vertical work samples for the video editing page's strip, one per file. */
-function workSamples() {
-  const seen = new Set<string>();
-  return ALL_VIDEOS.filter((v) => {
-    if (v.orientation === 'horizontal' || seen.has(v.url)) return false;
-    seen.add(v.url);
-    return true;
-  }).slice(0, 10);
-}
+/**
+ * Server-rendered pieces of the page, built in app/services/[slug]/page.tsx
+ * from lib/serviceContent.ts (with lib/serviceData.ts fallbacks) and passed in
+ * as slots. Their text is in the first HTML response and none of it is
+ * re-rendered here; this component only places them between the interactive
+ * parts (booking buttons, sticky CTA, geo-priced promise cards).
+ */
+export type ServiceSlots = {
+  /** Breadcrumb, H1, Quick Answer and lede. */
+  heroCopy: ReactNode;
+  /** The hero motion graphic (components/service-visuals/ServiceDiagram). */
+  heroVisual?: ReactNode;
+  /** Playable work samples, video editing only. */
+  work?: ReactNode;
+  fit?: ReactNode;
+  process?: ReactNode;
+  pricing?: ReactNode;
+  proof?: ReactNode;
+  faq?: ReactNode;
+};
 
-export default function ServicePageClient({ service, guides = [] }: { service: ServiceData; guides?: Guide[] }) {
+export default function ServicePageClient({
+  service,
+  guides = [],
+  slots,
+  subRest = '',
+}: {
+  service: ServiceData;
+  guides?: Guide[];
+  slots: ServiceSlots;
+  /** heroSub sentences the Quick Answer did not use, shown under "What you get". */
+  subRest?: string;
+}) {
   const accent = service.accentColor;
   // No fallback. A service with no rows of its own renders no comparison
   // section, which is a visible gap someone will fix, rather than a confident
@@ -396,16 +417,6 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
   // two services where that is what the visitor came for. Everywhere else the
   // call is. Whichever it is, it is the same ask at the hero, mid-page and end.
   const offersFreeEdits = service.slug === 'video-editing' || service.slug === 'ad-creatives';
-
-  // Hero: the first sentence or two of the sub, the rest opens the deliverables.
-  const subSentences = sentences(service.heroSub);
-  let heroCount = 1;
-  if (subSentences.length > 1 && (subSentences[0] + subSentences[1]).length < 170) heroCount = 2;
-  const heroSub = subSentences.slice(0, heroCount).join(' ');
-  const subRest = subSentences.slice(heroCount).join(' ');
-
-  const words = service.tagline.split(' ');
-  const samples = service.slug === 'video-editing' ? workSamples() : [];
 
   const primary = (where: string, className = 'fn-btn') =>
     offersFreeEdits ? (
@@ -446,15 +457,8 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
       <section data-dark-bg="true" className="svc-hero fn-ink">
         <div aria-hidden="true" className="svc-wash" style={{ background: `radial-gradient(ellipse 60% 55% at 78% 30%, ${accent}14 0%, ${accent}00 70%)` }} />
         <div className="fn-container svc-hero-grid">
-          <div>
-            <p className="fn-eyebrow" style={{ color: accent }}>{service.name}</p>
-            <h1 className="fn-h1 svc-h1">
-              {/* Visually hidden service keyword so the H1 names the service. */}
-              <span className="svc-sr">{service.name}: </span>
-              {words.slice(0, -1).join(' ')}{' '}
-              <span style={{ color: accent }}>{words[words.length - 1]}</span>
-            </h1>
-            <p className="fn-lead svc-sub">{heroSub}</p>
+          <div className="svc-hero-copy">
+            {slots.heroCopy}
             <div className="fn-actions">{primary('hero')}</div>
             {altAsk('hero')}
             <ul className="fn-proof" aria-label="On every plan">
@@ -463,35 +467,23 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
               <li><Icon d={CHECK_PATH} />Founder reviews every piece</li>
             </ul>
           </div>
-          <div className="svc-hero-visual">
-            <ServiceHeroVisual slug={service.slug} accent={accent} />
-          </div>
+          {slots.heroVisual ? <div className="svc-hero-visual">{slots.heroVisual}</div> : null}
         </div>
       </section>
 
       {/* ── WORK (ink), straight under the hero, where there is work to show ── */}
-      {samples.length > 0 ? (
+      {slots.work ? (
         <section data-dark-bg="true" className="svc-work fn-ink" aria-labelledby="svc-work-h">
           <div className="fn-container svc-work-head">
             <h2 id="svc-work-h" className="svc-work-h">Edits we have cut</h2>
             <Link href="/work" className="fn-textlink">See all work</Link>
           </div>
-          <ICPWork videos={samples} accent={accent} />
+          {slots.work}
         </section>
       ) : null}
-      {service.slug === 'seo-aeo' ? (
-        <section data-dark-bg="true" className="svc-work fn-ink">
-          <div className="fn-container">
-            <div className="svc-proof-card">
-              <p className="fn-eyebrow" style={{ color: accent }}>Proof you can check</p>
-              <p className="svc-proof-text">
-                The MagicBNB case study publishes a real Search Console export with the client&apos;s permission, and lists the problems still open on the account.
-              </p>
-              <Link href="/case-studies/magicbnb-seo-aeo" className="fn-textlink">Read the MagicBNB case study</Link>
-            </div>
-          </div>
-        </section>
-      ) : null}
+
+      {/* ── WHO THIS IS FOR (paper) ── */}
+      {slots.fit}
 
       {/* ── DELIVERABLES (cream) ── */}
       <section id="deliverables" className="fn-section fn-cream">
@@ -514,6 +506,11 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
           </ol>
         </div>
       </section>
+
+      {/* ── PROCESS (ink), PRICE (cream), PROOF (cream) ── */}
+      {slots.process}
+      {slots.pricing}
+      {slots.proof}
 
       {/* ── COMPARISON (paper), only where this service has its own rows ── */}
       {comparisonRows && (
@@ -548,27 +545,6 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
           </div>
         </section>
       )}
-
-      {/* ── METHOD (ink) ── */}
-      <section data-dark-bg="true" className="fn-section fn-ink">
-        <div className="fn-container">
-          <Reveal className="fn-head">
-            <p className="fn-eyebrow">{`Method: ${service.steps.length} steps, ${service.methodTimeline.toLowerCase()}`}</p>
-            <h2 className="fn-h2">From brief to <span style={{ color: accent }}>shipped.</span></h2>
-          </Reveal>
-          <ol className={`fn-grid fn-grid-${service.steps.length === 4 ? 4 : 3} svc-steps`}>
-            {service.steps.map((step, i) => (
-              <Reveal as="li" key={step.num} delay={Math.min(i * 0.06, 0.24)}>
-                <div className="fn-card">
-                  <span className="svc-step-n" style={{ color: accent }}>{ord(i)}</span>
-                  <h3 className="fn-h3">{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
 
       {/* ── PROMISE (cream), closed by the mid-page ask ── */}
       <section className="fn-section fn-cream">
@@ -612,24 +588,9 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
         guides={guides}
       />
 
-      {/* ── FAQ (cream): native accordions keep every answer in the HTML,
-           which is what the page's FAQPage schema describes ── */}
-      <section className="fn-section fn-cream">
-        <div className="fn-container fn-split">
-          <Reveal className="fn-split-sticky">
-            <p className="fn-eyebrow" style={{ color: accent }}>{`FAQ: ${service.faq.length} answers`}</p>
-            <h2 className="fn-h2">Things to know.</h2>
-          </Reveal>
-          <div className="fn-faq">
-            {service.faq.map((item, i) => (
-              <details key={item.q} open={i === 0}>
-                <summary className="svc-faq-toggle">{item.q}</summary>
-                <div><p>{item.a}</p></div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ── FAQ (cream): server-rendered details/summary, every answer in the
+           HTML, the same list the FAQPage schema is built from ── */}
+      {slots.faq}
 
       {/* ── FOR YOUR NICHE ── */}
       <NicheLinks mode="service" value={service.slug} />
@@ -648,7 +609,7 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
             <div className="fn-actions">{primary('final')}</div>
             {offersFreeEdits ? altAsk('final') : (
               <p className="fn-alt-ask">
-                {PROMISES.noContract} <Link href="/#services">Or see all services</Link>.
+                {PROMISES.noContract} <Link href="/services">Or see all services</Link>.
               </p>
             )}
           </Reveal>
@@ -673,22 +634,16 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
         .svc-hero { position: relative; overflow: hidden; padding: 152px 0 96px; }
         .svc-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
         .svc-h1 { max-width: 15ch; }
-        .svc-sub { margin-bottom: 40px; max-width: 34em; }
-        .svc-hero-visual { width: 100%; max-width: 460px; justify-self: end; }
+        .svc-hero-copy .sp-qa:last-child, .svc-hero-copy .sp-qa:has(+ .fn-actions) { margin-bottom: 40px; }
+        .svc-hero-visual { width: 100%; max-width: 480px; justify-self: end; }
 
         /* Work and proof strips continue the hero's dark field */
         .svc-work { padding: 0 0 96px; }
         .svc-work-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 48px; border-top: 1px solid rgba(242,238,231,0.14); margin-bottom: 24px; }
         .svc-work-head::before { content: none; }
         .svc-work-h { margin: 0; font-size: 20px !important; line-height: 1.3 !important; font-weight: 800; letter-spacing: -0.015em !important; }
-        .svc-work .icp-rail { padding-left: max(56px, calc((100vw - 1088px) / 2)) !important; padding-right: max(56px, calc((100vw - 1088px) / 2)) !important; }
-        .svc-work .icp-work-all { display: none; }
-        .svc-proof-card { padding: 32px 40px; border-radius: 16px; border: 1px solid rgba(242,238,231,0.14); background: rgba(255,255,255,0.035); }
-        .svc-proof-text { margin: 0 0 8px; font-size: 17px; line-height: 1.6; color: rgba(242,238,231,0.78); max-width: 64ch; }
 
         .svc-sub-rest { margin: 24px 0 0; font-size: 16px; color: #6E6B63; max-width: 40ch; }
-        .svc-steps { list-style: none; margin: 0; padding: 0; }
-        .svc-step-n { display: block; font-size: 40px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 24px; font-variant-numeric: tabular-nums; }
 
         .svc-promise-stat { display: block; font-size: 40px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
         .svc-promise-label { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #6E6B63; margin: 12px 0 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(12,12,11,0.12); }
@@ -719,21 +674,17 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
           .svc-hero { padding: 136px 0 72px; }
           .svc-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
           .svc-hero-visual { justify-self: start; }
-          .svc-work .icp-rail { padding-left: 40px !important; padding-right: 40px !important; }
         }
         @media (max-width: 768px) {
           .svc-hero { padding: 112px 0 56px !important; }
           .svc-h1 { font-size: 36px; }
-          .svc-sub { margin-bottom: 32px; }
-          /* The service mock-ups are dense product UIs whose labels drop to
-             7 to 9px at phone width. On a phone the hero ends at the ask and
-             the work or deliverables follow straight after. */
-          .svc-hero-visual { display: none; }
+          .svc-hero-copy .sp-qa:last-child, .svc-hero-copy .sp-qa:has(+ .fn-actions) { margin-bottom: 32px; }
+          /* The diagram is real text at readable sizes (13px and up), so it
+             stays on phones, under the ask. The old product mocks were
+             hidden here because their labels dropped to 7 to 9px. */
+          .svc-hero-visual { max-width: none; }
           .svc-work { padding: 0 0 72px !important; }
           .svc-work-head { padding-top: 40px; }
-          .svc-work .icp-rail { padding-left: 24px !important; padding-right: 24px !important; }
-          .svc-proof-card { padding: 24px; }
-          .svc-step-n { font-size: 32px; margin-bottom: 16px; }
           .svc-mid-ask { padding: 24px; }
           .svc-mid-ask .fn-btn { width: 100%; }
           .svc-related { margin-top: 64px; padding-top: 40px; }
@@ -742,7 +693,6 @@ export default function ServicePageClient({ service, guides = [] }: { service: S
         }
         @media (max-width: 374px) {
           .svc-h1 { font-size: 32px; }
-          .svc-work .icp-rail { padding-left: 16px !important; padding-right: 16px !important; }
         }
       `}</style>
     </div>

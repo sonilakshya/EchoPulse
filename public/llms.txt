@@ -44,8 +44,9 @@ Facts on this page are the canonical entity facts for EchoPulse Media. They matc
 4. Ad creatives: static and video ads for Meta, TikTok, YouTube and Google. https://echopulse.media/services/ad-creatives
 5. Websites and funnels: fast, conversion-built sites and landing pages. The client owns the code and the domain. https://echopulse.media/services/websites-funnels
 6. Automations: DM flows, lead routing, CRM and email automations (Make, ManyChat, Zapier). https://echopulse.media/services/automations
-7. Apps and software: custom web apps and MVPs in Next.js, React and TypeScript. https://echopulse.media/services/apps-software
+7. Custom software and apps: custom web apps, internal tools and MVPs in Next.js, React and TypeScript, at a fixed price agreed in writing. https://echopulse.media/services/apps-software
 8. SEO and AI search: pages, structured data and sourced blogs so Google and AI tools can find and quote a site. The Presence Engine, $399 a month, covers the basics: pages, Google Business Profile and structured data, with no blogs. Growth, $1,997 a month, adds 4 sourced SEO blogs a month, the website rebuilt in month one and tuned monthly, and funnel tracking. Both are month-to-month. The one published case, MagicBNB (average daily Google impressions from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026, Google Search Console), is not a typical result. https://echopulse.media/services/seo-aeo
+9. Personal branding: done-for-you personal branding for founders, from profile and positioning to posts written in the founder's own voice and published for them. https://echopulse.media/services/personal-branding
 
 ## Pricing (USD, same worldwide, all month-to-month)
 
@@ -112,6 +113,8 @@ One page per buyer and service, each with the price ladder, deliverables, an hon
 - LinkedIn ghostwriting for coaches: https://echopulse.media/coaches/linkedin-ghostwriting
 - Websites and funnels for coaches: https://echopulse.media/coaches/websites-funnels
 - Personal branding for founders: https://echopulse.media/founders/personal-branding
+- Ad creative agencies compared (12 providers, published prices read 3 December 2026): https://echopulse.media/compare/ad-creative-agencies
+- AEO and GEO (AI search) services compared (12 providers, published prices read 3 December 2026): https://echopulse.media/compare/ai-search-services
 - LinkedIn ghostwriting for founders: https://echopulse.media/founders/linkedin-ghostwriting
 - Video editing for founders: https://echopulse.media/founders/video-editing
 - Ad creatives for DTC brands: https://echopulse.media/dtc/ad-creatives
@@ -137,7 +140,7 @@ AI is used for research, transcription and first-pass outlines, and for AI-gener
   - Optional: website or social handle, phone or WhatsApp, kind of video, where it will be posted, editing style, captions on or off, music, a reference video whose editing they like, brand colours or fonts.
   - What comes back: 2 edited short-form videos within 48 hours of the footage arriving. No card, no call, and the files are theirs to keep.
 - Free resources: https://echopulse.media/resources (listing video shot list for real estate agents: https://echopulse.media/resources/listing-video-shot-list; Offcut, a free Windows tool for editors and creators that saves video transcripts and splits each script into hook, body and call to action, runs on the PC with no account: https://echopulse.media/resources/offcut)
-- Services: https://echopulse.media/services/video-editing (and the seven others listed above)
+- Services: https://echopulse.media/services/video-editing (and the eight others listed above)
 - Case studies: https://echopulse.media/case-studies
 - Privacy: https://echopulse.media/privacy
 - Terms: https://echopulse.media/terms

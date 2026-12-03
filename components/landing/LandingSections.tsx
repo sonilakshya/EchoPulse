@@ -87,7 +87,7 @@ export function LandingIntro({ page }: { page: LandingPage }) {
                 {c.rows.map((r) => (
                   <tr key={r.name} className={r.ours ? 'lp-ours' : undefined}>
                     <th scope="row">
-                      {r.href ? <a href={r.href} target="_blank" rel="noopener nofollow">{r.name}</a> : r.name}
+                      {r.href ? (r.href.startsWith('/') ? <a href={r.href}>{r.name}</a> : <a href={r.href} target="_blank" rel="noopener nofollow">{r.name}</a>) : r.name}
                       {r.ours && <span className="lp-tag">Us</span>}
                     </th>
                     <td data-label="Best for">{r.bestFor}</td>

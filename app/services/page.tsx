@@ -8,6 +8,14 @@ import { icps } from '@/lib/icpData';
 import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH } from '@/lib/pricing';
 import { BOOK_CALL_LABEL, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
 import { ogImages } from '@/lib/ogImages';
+import { serviceContent } from '@/lib/serviceContent';
+import { faqNode, ldJson } from '@/components/service/schema';
+import { FUNNEL_CSS } from '@/components/icp/funnelStyles';
+import GuidesSection from '@/components/GuidesSection';
+import { SERVICE_SECTIONS_CSS } from '@/components/service/styles';
+import { PriceTable, ProcessTimeline, ProofBlock } from '@/components/service/sections';
+import { proofCards } from '@/components/service/proof';
+import type { ServiceView } from '@/components/service/resolve';
 
 /**
  * /services overview. It used to 404 (nothing lived at the folder root), and
@@ -19,15 +27,44 @@ import { ogImages } from '@/lib/ogImages';
  */
 
 const SITE_URL = 'https://echopulse.media';
+/**
+ * The copy owner's hub entry (serviceContent.hub) wins field by field; the
+ * strings below are the fallbacks so the page never breaks while copy lands.
+ */
+const HUB = serviceContent.hub;
 const TITLE = 'Services: Video, Social, Websites, SEO and Software';
-const DESCRIPTION = `Every EchoPulse service in one place: video editing, LinkedIn and social, blogs, ad creative, websites, automations, apps and SEO. Plans from ${PRESENCE.priceLabel} a month, start with 2 free edits.`;
+const PAGE_TITLE = HUB?.title?.trim() || `${TITLE} | EchoPulse Media`;
+const DESCRIPTION =
+  HUB?.metaDescription?.trim() ||
+  `Every EchoPulse service in one place: video editing, LinkedIn and social, blogs, ad creative, websites, automations, apps and SEO. Plans from ${PRESENCE.priceLabel} a month, start with 2 free edits.`;
+const HUB_FAQ = HUB?.faq ?? [];
+
+/** The hub entry in the shape the shared service sections render. */
+const HUB_VIEW: ServiceView = {
+  slug: '',
+  name: 'Services',
+  h1: HUB?.h1?.trim() || null,
+  quickAnswer: HUB?.quickAnswer?.join(' ') ?? '',
+  lede: HUB?.lede,
+  subRest: '',
+  whoFor: HUB?.whoFor ?? [],
+  notFor: HUB?.notFor ?? [],
+  process: HUB?.process ?? [],
+  processHasDays: !!HUB?.process?.some((p) => p.days),
+  methodTimeline: '',
+  priceTable: HUB?.priceTable ?? [],
+  priceNote: HUB?.priceNote,
+  proof: HUB?.proof ?? [],
+  faq: HUB_FAQ,
+  guides: HUB?.guides ?? [],
+};
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITLE} | EchoPulse Media` },
+  title: { absolute: PAGE_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/services` },
-  openGraph: { title: `${TITLE} | EchoPulse Media`, description: DESCRIPTION, url: `${SITE_URL}/services`, siteName: 'EchoPulse Media', type: 'website', images: ogImages() },
-  twitter: { card: 'summary_large_image', title: `${TITLE} | EchoPulse Media`, description: DESCRIPTION, images: ogImages() },
+  openGraph: { title: PAGE_TITLE, description: DESCRIPTION, url: `${SITE_URL}/services`, siteName: 'EchoPulse Media', type: 'website', images: ogImages() },
+  twitter: { card: 'summary_large_image', title: PAGE_TITLE, description: DESCRIPTION, images: ogImages() },
 };
 
 const P = PRESENCE.priceLabel;
@@ -42,9 +79,24 @@ const INCLUDED: Record<string, string> = {
   'ad-creatives': `${G} a month: 6 ad creatives, 4 static and 2 video.`,
   'websites-funnels': `${P} a month: tune-up in month one, then upgrades. ${G} a month: rebuilt in month one. New builds scoped on a call.`,
   automations: 'Scoped and priced on a call, in writing before you pay.',
-  'apps-software': `Fixed-price builds from $4,997. 20% off on ${G} a month.`,
+  // No floor price here: $4,997 is not in lib/pricing.ts (it was the retired
+  // Full System card), and every price on this page must come from that file.
+  'apps-software': `Fixed price in writing, starting with the ${PI} Build Blueprint. 20% off on ${G} a month.`,
+  'personal-branding': `2 free edits to start. ${P} a month: weekly call, 8 to 9 videos, 8 posts, posting and your website. ${G} a month: every channel.`,
   'seo-aeo': `${P} a month: pages, Google Business Profile, structured data. ${G} a month adds 4 blogs and funnel tracking.`,
 };
+
+/**
+ * "Where it is included" for a card. A service with no line above (a new slug
+ * such as personal-branding) uses its own price table from serviceContent,
+ * whose labels are built from lib/pricing.ts, before falling back to the call.
+ */
+function includedLine(slug: string): string {
+  if (INCLUDED[slug]) return INCLUDED[slug];
+  const rows = serviceContent[slug]?.priceTable ?? [];
+  if (rows.length) return `${rows.map((r) => `${r.plan} (${r.price})`).join(', ')}. Details on the service page.`;
+  return 'Scoped on a call, in writing before you pay.';
+}
 
 const PLANS = [
   { name: FREE_SAMPLE.name, price: FREE_SAMPLE.priceLabel },
@@ -72,7 +124,7 @@ export default function ServicesPage() {
       {
         '@type': 'CollectionPage',
         '@id': `${SITE_URL}/services#page`,
-        name: TITLE,
+        name: HUB?.h1?.trim() || TITLE,
         description: DESCRIPTION,
         url: `${SITE_URL}/services`,
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -94,13 +146,16 @@ export default function ServicesPage() {
           { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
         ],
       },
+      ...(HUB_FAQ.length ? [faqNode(HUB_FAQ, `${SITE_URL}/services#faq`)] : []),
     ],
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(graph) }} />
       <style>{CSS}</style>
+      <style>{FUNNEL_CSS}</style>
+      <style>{SERVICE_SECTIONS_CSS}</style>
       <Nav />
       <main id="main" className="sv">
         <section className="sv-hero">
@@ -108,10 +163,24 @@ export default function ServicesPage() {
             <nav className="sv-crumbs" aria-label="Breadcrumb">
               <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Services</span>
             </nav>
-            <h1 className="sv-h1">Everything a founder needs to be seen, <span>run by one team.</span></h1>
+            {HUB?.h1?.trim() ? (
+              <h1 className="sv-h1">{HUB.h1}</h1>
+            ) : (
+              <h1 className="sv-h1">Everything a founder needs to be seen, <span>run by one team.</span></h1>
+            )}
+            {HUB?.quickAnswer?.length ? (
+              <div className="sv-qa" id="quick-answer">
+                <span className="sv-qa-label">Quick answer</span>
+                <p className="sv-qa-text">{HUB.quickAnswer.join(' ')}</p>
+              </div>
+            ) : null}
             <p className="sv-lede">
-              Video, posts, blogs, ads, your website, the systems behind it and the search work that gets it found.
-              Each service below has its own page. Most clients get several of them in one plan from {P} a month, month to month.
+              {HUB?.lede?.trim() || (
+                <>
+                  Video, posts, blogs, ads, your website, the systems behind it and the search work that gets it found.
+                  Each service below has its own page. Most clients get several of them in one plan from {P} a month, month to month.
+                </>
+              )}
             </p>
             <div className="sv-asks">
               <ICPBookButton label={BOOK_CALL_LABEL} location="services_hero_book" accent="#E8541A" className="sv-btn" />
@@ -129,8 +198,8 @@ export default function ServicesPage() {
                   <Link href={`/services/${s.slug}`} className="sv-card" data-track-location={`services_card_${s.slug}`}>
                     <span className="sv-name">{s.name}</span>
                     <span className="sv-tag">{s.tagline}</span>
-                    <span className="sv-desc">{s.metaDescription}</span>
-                    <span className="sv-inc"><strong>Where it is included:</strong> {INCLUDED[s.slug] ?? 'Scoped on a call.'}</span>
+                    <span className="sv-desc">{serviceContent[s.slug]?.quickAnswer?.[0] || s.metaDescription}</span>
+                    <span className="sv-inc"><strong>Where it is included:</strong> {includedLine(s.slug)}</span>
                     <span className="sv-more" aria-hidden="true">See the service →</span>
                   </Link>
                 </li>
@@ -138,6 +207,13 @@ export default function ServicesPage() {
             </ul>
           </div>
         </section>
+
+        {/* Process, plan table and proof from serviceContent.hub, drawn with
+            the same server components as the service pages. */}
+        <div className="fn sv-fn" style={{ ['--fn-accent' as string]: '#E8541A' }}>
+          <ProcessTimeline view={HUB_VIEW} />
+          <PriceTable view={HUB_VIEW} />
+        </div>
 
         <section className="sv-sec" aria-labelledby="sv-matrix-h">
           <div className="sv-wrap">
@@ -169,6 +245,12 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        {HUB_VIEW.proof.length ? (
+          <div className="fn sv-fn" style={{ ['--fn-accent' as string]: '#E8541A' }}>
+            <ProofBlock cards={proofCards(HUB_VIEW.proof)} />
+          </div>
+        ) : null}
+
         <section className="sv-sec" aria-labelledby="sv-who-h">
           <div className="sv-wrap">
             <h2 id="sv-who-h" className="sv-h2">Who we do it for</h2>
@@ -184,6 +266,28 @@ export default function ServicesPage() {
             </ul>
           </div>
         </section>
+
+        {HUB_FAQ.length ? (
+          <section className="sv-sec" aria-labelledby="sv-faq-h">
+            <div className="sv-wrap">
+              <h2 id="sv-faq-h" className="sv-h2">Questions about our services</h2>
+              <div className="sv-faq">
+                {HUB_FAQ.map((f, i) => (
+                  <details key={f.q} open={i === 0}>
+                    <summary><h3 className="sv-faq-q">{f.q}</h3></summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <GuidesSection
+          heading="Guides before you choose a service"
+          intro="What it costs, how to choose, and how we work. Sourced and dated."
+          guides={HUB_VIEW.guides.map((g) => ({ slug: g.slug, title: g.anchor }))}
+        />
 
         <section className="sv-sec sv-end">
           <div className="sv-wrap sv-end-in">
@@ -204,12 +308,29 @@ export default function ServicesPage() {
 const CSS = `
 .sv { background: #F2EEE7; color: #0C0C0B; }
 .sv-wrap { max-width: 1168px; margin: 0 auto; }
+.sv-fn { background: transparent; }
+.sv-fn .fn-section { padding: 88px 0; }
+.sv-fn .fn-container { max-width: 1280px; }
+.sv-fn .fn-cream { background: transparent; }
 .sv-hero { padding: 150px 56px 56px; background-image: linear-gradient(rgba(12,12,11,0.03) 1px,transparent 1px), linear-gradient(90deg,rgba(12,12,11,0.03) 1px,transparent 1px); background-size: 68px 68px; }
 .sv-crumbs { display: flex; gap: 8px; font-size: 13px; color: #6E6B63; margin-bottom: 22px; }
 .sv-crumbs a { color: #6E6B63; text-decoration: underline; text-underline-offset: 3px; }
 .sv-h1 { font-size: clamp(34px, 4.6vw, 62px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.04; margin: 0 0 22px; max-width: 900px; }
 .sv-h1 span { color: #E8541A; font-style: italic; }
 .sv-lede { font-size: 17px; line-height: 1.7; color: #4A4740; max-width: 680px; margin: 0; }
+.sv-qa { position: relative; margin: 0 0 20px; padding: 2px 0 2px 20px; max-width: 720px; }
+.sv-qa::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: #E8541A; }
+.sv-qa-label { display: block; margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6B63; }
+.sv-qa-text { margin: 0; font-size: 18px; line-height: 1.6; color: #0C0C0B; }
+.sv-faq { max-width: 860px; border-top: 1px solid rgba(12,12,11,0.12); }
+.sv-faq details { border-bottom: 1px solid rgba(12,12,11,0.12); }
+.sv-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 18px 0; }
+.sv-faq summary::-webkit-details-marker { display: none; }
+.sv-faq summary::after { content: '+'; flex: 0 0 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(12,12,11,0.14); display: grid; place-items: center; font-weight: 600; transition: transform .25s; }
+.sv-faq details[open] summary::after { transform: rotate(45deg); }
+.sv-faq summary:focus-visible { outline: 3px solid #E8541A; outline-offset: 2px; }
+.sv-faq-q { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+.sv-faq details p { margin: 0 0 20px; font-size: 16px; line-height: 1.7; color: #3E3D3A; max-width: 68ch; }
 .sv-asks { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
 .sv-btn { background: #0C0C0B; color: #F2EEE7 !important; border: none; padding: 15px 28px; border-radius: 100px; font: 700 14px Inter, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 48px; transition: background .25s; }
 .sv-btn:hover { background: #E8541A; }
@@ -248,6 +369,7 @@ const CSS = `
 .sv-end-in .sv-btn-o { color: #F2EEE7; border-color: rgba(242,238,231,0.3); }
 @media (max-width: 1000px) { .sv-who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
+  .sv-fn .fn-container { padding-left: 16px; padding-right: 16px; }
   .sv-hero { padding: 120px 16px 40px; }
   .sv-sec { padding: 40px 16px; }
   .sv-grid, .sv-who { grid-template-columns: 1fr; }

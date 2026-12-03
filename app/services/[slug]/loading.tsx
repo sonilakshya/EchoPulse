@@ -2,7 +2,7 @@
  * Route-level loading state for /services/[slug].
  *
  * Next.js renders this instantly the moment the user clicks a service card,
- * while the heavy ServicePageClient + ServiceHeroVisual chunks finish
+ * while the ServicePageClient chunk finishes
  * fetching + parsing. Replaces the "stuck on the previous page" feel with
  * a fast-paint shell that signals "we heard you, the page is coming."
  *

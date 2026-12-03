@@ -41,6 +41,11 @@ const SMM = new Set([
 
 const P = PRESENCE.priceLabel;
 
+/** Whether this post shows an offer note. BlogServiceLink reads it to word its sentence as a follow-on. */
+export function hasBlogOffer(slug: string): boolean {
+  return PB.has(slug) || SMM.has(slug);
+}
+
 export default function BlogOfferNote({ slug }: { slug: string }) {
   const offer = PB.has(slug)
     ? {

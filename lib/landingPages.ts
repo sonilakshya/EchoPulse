@@ -146,7 +146,7 @@ export const PERSONAL_BRANDING: LandingPage = {
       { name: 'Prestidge Group', bestFor: 'C-level executives who want press and speaking', what: 'Executive visibility. The figure is a budget floor in its enquiry form, not a price list', price: 'Budget above $4,000 a month', term: 'Not published', href: 'https://prestidgegroup.com/packages' },
       { name: 'SimplyBe', bestFor: 'Leaders who want a strategy roadmap and have in-house staff to carry it out', what: 'Strategy project, 6 to 12 weeks', price: 'From $21,000 per project', term: 'Project', href: 'https://simplybeagency.com/about' },
       { name: 'Claire Bahn Group', bestFor: 'C-suite leaders and investors', what: 'Executive branding services', price: 'Not published', term: '3 months', href: 'https://clairebahn.com/executive-branding-services/' },
-      { ...echoRow, what: 'Done for you: weekly call, 8 to 9 short videos, 8 photo or carousel posts, scheduled and posted, website kept current' },
+      { ...echoRow, href: '/services/personal-branding', what: 'Done for you: weekly call, 8 to 9 short videos, 8 photo or carousel posts, scheduled and posted, website kept current' },
     ],
     note: 'EchoPulse is on this list and competes with the others. Every other row links to the page the figure came from, so you can check it.',
   },

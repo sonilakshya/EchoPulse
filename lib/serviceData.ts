@@ -1,5 +1,6 @@
-import { PRESENCE, GROWTH } from './pricing';
+import { PILOT, PRESENCE, GROWTH } from './pricing';
 
+const PILOT_P = PILOT.priceLabel;
 const PRESENCE_P = PRESENCE.priceLabel;
 const GROWTH_P = GROWTH.priceLabel;
 
@@ -49,6 +50,67 @@ export interface ServiceData {
 }
 
 export const services: ServiceData[] = [
+  // Personal branding (added Dec 2026). The canonical SERVICE page for the
+  // personal branding cluster ("personal branding agency", "done-for-you
+  // personal branding services"). /founders/personal-branding (niche page) and
+  // /affordable-personal-branding-for-founders (price-led landing page) link
+  // here. Every deliverable below is a scope line in lib/pricing.ts; nothing
+  // here is new. No personal-branding case study exists, so the result block
+  // shows MagicBNB with its limits stated.
+  {
+    slug: 'personal-branding',
+    name: 'Personal Branding',
+    tagline: 'A reputation online that matches the work you actually do.',
+    heroSub: `Done-for-you personal branding for founders: we plan what you post, edit your short videos, write your LinkedIn posts, publish everything you approve, and keep your website and Google presence saying the same thing. You work 1:1 with Lakshya Soni, the founder, on a weekly call. Month to month at ${PRESENCE_P}.`,
+    metaDescription: `Done-for-you personal branding for founders: LinkedIn posts, short videos, your website and search, run 1:1 by founder Lakshya Soni. From ${PRESENCE_P} a month.`,
+    accentColor: '#e11d48',
+    problemHeadline: 'People look you up before they reply. What do they find?',
+    problemBody: 'Buyers, investors and hires search your name before they say yes. Too often they find a LinkedIn profile that went quiet months ago, a few videos with no captions, and a website that describes the business you had two years ago. None of it is wrong, but none of it builds trust, and you do not have the hours to fix it yourself.',
+    problemPoints: [
+      'Posts that start strong and stop after three weeks',
+      'Footage on your phone that never gets edited',
+      'A website that no longer matches what you sell or say',
+      'Nobody looking at the numbers to decide what to post next',
+      'Agencies that hand you to an account manager after the sales call',
+    ],
+    solutionHeadline: 'Your posts, videos, website and search, planned together and run with you every week.',
+    solutionBody: 'We start from a recorded strategy session and a brand brief, then plan the month with you: what to film, what to post and what to fix on your website. We edit the videos, write the posts, schedule and publish everything you approve, and keep your pages and Google Business Profile in shape so you show up on Google and ChatGPT. Every week, Lakshya goes over the numbers with you and decides what to improve next.',
+    methodTimeline: 'WEEKLY CALL, MONTH-TO-MONTH',
+    steps: [
+      { num: '01', title: 'See the work first', body: `Send footage you already have and get 2 edited videos back within 48 hours, free. Or start with the ${PILOT_P} Pilot: 14 days with a recorded strategy session, a brand brief, 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan.` },
+      { num: '02', title: 'Set the foundations', body: 'In month one on Presence Engine: a monthly content calendar, a weekly shot list and help filming, plus a free website tune-up so your site says what your posts say.' },
+      { num: '03', title: 'Every week after', body: 'A 20 to 30 minute call with Lakshya to plan the week, go over the numbers and decide what to improve. We schedule and post every approved piece, and reply within 3 hours in the workday.' },
+    ],
+    deliverables: [
+      { icon: '📞', title: 'A weekly call with the founder', desc: '20 to 30 minutes every week with Lakshya Soni: plan the week, go over the numbers, decide what to improve.' },
+      { icon: '🗓️', title: 'A plan you approve', desc: 'A monthly content calendar, a weekly shot list and help filming, so you never sit in front of a camera wondering what to say.' },
+      { icon: '🎬', title: '8 to 9 short videos a month', desc: 'Short-form videos edited to perform, plus up to 5 extra clips a month cut from footage you already have, free.' },
+      { icon: '✍️', title: '8 posts a month in your voice', desc: 'Photo or carousel posts with captions ready, written from your recorded strategy session and brand brief. Nothing goes out until you approve it.' },
+      { icon: '📤', title: 'Posted for you', desc: 'A posting plan for what goes where and when, and we schedule and post every piece you approve.' },
+      { icon: '🌐', title: 'Your website, kept current', desc: 'A free website tune-up in month one, then ongoing upgrades, so the page people land on says what you say.' },
+      { icon: '🔎', title: 'Found on Google and ChatGPT', desc: 'Pages, your Google Business Profile and structured data, so people who search your name or your field can find you.' },
+    ],
+    result: {
+      client: 'MagicBNB, a software company',
+      role: 'Full marketing, including founder content on Instagram and LinkedIn',
+      stat: '5.8 to 4,803',
+      statLabel: 'average daily Google impressions, April 2026 against 1 to 16 November 2026',
+      body: 'This came from the whole marketing system: the site, the content plan, articles, Instagram and LinkedIn founder content, ads and tracking. It measures search impressions for a company, not a personal brand, and it is one client, not a typical result. The click-through rate was still 0.44 percent from 18 August to 16 November 2026. The full case study prints the export and what is still broken.',
+    },
+    testimonial: {
+      quote: 'I take the calls myself because personal branding only works when the person running it understands what you actually think. A reputation is built over years, and I would rather be on that call every week than hand you to someone who has never met you.',
+      name: 'Lakshya Soni',
+      role: 'Founder, EchoPulse',
+    },
+    faq: [
+      { q: 'What does a personal branding agency actually do?', a: 'It plans, makes and publishes the content that shapes what people find when they look you up. With us that means LinkedIn posts and carousels written from your own stories, short videos edited from footage you record, a website that matches, and pages and a Google profile that help you show up in search and AI answers.' },
+      { q: 'What does it cost?', a: `The sample of 2 edited videos is free. The Pilot is ${PILOT_P} for 14 days. Presence Engine is ${PRESENCE_P} a month and Growth is ${GROWTH_P} a month, both month to month. Bigger scopes are quoted in writing first.` },
+      { q: 'Who will I actually work with?', a: 'Lakshya Soni, the founder, takes your calls and leads the work. Shaurya, our design lead, handles design. A small team edits and writes against your brief. You are not handed to an account manager you have never met.' },
+      { q: 'Do you do PR or get me into the press?', a: 'No. We do content, your website and search visibility. We do not sell press placements, media training or speaking bookings. If PR is what you need, hire a PR firm; we are happy to work alongside one.' },
+      { q: 'Do you guarantee followers or leads?', a: 'No. We commit to what we control: the number of posts and videos, a 48-hour turnaround on short-form edits, re-dos until you would post it under your own name, and a weekly look at the numbers. A reputation builds over months.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. No pitch.' },
+    ],
+  },
   {
     slug: 'video-editing',
     name: 'Video Editing',
@@ -88,7 +150,7 @@ export const services: ServiceData[] = [
       body: 'Our team learned property reels at Vizionary Focus, a Canadian production studio, before going independent. Standard production cycle is 48 hours per short-form edit, with revisions until you are satisfied. Rush 24-hour delivery can be arranged directly with us at a 30 percent surcharge when a date genuinely depends on it.',
     },
     testimonial: {
-      quote: 'We are a young studio. Our first client testimonials are still in production. What we will not do is fabricate them. We will let you talk to a real client once we have one to introduce you to.',
+      quote: 'Good editing is mostly listening. The first few edits teach us how you talk and what your audience stays for, and every edit after that should need fewer notes. That only happens when the same people keep working with you month after month.',
       name: 'Lakshya Soni',
       role: 'Founder, EchoPulse',
     },
@@ -101,13 +163,13 @@ export const services: ServiceData[] = [
   },
   {
     slug: 'linkedin-ghostwriting',
-    name: 'LinkedIn & Social',
+    name: 'LinkedIn Ghostwriting',
     tagline: 'Posts your buyers actually stop scrolling for.',
-    heroSub: 'Done-for-you LinkedIn and social content built around a recorded onboarding interview of about an hour. Written, edited, scheduled, shipped. No "Here is the thing," no em-dashes, no template energy. Just posts that fit your business and earn replies from real buyers.',
+    heroSub: 'LinkedIn posts and carousels for founders, written from a recorded onboarding interview of about an hour so they sound like you. You approve every post, then we schedule and publish it. Written to earn replies from real buyers and to build a reputation that lasts, with Lakshya, the founder, on your calls.',
     metaDescription: 'Done-for-you LinkedIn ghostwriting for founders, written from a recorded interview of about an hour so posts sound like you. You approve every draft.',
     accentColor: '#8b5cf6',
     problemHeadline: 'Most LinkedIn content reads like a robot wrote it. Your audience knows.',
-    problemBody: 'You hire a $5K per month agency. They send posts that sound exactly like every other agency. Your audience can tell. Replies dry up. The post gets likes from bots and nothing from real buyers, real prospects, or real referrals. Your name is on it, but nothing about it sounds like you.',
+    problemBody: 'You hire someone to write for you. The posts come back sounding like every other founder on the feed. Your audience can tell. Replies dry up. The post gets likes from bots and nothing from real buyers, real prospects, or real referrals. Your name is on it, but nothing about it sounds like you.',
     problemPoints: [
       'Generic hooks anyone could have written ("Here is the thing...")',
       'Em-dashes stuffed in as commas, twelve to a post',
@@ -116,18 +178,18 @@ export const services: ServiceData[] = [
     ],
     solutionHeadline: 'One onboarding session. Posts that fit your business.',
     solutionBody: 'Every client starts with a recorded onboarding interview of about an hour at kickoff. We cover your offer, your buyers, your competitors, your wins, and the way you already talk about what you do. That session becomes the brief our writers work from on every post. Every draft gets read by a human who knows the brief, and rewritten if it sounds generic. Result: posts that fit your business and your buyers.',
-    methodTimeline: '48-HOUR TURNAROUND',
+    methodTimeline: 'MONTHLY CALENDAR, MONTH-TO-MONTH',
     steps: [
       { num: '01', title: 'Onboarding Interview', body: 'A recorded session of about an hour. We cover your offer, your buyers, your competitors, the wins you talk about, and the way you already describe your business. Compiled into a structured brief the whole team works from.' },
-      { num: '02', title: 'Editorial Calendar', body: 'Monthly content calendar built from your brief, the questions your buyers actually ask, and what your audience responds to. We pick topics that earn replies, not just impressions. You approve each calendar before we write.' },
+      { num: '02', title: 'Editorial Calendar', body: 'Monthly content calendar built from your brief, the questions your buyers actually ask, and what your audience responds to. We pick topics that earn replies as well as impressions. You approve each calendar before we write.' },
       { num: '03', title: 'Write, Edit, Ship', body: 'Drafts written against the brief. Read by a human editor who flags anything that sounds like generic LinkedIn. Rewritten until it fits. You approve every post before it publishes.' },
     ],
     deliverables: [
       { icon: '✍️', title: 'Short-Form Posts', desc: '8 photo or carousel posts a month on Presence Engine, 20 social posts a month on Growth. Story-driven, opinion-driven, or tactical. Never generic listicles.' },
       { icon: '📊', title: 'Carousel Posts', desc: 'Carousels count toward your monthly post total. 8 to 12 slides built for saves, shares, and DMs.' },
       { icon: '🎙️', title: 'Brand Brief Document', desc: 'Your brand brief. Interview transcript, audience map, offer breakdown, story bank, banned phrases. Yours forever, even if you cancel.' },
-      { icon: '📝', title: 'Profile Optimization', desc: 'Headline, About, Featured section, and banner rewritten once per quarter to match your evolving positioning.' },
-      { icon: '📈', title: 'Monthly Performance Review', desc: 'Impressions, comments, profile visits, DMs from buyers. Optimize the calendar based on what is working.' },
+      { icon: '📅', title: 'Posted For You', desc: 'A posting plan for what goes where and when, and we schedule and post every piece you approve. You never open a scheduler.' },
+      { icon: '📈', title: 'The Numbers, Every Week', desc: 'On Presence Engine, a weekly call goes over impressions, comments, profile visits and DMs from buyers. Growth adds a monthly performance review.' },
     ],
     result: {
       client: 'Onboarding Interview',
@@ -142,9 +204,9 @@ export const services: ServiceData[] = [
       role: 'Founder, EchoPulse',
     },
     faq: [
-      { q: 'How is this different from a $200 per month content writer?', a: 'Cheap writers use templates. We use a structured brand brief built from a recorded interview of about an hour with you. The posts fit your business because we built a system around your actual offer and audience, not a template stuffed with industry buzzwords.' },
+      { q: 'How is this different from hiring a freelance writer?', a: 'A freelance writer usually sends text. We start from a structured brand brief built from a recorded interview of about an hour with you, write against it, and post for you once you approve. On Presence Engine you also talk to Lakshya, the founder, every week about what is working, so the posts build on each other over months.' },
       { q: 'Will my audience know it is written by someone else?', a: 'That is the bar we write to. The brand brief is built from a recorded interview of about an hour, so every post is anchored to phrases and stories you have actually used, not to a template. You approve each draft before it goes out, so nothing publishes in a voice you would not use yourself.' },
-      { q: 'How many posts per month?', a: 'Presence Engine at $399 a month includes 8 photo or carousel posts a month. Growth at $1,997 a month includes 20 social posts a month. Carousels count toward those totals.' },
+      { q: 'How many posts per month?', a: `Presence Engine at ${PRESENCE_P} a month includes 8 photo or carousel posts a month. Growth at ${GROWTH_P} a month includes 20 social posts a month. Carousels count toward those totals.` },
       { q: 'Do I have to approve every post?', a: 'Yes. You see every draft before it publishes. Revisions are unlimited until you are satisfied with the post. Expect more changes on the first few posts while we learn how you talk, and fewer after that.' },
       { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. No pitch.' },
     ],
@@ -157,7 +219,7 @@ export const services: ServiceData[] = [
     metaDescription: 'SEO blog writing built to rank on Google and get cited by ChatGPT and Perplexity. Real research, real sources, edited by a human before it ships.',
     accentColor: '#f59e0b',
     problemHeadline: 'Your blog reads like a robot wrote it. Your readers can tell.',
-    problemBody: 'You signed up for a content agency. They send you 4 blogs per month. 1,500 words each of vague, recycled prose with zero specific examples. Bounce rate is 80 percent. SEO is flat. Nobody is signing up.',
+    problemBody: 'You signed up for a content agency. They send you 4 blogs per month. 1,500 words each of vague, recycled prose with zero specific examples. Readers leave in seconds. Search traffic stays flat. Nobody is signing up.',
     problemPoints: [
       'Generic outlines with no specific angle or point of view',
       'Vague language: "many companies," "studies show," "experts say"',
@@ -166,17 +228,17 @@ export const services: ServiceData[] = [
     ],
     solutionHeadline: 'Real research. Real writing. Human editing.',
     solutionBody: 'Every blog goes through eight steps: brand strategy, topic research, SERP analysis, outline approval, source research, draft, human edit, SEO and distribution. Real data, real customer examples, real expert quotes (with working source links). A human editor rewrites anything that sounds like generic AI output. The piece ships when it fits your business, not before.',
-    methodTimeline: '48-HOUR TURNAROUND',
+    methodTimeline: '4 SOURCED BLOGS A MONTH ON GROWTH',
     steps: [
       { num: '01', title: 'Topic and Outline', body: 'Monthly topic calendar built from your brief, the questions your buyers are searching, and where you have real authority. You approve each outline before we research or write.' },
       { num: '02', title: 'Research and Draft', body: 'Real statistics with real source links. Real customer examples. Real expert quotes. The first draft is written against your brief, not pulled from a template.' },
       { num: '03', title: 'Edit and Ship', body: 'A human editor reads the draft, flags anything generic, rewrites until it sounds like your business. SEO and distribution pack included with every blog.' },
     ],
     deliverables: [
-      { icon: '📝', title: 'Long-Form Blogs', desc: '1,500 to 2,500 words, up to 3,000 for pillar pieces. Real research, real examples, a specific point of view. Reads like a human wrote it because one did.' },
+      { icon: '📝', title: 'Long-Form Blogs', desc: '1,500 to 2,500 words on Growth, about 1,500 in the Pilot. Real research, real examples, a specific point of view. Reads like a human wrote it because one did.' },
       { icon: '🔬', title: 'Source Verification', desc: 'Every statistic and quote has a working source link. We never fabricate data, even when AI would be faster.' },
       { icon: '🎯', title: 'SEO and Meta Pack', desc: 'Title, meta description, slug, internal link suggestions, schema recommendation, 5 authoritative external links per post.' },
-      { icon: '📱', title: 'Distribution Pack', desc: 'LinkedIn post, Twitter thread, newsletter blurb, cold email pitch, and 3 quote graphics built from each blog.' },
+      { icon: '✅', title: 'Outline Approval', desc: 'You approve each outline before we research or write, so no post arrives on a topic or angle you would not stand behind.' },
       { icon: '🎨', title: 'Image Briefs', desc: 'Hero image concept plus 2 in-post image concepts. Written for your design team or generated by us.' },
       { icon: '📈', title: 'Performance Tracking', desc: 'Monthly review of organic traffic, time on page, and lead conversions. We tune the topic calendar to what is actually working.' },
     ],
@@ -188,12 +250,12 @@ export const services: ServiceData[] = [
       body: 'Three human checkpoints catch what AI misses: outline approval before research, source verification after research, and a final read for tone and fit before shipping. Those checks are what stop a draft you would never publish under your own name from reaching you.',
     },
     testimonial: {
-      quote: 'The blog production process we use was modeled on Animalz, Foundation, and Grizzle workflows. We adapted it for operators who want every paragraph to actually fit their business.',
+      quote: 'Every statistic in a post we write has a working source link. If we cannot source a number, it does not go in, even when it would make the post more persuasive.',
       name: 'Lakshya Soni',
       role: 'Founder, EchoPulse',
     },
     faq: [
-      { q: 'How long are the blogs?', a: 'Standard is 1,500 to 2,500 words. Pillar pieces and SEO-targeted long-form go to 3,000 words when the topic supports it. We do not pad.' },
+      { q: 'How long are the blogs?', a: 'Growth blogs are 1,500 to 2,500 words, and the Pilot blog is about 1,500. The length follows the question, and we do not pad.' },
       { q: 'Do you write generic listicles?', a: 'No. Every piece has a thesis. If we cannot find a specific angle or point of view your audience cares about, we propose a different topic.' },
       { q: 'How do you avoid blogs that sound like AI wrote them?', a: 'A human editor reads every draft and flags anything generic. We keep a running list of banned phrases (delve, navigate, in today\'s fast-paced world, and so on). If a draft does not fit your business, we rewrite until it does.' },
       { q: 'Do you provide SEO?', a: 'Yes. Every blog ships with full SEO package: title, meta description, slug, internal link suggestions, external authority links, schema markup recommendation.' },
@@ -239,7 +301,7 @@ export const services: ServiceData[] = [
       body: 'Our creative subscription delivers 6 ad creatives a month on Growth, 4 static and 2 video, with a 48-hour turnaround on each piece. That cadence lets you refresh top performers as they tire instead of running the same three variations until CPMs climb.',
     },
     testimonial: {
-      quote: 'Most DTC brands spend far more on media than on the ads that media shows. A creative subscription is the cheapest way to fix that.',
+      quote: 'Most brands spend far more on media than on the ads that media shows. Having the next creative ready before the current one tires is the most useful thing a creative partner can do for that budget.',
       name: 'Lakshya Soni',
       role: 'Founder, EchoPulse',
     },
@@ -251,7 +313,7 @@ export const services: ServiceData[] = [
       // revisions, month to month with 14 days notice), so the reader met the
       // same two facts twice within one scroll. This one answers the question
       // the page's whole argument rests on and is not answered anywhere else.
-      { q: 'How do you actually stop creative fatigue?', a: 'Volume and rotation, not one hero ad. Growth gives you 6 fresh creatives a month, 4 static and 2 video, we pull 3 to 5 hook variations off whatever is performing, and we refresh as ads tire rather than every 4 to 6 weeks. Fatigue is a maths problem: the fix is having the next creative ready before the current one dies.' },
+      { q: 'How do you actually stop creative fatigue?', a: 'Volume and rotation, not one hero ad. Growth gives you 6 fresh creatives a month, 4 static and 2 video, we pull 3 to 5 hook variations off whatever is performing, and we refresh as ads tire rather than every 4 to 6 weeks. Fatigue is a math problem: the fix is having the next creative ready before the current one dies.' },
       { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. No pitch.' },
     ],
   },
@@ -260,7 +322,7 @@ export const services: ServiceData[] = [
     name: 'Websites and Funnels',
     tagline: 'Websites built to turn visitors into enquiries.',
     heroSub: 'Fast websites for founders, coaches, business owners, real estate agents, and DTC brands. Brand sites, e-commerce stores, landing pages, property listings, course platforms, sales funnels, portfolios. Copy and design are written together, every page points to one next step, and we build for under 2 seconds to load on mobile.',
-    metaDescription: 'Websites and sales funnels built to convert, not just to look good. Sub-2-second mobile load, conversion copywriting included on every build.',
+    metaDescription: 'Websites and sales funnels for founders, with conversion copy written in and built to load in under 2 seconds on mobile. Fixed price and date in writing.',
     accentColor: '#10b981',
     problemHeadline: 'A pretty website that does not get you customers.',
     problemBody: 'Traffic lands on your site, scrolls for 8 seconds, and leaves. No inquiry. No booking. No sale. Your designer made it look beautiful, but the layout is wrong, the copy is fluff, and the call-to-action is buried. A beautiful site that does not convert is an expensive business card.',
@@ -270,7 +332,7 @@ export const services: ServiceData[] = [
       'Long contact forms that kill momentum instead of booking calls',
       'Generic stock photography that screams "we did not have a budget for real visuals"',
     ],
-    solutionHeadline: 'Built to convert. Not just to impress.',
+    solutionHeadline: 'Built around one next step.',
     solutionBody: 'We design and build around the one action you want a visitor to take. Each section has a job, and anything that does not help a visitor get in touch comes out. Performance-tuned for sub-2-second load times so you do not lose mobile traffic to slow pages.',
     methodTimeline: '1 TO 6 WEEKS BY SCOPE',
     steps: [
@@ -312,7 +374,7 @@ export const services: ServiceData[] = [
     name: 'Automations',
     tagline: 'A system that catches every lead. So you stop losing them.',
     heroSub: 'Custom AI agents and automation stacks that catch every lead the second it comes in, qualify it for you, and only put the serious ones on your calendar. Built with Make.com, ManyChat, GoHighLevel, and your existing CRM. A typical stack is live in 10 to 14 business days.',
-    metaDescription: 'Automation stacks that catch every lead, qualify it, and book only serious buyers. Built on Make.com, ManyChat, and your CRM. Live in 14 days.',
+    metaDescription: 'Automation stacks that catch every lead, qualify it, and book only serious buyers. Built on Make.com, ManyChat and your CRM. Live in 10 to 14 business days.',
     accentColor: '#E8541A',
     problemHeadline: 'You are doing manual work a system should be handling.',
     problemBody: 'Every day you reply to the same DMs, chase leads who never respond, and watch warm prospects go cold because the follow-up slipped. This is not a people problem. It is a systems problem. One well-built automation stack ends it.',
@@ -328,7 +390,7 @@ export const services: ServiceData[] = [
     steps: [
       { num: '01', title: 'Audit and Strategy', body: 'We map your full customer journey from first touchpoint to booked call and identify every gap where leads are slipping through. Output is a documented automation blueprint.' },
       { num: '02', title: 'Build and Integrate', body: 'We build your DM flows, email sequences, CRM pipelines, qualification forms, and calendar integration. Tested end-to-end before it goes live.' },
-      { num: '03', title: 'Launch and Optimize', body: 'We go live, monitor for the first 30 days, and tune open rates, response rates, and conversion rates. Monthly performance review thereafter.' },
+      { num: '03', title: 'Launch and Optimize', body: 'We go live, monitor for the first 30 days, and tune open rates, response rates, and conversion rates. The first 14 days of fixes are free; later changes are quoted before we start.' },
     ],
     deliverables: [
       { icon: '💬', title: 'DM Automation', desc: 'ManyChat flows responding instantly to comments and DMs, qualifying leads, and driving them to book.' },
@@ -360,61 +422,60 @@ export const services: ServiceData[] = [
   },
   {
     slug: 'apps-software',
-    name: 'Apps & Software',
-    tagline: 'Software that runs your business, not the other way around.',
-    heroSub: 'Your website is the first handshake with every customer. Your software is the engine your team works inside every day. When both are built around how your business actually operates, customers convert faster, your team moves faster, and you stop paying monthly SaaS rent for tools that almost fit. We design and build websites, apps, and AI tools custom for your business, at a fixed price, in weeks, with the code transferred to you on launch day.',
-    metaDescription: 'Custom apps, client portals, and AI tools at a fixed price in weeks. Code in your GitHub, yours once paid. No vendor lock-in.',
+    name: 'Custom Software and Apps',
+    tagline: 'Software built around how your business already works.',
+    heroSub: 'Internal dashboards, CRMs, client portals, booking flows and AI assistants, designed and built around the way your business actually runs. You get a written scope, a fixed price and a delivery date before you pay, working screens every week during the build, and the code in your own GitHub on launch day.',
+    metaDescription: 'Custom software for small businesses: dashboards, CRMs, client portals and AI tools at a fixed price in writing. Code in your GitHub, yours once paid.',
     accentColor: '#06b6d4',
-    problemHeadline: 'Your software stack is costing you customers and hours every single week.',
-    problemBody: 'Most businesses lose deals before the buyer ever talks to them. The site looks identical to three competitors. The booking flow has friction. The portal experience after purchase feels held together with tape. Internally, your team loses 10 or more hours a week jumping between Kajabi, Bonsai, HubSpot, ClickFunnels, Calendly, and a Google Sheet nobody updates. The compounding cost (lost conversions, wasted hours, monthly SaaS rent for tools you outgrew) is bigger than the cost of building something that actually fits. We help you flip the equation.',
+    problemHeadline: 'Your business has outgrown the tools it runs on.',
+    problemBody: 'Orders live in one tool, customers in another, and the real numbers in a spreadsheet someone updates on Fridays. Staff call the owner or head office for answers a system should give them. Each tool almost fits, so your team bends its work around the software instead of the other way around, and it shows up as slow service, mistakes and evenings spent stitching data together.',
     problemPoints: [
-      'Customers bouncing because your site looks identical to the next 5 competitors',
-      'Booking flow, intake form, and onboarding scattered across 4 different SaaS tools',
-      'Your team losing 10+ hours a week glueing Zapier, Sheets, and email chains together',
-      'Paying $500 to $2,000 a month in SaaS subscriptions for tools that still do not fit',
-      'A client portal that is a Notion page held together with sharing permissions',
-      'Quoted six figures by a dev agency for the build, scoped over six months',
+      'Orders, customers and payments spread across tools that do not talk to each other',
+      'A spreadsheet as the only place the real numbers live',
+      'Staff asking the owner or head office the same questions every day',
+      'Each location or team member working a slightly different way',
+      'A client portal that is a shared folder and a long email thread',
     ],
-    solutionHeadline: 'Better experience for your customers. Better control for your team. Built around your actual business.',
-    solutionBody: 'We design and ship the websites, apps, and AI tools your business needs, engineered for the two outcomes that move the needle: a buying experience your customers remember, and an operating system your team actually wants to work inside. Your website converts because it was built around YOUR buyer journey, not a Webflow template. Your client portal makes customers feel premium because it was built around YOUR offer. Your internal dashboard saves the team 10 hours a week because it was built around YOUR workflow. Fixed price, fixed timeline, full code handover on launch day. Hosting your call, no vendor lock-in, no monthly rent.',
+    solutionHeadline: 'One system, built around your business, owned by you.',
+    solutionBody: 'We design and build the software your team works in every day and the parts your customers see: a dashboard that shows every location live, a CRM shaped like your sales process, a portal where clients find everything after they pay, an assistant that answers from your own price list. Fixed price, fixed timeline, and the code handed over on launch day. For Whites & Brights we built one operating system for every outlet, and we still look after it.',
     methodTimeline: '2 TO 8 WEEKS BY SCOPE',
     steps: [
-      { num: '01', title: 'Map the value', body: 'A free 15-minute call where we map exactly where you are losing customers, where your team is losing hours, and what software would change that. You leave with a written scope, a fixed price, and a delivery date in your inbox. If a custom build is not the right move for your stage, we will tell you. We do not pitch builds that will not pay for themselves.' },
-      { num: '02', title: 'Build in the open', body: 'Every week you get real working screens you can click through. Not Figma mockups, not status decks. You give feedback in Slack, we ship updates in days. You see your customer experience taking shape, you spot friction early, and the team that uses it daily gets a voice in how it works. This is the part agencies hide behind status reports. We put it on display.' },
-      { num: '03', title: 'Ship and hand over the keys', body: 'Goes live with domain configured, hosting set up, analytics wired, customer-facing flow polished, and team training delivered. You get the code on your GitHub, the documentation, a walkthrough video, and 14 days of free fixes. From that point on you can extend it with any developer in the world, or keep us on a small monthly retainer. Your call.' },
+      { num: '01', title: 'Scope it in writing', body: `A free 15-minute call on where your customers wait and your team loses time. Then the ${PILOT_P} Build Blueprint: a written scope, a fixed price, a delivery date and clickable prototype direction within 14 days. If a custom build is not right for your stage, the Blueprint says so.` },
+      { num: '02', title: 'Build in the open', body: 'Every week you get working screens you can click through, not mockups or status decks. You give feedback, we ship updates in days, and the people who will use it daily get a say in how it works.' },
+      { num: '03', title: 'Ship and hand over the keys', body: 'Goes live with domain, hosting, analytics and team training done. You get the code in your GitHub, the documentation, a walkthrough video and 14 days of free fixes. After that, extend it with any developer, or keep us on for improvements. Your call.' },
     ],
     deliverables: [
-      { icon: '🖥️', title: 'A website your buyers actually finish reading', desc: 'Built around your buyer journey, not a generic template. Custom designed for your brand, your offer, your audience. Built to load in under 2 seconds on mobile and set up for Google search. Looks premium from the first second. Result: lower bounce, higher time-on-page, more booked calls. Every visitor turns into a real shot at revenue instead of a 5-second skim.' },
-      { icon: '✨', title: 'Immersive 3D and motion experiences', desc: 'For brands selling something premium: coaching above $5K, courses, agency retainers, DTC products. As the visitor scrolls, products spin, cameras fly through scenes, the page tells a story. The kind of interactive experience that makes people remember you. Worth it the moment your AOV is high enough that one extra conversion pays for the build.' },
-      { icon: '💼', title: 'A client portal that makes you look like a $10M company', desc: 'When your customer logs in after paying, what do they see? A polished portal branded for your business with onboarding, deliverables, billing, project status, file sharing, and support all in one place. Replaces 3 to 5 SaaS subscriptions you are renting today (Kajabi, Bonsai, HubSpot, Notion, Drive). Customers feel premium. You stop juggling tabs. Your team gets one source of truth.' },
-      { icon: '⚙️', title: 'An internal dashboard your team will actually use', desc: 'CRM, project tracker, reporting dashboard, ops console. Built around how your team works, not how Salesforce thinks they should. The data your team needs, in the shape they need it, on a screen they want to open. Less Slack chasing, fewer "wait, what is the status" meetings, faster decisions.' },
-      { icon: '🤖', title: 'AI tools that quietly run in the background', desc: 'A chatbot that answers customer questions at 2am in your brand voice and books qualified calls automatically. An AI assistant that drafts personalized email replies for your team. A system that scores incoming leads and only puts the serious ones on your calendar. The kind of AI that actually saves hours, not the kind that impresses on a demo and does nothing in production.' },
-      { icon: '🚀', title: 'Your SaaS idea, shipped as a real product', desc: 'You have an idea you have been sitting on for a year. We ship a working MVP with logins, payments, dashboards, the whole thing, in 4 to 8 weeks. You start signing up real users and learning what actually matters, instead of paying agencies for 6-month Figma cycles. Built for founders, coaches launching membership products, and operators turning an internal tool into a product.' },
-      { icon: '📱', title: 'Mobile-app experience without the App Store tax', desc: 'A modern progressive web app that installs to the home screen like a native iPhone app. Push notifications, offline mode, app-icon launcher, looks native, behaves native. No App Store approvals, no 30% Apple tax on every purchase, no Android-vs-iOS double development. One codebase, every device, instant updates.' },
+      { icon: '⚙️', title: 'Internal dashboards and operating systems', desc: 'Billing, orders, stock, staff and reports in one place, with every location visible live. Built around how your team already works, not how a generic tool thinks it should.' },
+      { icon: '📇', title: 'A CRM shaped like your sales process', desc: 'The fields, stages and reminders your team actually uses, and nothing it does not.' },
+      { icon: '💼', title: 'Client portals', desc: 'Onboarding, deliverables, billing, project status and files in one branded place your clients log into after they pay.' },
+      { icon: '🤖', title: 'AI assistants that do real work', desc: 'An assistant that answers staff or customer questions from your own prices and policies, drafts replies your team edits and sends, or sorts incoming enquiries so the serious ones reach you first.' },
+      { icon: '🚀', title: 'Your SaaS idea as a working product', desc: 'A first version with logins, payments and dashboards in 4 to 8 weeks, so you can sign up real users and learn what matters.' },
+      { icon: '📱', title: 'Installable web apps', desc: 'Progressive web apps that install to the home screen, work on every device from one codebase, and update without app store approvals.' },
+      { icon: '✨', title: 'Websites with motion and 3D', desc: 'For premium offers: pages where products and scenes move as the visitor scrolls, still built to load fast on mobile.' },
     ],
     result: {
-      client: 'Why we are the right team for this',
-      role: 'Built by operators, priced like a fair trade',
-      stat: '$4,997+',
-      statLabel: 'fixed price, code yours on launch',
-      body: 'You get a small team that has shipped websites, software, and AI tools in production. Not a 20-person agency layering project managers, account directors, and strategists on top of every billable hour. Lakshya leads the build. Shaurya leads design. Small team, real engineering experience, fast cycles, zero middle layers. Three transparent tiers. STARTER ($4,997 to $9,997, 2 to 3 weeks): landing page with motion, client portal, internal dashboard, or 3D hero. GROWTH ($9,997 to $19,997, 3 to 5 weeks): immersive 3D brand site, course platform, custom CRM, AI agents. FULL BUILD ($19,997 to $49,997, 4 to 8 weeks): SaaS MVP with auth and payments, marketplace, multi-user product. Every tier includes hosting, full code transfer, documentation, training, and 14 days of free post-launch fixes. Growth retainer clients get 20% off. Get a quote from a traditional dev agency for the same scope and compare the number, the timeline, and crucially who owns the code at the end of it.',
+      client: 'Whites & Brights, a laundry chain in Patna',
+      role: 'One operating system for every outlet',
+      stat: '$3,400+',
+      statLabel: 'saved in running costs and losses, by our estimate with the client',
+      body: 'We built the operating system that runs every Whites & Brights outlet: 13 store screens, a head office panel that sees every outlet live, and Brighty, an assistant that answers staff in Hindi, Hinglish and English at 0 monthly AI fees. By EchoPulse\'s estimate with the client, it has saved more than US$3,400 in running costs and losses since launch; the breakdown is not published. Lakshya Soni, the founder, led the product and engineering, and Shaurya, our design lead, led the design.',
     },
     testimonial: {
-      quote: 'A business is only as good as the experience it gives customers and the system its team works in. We build both. Designed around how your business actually operates, not bent to fit a template. That is what software should have always been.',
+      quote: 'A business is only as good as the experience it gives customers and the system its team works in. We build both around how the business already operates, and we build them to last for years.',
       name: 'Lakshya Soni',
       role: 'Founder, EchoPulse',
     },
     faq: [
-      { q: 'How is a custom website actually going to help my business?', a: 'A custom site is engineered around your buyer journey, not a template. That changes three numbers: visitors stay longer (because the page feels designed for them, not for everyone), more of them book or buy (because the call-to-action flow is built around your specific offer, not a generic block), and your brand becomes memorable (because nobody else has it). Whether that pays back the build depends on your traffic and your offer, and we will walk through that arithmetic with you on the call.' },
-      { q: 'Will a custom client portal really save me money on SaaS?', a: 'Often, yes, and the arithmetic is easy to check against your own invoices. Add up what you currently pay across Kajabi, Bonsai, HubSpot, ClickFunnels, Calendly, Notion premium and Drive seats. A custom portal that wraps onboarding, billing, deliverables and support into one branded experience typically replaces 3 to 5 of those. If that total is around $1,000 a month, a $9,997 portal pays for itself in roughly 10 months and you own it outright after that. If your stack is only costing $200 a month, it does not, and we will tell you so on the call rather than sell you a build.' },
-      { q: 'I am not technical. Can I still work with you?', a: 'Yes. You do not need to know how it works. You only need to know what you want customers to experience and how you want your team to work. We translate the rest into code. We build for coaches, business owners, agency founders, and creators, not engineers. We speak business outcome, not jargon.' },
-      { q: 'Why not just use Webflow or Wix?', a: 'Cheaper this month, way more expensive over two years. You will pay $1,500 to $5,000 in subscription fees, look identical to every competitor using the same template, and have no say when the platform changes pricing or features. A custom build is a one-time cost that becomes a real business asset on your balance sheet. You own it, you control it, you can extend it whenever you want.' },
-      { q: 'What does an immersive 3D website actually do for conversions?', a: 'Static sites have one job: communicate. 3D and motion sites do a second job: make the brand stick. As the visitor scrolls, products spin, scenes shift, the page tells a story. The honest answer on numbers is that it depends on your offer and traffic, and we would rather tell you that than quote you a multiple we cannot stand behind. It is worth the investment when the price point is high enough that being memorable changes the decision: high-ticket coaching, premium DTC, courses above $500 ACV, and agencies who need to look like an actual studio.' },
-      { q: 'What does an AI tool actually do for my business?', a: 'Practical, money-saving stuff. A chatbot that answers customer questions at 2am in your brand voice and books qualified calls. An email assistant that drafts personalized replies your team just edits and sends. A lead-scoring system that triages incoming inquiries so your calendar only fills with serious buyers. A knowledge-base search across your team notes and Slack. The kind of AI that saves 5 to 10 hours a week, not the kind that impresses on a demo.' },
-      { q: 'Will I really own the code?', a: 'Yes, once the build is paid in full. The project lives in your own GitHub account, and on full payment every line of it is yours. You can hire any developer in the world to extend it. We do not hold code hostage, we do not run hosting on our credit card, we do not charge retainer fees to access your own product. Full independence, that is the whole point.' },
-      { q: 'What if something breaks after launch?', a: '14 days of free fixes included with every build. After that, you can hire us per change at our hourly rate, hand the codebase to any developer, or keep us on a small monthly retainer for ongoing improvements. We ship clean, documented, well-architected code, so any engineer can pick it up without weeks of ramp-up.' },
-      { q: 'How does this work if I am already on a content retainer?', a: 'Growth retainer clients get 20% off any custom build. Standalone clients are welcome too, no retainer required.' },
-      { q: 'Why is this cheaper than what dev agencies quote?', a: 'Because we are a small team of operators, not a 20-person agency layering project managers, account directors, two designers, three developers, a QA, and a head of strategy on top of every billable hour. Lakshya leads the build. Shaurya leads design. No middle layers, no kickbacks, no quarterly steering committees. Fewer people billing means a smaller quote, so compare ours with an agency quote for the same scope.' },
+      { q: 'How much does custom software cost?', a: `It depends on what it has to do, so every build gets a fixed price in writing before you pay, and it does not change unless you approve a change. The first step is the Build Blueprint at ${PILOT_P}, which gives you the written scope, price and delivery date. Growth clients, at ${GROWTH_P} a month, get 20% off any build.` },
+      { q: 'Will a custom client portal save me money on subscriptions?', a: 'Sometimes, and you can check it against your own invoices. Add up what you pay each month for the tools a portal would replace, and compare that with the fixed price in the Blueprint. If the numbers do not work for your business, we will tell you on the call rather than sell you a build.' },
+      { q: 'I am not technical. Can I still work with you?', a: 'Yes. You do not need to know how it works. You only need to know what you want customers to experience and how you want your team to work. We translate the rest into software and explain every decision in plain words.' },
+      { q: 'Why not use Webflow, Wix or an off-the-shelf tool?', a: 'Often you should, and we will say so. A custom build makes sense when your team bends its work around tools that almost fit, when the way you serve customers is what sets you apart, or when you need data from several places on one screen. If you go custom, you own it and can extend it whenever you want.' },
+      { q: 'What does an immersive 3D website actually do for conversions?', a: 'Static sites have one job: communicate. 3D and motion sites do a second job: make the brand stick. The honest answer on numbers is that it depends on your offer and traffic, and we would rather tell you that than quote a multiple we cannot stand behind. It is worth it when being memorable changes the decision, such as high-ticket coaching, premium products and courses.' },
+      { q: 'What does an AI tool actually do for my business?', a: 'Practical work. An assistant that answers staff or customer questions from your own price list and policies. An email helper that drafts replies your team edits and sends. A system that sorts incoming enquiries so your calendar fills with serious buyers. Brighty, built for Whites & Brights, runs on the shop\'s own PC with no monthly AI fees.' },
+      { q: 'Will I really own the code?', a: 'Yes, once the build is paid in full. The project lives in your own GitHub account, and on full payment every line of it is yours. You can hire any developer to extend it. We do not hold code hostage, we do not host your product on our own account unless you ask, and you never pay us for access to your own product.' },
+      { q: 'What if something breaks after launch?', a: '14 days of free fixes come with every build. After that, you can hire us per change at a rate we agree, hand the codebase to any developer, or keep us on a small monthly arrangement for ongoing improvements. We ship clean, documented code, so any engineer can pick it up.' },
+      { q: 'How does this work if I am already on a content plan?', a: `Growth clients, at ${GROWTH_P} a month, get 20% off any custom build. Standalone clients are welcome too, no monthly plan required.` },
+      { q: 'Why work with a small team instead of a dev agency?', a: 'You talk to the people building it. Lakshya Soni, the founder, leads the build and Shaurya leads design, with a small team around them and no account managers in between. Feedback goes straight to the person making the change, and the scope, price and delivery date are fixed in writing before work starts.' },
       { q: 'Do you take equity instead of cash?', a: 'No. Fixed pricing keeps the relationship clean. Your equity should stay yours. Our incentive is shipping you working software, not negotiating a cap table.' },
       { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. No pitch.' },
     ],
@@ -424,7 +485,7 @@ export const services: ServiceData[] = [
     name: 'SEO and AI search',
     tagline: 'Be the page Google shows and the answer AI tools read out.',
     heroSub: `SEO and AI search is the work of getting your site shown in Google results and quoted in answers from tools like ChatGPT. It is part of the Growth plan, ${GROWTH_P} a month, month-to-month. The Presence Engine, ${PRESENCE_P} a month, covers the basics: your pages, Google Business Profile and structured data.`,
-    metaDescription: `SEO and AI search for founders: pages, structured data and sourced blogs, in the Growth plan at ${GROWTH_P} a month. The MagicBNB numbers, and what is still broken.`,
+    metaDescription: `SEO and AI search for founders: pages, structured data and sourced blogs, from ${PRESENCE_P} a month. The MagicBNB numbers, and what is still broken.`,
     accentColor: '#f59e0b',
     problemHeadline: 'Your site is live, and almost nobody sees it in search.',
     problemBody: 'A site can be well designed and still be shown in Google a handful of times a day. Search engines and AI tools read your pages, your structure and the sources you cite before they show you to anyone. If those are thin, so is your reach.',
@@ -454,7 +515,7 @@ export const services: ServiceData[] = [
       client: 'MagicBNB, a software company',
       role: 'One engagement, not a typical result',
       stat: '5.8 to 4,803',
-      statLabel: 'daily Google impressions, April to early November 2026',
+      statLabel: 'average daily Google impressions, April 2026 against 1 to 16 November 2026',
       body: 'This is the one published search result, and it comes from the whole marketing system, not search work alone. It is not a promise for your site. The same export shows a click-through rate under half a percent, a small number of conversions and a broken link still sending visitors to a 404. The full case study prints all of it.',
     },
     testimonial: {
@@ -463,7 +524,7 @@ export const services: ServiceData[] = [
       role: 'Founder, EchoPulse',
     },
     faq: [
-      { q: 'What is the MagicBNB result?', a: 'Daily Google impressions for magicbnb.io went from 5.8 in April 2026 to 4,803 in early November 2026. That is impressions, not sales. It came from the whole marketing system, and it is one case, so do not read it as typical. See /case-studies/magicbnb-seo-aeo for the export.' },
+      { q: 'What is the MagicBNB result?', a: 'Daily Google impressions for magicbnb.io went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026. That is impressions, not sales. It came from the whole marketing system, and it is one case, so do not read it as typical. See /case-studies/magicbnb-seo-aeo for the export.' },
       { q: 'What is still not working on that case?', a: 'Click-through rate is still under half a percent, conversions are few, a broken inbound link still sends visitors to a 404, and some pages compete with each other for the same query. The case study lists each one with its status.' },
       { q: 'Do you guarantee rankings or AI citations?', a: 'No. Nobody outside Google controls rankings, and we do not publish AI citation counts. We commit to the work: the pages, the structured data, the sourced blogs and the monthly review.' },
       { q: 'What do I get at each price?', a: `Presence Engine, ${PRESENCE_P} a month, covers pages, Google Business Profile and structured data, with no blogs. Growth, ${GROWTH_P} a month, adds 4 SEO blogs a month, the website rebuilt in month one and tuned monthly, and funnel tracking. Both are month-to-month.` },

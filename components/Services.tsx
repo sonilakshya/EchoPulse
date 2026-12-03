@@ -17,13 +17,13 @@ import { PRESENCE, GROWTH } from '@/lib/pricing';
  */
 const services = [
   { name: 'Video Editing', slug: 'video-editing', desc: 'Send footage you already have. Short-form videos and clips come back within 48 hours, with captions, hooks and music done. Long-form edits take longer, depending on the length of the video. The first 2 edits are free.', from: `Included from Presence Engine, ${PRESENCE.priceLabel} a month` },
-  { name: 'LinkedIn & Social', slug: 'linkedin-ghostwriting', desc: 'Posts and carousels written about your business, with the captions done. You read them and approve them. We schedule and post every approved piece for you. Your pages stay active in the weeks you have no time to write.', from: `Included from Presence Engine, ${PRESENCE.priceLabel} a month` },
+  { name: 'LinkedIn Ghostwriting', slug: 'linkedin-ghostwriting', desc: 'Posts and carousels written about your business, with the captions done. You read them and approve them. We schedule and post every approved piece for you. Your pages stay active in the weeks you have no time to write.', from: `Included from Presence Engine, ${PRESENCE.priceLabel} a month` },
   { name: 'Blog Production', slug: 'blog-production', desc: 'Long blog posts on the questions your customers search for. Every statistic carries a working source link, and a person edits each post before you see it.', from: `Included from Growth, ${GROWTH.priceLabel} a month` },
   { name: 'SEO & AI Search', slug: 'seo-aeo', desc: 'Pages, structured data and sourced blogs so Google and AI tools can find and quote you. Includes a monthly review of the numbers.', from: `Pages in Presence Engine, ${PRESENCE.priceLabel} a month. Blogs and the full work in Growth, ${GROWTH.priceLabel} a month` },
   { name: 'Ad Creatives', slug: 'ad-creatives', desc: 'Static and video ads for your campaigns. New ones arrive every month, so your budget is not spent showing people an ad they have already seen.', from: `Included from Growth, ${GROWTH.priceLabel} a month` },
   { name: 'Websites & Funnels', slug: 'websites-funnels', desc: 'Tune-ups to the site you have now, or a new site and funnel built from scratch. The work is aimed at one thing: more visitors getting in touch.', from: `Tune-ups from Presence Engine, ${PRESENCE.priceLabel} a month. New builds are scoped on a call` },
   { name: 'Automations', slug: 'automations', desc: 'DM flows, email sequences and CRM connections. A new lead gets a reply while you are busy with a client, and their details are saved in your CRM.', from: 'Scoped on a call' },
-  { name: 'Apps & Software', slug: 'apps-software', desc: 'Custom MVPs, AI tools and client portals, built at a fixed price. The code is yours once paid.', from: 'Scoped on a call. 20% off on the Growth plan' },
+  { name: 'Custom Software and Apps', slug: 'apps-software', desc: 'Custom MVPs, AI tools and client portals, built at a fixed price. The code is yours once paid.', from: 'Scoped on a call. 20% off on the Growth plan' },
 ];
 
 export default function Services() {

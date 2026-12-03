@@ -1,46 +1,60 @@
-import { getService, services } from '@/lib/serviceData';
-import { ogImages } from '@/lib/ogImages';
-
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { getService, services } from '@/lib/serviceData';
+import { serviceContent } from '@/lib/serviceContent';
+import { ogImages } from '@/lib/ogImages';
+import { wallClips } from '@/lib/videos';
+import { localMedia } from '@/lib/localMedia';
 import ServicePageClient from '@/components/ServicePageClient';
-import { getGuidesFor, type ServiceSlug } from '@/lib/blogLinks';
-import { AREA_SERVED } from '@/lib/schema';
+import { getGuidesFor, type Guide, type ServiceSlug } from '@/lib/blogLinks';
+import { resolveServiceView } from '@/components/service/resolve';
+import { proofCards } from '@/components/service/proof';
+import { ldJson, serviceGraph, SITE_URL } from '@/components/service/schema';
+import { SERVICE_SECTIONS_CSS } from '@/components/service/styles';
+import {
+  FitSection,
+  HeroCopy,
+  PriceTable,
+  ProcessTimeline,
+  ProofBlock,
+  ServiceFAQ,
+} from '@/components/service/sections';
+import WorkSamples, { type SampleClip } from '@/components/service/WorkSamples';
+import ServiceDiagram from '@/components/service-visuals/ServiceDiagram';
+import { diagramFor } from '@/components/service-visuals/diagrams';
 
-const SITE_URL = 'https://echopulse.media';
-
-// Only the 7 service slugs are valid here. Without this, an unknown slug such
-// as /services/anything rendered at request time with a 200 and an empty
-// shell (confirmed live on 10 Nov 2026). The [icp] and case-study routes
-// already do this; service pages were missed.
+// Only the slugs in lib/serviceData.ts are valid here. Without this, an
+// unknown slug such as /services/anything rendered at request time with a 200
+// and an empty shell (confirmed live on 10 Nov 2026). New services (for
+// example personal-branding) are picked up from `services` automatically.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return services.map(s => ({ slug: s.slug }));
+  return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
+  const content = serviceContent[slug];
   const canonical = `${SITE_URL}/services/${slug}`;
 
-  // `title` used to be a plain string, which the root layout's
-  // `template: "%s | EchoPulse Media"` then wrapped — producing
-  // "Video Editing | EchoPulse | EchoPulse Media". `absolute` opts out of the
-  // template so the brand appears exactly once. The "for Founders" qualifier
-  // is what makes this rank for a query someone actually types.
-  const pageTitle = `${service.name} Services for Founders | EchoPulse`;
+  // `absolute` opts out of the root layout's "%s | EchoPulse Media" template,
+  // so the brand appears exactly once. serviceContent titles are written with
+  // the brand at most once; the fallback carries it once.
+  const pageTitle = content?.title?.trim() || `${service.name} Services for Founders | EchoPulse`;
+  // `metaDescription`, never `heroSub`: heroSub runs 251 to 448 characters and
+  // Google truncates around 155.
+  const description = content?.metaDescription?.trim() || service.metaDescription;
 
   return {
     title: { absolute: pageTitle },
-    // `metaDescription`, not `heroSub`. heroSub is the on-page pitch paragraph
-    // (251 to 448 chars depending on the service) and Google truncates around
-    // 155, so every one of these was getting cut mid-sentence in the SERP.
-    description: service.metaDescription,
+    description,
     alternates: { canonical },
     openGraph: {
       title: pageTitle,
-      description: service.metaDescription,
+      description,
       url: canonical,
       siteName: 'EchoPulse Media',
       type: 'article',
@@ -49,94 +63,77 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     twitter: {
       card: 'summary_large_image',
       title: pageTitle,
-      description: service.metaDescription,
+      description,
       images: ogImages(`service-${slug}`),
     },
   };
+}
+
+/** Vertical clips for the video editing page, once each, served like /work. */
+function sampleClips(): SampleClip[] {
+  return wallClips()
+    .filter((c) => c.orientation !== 'horizontal' && !c.youtube && c.preview)
+    .slice(0, 10)
+    .map((c) => ({
+      id: c.id,
+      brand: c.brand,
+      label: c.label,
+      poster: localMedia(c.poster),
+      preview: localMedia(c.preview),
+      full: c.full,
+    }));
+}
+
+/** Guides the copy owner named first, then the keyword-matched ones, no repeats. */
+function mergeGuides(named: { slug: string; anchor: string }[], matched: Guide[], limit = 6): Guide[] {
+  const out: Guide[] = named.map((g) => {
+    const hit = matched.find((m) => m.slug === g.slug);
+    return { slug: g.slug, title: g.anchor, excerpt: hit?.excerpt };
+  });
+  for (const m of matched) if (!out.some((g) => g.slug === m.slug)) out.push(m);
+  return out.slice(0, limit);
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
-  const guides = await getGuidesFor({ service: service.slug as ServiceSlug }, 6);
 
-  // Service-specific JSON-LD — gives AI agents a structured record of the
-  // offering, the provider (EchoPulse), and the parent organization so this
-  // page can be cited cleanly in answer-engine results.
-  const serviceLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `${SITE_URL}/services/${slug}#service`,
-    name: service.name,
-    description: service.heroSub,
-    serviceType: service.name,
-    url: `${SITE_URL}/services/${slug}`,
-    provider: { '@id': `${SITE_URL}/#organization` },
-    areaServed: AREA_SERVED,
-  };
+  const content = serviceContent[slug];
+  const view = resolveServiceView(service, content);
+  const matched = await getGuidesFor({ service: service.slug as ServiceSlug }, 6);
+  const guides = mergeGuides(view.guides, matched);
+  const accent = service.accentColor;
 
-  // Breadcrumb schema — gives Google / answer engines a clean trail
-  // (Home → Services → This Service) so the page is eligible for breadcrumb
-  // rich snippets and stronger topical context.
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    // Two levels, not three. The middle level used to be
-    // `${SITE_URL}/#services`, but a fragment resolves to the homepage, so
-    // positions 1 and 2 pointed at the same URL. A trail that visits the same
-    // page twice is malformed and Google drops the whole breadcrumb, which is
-    // part of why Search Appearance shows nothing. There is no standalone
-    // /services index page to point at, so the honest trail is Home > Service.
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: service.name, item: `${SITE_URL}/services/${slug}` },
-    ],
-  };
+  // One @graph: Service (with Offers from lib/pricing.ts where the price table
+  // names a plan), BreadcrumbList (Home > Services > this service) and a
+  // FAQPage built from the exact list the page renders below.
+  const graph = serviceGraph(view, view.quickAnswer);
 
-  // Each service page renders 4 real Q&As ("How fast is the turnaround?",
-  // "How many revisions are included?") and emitted no FAQPage schema at all,
-  // so 28 answered buyer questions across the 7 services were invisible to
-  // answer engines. The ICP pages already do this; service pages were missed.
-  //
-  // Safe to declare because ServicePageClient's accordion collapses by height
-  // and never unmounts the answer, so every one of these is in the served HTML.
-  // Schema that claims content the page does not actually contain gets ignored.
-  //
-  // Google retired FAQ rich results in May 2026, so this earns no SERP real
-  // estate. It is here for Bing and for the retrieval crawlers behind the
-  // answer engines, which is where "how much does X cost" questions now get
-  // answered.
-  const faqLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: service.faq.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
+  const samples = service.slug === 'video-editing' ? sampleClips() : [];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
-      />
-      {/* Service pages had no <main> landmark at all, so the skip-to-content
-          link in the root layout pointed at nothing and screen readers had no
-          way to jump past the nav. Wrapping here rather than inside
-          ServicePageClient keeps the client component focused on presentation. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(graph) }} />
+      <style>{SERVICE_SECTIONS_CSS}</style>
+      {/* <main> lives here, not in ServicePageClient, so the skip link in the
+          root layout has a target and the client component stays presentational. */}
       <main id="main">
-        <ServicePageClient service={service} guides={guides} />
+        <ServicePageClient
+          service={service}
+          guides={guides}
+          subRest={view.subRest}
+          slots={{
+            heroCopy: <HeroCopy view={view} tagline={service.tagline} accent={accent} />,
+            heroVisual: <ServiceDiagram diagram={diagramFor(service)} accent={accent} id={service.slug} />,
+            work: samples.length ? <WorkSamples clips={samples} accent={accent} /> : undefined,
+            fit: <FitSection view={view} />,
+            process: <ProcessTimeline view={view} />,
+            pricing: <PriceTable view={view} />,
+            proof: <ProofBlock cards={proofCards(view.proof)} />,
+            faq: <ServiceFAQ view={view} />,
+          }}
+        />
       </main>
     </>
   );

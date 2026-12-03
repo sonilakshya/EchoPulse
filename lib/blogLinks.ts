@@ -28,7 +28,9 @@ export type ServiceSlug =
   | 'ad-creatives'
   | 'websites-funnels'
   | 'automations'
-  | 'apps-software';
+  | 'apps-software'
+  | 'seo-aeo'
+  | 'personal-branding';
 
 export const ICP_LABEL: Record<IcpKey, string> = {
   'real-estate': 'real estate agents',
@@ -45,7 +47,9 @@ export const SERVICE_LABEL: Record<ServiceSlug, string> = {
   'ad-creatives': 'ad creatives',
   'websites-funnels': 'websites and funnels',
   automations: 'automations',
-  'apps-software': 'apps and software',
+  'apps-software': 'custom software and apps',
+  'seo-aeo': 'SEO and AI search',
+  'personal-branding': 'personal branding',
 };
 
 /** Keywords (lowercase, matched against slug + title) per ICP, most specific first. */
@@ -59,9 +63,11 @@ const ICP_RULES: Array<[IcpKey, string[]]> = [
 
 /** Keywords per service, most specific first. */
 const SERVICE_RULES: Array<[ServiceSlug, string[]]> = [
-  ['linkedin-ghostwriting', ['linkedin', 'ghostwrit', 'personal-brand', 'personal branding', 'thought-leadership', 'post-opener', 'headline']],
+  ['personal-branding', ['personal-brand', 'personal branding', 'executive-brand', 'thought-leadership']],
+  ['linkedin-ghostwriting', ['linkedin', 'ghostwrit', 'post-opener', 'headline']],
+  ['seo-aeo', ['local-seo', 'google-business', 'chatgpt', 'cited-by', 'aeo', 'geo-', 'ai-search', 'ai-overview', 'seo']],
   ['ad-creatives', ['ad-creative', 'ugc', 'meta-ad', 'static-vs-video', 'creative-fatigue', 'ad-naming', 'ads', 'paid-media']],
-  ['websites-funnels', ['website', 'landing-page', 'funnel', 'sales-page', 'course-platform', 'redesign', 'local-seo', 'google-business', 'seo']],
+  ['websites-funnels', ['website', 'landing-page', 'funnel', 'sales-page', 'course-platform', 'redesign']],
   ['automations', ['automation', 'manychat', 'zapier', 'make-vs', 'crm', 'email-sequence', 'webinar-show-up', 'reviews-scripts', 'what-to-automate']],
   ['blog-production', ['blog', 'content-agency', 'content-marketing', 'ai-written', 'does-ai', 'content-ideas', 'inbound']],
   ['video-editing', ['video', 'editing', 'editor', 'clip', 'podcast', 'reels', 'shorts', 'b-roll', 'talking-head', 'turnaround', 'film', 'captions', 'export-settings', 'safe-zones', 'hook']],

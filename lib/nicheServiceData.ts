@@ -949,8 +949,8 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'linkedin-personal-profile-vs-company-page-2026', title: 'LinkedIn Personal Profile vs Company Page: Profiles Win' },
       { slug: 'how-much-does-linkedin-ghostwriting-cost-2026', title: 'LinkedIn Ghostwriting Pricing: $500 to $15,000 a Month' },
     ],
-    serviceLink: { href: '/services/linkedin-ghostwriting', label: 'The LinkedIn and social service in full' },
-    extraLinks: [{ href: '/pilot', label: `The ${PILOT_P} Pilot in detail` }],
+    serviceLink: { href: '/services/personal-branding', label: 'How the personal branding service works' },
+    extraLinks: [{ href: '/services/linkedin-ghostwriting', label: 'LinkedIn ghostwriting on its own' }, { href: '/pilot', label: `The ${PILOT_P} Pilot in detail` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────

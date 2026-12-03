@@ -10,6 +10,7 @@ import BlogContent from '@/components/BlogContent';
 import BlogFooterCTA from '@/components/BlogFooterCTA';
 import BlogInlineCTA from '@/components/BlogInlineCTA';
 import BlogOfferNote from '@/components/BlogOfferNote';
+import BlogServiceLink from '@/components/BlogServiceLink';
 import BlogSideCTA from '@/components/BlogSideCTA';
 import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogStickyBar from '@/components/BlogStickyBar';
@@ -551,6 +552,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             )}
 
             <BlogOfferNote slug={slug} />
+            {/* One sentence to the matching service page (and comparison page,
+                where one exists). Reads as a follow-on when the offer note shows. */}
+            <BlogServiceLink slug={slug} />
 
             {/* Author box: a named author and the canonical entity sentence on
                 every post, so answer engines tie the article to a real person
