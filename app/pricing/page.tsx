@@ -37,26 +37,22 @@ import './pricing.css';
  * lib/pricing.ts; nothing is typed here that would drift when the ladder
  * changes.
  *
- * Reading order: the three priced cards first (Growth featured), the free
- * sample as a one-line strip under them, proof, then a short answer block an
- * AI tool can quote, then Custom, the comparison and the fine print.
+ * Reading order: hero with every price at a glance, the three priced cards
+ * (Growth featured, dark), the free sample strip, proof, then a short answer
+ * block an AI tool can quote, then Custom, the comparison and the fine print.
  *
  * Server component. Client islands: the plan buttons (intake modal), the
- * phone comparison switcher, the reveal wrapper and the closing call button.
- * Styles live in ./pricing.css under the `ppg-` prefix. The FAQ renders every
- * answer in the HTML (native <details>), so the FAQPage schema below describes
- * what the page actually contains.
+ * phone comparison switcher and the closing call button. Motion is CSS only
+ * (see Rise and ./pricing.css), so every word is visible in the server HTML.
+ * The FAQ renders every answer in the HTML (native <details>), so the FAQPage
+ * schema below describes what the page actually contains.
  */
 
 const SITE_URL = 'https://echopulse.media';
 
-/** The plan the page steers toward: ink border, badge, the only orange button. */
+/** The plan the page steers toward: dark card, badge, the only orange button. */
 const FEATURED_PLAN: PlanKey = 'growth';
 const FEATURED_BADGE = 'Everything handled';
-
-/** Plans whose card shows the first lines, then a native "See all" disclosure. */
-const COLLAPSED_PLANS: PlanKey[] = ['presence', 'growth'];
-const VISIBLE_LINES = 6;
 
 /**
  * Growth's monthly output, counted from its scope lines in lib/pricing.ts:
@@ -94,8 +90,8 @@ function assertInScope(plan: Plan, phrases: string[]) {
   }
 }
 
-const PILOT_PHRASES = ['6 short-form video edits', '2 static or carousel posts', '1 long-form SEO blog', 'content audit', '30-day plan'];
-const PRESENCE_PHRASES = ['8 to 9 short-form videos', '8 photo or carousel posts', 'call every week', 'website tune-up', 'Google Business Profile'];
+const PILOT_PHRASES = ['6 short-form video edits', '2 static or carousel posts', '1 long-form SEO blog', 'content audit', '30-day plan', 'strategy session (60 min'];
+const PRESENCE_PHRASES = ['8 to 9 short-form videos', '8 photo or carousel posts', 'call every week', 'website tune-up', 'Google Business Profile', 'Up to 5 extra clips', 'post every approved piece'];
 const GROWTH_PHRASES = [
   `${GROWTH_MIX.socialPosts} social posts`,
   `${GROWTH_MIX.blogs} SEO blogs`,
@@ -104,6 +100,8 @@ const GROWTH_PHRASES = [
   `${GROWTH_MIX.longForm} long-form edits`,
   `${GROWTH_MIX.adCreatives} ad creatives`,
   'Month-one audit',
+  'ChatGPT, Claude, Gemini and Perplexity',
+  'plan adjusted every week',
   'Website rebuilt',
 ];
 assertInScope(PILOT, PILOT_PHRASES);
@@ -138,17 +136,82 @@ export const metadata: Metadata = {
 };
 
 /**
- * The answer block under the cards. Self-contained sentences, every number
- * from lib/pricing.ts or the checked phrases above.
+ * What each card says before the full scope list: the outcome first, who it
+ * suits, four counts, then the lines that matter most. Every count and line
+ * restates the plan's scope in lib/pricing.ts (checked by the phrases above).
  */
-const ANSWER: string[] = [
-  `EchoPulse Media starts with 2 free edited videos: send footage you already have and get them back within 48 hours.`,
-  `The ${PILOT.name} costs ${PILOT.priceLabel}, one-off, for 14 days: ${PILOT_PHRASES.slice(0, 3).join(', ')}, a content audit and a 30-day plan.`,
-  `${PRESENCE.name} costs ${PRESENCE.priceLabel} a month for 8 to 9 short-form videos and 8 photo or carousel posts a month, a call every week, posting and a website tune-up.`,
-  `The ${GROWTH.name} plan costs ${GROWTH.priceLabel} a month for ${GROWTH_MIX.socialPosts} social posts, ${GROWTH_MIX.blogs} SEO blogs, ${GROWTH_VIDEOS} videos and ${GROWTH_MIX.adCreatives} ad creatives a month.`,
-  `It also rebuilds your website and starts with an audit of your site, socials and what AI tools say about you.`,
-  `Both monthly plans are month-to-month with no contract, every price is in US dollars, and larger scopes are quoted in writing.`,
-];
+const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
+  outcome: string;
+  forWho: string;
+  stats: { n: string; l: string }[];
+  points: string[];
+}> = {
+  pilot: {
+    outcome: 'See real work on your own brand before you commit to anything.',
+    forWho: 'For any business that wants proof before a monthly plan.',
+    stats: [
+      { n: '6', l: 'video edits' },
+      { n: '2', l: 'posts' },
+      { n: '1', l: 'SEO blog' },
+      { n: '14', l: 'days' },
+    ],
+    points: [
+      'A 60-minute strategy session and a brand brief.',
+      '6 short videos, 2 posts and 1 sourced SEO blog.',
+      'A content audit and a 30-day plan you keep.',
+      'One payment. Nothing monthly unless you choose it.',
+    ],
+  },
+  presence: {
+    outcome: 'Show up every week without running your content yourself.',
+    forWho: 'For real estate agents, coaches and local businesses.',
+    stats: [
+      { n: '8 to 9', l: 'videos a month' },
+      { n: '8', l: 'posts a month' },
+      { n: 'Up to 5', l: 'extra clips a month' },
+      { n: '1', l: 'call a week' },
+    ],
+    points: [
+      'A 20 to 30 minute call every week to plan and check the numbers.',
+      'We schedule and post every approved piece for you.',
+      'A free website tune-up in month one, then ongoing upgrades.',
+      'Google Business Profile and page work so you show up on Google and ChatGPT.',
+    ],
+  },
+  growth: {
+    outcome: 'Built to get you found on Google and in AI answers, with every channel handled for you.',
+    forWho: 'For founders, e-commerce brands and growing businesses.',
+    stats: [
+      { n: String(GROWTH_MIX.blogs), l: 'SEO blogs a month' },
+      { n: String(GROWTH_VIDEOS), l: 'videos a month' },
+      { n: String(GROWTH_MIX.socialPosts), l: 'social posts a month' },
+      { n: String(GROWTH_MIX.adCreatives), l: 'ad creatives a month' },
+    ],
+    points: [
+      `${GROWTH_MIX.blogs} SEO blogs a month, written to rank on Google and get quoted by AI.`,
+      'A month-one audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you.',
+      'Your numbers checked every week, and the plan adjusted every week.',
+      'Your website rebuilt in month one, then tuned every month.',
+    ],
+  },
+};
+
+/**
+ * The answer block under the cards. Self-contained sentences an AI tool can
+ * quote on their own, every number from lib/pricing.ts or the checked phrases
+ * above. `lead` and `close` are paragraphs; `plans` render as a list, with the
+ * price wrapped in <strong> (the text is the same either way).
+ */
+const ANSWER = {
+  lead: `EchoPulse Media is a done-for-you content, video, website and AI search studio with four ways to start: a free sample, a ${PILOT.priceLabel} ${PILOT.name}, the ${PRESENCE.priceLabel} a month ${PRESENCE.name} and the ${GROWTH.priceLabel} a month ${GROWTH.name} plan.`,
+  plans: [
+    { key: 'free', pre: 'The free sample costs ', price: 'nothing', post: `: 2 short-form videos edited from footage you already have, back within 48 hours, with no card and no call.` },
+    { key: 'pilot', pre: `The ${PILOT.name} costs `, price: PILOT.priceLabel, post: `, paid once, for 14 days of work: 6 short-form video edits, 2 static or carousel posts, 1 long-form SEO blog, a content audit and a 30-day plan.` },
+    { key: 'presence', pre: `${PRESENCE.name} costs `, price: `${PRESENCE.priceLabel} a month`, post: ` for 8 to 9 short-form videos and 8 photo or carousel posts a month, a call every week, posting and a website tune-up.` },
+    { key: 'growth', pre: `${GROWTH.name} costs `, price: `${GROWTH.priceLabel} a month`, post: ` for ${GROWTH_MIX.blogs} SEO blogs, ${GROWTH_MIX.socialPosts} social posts, ${GROWTH_VIDEOS} videos and ${GROWTH_MIX.adCreatives} ad creatives a month, a website rebuilt in month one, and a month-one audit of what ChatGPT, Claude, Gemini and Perplexity say about your business.` },
+  ],
+  close: `Both monthly plans are month-to-month with no contract, every price is in US dollars, and larger scopes are quoted in writing.`,
+};
 
 /** The plans in the comparison table, in column order. */
 const COMPARE_PLANS: Plan[] = [FREE_SAMPLE, PILOT, PRESENCE, GROWTH];
@@ -171,7 +234,6 @@ const COMPARE: { label: string; href?: string; cells: [string, string, string, s
   { label: 'Search and AI visibility', href: '/services/seo-aeo', cells: ['None', 'Content audit and 30-day plan', 'Pages, Google Business Profile and structured data', 'Full audit in month one of your site, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, then funnel optimization with conversion tracking'] },
   { label: 'Planning', cells: ['None', '30-day plan', 'Monthly calendar, weekly shot list, posting plan', '30-day content calendar, numbers checked and plan adjusted every week, monthly performance review'] },
   { label: 'Turnaround', cells: ['48 hours', '48 hours on short-form edits', '48 hours on short-form edits', '48 hours on short-form edits'] },
-  { label: 'Replies', cells: ['Email', 'Within 3 hours in the workday', 'Within 3 hours in the workday', 'Within 3 hours in the workday'] },
   { label: 'You keep the files', cells: ['Yes', 'Yes', 'Yes', 'Yes'] },
   { label: 'Extras', cells: ['None', 'None', 'None', '20% off any custom app or software build'] },
 ];
@@ -187,9 +249,18 @@ const MARKET_GUIDES: { href: string; text: string }[] = [
   { href: '/compare/ai-search-services', text: 'AI search (AEO and GEO) services compared on pricing' },
 ];
 
+/** Service pages linked from the plans section, one per kind of work. */
+const SERVICE_LINKS: { href: string; text: string }[] = [
+  { href: '/services/video-editing', text: 'Video editing' },
+  { href: '/services/blog-production', text: 'SEO blogs' },
+  { href: '/services/seo-aeo', text: 'SEO and AI search' },
+  { href: '/services/ad-creatives', text: 'Ad creatives' },
+  { href: '/services/websites-funnels', text: 'Websites and funnels' },
+];
+
 const NOT_INCLUDED: { title: string; body: string }[] = [
-  { title: 'Ad spend', body: 'We make the creative. The media budget is paid by you, directly to Meta, Google or TikTok. We never hold or mark up ad money.' },
-  { title: 'Filming on location', body: 'We send shot lists and get on a call while you film. We do not fly a crew to you. If you need one, we can recommend local videographers and we will brief them.' },
+  { title: 'Ad spend', body: 'We make the creative. You pay the media budget directly to Meta, Google or TikTok. We never hold or mark up ad money.' },
+  { title: 'Filming on location', body: 'We send shot lists and get on a call while you film. We do not fly a crew to you. If you need one, we can recommend local videographers and brief them.' },
   { title: 'Paid tools and licences', body: 'Your domain, hosting, email platform, CRM, scheduling tool, premium fonts and any stock footage beyond the standard libraries are billed to you at cost by the vendor.' },
   { title: 'Community management', body: 'Replying to comments and DMs on your behalf is not in any plan. Automations that route them to you are scoped separately on a call.' },
   { title: 'Long-form editing on Pilot and Presence', body: 'Those plans cover short-form. Long-form edits are in Growth, or a single long-form edit can be quoted at a fixed price on a call.' },
@@ -199,11 +270,11 @@ const NOT_INCLUDED: { title: string; body: string }[] = [
 
 /** Which ICP each plan usually suits, with a link to that audience page. */
 const FIT: { icpKey: string; plan: string; why: string }[] = [
-  { icpKey: 'founders', plan: `${PRESENCE.name} or ${GROWTH.name}`, why: 'Presence Engine covers a weekly video and post cadence. Growth adds blogs and ad creative when those need to run alongside.' },
-  { icpKey: 'coaches', plan: `${PILOT.name}, then ${PRESENCE.name}`, why: 'Coaches have recorded sessions and workshops already. The Pilot turns one into six edited clips in 14 days, and Presence keeps that going every week.' },
-  { icpKey: 'real-estate', plan: PRESENCE.name, why: 'Listing tours, walkthroughs and agent intros on a weekly rhythm, plus the Google Business Profile and site work that gets you found locally.' },
+  { icpKey: 'real-estate', plan: PRESENCE.name, why: 'Listing tours, walkthroughs and agent intros every week, plus the Google Business Profile and site work that gets you found locally.' },
+  { icpKey: 'coaches', plan: `${PILOT.name}, then ${PRESENCE.name}`, why: 'You already have recorded sessions and workshops. The Pilot turns them into six edited clips in 14 days. Presence keeps it going every week.' },
   { icpKey: 'business-owners', plan: PRESENCE.name, why: 'One person you can call every week who runs your content and keeps your website current, at a price that does not need a marketing budget line.' },
-  { icpKey: 'dtc', plan: GROWTH.name, why: 'Ad creative volume is what DTC needs. Growth is the only plan with ad creatives in it, and the website and funnel work protects the click you paid for.' },
+  { icpKey: 'founders', plan: `${PRESENCE.name} or ${GROWTH.name}`, why: 'Presence Engine covers weekly video and posts. Growth adds blogs, ad creative and a rebuilt website when those need to run too.' },
+  { icpKey: 'dtc', plan: GROWTH.name, why: 'E-commerce brands need ad creative volume. Growth is the only plan with ad creatives in it, and the website and funnel work protects the click you paid for.' },
 ];
 
 /**
@@ -220,6 +291,10 @@ const FAQ: { q: string; a: string; link?: { text: string; href: string } }[] = [
     q: 'How much does a done-for-you content agency cost per month?',
     a: `At EchoPulse Media, ${PRESENCE.name} is ${PRESENCE.priceLabel} a month and covers ${PRESENCE_COVERS}. ${GROWTH.name} is ${GROWTH.priceLabel} a month and adds ${GROWTH_MIX.blogs} SEO blogs a month, long-form video, ad creatives, a website rebuild and the month-one audit. Both are month-to-month with no contract. For what other studios charge, see our guide to content agency costs.`,
     link: { text: 'our guide to content agency costs', href: '/blog/content-agency-cost-per-month' },
+  },
+  {
+    q: 'What do I get on the Growth plan?',
+    a: `${GROWTH.name} costs ${GROWTH.priceLabel} a month. It includes ${GROWTH_MIX.blogs} SEO blogs a month, ${GROWTH_MIX.socialPosts} social posts, ${GROWTH_MIX.shortEdits} short-form video edits, ${GROWTH_MIX.clips} clips, ${GROWTH_MIX.longForm} long-form edits and ${GROWTH_MIX.adCreatives} ad creatives a month. Month one starts with an audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you. Your website is rebuilt in month one. The numbers are checked and the plan is adjusted every week.`,
   },
   {
     q: 'Do I have to start with the Pilot?',
@@ -276,7 +351,7 @@ function priceParts(p: Plan): { amount: string; unit: string; note: string } {
 function Check() {
   return (
     <svg className="ppg-check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M3.5 8.25 6.5 11.25 12.5 4.75" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3.5 8.25 6.5 11.25 12.5 4.75" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -306,19 +381,18 @@ function withLink(text: string, link?: { text: string; href: string }): ReactNod
 function PlanCard({ plan, index }: { plan: Plan; index: number }) {
   const featured = plan.key === FEATURED_PLAN;
   const { amount, unit, note } = priceParts(plan);
-  const collapse = COLLAPSED_PLANS.includes(plan.key) && plan.scope.length > VISIBLE_LINES;
-  const shown = collapse ? plan.scope.slice(0, VISIBLE_LINES) : plan.scope;
-  const rest = collapse ? plan.scope.slice(VISIBLE_LINES) : [];
+  const copy = CARD_COPY[plan.key as keyof typeof CARD_COPY];
+  if (!copy) return null;
   return (
     <Rise
       as="article"
-      lift
-      delay={index * 0.06}
+      index={index}
       id={`plan-${plan.key}`}
       labelledBy={`plan-${plan.key}-name`}
       className={`ppg-card${featured ? ' ppg-card-featured' : ''}`}
     >
       <div className="ppg-card-head">
+        {featured && <span className="ppg-badge">{FEATURED_BADGE}</span>}
         <h3 id={`plan-${plan.key}-name`} className="ppg-card-name">
           {plan.key === 'pilot' ? (
             <Link href="/pilot" className="ppg-card-name-link">{plan.name}</Link>
@@ -326,40 +400,58 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
             plan.name
           )}
         </h3>
-        {featured && <span className="ppg-badge">{FEATURED_BADGE}</span>}
       </div>
-      <p className="ppg-card-price">
-        <span className="ppg-amount">{amount}</span>
-        {unit && <span className="ppg-unit">{unit}</span>}
-      </p>
-      <p className="ppg-card-note">{note}</p>
+
+      <div className="ppg-card-pricebox">
+        <p className="ppg-card-price">
+          <span className="ppg-amount">{amount}</span>
+          {unit && <span className="ppg-unit">{unit}</span>}
+        </p>
+        <p className="ppg-card-note">{note}</p>
+      </div>
+
       <div className="ppg-card-for">
-        <p>{plan.tagline}</p>
+        <p className="ppg-card-outcome">{copy.outcome}</p>
+        <p className="ppg-card-who">{copy.forWho}</p>
+      </div>
+
+      <dl className="ppg-stats" aria-label={`${plan.name} in numbers`}>
+        {copy.stats.map((s) => (
+          <div key={s.l} className="ppg-stat">
+            <dt>{s.l}</dt>
+            <dd>{s.n}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="ppg-card-points">
+        <ul className="ppg-checks" aria-label={`${plan.name} highlights`}>
+          {copy.points.map((line) => (
+            <li key={line}><Check />{line}</li>
+          ))}
+        </ul>
         {plan.key === 'growth' && (
           <p className="ppg-card-math">
             {GROWTH_PIECES} pieces a month, about ${GROWTH_PER_PIECE} each, plus a rebuilt website.
           </p>
         )}
       </div>
-      <div className="ppg-card-list">
-        <ul className="ppg-checks" aria-label={`${plan.name} includes`}>
-          {shown.map((line) => (
+
+      <details className="ppg-more">
+        <summary className="ppg-more-sum">
+          <span>Everything in {plan.name} ({plan.scope.length})</span>
+          <span className="ppg-more-icon" aria-hidden="true" />
+        </summary>
+        <ul className="ppg-checks ppg-checks-full" aria-label={`Everything in ${plan.name}`}>
+          {plan.scope.map((line) => (
             <li key={line}><Check />{line}</li>
           ))}
         </ul>
-        {rest.length > 0 && (
-          <details className="ppg-more">
-            <summary className="ppg-more-sum">See all {plan.scope.length} included</summary>
-            <ul className="ppg-checks" aria-label={`More in ${plan.name}`}>
-              {rest.map((line) => (
-                <li key={line}><Check />{line}</li>
-              ))}
-            </ul>
-          </details>
-        )}
-      </div>
+      </details>
+
       <div className="ppg-card-cta">
         <PlanButton planKey={plan.key as BookablePlanKey} variant={featured ? 'primary' : 'secondary'} />
+        {plan.terms && <p className="ppg-card-terms">{plan.terms}</p>}
       </div>
     </Rise>
   );
@@ -371,11 +463,11 @@ function PlanBand({ plan, action, priceText }: { plan: Plan; action: ReactNode; 
   return (
     <Rise className="ppg-band" id={id} labelledBy={`${id}-name`}>
       <div className="ppg-band-head">
-        <h3 id={`${id}-name`} className="ppg-card-name">{plan.name}</h3>
-        <p className="ppg-card-price ppg-card-price-text">
+        <h3 id={`${id}-name`} className="ppg-band-name">Need more than Growth? {plan.name}.</h3>
+        <p className="ppg-band-price">
           <span className="ppg-sr">{plan.priceLabel}, </span>{priceText}
         </p>
-        <p className="ppg-card-for">{plan.tagline}</p>
+        <p className="ppg-band-for">{plan.tagline}</p>
       </div>
       <div className="ppg-band-body">
         <ul className="ppg-checks ppg-checks-2" aria-label={`${plan.name} includes`}>
@@ -443,6 +535,25 @@ export default function PricingPage() {
   });
   const switcherInitial = Math.max(0, COMPARE_PLANS.findIndex((p) => p.key === FEATURED_PLAN));
 
+  /** Every price at a glance in the hero, each linking to its card. */
+  const glance = COMPARE_PLANS.map((p) => {
+    const { amount, unit } = priceParts(p);
+    const sub: Record<string, string> = {
+      free: '2 edited videos',
+      pilot: 'once, 14 days',
+      presence: 'month to month',
+      growth: FEATURED_BADGE.toLowerCase(),
+    };
+    return {
+      key: p.key,
+      name: p.name,
+      price: amount,
+      unit: unit.replace('/month', '/mo'),
+      sub: sub[p.key] ?? '',
+      href: p.key === 'free' ? '#free-sample' : `#plan-${p.key}`,
+    };
+  });
+
   return (
     <>
       <Nav />
@@ -453,27 +564,54 @@ export default function PricingPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
         />
 
-        {/* ── Hero ──────────────────────────────────────────────────────── */}
+        {/* Hero */}
         <section className="ppg-hero" aria-labelledby="ppg-title">
-          <div className="ppg-wrap">
+          <div className="ppg-wrap ppg-hero-in">
             <nav aria-label="Breadcrumb" className="ppg-crumb">
               <ol>
                 <li><Link href="/">Home</Link></li>
                 <li aria-current="page">Pricing</li>
               </ol>
             </nav>
-            <h1 id="ppg-title" className="ppg-h1">EchoPulse Media pricing: every plan and what it gets you</h1>
+            <h1 id="ppg-title" className="ppg-h1">
+              EchoPulse Media pricing. <span className="ppg-acc">Every plan, what it costs, what you get.</span>
+            </h1>
             <p className="ppg-lede">
-              Videos, posts, blogs, ads and your website, made for you every month. You work with Lakshya Soni,
-              the founder. Prices in US dollars.
+              We make your videos, posts, blogs, ads and website for you, every month. You work directly with
+              Lakshya Soni, the founder. All prices are in US dollars.
             </p>
+            <nav aria-label="Plans at a glance" className="ppg-glance">
+              <ul>
+                {glance.map((g) => (
+                  <li key={g.key}>
+                    <a href={g.href} className={`ppg-glance-item${g.key === FEATURED_PLAN ? ' is-featured' : ''}`}>
+                      <span className="ppg-glance-name">{g.name}</span>
+                      <span className="ppg-glance-price">
+                        {g.price}
+                        {g.unit && <span className="ppg-glance-unit">{g.unit}</span>}
+                      </span>
+                      <span className="ppg-glance-sub">{g.sub}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </section>
 
-        {/* ── Plan cards ────────────────────────────────────────────────── */}
-        <section className="ppg-sec ppg-sec-tight ppg-sec-plans" aria-labelledby="plans-heading">
+        {/* Plan cards */}
+        <section className="ppg-sec ppg-sec-plans" aria-labelledby="plans-heading">
           <div className="ppg-wrap">
-            <h2 id="plans-heading" className="ppg-h2 ppg-h2-plans">Three plans. Growth covers every channel.</h2>
+            <header className="ppg-head">
+              <h2 id="plans-heading" className="ppg-h2">
+                Three plans. <span className="ppg-acc">Growth covers every channel.</span>
+              </h2>
+              <p className="ppg-sub">
+                Each plan starts with what changes for your business, then exactly what you get. Monthly plans run
+                month to month.
+              </p>
+            </header>
+
             <div className="ppg-cards">
               {pricedCards.map((plan, i) => (
                 <PlanCard key={plan.key} plan={plan} index={i} />
@@ -484,41 +622,74 @@ export default function PricingPage() {
               Growth is the only plan with monthly blogs, ad creative, long-form video and a full website rebuild.
             </p>
 
-            <div className="ppg-free" id="free-sample">
-              <p className="ppg-free-text">
-                Not ready to pay? Send footage you already have and get 2 edited videos back in 48 hours, free.
-              </p>
+            <Rise className="ppg-free" id="free-sample">
+              <div className="ppg-free-copy">
+                <h3 className="ppg-free-title">Not ready to pay? Start free.</h3>
+                <p className="ppg-free-text">
+                  Send footage you already have. Get 2 edited videos back in 48 hours. No card, no call.
+                </p>
+              </div>
               <Link href={FREE_EDITS_URL} data-track-location="pricing_page_free_card" className="ppg-btn-line">
                 <span>{FREE_SAMPLE.cta}</span><Arrow />
               </Link>
-            </div>
+            </Rise>
 
-            {proofMetrics.length > 0 && (
-              <aside className="ppg-proof" aria-label="Proof from a client engagement">
-                <p className="ppg-proof-title">What the full-coverage work did for MagicBNB</p>
+            <p className="ppg-services">
+              <span className="ppg-services-label">How each part works:</span>
+              {SERVICE_LINKS.map((s) => (
+                <Link key={s.href} href={s.href} className="ppg-chip">{s.text}</Link>
+              ))}
+            </p>
+          </div>
+        </section>
+
+        {/* Proof */}
+        {proofMetrics.length > 0 && (
+          <section className="ppg-sec ppg-sec-proof" aria-labelledby="proof-heading">
+            <div className="ppg-wrap">
+              <Rise className="ppg-proof">
+                <div className="ppg-proof-head">
+                  <h2 id="proof-heading" className="ppg-proof-title">What full-coverage work did for MagicBNB</h2>
+                  <p className="ppg-proof-intro">
+                    Site, SEO and AI search content, social and ad creative, run together for one software company.
+                  </p>
+                  <Link href="/case-studies/magicbnb-seo-aeo" className="ppg-textlink ppg-tap">Read the MagicBNB case study</Link>
+                </div>
                 <ul className="ppg-proof-list">
                   {proofMetrics.map((m) => (
                     <li key={m.label}>
                       <span className="ppg-proof-val">{m.value}</span>
                       <span className="ppg-proof-label">{m.label}</span>
+                      {m.note && <span className="ppg-proof-note">{m.note}</span>}
                     </li>
                   ))}
                 </ul>
-                <Link href="/case-studies/magicbnb-seo-aeo" className="ppg-textlink">See the MagicBNB case study</Link>
-              </aside>
-            )}
-          </div>
-        </section>
+              </Rise>
+            </div>
+          </section>
+        )}
 
-        {/* ── Answer block, then Custom ─────────────────────────────────── */}
+        {/* Answer block, then Custom */}
         <section className="ppg-sec ppg-sec-answer" aria-labelledby="cost-heading">
           <div className="ppg-wrap">
             <div className="ppg-answer">
-              <h2 id="cost-heading" className="ppg-h2">How much does EchoPulse Media cost?</h2>
-              <p className="ppg-answer-body">{ANSWER.join(' ')}</p>
-              <p className="ppg-updated">
-                Prices last updated <time dateTime={PRICES_UPDATED_ISO}>{PRICES_UPDATED_LABEL}</time>.
-              </p>
+              <div className="ppg-answer-head">
+                <h2 id="cost-heading" className="ppg-h2">How much does EchoPulse Media cost?</h2>
+                <p className="ppg-updated">
+                  Prices last updated <time dateTime={PRICES_UPDATED_ISO}>{PRICES_UPDATED_LABEL}</time>.
+                </p>
+              </div>
+              <div className="ppg-answer-body">
+                <p className="ppg-answer-lead">{ANSWER.lead}</p>
+                <ul className="ppg-answer-list">
+                  {ANSWER.plans.map((a) => (
+                    <li key={a.key}>
+                      <p>{a.pre}<strong>{a.price}</strong>{a.post}</p>
+                    </li>
+                  ))}
+                </ul>
+                <p className="ppg-answer-close">{ANSWER.close}</p>
+              </div>
             </div>
 
             {customPlan && (
@@ -537,23 +708,23 @@ export default function PricingPage() {
             )}
 
             <ul className="ppg-promises" aria-label="Every plan includes">
-              {[PROMISES.replies, PROMISES.turnaround, PROMISES.revisions, PROMISES.ownership].map((p) => (
+              {[PROMISES.turnaround, PROMISES.revisions, PROMISES.ownership, 'One price in US dollars, worldwide'].map((p) => (
                 <li key={p}><Check />{p}</li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* ── What happens next ─────────────────────────────────────────── */}
+        {/* What happens next */}
         <section className="ppg-sec" aria-labelledby="next-heading">
           <div className="ppg-wrap">
             <header className="ppg-head">
-              <h2 id="next-heading" className="ppg-h2">What happens next</h2>
+              <h2 id="next-heading" className="ppg-h2">What happens after you pick a plan</h2>
             </header>
             <ol className="ppg-next">
               {NEXT_STEPS.map((s, i) => (
-                <Rise as="li" key={s.title} delay={i * 0.06} className="ppg-next-step">
-                  <span className="ppg-next-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <Rise as="li" key={s.title} index={i} className="ppg-next-step">
+                  <span className="ppg-next-num" aria-hidden="true">{i + 1}</span>
                   <h3 className="ppg-next-title">{s.title}</h3>
                   <p className="ppg-next-body">{s.body}</p>
                 </Rise>
@@ -562,11 +733,12 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* ── Comparison ────────────────────────────────────────────────── */}
+        {/* Comparison */}
         <section className="ppg-sec" aria-labelledby="compare-heading">
           <div className="ppg-wrap">
             <header className="ppg-head">
-              <h2 id="compare-heading" className="ppg-h2">Compare plans</h2>
+              <h2 id="compare-heading" className="ppg-h2">Compare plans side by side</h2>
+              <p className="ppg-sub">The same rows for every plan, from the free sample to Growth.</p>
             </header>
 
             <div className="ppg-table-wrap">
@@ -593,7 +765,13 @@ export default function PricingPage() {
                         {row.href ? <Link href={row.href} className="ppg-row-link">{row.label}</Link> : row.label}
                       </th>
                       {row.cells.map((cell, i) => (
-                        <td key={COMPARE_PLANS[i].key} data-none={cell === 'None' ? '' : undefined}>{cell}</td>
+                        <td
+                          key={COMPARE_PLANS[i].key}
+                          data-none={cell === 'None' ? '' : undefined}
+                          data-featured={COMPARE_PLANS[i].key === FEATURED_PLAN ? '' : undefined}
+                        >
+                          {cell}
+                        </td>
                       ))}
                     </tr>
                   ))}
@@ -611,11 +789,12 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* ── Market prices ─────────────────────────────────────────────── */}
+        {/* Market prices */}
         <section className="ppg-sec" aria-labelledby="market-heading">
           <div className="ppg-wrap ppg-split">
             <header className="ppg-split-head">
               <h2 id="market-heading" className="ppg-h2">What other studios charge</h2>
+              <p className="ppg-sub">Our guides to market prices, so you can compare.</p>
             </header>
             <ul className="ppg-guides">
               {MARKET_GUIDES.map((g) => (
@@ -629,7 +808,7 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* ── Not included ──────────────────────────────────────────────── */}
+        {/* Not included */}
         <section className="ppg-sec" aria-labelledby="not-heading">
           <div className="ppg-wrap ppg-split">
             <header className="ppg-split-head">
@@ -646,7 +825,7 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* ── Billing ───────────────────────────────────────────────────── */}
+        {/* Billing */}
         <section className="ppg-sec" aria-labelledby="billing-heading">
           <div className="ppg-wrap ppg-split">
             <header className="ppg-split-head">
@@ -668,35 +847,33 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* ── Who each plan fits ────────────────────────────────────────── */}
+        {/* Who each plan fits */}
         <section className="ppg-sec" aria-labelledby="fit-heading">
-          <div className="ppg-wrap ppg-split">
-            <header className="ppg-split-head">
-              <h2 id="fit-heading" className="ppg-h2">Who each plan fits</h2>
+          <div className="ppg-wrap">
+            <header className="ppg-head">
+              <h2 id="fit-heading" className="ppg-h2">Which plan fits your business</h2>
             </header>
-            <ul className="ppg-rows ppg-fit">
-              {FIT.map((f) => {
-                const icp = icps.find((i) => i.key === f.icpKey);
+            <ul className="ppg-fit">
+              {FIT.map((f, i) => {
+                const icp = icps.find((x) => x.key === f.icpKey);
                 if (!icp) return null;
                 return (
-                  <li key={f.icpKey} className="ppg-row">
+                  <Rise as="li" key={f.icpKey} index={i % 3} className="ppg-fit-card">
                     <h3 className="ppg-fit-who">
                       <Link href={`/${icp.key}`} className="ppg-fit-link">
                         <span>{icp.name}</span><Arrow />
                       </Link>
                     </h3>
-                    <div>
-                      <p className="ppg-fit-plan">{f.plan}</p>
-                      <p className="ppg-fit-why">{f.why}</p>
-                    </div>
-                  </li>
+                    <p className="ppg-fit-plan">{f.plan}</p>
+                    <p className="ppg-fit-why">{f.why}</p>
+                  </Rise>
                 );
               })}
             </ul>
           </div>
         </section>
 
-        {/* ── FAQ ───────────────────────────────────────────────────────── */}
+        {/* FAQ */}
         <section className="ppg-sec" aria-labelledby="faq-heading">
           <div className="ppg-wrap ppg-split">
             <header className="ppg-split-head">
@@ -706,7 +883,7 @@ export default function PricingPage() {
               {FAQ.map((f, i) => (
                 <details key={f.q} className="ppg-faq-item" open={i === 0}>
                   <summary className="ppg-faq-q">
-                    <span>{f.q}</span>
+                    <h3 className="ppg-faq-qt">{f.q}</h3>
                     <span className="ppg-faq-icon" aria-hidden="true" />
                   </summary>
                   <div className="ppg-faq-a">
@@ -718,11 +895,13 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* ── Closing ask ───────────────────────────────────────────────── */}
+        {/* Closing ask */}
         <section className="ppg-sec ppg-sec-last" aria-labelledby="cta-heading">
           <div className="ppg-wrap">
             <Rise className="ppg-cta">
-              <h2 id="cta-heading" className="ppg-cta-title">Not sure which one? Ask.</h2>
+              <h2 id="cta-heading" className="ppg-cta-title">
+                Not sure which plan? <span className="ppg-acc">Ask Lakshya.</span>
+              </h2>
               <p className="ppg-cta-body">
                 Show Lakshya what you have now. You leave the call knowing which plan fits.
               </p>
