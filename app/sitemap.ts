@@ -363,7 +363,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'done-for-you-social-media-management',
   ].map((slug) => ({
     url: `${SITE_URL}/${slug}`,
-    lastModified: new Date('2026-11-25'),
+    lastModified: new Date('2026-12-04'),
     changeFrequency: 'monthly' as const,
     priority: 0.85,
   }));

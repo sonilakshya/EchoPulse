@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import OfferLanding from '@/components/landing/OfferLanding';
 import { LandingDetails, LandingHero, LandingIntro } from '@/components/landing/LandingSections';
 import type { LandingPage } from '@/lib/landingPages';
-import { PRESENCE } from '@/lib/pricing';
+import { GROWTH, PILOT, PRESENCE } from '@/lib/pricing';
 import { AREA_SERVED } from '@/lib/schema';
 import { ogImages } from '@/lib/ogImages';
 
@@ -21,7 +21,7 @@ export function landingMetadata(page: LandingPage): Metadata {
   };
 }
 
-/** The page: H1 and one ask, the homepage work wall and pricing, plus Service, Offer and FAQPage schema that match the visible text. */
+/** The page: H1 and one ask, the offer sections and the homepage work wall, plus Service, Offer and FAQPage schema that match the visible text. */
 export function LandingPageView({ page }: { page: LandingPage }) {
   const url = `${SITE_URL}/${page.slug}`;
   const graph = {
@@ -36,19 +36,20 @@ export function LandingPageView({ page }: { page: LandingPage }) {
         url,
         provider: { '@id': `${SITE_URL}/#organization` },
         areaServed: AREA_SERVED,
-        offers: {
-          '@type': 'Offer',
-          name: PRESENCE.name,
-          price: PRESENCE.priceUsd,
-          priceCurrency: 'USD',
-          priceSpecification: {
-            '@type': 'UnitPriceSpecification',
-            price: PRESENCE.priceUsd,
+        offers: [PILOT, PRESENCE, GROWTH].map((plan) => {
+          const monthly = plan.key !== 'pilot';
+          return {
+            '@type': 'Offer',
+            name: plan.name,
+            description: plan.tagline,
+            price: plan.priceUsd,
             priceCurrency: 'USD',
-            unitText: 'MONTH',
-          },
-          url,
-        },
+            priceSpecification: monthly
+              ? { '@type': 'UnitPriceSpecification', price: plan.priceUsd, priceCurrency: 'USD', unitCode: 'MON', unitText: 'month' }
+              : { '@type': 'PriceSpecification', price: plan.priceUsd, priceCurrency: 'USD' },
+            url: plan.key === 'pilot' ? `${SITE_URL}/pilot` : `${SITE_URL}/pricing`,
+          };
+        }),
       },
       {
         '@type': 'FAQPage',
