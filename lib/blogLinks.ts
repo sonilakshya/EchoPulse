@@ -177,7 +177,7 @@ export type BlogAsk = {
 };
 
 const CALL_SUB =
-  '15 minutes with Lakshya, the founder. He looks at your site and tells you the first three things he would fix.';
+  '15 minutes with Lakshya, the founder. You get the first three things to fix on your site.';
 
 export function blogAskFor(service: ServiceSlug): BlogAsk {
   if (service === 'video-editing' || service === 'ad-creatives') {
@@ -199,7 +199,7 @@ export function blogAskFor(service: ServiceSlug): BlogAsk {
       ...call,
       linkLabel: 'See what this did for MagicBNB',
       linkHref: '/case-studies/magicbnb-seo-aeo',
-      lead: 'Want posts like this on your own site? Book 15 minutes with Lakshya. He will look at your site and tell you the first three things he would fix.',
+      lead: 'Want posts like this on your own site? Book 15 minutes with Lakshya and get the first three things to fix on your site.',
       short: 'Want posts like this on your own site? Book 15 minutes and get the first three things to fix.',
       closeHead: 'Want the first three fixes for your own site?',
     };
@@ -213,7 +213,7 @@ export function blogAskFor(service: ServiceSlug): BlogAsk {
       short: `Want this done for you, in your own voice? Book 15 minutes, or look at the ${PILOT.priceLabel} Pilot.`,
       closeHead: 'Want this done for you, in your own voice?',
       closeSub:
-        '15 minutes with Lakshya, the founder. He looks at your profile and your last few posts and tells you the first three things he would fix.',
+        '15 minutes with Lakshya, the founder. You get the first three things to fix on your profile and your last few posts.',
     };
   }
   // Websites, automations, apps: builds, quoted in writing before any payment.

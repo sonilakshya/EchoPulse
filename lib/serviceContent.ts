@@ -99,7 +99,7 @@ const FAQ_CANCEL = {
 };
 const FAQ_CALL = {
   q: 'What happens on the free call?',
-  a: 'You get 15 minutes with Lakshya Soni, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. You do not need anything prepared, and you leave with those three fixes whether or not you work with us.',
+  a: 'You get 15 minutes with Lakshya Soni, the founder. Lakshya looks at your site and your last few posts, and you get the first three things to fix. You do not need anything prepared, and you keep those three fixes whether or not you hire us.',
 };
 
 export const serviceContent: Record<string, ServiceContent> = {
@@ -118,7 +118,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     whoFor: [],
     notFor: [],
     process: [
-      { days: 'Day 1', title: 'A free 15-minute call', body: 'You talk to Lakshya, the founder. He looks at your site and recent posts and tells you the first three things he would fix.' },
+      { days: 'Day 1', title: 'A free 15-minute call', body: 'You talk to Lakshya, the founder, who looks at your site and recent posts. You get the first three things to fix.' },
       { days: 'Days 1 to 14', title: 'The Pilot', body: 'A recorded 60-minute strategy session and brand brief, then 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan. No monthly plan unless you choose one.' },
       { days: 'Every week after', title: 'Presence Engine', body: 'A 20 to 30 minute call each week to plan, go over the numbers and decide what to improve. We make and post the work, and reply within 3 hours in the workday.' },
     ],
@@ -184,35 +184,35 @@ export const serviceContent: Record<string, ServiceContent> = {
   // PERSONAL BRANDING (new): the canonical service page for the cluster.
   // ─────────────────────────────────────────────────────────────────────────
   'personal-branding': {
-    title: 'Personal Branding Agency: Done-for-You Services | EchoPulse',
-    metaDescription: `Done-for-you personal branding for founders: LinkedIn posts, short videos, your website and search, run 1:1 by founder Lakshya Soni. From ${P} a month.`,
-    h1: 'Done-for-you personal branding for founders and business owners',
+    title: 'Personal Branding Services for Founders | EchoPulse',
+    metaDescription: `Personal branding for founders and business owners: LinkedIn posts, short videos and your website, made and posted for you. 2 free edits, then from ${PI}.`,
+    h1: 'Personal branding for founders and business owners',
     quickAnswer: [
-      'EchoPulse is a personal branding agency that builds a founder\'s reputation online by planning, making and posting LinkedIn posts and short videos, and keeping their website and Google presence in step with them.',
-      `It is for founders and business owners who want to be known and trusted in their field over years, and it starts with 2 free edits, a ${PI} 14-day Pilot, or ${P} a month with a weekly call.`,
+      'Personal branding is shaping what people find when they look you up: your posts, short videos, website and Google results, planned together and published for you.',
+      `It is for founders, business owners, business coaches and real estate agents, and it starts with 2 free edited videos, then a ${PI} 14-day Pilot or ${P} a month.`,
     ],
-    lede: 'You work 1:1 with Lakshya Soni, the founder: Lakshya takes your calls, and on Presence Engine you speak every week about what to post, what the numbers say and what to improve.',
+    lede: 'You work with Lakshya Soni, the founder. On Presence Engine you talk every week about what to post, what the numbers say and what to fix.',
     whoFor: [
       'Founders whose buyers, investors or hires look them up before saying yes',
-      'Consultants, coaches and experts whose name is the business',
-      'Business owners who want their posts, videos and website to tell one story',
-      'Founders who want one person to call, not an account team',
-      'Anyone building a reputation over years rather than chasing one viral month',
+      'Business coaches and consultants whose name is the business',
+      'Real estate agents who want to be the first name a local buyer or seller trusts',
+      'Business owners who want posts, videos and website to tell one story',
+      'Anyone who wants one person to call, not an account team',
     ],
     notFor: [
       'You need leads this month. A reputation builds over months, and we commit to the work, not to followers or revenue.',
-      'You want PR placements, media training or speaking bookings. We do content, your website and search visibility, not PR.',
-      'You do not want to talk, record or review anything. The content starts from you.',
-      'You want someone to invent your opinions. We sharpen what you think; we do not supply a point of view.',
+      'You want press placements, media training or speaking bookings. We do content, your website and search, not PR.',
+      'You will not talk, record or review anything. The content starts from you.',
+      'You want someone to invent your opinions. We sharpen what you think. We do not supply a point of view.',
     ],
     process: [
-      { days: 'Within 48 hours', title: 'Free sample', body: 'Send footage you already have and get 2 edited videos back. No card, no call, and you keep the files.' },
-      { days: 'Days 1 to 14', title: 'Pilot', body: 'A recorded 60-minute strategy session and brand brief, 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan.' },
-      { days: 'Month 1', title: 'Foundations', body: 'On Presence Engine: a monthly content calendar, a weekly shot list, help filming, and a free website tune-up so your site says what your posts say.' },
-      { days: 'Every week', title: 'The weekly call', body: 'On Presence Engine, 20 to 30 minutes with Lakshya to plan the week, go over the numbers and decide what to improve. We schedule and post every approved piece.' },
+      { days: 'Within 48 hours', title: 'See the work first', body: 'Send footage you already have. Get 2 edited videos back, free. No card, no call, and you keep the files.' },
+      { days: 'Days 1 to 14', title: 'Pilot, $299 one-off', body: 'A recorded 60-minute strategy session and brand brief, then 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan.' },
+      { days: 'Month 1', title: 'Foundations', body: 'On Presence Engine: a content calendar, a weekly shot list, help filming, and a free website tune-up so your site says what your posts say.' },
+      { days: 'Every week', title: 'The weekly call', body: 'On Presence Engine, 20 to 30 minutes with Lakshya to plan the week, go over the numbers and decide what to improve. We schedule and post every piece you approve.' },
     ],
     priceTable: [
-      rowFree('2 short-form videos edited from footage you already have, back within 48 hours, so you can judge the work first.'),
+      rowFree('2 short-form videos edited from footage you already have, back within 48 hours. You keep the files.'),
       rowPilot('Recorded strategy session and brand brief, 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan.'),
       rowPresence('A weekly call, 8 to 9 short videos and 8 photo or carousel posts a month, posting done for you, a website tune-up, and pages and a Google Business Profile so you show up on Google and ChatGPT.'),
       rowGrowth('20 social posts, 12 SEO blogs, 10 short-form edits plus 10 clips and 2 long-form edits, a website rebuild, a call and an audit every week, and ad creatives if you run ads.'),
@@ -222,36 +222,40 @@ export const serviceContent: Record<string, ServiceContent> = {
     proof: ['magicbnb', 'whites-and-brights'],
     faq: [
       {
-        q: 'What does a personal branding agency actually do?',
+        q: 'What does a personal branding service actually do?',
         a: 'It plans, makes and publishes the content that shapes what people find when they look you up. With us that means LinkedIn posts and carousels written from your own stories, short videos edited from footage you record, a website that matches, and pages and a Google profile that help you show up in search and AI answers.',
       },
       {
-        q: 'How much does personal branding cost with EchoPulse?',
-        a: `The first 2 edited videos are free. The Pilot is ${PI} for 14 days. Presence Engine, at ${P} a month, covers the weekly call, 8 to 9 short videos, 8 posts, posting and your website. Growth, at ${G} a month, includes 20 social posts, 12 blogs, 10 short-form edits and a website rebuild, with a call and an audit every week, and ad creatives if you run ads. Bigger scopes are quoted in writing first.`,
+        q: 'How much does personal branding cost?',
+        a: `The first 2 edited videos are free. The Pilot is ${PI} for 14 days, one-off. Presence Engine is ${P} a month for a weekly call, 8 to 9 short videos, 8 posts, posting and a website tune-up. Growth is ${G} a month and adds 12 SEO blogs, 20 social posts and a website rebuild, with a call and an audit every week. Bigger scopes are quoted in writing first.`,
       },
       {
-        q: 'Who will I actually work with?',
-        a: 'Lakshya Soni, the founder, takes your calls and leads the work, and on Presence Engine you talk every week. Shaurya, our design lead, handles design and visuals. A small team edits and writes against your brand brief. You are never handed to an account manager you have not met, and on Presence Engine replies come within 3 hours in the workday.',
+        q: 'How long does it take to work?',
+        a: 'Expect months, not weeks. Month one sets up your brief, your website and your calendar. The months after build a record of consistent, specific posts and videos that people can find and check. We read the numbers on the weekly call and adjust. We do not promise followers or leads, because nobody honest can.',
+      },
+      {
+        q: 'What do I need to do?',
+        a: 'Show up and approve. Talk to Lakshya on the strategy session and the weekly call, record short clips on your phone from the weekly shot list, and approve each piece before it goes out. We do the planning, editing, writing, scheduling and posting. Expect to give a few hours a month, more in month one.',
       },
       {
         q: 'Do I have to be on camera?',
-        a: 'No. Posts can come entirely from what you tell us on calls. Short video is a large part of Presence Engine, so it helps if you will record on a phone, and the weekly shot list tells you what to film. If you would rather not appear on camera, we talk through the right mix for you on the first call.',
-      },
-      {
-        q: 'How long does personal branding take to work?',
-        a: 'Expect months, not weeks. The first month sets up your brief, your website and your calendar. The months after build a record of consistent, specific posts and videos that people can find and check. We read the numbers on the weekly call and adjust. We do not guarantee followers or leads, because nobody honest can.',
-      },
-      {
-        q: 'How is this different from hiring a LinkedIn ghostwriter?',
-        a: 'A ghostwriter writes posts. A personal branding service looks after the whole picture people see: posts, short videos, your website and how you show up on Google and in AI answers, planned together so they say the same thing. If posts are all you need, our LinkedIn ghostwriting service covers that on its own.',
-      },
-      {
-        q: 'Do you do PR or get me featured in the press?',
-        a: 'No. We do content, your website and search visibility. We do not sell press placements, media training or speaking bookings. If PR is what you need, hire a PR firm. We are happy to work alongside one, so your posts and your website back up the coverage when people look you up afterwards.',
+        a: 'No. Posts can come entirely from what you tell us on calls. Short video is a large part of Presence Engine, so it helps if you will record on a phone, and the weekly shot list tells you what to film. If you would rather not appear on camera, we work out the right mix with you on the first call.',
       },
       {
         q: 'Will the posts and videos sound like me?',
-        a: 'That is the standard we work to. Everything starts from your own words: the weekly call on Presence Engine and Growth, and the recorded strategy session and brand brief on the Pilot and Growth. A person edits every piece, and nothing is posted until you approve it. Expect more notes on the first few pieces while we learn your voice, and fewer after that.',
+        a: 'That is the standard we work to. Everything starts from your own words: the recorded strategy session and brand brief, and the weekly call on Presence Engine and Growth. A person edits every piece, and nothing is posted until you approve it. Expect more notes on the first few pieces while we learn your voice, and fewer after that.',
+      },
+      {
+        q: 'Do I own what you make?',
+        a: 'Yes. You keep every video, post and brief we make for you, whether or not you continue. Your accounts stay yours too. If we post for you, we use access you grant and you can remove it at any time.',
+      },
+      {
+        q: 'How is this different from a freelancer or an AI tool?',
+        a: 'A freelancer or an AI tool gives you posts or clips. We run the whole picture people see: posts, short videos, your website and how you show up on Google and in AI answers, planned together so they say the same thing. A person reviews every piece, and Lakshya is on your calls.',
+      },
+      {
+        q: 'Do you do PR or get me featured in the press?',
+        a: 'No. We do content, your website and search visibility. We do not sell press placements, media training or speaking bookings. If you need PR, hire a PR firm. We are happy to work alongside one, so your posts and website back up the coverage when people look you up afterwards.',
       },
       {
         q: 'What proof do you have?',
@@ -272,35 +276,35 @@ export const serviceContent: Record<string, ServiceContent> = {
   // VIDEO EDITING
   // ─────────────────────────────────────────────────────────────────────────
   'video-editing': {
-    title: 'Video Editing Services for Founders, Free Sample | EchoPulse',
-    metaDescription: `Video editing services for founders: Reels, Shorts, YouTube and podcast edits with captions and hooks. 2 free edits back in 48 hours, then from ${PI}.`,
-    h1: 'Video editing services for founders and small businesses',
+    title: 'Video Editing for Founders, 2 Free Edits | EchoPulse',
+    metaDescription: `Video editing for founders, coaches and agents: Reels, Shorts, YouTube and podcast edits with captions and hooks. 2 free edits in 48 hours, then from ${PI}.`,
+    h1: 'Video editing for founders, coaches and real estate agents',
     quickAnswer: [
-      'EchoPulse edits short-form and long-form video for founders, including Reels, TikToks, Shorts, YouTube, podcasts and course modules, with captions, hooks, pacing and music done for you.',
-      `It is for founders, coaches and business owners who already record and want it edited well, and it starts with 2 free edits back in 48 hours, then the ${PI} Pilot or ${P} a month.`,
+      'Video editing here means we cut your raw footage into finished Reels, TikToks, Shorts, YouTube videos, podcast episodes and listing tours, with captions, hooks, pacing and music done.',
+      `It is for founders, business owners, coaches and real estate agents who already record, and it starts with 2 free edits back in 48 hours, then a ${PI} Pilot or ${P} a month.`,
     ],
-    lede: 'You send footage to a team that learns your style, and Lakshya, the founder, is on your calls, so the edits get sharper month after month instead of starting over each time.',
+    lede: 'You send footage. Short-form edits come back in 48 hours, and Lakshya, the founder, is on your calls so the edits get sharper each month.',
     whoFor: [
-      'Founders who record talks, podcasts or talking-head clips and never get around to editing them',
-      'Coaches and course creators who need short clips and module edits on a steady schedule',
-      'Business owners who want 8 to 9 short videos a month without hiring an in-house editor',
+      'Founders who record talks, podcasts or talking-head clips and never get to editing them',
+      'Business coaches and course creators who need short clips and module edits on a steady schedule',
       'Real estate agents and property teams who need listing reels cut for each platform',
+      'Business owners who want 8 to 9 short videos a month without hiring an in-house editor',
       'Anyone who wants to judge the editing on their own footage before paying',
     ],
     notFor: [
-      'You have no footage and will not record, even on a phone. Editing needs raw material to start from.',
-      'You need someone to run your ad spend. We make video and ad creative; we do not manage campaigns.',
-      'You need a 24-hour turnaround every week as standard. Standard is 48 hours on short-form edits.',
+      'You have no footage and will not record, even on a phone. Editing needs raw material.',
+      'You need someone to run your ad spend. We make video and ad creative. We do not manage campaigns.',
+      'You need 24-hour turnaround every week. Standard is 48 hours on short-form edits.',
     ],
     process: [
-      { days: 'Day 0', title: 'Send footage', body: 'Upload to a shared Google Drive or Dropbox folder with a two-line brief on the goal. The free sample starts here too.' },
+      { days: 'Day 0', title: 'Send footage', body: 'Upload to a shared Google Drive or Dropbox folder with a two-line brief on the goal. Phone footage is fine. The free sample starts here too.' },
       { days: 'Within 48 hours', title: 'Short-form edits back', body: 'Captions, hooks, pacing, music and color, exported for each platform you post to. Long-form takes longer, depending on length.' },
-      { days: 'Days 1 to 14', title: 'Pilot', body: '6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan, after a recorded 60-minute strategy session.' },
+      { days: 'Days 1 to 14', title: 'Pilot, $299 one-off', body: '6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan, after a recorded 60-minute strategy session.' },
       { days: 'Every week', title: 'Presence Engine', body: 'A weekly call and shot list, help filming, 8 to 9 edits a month plus up to 5 extra clips, scheduled and posted for you.' },
     ],
     priceTable: [
       rowFree('2 short-form videos edited from footage you already have, back within 48 hours. You keep the files.'),
-      rowPilot('6 short-form video edits with a 48-hour turnaround each, plus 2 posts, 1 blog, a content audit and a 30-day plan.'),
+      rowPilot('6 short-form video edits with a 48-hour turnaround, plus 2 posts, 1 blog, a content audit and a 30-day plan.'),
       rowPresence('8 to 9 short-form videos a month, up to 5 extra clips from footage you have, a weekly shot list, help filming and posting.'),
       rowGrowth('10 short-form edits, 10 clips and 2 long-form edits (YouTube or podcast) a month, alongside every other channel.'),
       rowCustom('Podcast or YouTube editing at volume, course modules and launch content, with a fixed price in writing first.'),
@@ -309,36 +313,40 @@ export const serviceContent: Record<string, ServiceContent> = {
     proof: ['magicbnb'],
     faq: [
       {
-        q: 'How fast do I get my edits back?',
-        a: 'Short-form edits come back within 48 hours of us receiving the footage, on the free sample, the Pilot and the monthly plans. Long-form takes longer and depends on the length of the video. If a launch or a listing date depends on it, ask on the call, and we will tell you honestly whether a faster turnaround is possible that week.',
+        q: 'How much does video editing cost?',
+        a: `The first 2 edits are free. The Pilot is ${PI} for 14 days, one-off, and includes 6 short-form edits. Presence Engine is ${P} a month for 8 to 9 short videos plus up to 5 extra clips. Growth is ${G} a month for 10 short-form edits, 10 clips and 2 long-form edits, plus content, website and search. Larger volumes are quoted in writing before you pay.`,
       },
       {
-        q: 'How much does video editing cost?',
-        a: `The first 2 edits are free. The Pilot is ${PI} for 14 days and includes 6 short-form edits. Presence Engine is ${P} a month for 8 to 9 short videos plus up to 5 extra clips, and Growth is ${G} a month for 10 edits, 10 clips and 2 long-form edits. Larger volumes are quoted in writing before you pay.`,
+        q: 'How fast do I get my edits back?',
+        a: 'Short-form edits come back within 48 hours of us receiving the footage, on the free sample, the Pilot and Presence Engine. Long-form takes longer and depends on the length of the video. If a launch or a listing date depends on it, say so on the call and we will tell you honestly whether faster is possible that week.',
+      },
+      {
+        q: 'What do I need to do?',
+        a: 'Send footage and a two-line brief: what the video is for, who it is for, and anything to keep or cut. Phone footage is fine. Review the edit and send notes. That is all. On Presence Engine, the weekly shot list tells you what to film, so you know before you press record.',
       },
       {
         q: 'What kinds of video do you edit?',
-        a: 'Reels, TikToks, YouTube Shorts, YouTube long-form, podcast episodes and highlight clips, course modules, LinkedIn video, talking-head founder content, and property and listing tours. Each one is cut for where it will be posted, with the right aspect ratio, captions and export settings for that platform rather than one master file squeezed into every slot.',
+        a: 'Reels, TikToks, YouTube Shorts, YouTube long-form, podcast episodes and highlight clips, course modules, LinkedIn video, talking-head founder content, and listing tours. Each one is cut for where it will be posted, with the right aspect ratio, captions and export settings, not one master file squeezed into every slot.',
       },
       {
-        q: 'How do I send footage?',
-        a: 'We set up a shared Google Drive or Dropbox folder for you. Upload the raw files with a short brief: what the video is for, who it is for, and anything you want kept or cut. Phone footage is fine. On Presence Engine, the weekly shot list tells you what to film before you press record.',
+        q: 'What if I do not like the edit?',
+        a: 'Tell us what to change and we re-do it. There is no cap on rounds. Each edit is redone until you would post it under your own name. A new brief after you approved, or new footage, counts as new work, and we say so before starting. Most people send fewer notes after the first few edits.',
       },
       {
-        q: 'How many revisions do I get?',
-        a: 'There is no cap on rounds. Each edit is re-done until you would post it under your own name. A change of brief after you approved it, or new footage, counts as new work, and we tell you which before starting. Most founders send fewer notes after the first few edits, once we know their style.',
+        q: 'Do I own the edited videos?',
+        a: 'Yes. You keep every file we make, whether or not you continue, including the 2 free edits. We send a master file plus exports for each platform you post to. Your raw footage stays yours too, and we do not reuse it for anyone else. You can ask us to delete it when you leave.',
       },
       {
-        q: 'Will my videos look like everyone else\'s template?',
-        a: 'No. We start from your brief, your audience and the platform, then choose the hook, pacing, captions and music for that. The team keeps your brief and your past edits on file, and on Presence Engine you talk to Lakshya every week, so the style follows what your audience responds to instead of a preset.',
+        q: 'How is this different from a freelancer or an AI tool?',
+        a: 'A freelancer or an AI clipping tool gives you a cut. We start from your brief and your audience, choose the hook, pacing, captions and music for each platform, and a person checks every edit. The team keeps your style on file, and Lakshya is on your calls, so edits improve month after month.',
       },
       {
         q: 'Can I try it before paying anything?',
-        a: 'Yes. Send footage you already have, such as a talk, a podcast, a listing tour or a phone clip, and get 2 edited short videos back within 48 hours. No card and no call are needed, and you keep the files whether or not you hire us afterwards.',
+        a: 'Yes. Send footage you already have, such as a talk, a podcast, a listing tour or a phone clip, and get 2 edited short videos back within 48 hours. No card and no call needed, and you keep the files whether or not you hire us afterwards.',
       },
       {
         q: 'Who will I actually be working with?',
-        a: 'Lakshya Soni, the founder, takes the calls and reviews the work. Shaurya leads design, and a small team edits. You are not passed to an account manager: the person you talk to on the call is the person who answers for the result, and replies come within 3 hours in the workday on Presence Engine.',
+        a: 'Lakshya Soni, the founder, takes the calls and reviews the work. Shaurya leads design, and a small team edits against your brief. You are not passed to an account manager, so the person on your call answers for the result. On Presence Engine, replies come within 3 hours in the workday.',
       },
       FAQ_CANCEL,
       FAQ_CALL,
@@ -356,29 +364,29 @@ export const serviceContent: Record<string, ServiceContent> = {
   // ─────────────────────────────────────────────────────────────────────────
   'linkedin-ghostwriting': {
     title: 'LinkedIn Ghostwriting Services for Founders | EchoPulse',
-    metaDescription: `LinkedIn ghostwriting for founders, written from your own recorded words so every post sounds like you. You approve each post. ${PI} Pilot, then ${P} a month.`,
+    metaDescription: `LinkedIn ghostwriting for founders and business owners, written from your own recorded words so it sounds like you. You approve every post. From ${PI}.`,
     h1: 'LinkedIn ghostwriting for founders and business owners',
     quickAnswer: [
-      'LinkedIn ghostwriting means someone writes the posts and carousels that publish under your name; EchoPulse writes them from your own words, recorded on your strategy session or weekly calls, and you approve each one before it goes out.',
-      `It is for founders and business owners with real opinions and stories but no time to write, and it starts with the ${PI} 14-day Pilot (2 posts) or ${P} a month for 8 posts.`,
+      'LinkedIn ghostwriting means someone writes the posts and carousels that publish under your name; we write them from your own words, recorded on a strategy session or weekly calls, and you approve each one first.',
+      `It is for founders, business owners and business coaches with real opinions and stories but no time to write, and it starts with the ${PI} 14-day Pilot (2 posts) or ${P} a month for 8 posts.`,
     ],
-    lede: 'We are building your reputation over years, not filling a calendar, so your posts, your videos and your website should all say the same thing about you.',
+    lede: 'Your posts, short videos and website should all say the same thing about you. We build that over months, not a quota of posts.',
     whoFor: [
       'Founders whose buyers check LinkedIn before they reply to an email',
-      'Consultants, coaches and B2B owners with opinions and client stories and no time to write',
-      'Founders who tried AI tools and got posts that did not sound like them',
-      'Anyone who wants posts, short videos and a website that tell one story, run by one person they can call',
+      'Business coaches, consultants and B2B owners with opinions and client stories and no time to write',
+      'Real estate agents who want to be known for their market, not just their listings',
+      'Anyone who tried AI tools and got posts that did not sound like them',
     ],
     notFor: [
       'You want posts published without reading them. Nothing goes out until you approve it.',
       'You want someone to invent your opinions. We write down and sharpen what you think.',
-      'You need leads this month. A reputation on LinkedIn builds over months, and we do not guarantee followers or leads.',
+      'You need leads this month. A reputation on LinkedIn builds over months, and we do not promise followers or leads.',
       'You want engagement pods, bought followers or automated comments. We do not do them.',
     ],
     process: [
       { days: 'Day 1', title: 'Strategy session', body: 'On the Pilot or Growth, a recorded 60-minute session on your offer, your buyers and your stories, written up as a brand brief you keep. On Presence Engine and Growth, posts are also planned on the weekly call.' },
-      { days: 'Days 1 to 14', title: 'Pilot', body: '2 posts or carousels in your voice, plus 6 short-form edits, 1 sourced blog, a content audit and a 30-day plan.' },
-      { days: 'Each month', title: 'A calendar you approve', body: 'A monthly content calendar built from what you have told us and the questions your buyers ask. You approve the plan before we write.' },
+      { days: 'Days 1 to 14', title: 'Pilot, $299 one-off', body: '2 posts or carousels in your voice, plus 6 short-form edits, 1 sourced blog, a content audit and a 30-day plan.' },
+      { days: 'Each month', title: 'A calendar you approve', body: 'A monthly content calendar built from what you told us and the questions your buyers ask. You approve the plan before we write.' },
       { days: 'Every week', title: 'Write, approve, post', body: 'Drafts come to you for approval. On Presence Engine we then schedule and post them, and the weekly call goes over what worked.' },
     ],
     priceTable: [
@@ -391,42 +399,47 @@ export const serviceContent: Record<string, ServiceContent> = {
     proof: ['magicbnb'],
     faq: [
       {
-        q: 'How much does LinkedIn ghostwriting cost with you?',
-        a: `The Pilot is ${PI} for 14 days and includes 2 posts or carousels written after a recorded strategy session. Presence Engine is ${P} a month for 8 photo or carousel posts, 8 to 9 short videos and a weekly call. Growth is ${G} a month for 20 social posts and every other channel. Prices are fixed and published.`,
-      },
-      {
-        q: 'Will the posts sound like me?',
-        a: 'That is the standard we write to. Every post starts from your own words, recorded on the Pilot or Growth strategy session or on the weekly call on Presence Engine and Growth, so the stories and phrases are ones you have actually used. A person edits every draft and removes the usual AI tells, and you approve each post before it goes out. Expect more edits on the first few posts while we learn how you talk.',
-      },
-      {
-        q: 'Will people know someone else writes my posts?',
-        a: 'Only if you tell them, and many founders do. The ideas, stories and opinions are yours, taken from your recorded calls and your notes; we shape them into posts. Because you approve every post, nothing goes out under your name that you would not say yourself in a meeting.',
+        q: 'How much does LinkedIn ghostwriting cost?',
+        a: `The Pilot is ${PI} for 14 days, one-off, and includes 2 posts or carousels written after a recorded strategy session. Presence Engine is ${P} a month for 8 photo or carousel posts, 8 to 9 short videos and a weekly call. Growth is ${G} a month for 20 social posts plus blogs, video and your website. Prices are fixed and published.`,
       },
       {
         q: 'How many posts do I get a month?',
         a: 'Presence Engine includes 8 photo or carousel posts a month. Growth includes 20 social posts a month across the platforms your buyers use. Carousels count toward those totals. The Pilot includes 2 posts over 14 days, so you can read the writing before choosing a monthly plan.',
       },
       {
-        q: 'Do I have to approve every post?',
-        a: 'Yes. You see every draft before it is scheduled. There is no cap on revision rounds: we rewrite until you would post it under your own name. On Presence Engine we then schedule and post it for you; on other plans we send the approved post ready to paste.',
+        q: 'What do I need to do?',
+        a: 'Talk to us, then approve. You give us the strategy session on the Pilot or Growth, or a weekly call on Presence Engine and Growth. We turn what you say into drafts. You read each draft and reply with changes or a yes. Expect about an hour in month one and a short call each week after.',
       },
       {
-        q: 'Do you need access to my LinkedIn account?',
-        a: 'To post for you, yes, through access you grant and can remove at any time. If you would rather post yourself, we send the approved posts and images ready to paste. Either way the account stays yours, and so does everything we write for it.',
+        q: 'Will the posts sound like me?',
+        a: 'That is the standard we write to. Every post starts from your own words, recorded on the strategy session or the weekly call, so the stories and phrases are ones you have used. A person edits every draft and removes the usual AI tells, and you approve each post. Expect more edits on the first few posts while we learn how you talk.',
       },
       {
-        q: 'How is this different from hiring a freelance writer?',
-        a: 'A freelance writer usually sends text. With us, the posts come from your own recorded words, they sit alongside your short videos and your website, and on Presence Engine you talk to Lakshya, the founder, every week about what is working. The aim is a reputation that builds over years, not a quota of posts.',
+        q: 'What if I do not like a draft?',
+        a: 'Tell us what is off and we rewrite it. There is no cap on revision rounds. We rewrite until you would post it under your own name. Nothing is scheduled or posted until you approve it, so a draft you dislike never goes out.',
+      },
+      {
+        q: 'Do I own the posts and my account?',
+        a: 'Yes. The account stays yours, and so does everything we write for it, whether or not you continue. To post for you on Presence Engine we use access you grant and can remove at any time. If you would rather post yourself, we send approved posts and images ready to paste.',
+      },
+      {
+        q: 'How is this different from a freelance writer or an AI tool?',
+        a: 'A freelance writer usually sends text, and an AI tool writes from a prompt. We write from your recorded words, a person edits every draft, and the posts sit alongside your short videos and website. On Presence Engine you talk to Lakshya, the founder, every week about what is working.',
+      },
+      {
+        q: 'Will people know someone else writes my posts?',
+        a: 'Only if you tell them, and many founders do. The ideas, stories and opinions are yours, taken from your recorded calls. We shape them into posts. Because you approve every post, nothing goes out under your name that you would not say yourself in a meeting.',
       },
       {
         q: 'Do you guarantee followers or leads?',
-        a: 'No. Nobody honest can. We commit to what we control: the number of posts, the quality bar, your approval before anything goes out, and a weekly look at the numbers on Presence Engine. A reputation on LinkedIn builds over months of consistent, specific posts.',
+        a: 'No. Nobody honest can. We commit to what we control: the number of posts, the quality bar, your approval before anything goes out, and a weekly look at the numbers on Presence Engine and Growth. A reputation on LinkedIn builds over months of consistent, specific posts.',
       },
       {
         q: 'Who writes the posts?',
-        a: 'Lakshya Soni, the founder, leads your account and takes the calls. A small team writes and edits against your brief, and Shaurya, our design lead, handles carousels and visuals. AI helps with transcription and first outlines; a person writes and reviews the final version of every post.',
+        a: 'Lakshya Soni, the founder, leads your account and takes the calls. A small team writes and edits against your brief, and Shaurya, our design lead, handles carousels and visuals. AI helps with transcription and first outlines. A person writes and reviews the final version of every post.',
       },
       FAQ_CANCEL,
+      FAQ_CALL,
     ],
     guides: [
       { slug: 'how-much-does-linkedin-ghostwriting-cost-2026', anchor: 'What LinkedIn ghostwriting costs in 2026' },
@@ -440,72 +453,76 @@ export const serviceContent: Record<string, ServiceContent> = {
   // BLOG PRODUCTION
   // ─────────────────────────────────────────────────────────────────────────
   'blog-production': {
-    title: 'SEO Blog Writing Services for Startups | EchoPulse',
-    metaDescription: `SEO blog writing for startups: 1,500 to 2,500 word posts, every statistic sourced, edited by a person. 1 blog in the ${PI} Pilot, 12 a month on Growth.`,
-    h1: 'SEO blog writing for startups and founders',
+    title: 'SEO Blog Writing Service for Business Owners | EchoPulse',
+    metaDescription: `SEO blog writing for founders, coaches and agents. Sourced posts of 1,500 to 2,500 words, edited by a person. 1 blog in the ${PI} Pilot, 12 a month on Growth.`,
+    h1: 'SEO blog writing for founders, coaches and business owners',
     quickAnswer: [
-      'EchoPulse writes long-form blog posts that answer the questions your buyers search on Google and ask ChatGPT, with a working source link on every statistic and a person editing every draft.',
-      `It is for founders, business owners, coaches and agents who want search traffic built on accurate content, starting with 1 blog in the ${PI} Pilot, or 12 blogs a month on Growth at ${G} a month.`,
+      'EchoPulse writes long-form blog posts that answer the questions your buyers type into Google and ask ChatGPT, with a working source link on every statistic and a person editing every draft.',
+      `It is for founders, business owners, business coaches and real estate agents, starting with 1 blog in the ${PI} Pilot, or 12 blogs a month on the Growth plan at ${G} a month.`,
     ],
-    lede: 'Blogs pay off over months and years, so we choose topics from what your buyers actually search and keep improving the posts that start to rank.',
+    lede: 'Blogs pay off over months. We pick topics from what your buyers search, write each post once, source it, and keep improving the ones that start to rank.',
     whoFor: [
-      'Startups with a product and a clear buyer, and no one with time to write',
-      'Founders whose buyers research for weeks before they book a call',
-      'B2B and service businesses that want to be quoted in Google and AI answers',
-      'Teams that have been burned by unsourced, generic AI posts',
+      'Founders and business owners whose buyers research for weeks before they call',
+      'Business coaches and consultants who want to be found by people searching for help',
+      'Real estate agents who want local searches and AI answers to name them',
+      'Anyone who tried generic AI posts and does not want to put their name on them',
     ],
     notFor: [
       'You need sales this month. Search content usually takes months to pay off.',
-      'You want dozens of short posts a month. We write fewer, longer, sourced posts.',
-      'You have no product or offer yet. Write about the offer once it exists.',
+      'You want dozens of short posts. We write fewer, longer, sourced posts.',
+      'You have no offer yet. Write about the offer once it exists.',
       'You want a guaranteed ranking. Nobody outside Google controls that.',
     ],
     process: [
-      { days: 'Day 1', title: 'Strategy session', body: 'A recorded 60-minute session on your offer, your buyers and where you have real authority. We list the questions your buyers search.' },
-      { days: 'Days 1 to 14', title: 'Pilot blog', body: '1 long-form SEO blog of about 1,500 words, sourced, plus a content audit and a 30-day plan.' },
-      { days: 'Each month', title: 'Outline, then draft', body: 'On Growth, you approve each outline before research starts, then get 4 posts a month of 1,500 to 2,500 words.' },
-      { days: 'Every week', title: 'Review and improve', body: 'A weekly audit on Growth: what is ranking, what to refresh and what to write next.' },
+      { days: 'Day 1', title: 'Strategy session', body: 'A recorded 60-minute session on your offer, your buyers and where you know more than anyone else. We list the questions your buyers search.' },
+      { days: 'Days 1 to 14', title: 'Pilot blog', body: 'On the Pilot you get 1 long-form SEO blog of about 1,500 words, sourced, plus a content audit and a 30-day plan.' },
+      { days: 'Each month on Growth', title: 'Outline, then draft', body: 'You approve each outline before research starts. Then 12 posts a month arrive, 1,500 to 2,500 words each, with title, meta description and slug.' },
+      { days: 'Every week on Growth', title: 'Check and adjust', body: 'A weekly call and audit: what is ranking, what to refresh and what to write next. Month one also checks what ChatGPT, Claude, Gemini and Perplexity say about you.' },
     ],
     priceTable: [
       rowPilot('1 long-form SEO blog (1,500 words, sourced), plus a content audit and a 30-day plan.'),
       rowPresence('Not included. Presence Engine covers your pages, Google Business Profile and structured data, but no blogs.'),
-      rowGrowth('12 long-form SEO blogs a month (1,500 to 2,500 words, sourced), with a call and an audit every week.'),
+      rowGrowth('12 long-form SEO blogs a month (1,500 to 2,500 words, sourced), a weekly call and audit, plus your content, website and AI search handled.'),
       rowCustom('More posts than Growth, or a launch, scoped with a fixed price in writing before you pay.'),
     ],
-    priceNote: 'Every statistic carries a working source link, and nothing is published until you approve it.',
+    priceNote: 'Every statistic carries a working source link, and nothing is delivered until you approve the outline and read the draft.',
     proof: ['magicbnb'],
     faq: [
       {
-        q: 'How much does a blog post cost with EchoPulse?',
-        a: `Blogs come inside plans rather than per post. The ${PI} Pilot includes 1 long-form blog of about 1,500 words, alongside 6 short-form edits, 2 posts, an audit and a 30-day plan. Growth, at ${G} a month, includes 12 blogs a month of 1,500 to 2,500 words, plus every other channel. Larger volumes are quoted in writing.`,
+        q: 'How much does blog writing cost?',
+        a: `Blogs come inside plans, not per post. The ${PI} Pilot, one-off, includes 1 sourced blog of about 1,500 words, plus 6 short-form edits, 2 posts, a content audit and a 30-day plan. Growth, ${G} a month, includes 12 blogs a month of 1,500 to 2,500 words plus your content and website. Presence Engine has no blogs. Larger volumes are quoted in writing.`,
       },
       {
         q: 'How long are the blogs?',
-        a: 'Growth blogs run 1,500 to 2,500 words, and the Pilot blog is about 1,500. The length follows the question: a post answering a narrow question stays short and direct, and a guide comparing options runs longer. We do not pad a post to hit a word count, because readers and search engines both notice.',
+        a: 'Growth posts run 1,500 to 2,500 words and the Pilot blog is about 1,500. The length follows the question. A narrow question gets a short, direct post. A comparison or guide runs longer. We do not pad a post to reach a word count, because readers and search engines both notice.',
       },
       {
-        q: 'Do you use AI to write the blogs?',
-        a: 'AI helps with research and first outlines. A person writes and edits the final draft, checks every statistic against a working source, and removes the phrases that make posts read as machine-written. If a number cannot be sourced, it comes out of the post rather than going in unsupported.',
-      },
-      {
-        q: 'Will these posts rank on Google or show up in ChatGPT?',
-        a: 'Nobody can promise a ranking or a citation, and we do not. We write for the parts search engines and AI tools lift: a direct answer near the top, question headings and sourced facts. MagicBNB is our published example, with the Search Console numbers and the problems still open on that account.',
+        q: 'What do I need to do?',
+        a: 'Three things. Join the 60-minute strategy session at the start, approve each outline before we research, and read each draft before it is final. Expect more changes on the first few posts. Once the brief is settled and we know your stories and examples, it takes very little of your time.',
       },
       {
         q: 'Who picks the topics?',
         a: 'We propose them from your brief, the questions your buyers type into Google, and your Search Console data if you have it. You approve every outline before we research or write, so no post arrives on a topic or angle you would not stand behind under your own name.',
       },
       {
-        q: 'Do you handle the SEO side too?',
-        a: 'Each post ships with a title, meta description, slug and internal link suggestions. Your pages, structured data and Google Business Profile are part of Presence Engine, and Growth rebuilds your website in month one and tunes it every month. The SEO and AI Search service page explains what each plan covers.',
+        q: 'Do you use AI to write the blogs?',
+        a: 'AI helps with research and first outlines. A person writes and edits the final draft, checks every statistic against a working source, and cuts the phrases that make posts read as machine-written. If a number cannot be sourced, it comes out of the post instead of going in unsupported.',
       },
       {
-        q: 'How much of my time does it take?',
-        a: 'A little. The 60-minute strategy session at the start, approving each outline, and a final read of each draft. Founders usually spend more time on the first few posts and much less once the brief is settled and we know which stories and examples to draw on.',
+        q: 'How is this different from a freelancer or an AI tool?',
+        a: 'A freelancer sends text and an AI tool sends a draft. We start from your brand brief, plan topics for the long run, source every statistic, and check the results every week on Growth. On Growth the same team also handles your site, your content and your AI search, so the blogs have somewhere to send people.',
       },
       {
-        q: 'How long until blog content pays off?',
-        a: 'Usually months, not weeks. New posts take time to be crawled, tested and trusted. That is why Growth includes a weekly audit, we refresh posts that are close to page one, and we plan topics for the long run instead of publishing a burst of posts and moving on.',
+        q: 'Will these posts rank on Google or show up in ChatGPT?',
+        a: 'Nobody can promise a ranking or a citation, and we do not. We write for what search engines and AI tools lift: a direct answer near the top, question headings and sourced facts. MagicBNB is our published example, with the Search Console numbers and the problems still open on that account.',
+      },
+      {
+        q: 'How long until blogs bring results?',
+        a: 'Usually months, not weeks. New posts take time to be crawled, tested and trusted. That is why Growth includes a weekly audit, why we refresh posts that are close to page one, and why we plan topics for the long run instead of publishing a burst of posts and moving on.',
+      },
+      {
+        q: 'Do I own the posts, and what if I do not like one?',
+        a: 'You keep everything we write, whether or not you continue. If a draft is not right, tell us and we redo it until you would publish it under your own name. Nothing is final without your approval.',
       },
       FAQ_CANCEL,
     ],
@@ -521,34 +538,35 @@ export const serviceContent: Record<string, ServiceContent> = {
   // ─────────────────────────────────────────────────────────────────────────
   'ad-creatives': {
     title: 'Ad Creative Services for Meta and TikTok Ads | EchoPulse',
-    metaDescription: `Ad creative for Meta, TikTok and LinkedIn: 6 ads a month on Growth, 4 static and 2 video, including new versions of what is working. ${G} a month.`,
-    h1: 'Ad creative services for brands running paid social',
+    metaDescription: `Static and video ad creative for Meta, TikTok and LinkedIn, made for founders, coaches and agents who run ads. Included in the Growth plan, ${G} a month.`,
+    h1: 'Ad creatives for founders, coaches and agents who run ads',
     quickAnswer: [
       'EchoPulse designs and edits static and video ads for Meta, TikTok, Google, LinkedIn and Pinterest, and makes new versions of whatever is working so your account always has fresh creative.',
-      `It is for founders, business owners, coaches and agents who run ads, and it is included in the Growth plan at ${G} a month when you run ads: 6 ad creatives a month, 4 static and 2 video.`,
+      `It is for founders, business owners, business coaches and real estate agents who run paid ads, and it is included in the Growth plan at ${G} a month when you run ads.`,
     ],
-    lede: 'Ads are one part of a brand people trust, so the creative is made by the same team that runs your content and website, from the same brief.',
+    lede: 'Ads that work wear out. We make the next ads before the current ones tire, from the same brief as your content and website.',
     whoFor: [
-      'DTC brands running Meta or TikTok ads that need new creative every month',
-      'Founders and service businesses whose ads have gone stale',
-      'Teams with footage, UGC or product shots that nobody has time to cut into ads',
-      'Brands that want ads, content and website to look and sound like one company',
+      'Founders and business owners whose ads have gone stale',
+      'Business coaches and consultants running ads to a call or a webinar',
+      'Real estate agents advertising listings or their own name',
+      'Anyone with footage, UGC or product shots that nobody has time to cut into ads',
     ],
     notFor: [
       'You need someone to run your ad spend. We make the creative; you or your media buyer run the campaigns.',
+      'You do not run ads and have no plan to. Growth still covers your content, website and AI search.',
       'You want a single one-off batch of ads. Ad creatives come with Growth; one-off batches are quoted on a call if they fit.',
-      'You have no offer that is selling yet. New creative cannot fix an offer people do not want.',
+      'Your offer is not selling yet. New creative cannot fix an offer people do not want.',
     ],
     process: [
-      { days: 'Day 1', title: 'Strategy session', body: 'An onboarding session on your offer, your buyers and your past ads. We review your top performers and pick new angles.' },
+      { days: 'Day 1', title: 'Strategy session', body: 'We go through your offer, your buyers and your past ads, and review your top performers to pick new angles.' },
       { days: 'Each month', title: 'Hooks and angles', body: 'You choose which angles to produce from a short list of new hooks and visual ideas.' },
       { days: 'Through the month', title: 'Production', body: 'Static designs and video ads cut from your footage, UGC or stock. Delivery dates are set in each month\'s brief.' },
-      { days: 'Each month', title: 'Review and iterate', body: 'A monthly performance review: what won, why, and what to test next. New versions of what is working come out of your 6 creatives a month.' },
+      { days: 'Each month', title: 'Review and iterate', body: 'We read what won and why, then plan what to test next. Your 6 creatives a month include new versions of whatever is working.' },
     ],
     priceTable: [
       rowPilot('Not included. The Pilot covers 6 short-form edits, 2 posts, 1 blog, a content audit and a 30-day plan.'),
       rowPresence('Not included. Presence Engine covers short videos, posts, posting and your website.'),
-      rowGrowth('Ad creatives included when you run ads: 6 a month (4 static, 2 video), plus 10 short-form edits, 20 social posts, 12 blogs, a weekly call and a weekly audit.'),
+      rowGrowth('Ad creatives included when you run ads: 6 a month (4 static, 2 video), plus your blogs, social posts, video edits, website and a weekly call and audit.'),
       rowCustom('More ad volume than Growth, or a launch, scoped with a fixed price in writing before you pay.'),
     ],
     priceNote: 'Each creative is revised until you would run it, and you keep every file.',
@@ -556,31 +574,35 @@ export const serviceContent: Record<string, ServiceContent> = {
     faq: [
       {
         q: 'How much do ad creatives cost?',
-        a: `Ad creatives are included in Growth, ${G} a month, month to month, for businesses that run ads. That is 6 ad creatives a month, 4 static and 2 video, plus 10 short-form edits, 10 clips, 2 long-form edits, 20 social posts and 12 blogs. If you need more ad volume or a launch, we quote it in writing before you pay.`,
+        a: `Ad creatives are included in Growth, ${G} a month, month to month, when you run ads. You get 6 a month, 4 static and 2 video, on top of 12 blogs, 20 social posts, 10 short-form edits, 10 clips and 2 long-form edits. Need more ads or a launch? We quote it in writing before you pay.`,
       },
       {
         q: 'Which platforms do you make ads for?',
-        a: 'Meta (Facebook and Instagram), TikTok, Google Display, LinkedIn and Pinterest. Each ad is exported in the specs and aspect ratios its placement needs, so you are not cropping a square ad into a story slot at the last minute or losing the headline under the interface.',
+        a: 'Meta (Facebook and Instagram), TikTok, Google Display, LinkedIn and Pinterest. Each ad is exported in the sizes and aspect ratios its placement needs, so you are not cropping a square ad into a story slot at the last minute or losing the headline under the interface.',
       },
       {
-        q: 'How do you deal with creative fatigue?',
-        a: 'With new ideas, not new headlines on the same video. Each month we bring fresh angles, make new versions of whatever is performing within your 6 creatives, and replace ads as their results slip. Meta\'s Andromeda update groups near-identical ads together, as our guide on it explains, so genuinely different creative matters more than many small tweaks.',
+        q: 'How do you stop my ads going stale?',
+        a: 'With new ideas, not new headlines on the same video. Each month we bring fresh angles, make new versions of whatever is performing, and replace ads as their results slip. Meta groups near-identical ads together, as our Andromeda guide explains, so genuinely different creative matters more than small tweaks.',
       },
       {
-        q: 'Do I need to send raw footage?',
-        a: 'For video ads, footage helps most, though we can also work from stock footage or UGC you already have. For static and motion graphic ads we work from your existing brand assets and product shots. The brief at the start of each month lists exactly what we need from you.',
+        q: 'What do I need to send you?',
+        a: 'For video ads, footage helps most, though we can also work from stock or UGC you already have. For static ads we use your brand assets and product shots. Each month\'s brief lists exactly what we need, and you pick the angles you want made from our short list.',
       },
       {
-        q: 'How fast is the turnaround?',
-        a: 'Delivery dates are set in each month\'s brief, once we have the assets we need from you. Motion graphic ads and longer video ads take longer than statics, and the brief gives you each date up front. New creative lands through the month, so your account is not left waiting on one tired ad.',
+        q: 'How fast do I get the ads?',
+        a: 'Delivery dates are set in each month\'s brief, once we have the assets we need from you. Video ads take longer than statics, and the brief gives you each date up front. New creative lands through the month, so your account is not waiting on one tired ad.',
       },
       {
         q: 'Do you run the ads or manage the budget?',
-        a: 'No. We make the creative and read the results from your Meta or Google reports to decide what to make next. Your team or your media buyer runs the campaigns and the budget, and we are happy to work alongside whoever does that today.',
+        a: 'No. We make the creative and read the results from your Meta or Google reports to decide what to make next. You or your media buyer run the campaigns and the budget. We are glad to work alongside whoever does that today.',
       },
       {
-        q: 'How many revisions are included?',
-        a: 'There is no cap on rounds per creative. We keep revising until it meets the brief and you would run it. A new angle or a different format after you approved the brief counts as a new creative, and we always tell you that before we start work on it.',
+        q: 'What if I do not like an ad, and do I own the files?',
+        a: 'There is no cap on rounds. We revise until you would run it. A new angle or format after you approved the brief counts as a new creative, and we tell you before starting. You keep every file we make, whether or not you continue with us.',
+      },
+      {
+        q: 'How is this different from a freelancer or an AI ad tool?',
+        a: 'A freelancer makes what you ask for, and an AI tool makes volume. We start from your brief and past results, pick new angles each month, and the same team runs your content and website, so ads, posts and landing pages say the same thing. Your weekly call covers what the ads are doing.',
       },
       FAQ_CANCEL,
       FAQ_CALL,
@@ -598,19 +620,19 @@ export const serviceContent: Record<string, ServiceContent> = {
   // ─────────────────────────────────────────────────────────────────────────
   'websites-funnels': {
     title: 'Website and Sales Funnel Design for Founders | EchoPulse',
-    metaDescription: `Websites and sales funnels for founders and small businesses, copy included. Fixed price and delivery date in writing. Tune-up included from ${P} a month.`,
-    h1: 'Websites and sales funnels for founders and small businesses',
+    metaDescription: `Websites and sales funnels for founders, coaches and agents, copy included. Fixed price and delivery date in writing. Website tune-up from ${P} a month.`,
+    h1: 'Websites and sales funnels for founders, coaches and business owners',
     quickAnswer: [
       'EchoPulse designs, writes and builds websites, landing pages and sales funnels around the one action you want a visitor to take, and tests them on real phones before launch.',
-      `It is for founders, coaches and small businesses whose site does not bring enquiries, with a website tune-up included in Presence Engine at ${P} a month and new builds quoted at a fixed price in writing.`,
+      `It is for founders, business owners, business coaches and real estate agents whose site does not bring enquiries, with a website tune-up included in Presence Engine at ${P} a month and new builds quoted at a fixed price in writing.`,
     ],
-    lede: 'Your website is where people decide whether to trust you, so we keep improving it after launch instead of handing it over and disappearing.',
+    lede: 'Your website is where people decide whether to trust you. We keep improving it after launch instead of handing it over and disappearing.',
     whoFor: [
       'Founders whose website no longer matches what they sell',
-      'Coaches and consultants who need a sales page or funnel that books calls',
-      'Small businesses getting visits but no enquiries',
+      'Business coaches and consultants who need a sales page or funnel that books calls',
+      'Business owners getting visits but no enquiries',
       'Real estate agents who need listing pages and an agent site',
-      'Anyone who wants the code and accounts in their own name',
+      'Anyone who wants the code, domain and accounts in their own name',
     ],
     notFor: [
       'You want a template site live tomorrow. A proper build takes 1 to 6 weeks.',
@@ -618,9 +640,9 @@ export const serviceContent: Record<string, ServiceContent> = {
       'You have no offer yet. A site cannot sell something that is not defined.',
     ],
     process: [
-      { days: 'Day 1', title: 'Free call and scope', body: 'We look at your site and your goal, then send a written scope, fixed price and delivery date before you pay.' },
+      { days: 'Day 1', title: 'Free call and scope', body: 'On the free 15-minute call, Lakshya looks at your site and goal. For a new build, you then get a written scope, fixed price and delivery date before you pay.' },
       { days: 'Week 1', title: 'Wireframe and copy', body: 'We map the visitor journey and the one action that matters, then write the copy and design together.' },
-      { days: 'Weeks 1 to 6', title: 'Build and test', body: 'Funnels and landing pages take 1 to 2 weeks, brand sites 3 to 4, custom Next.js builds 4 to 6, tested on real phones.' },
+      { days: 'Weeks 1 to 6', title: 'Build and test', body: 'Funnels and landing pages take 1 to 2 weeks, brand sites 3 to 4, custom Next.js builds 4 to 6. Every page is tested on real phones.' },
       { days: 'Launch + 14 days', title: 'Free fixes', body: 'Conversion tracking is set up at launch, then 14 days of free fixes. On a monthly plan, we keep tuning the site.' },
     ],
     priceTable: [
@@ -634,35 +656,39 @@ export const serviceContent: Record<string, ServiceContent> = {
     faq: [
       {
         q: 'How much does a website cost?',
-        a: `It depends on scope, so every new build is quoted in writing: fixed price, scope and delivery date before you pay, and the price does not change unless you approve a change. For ongoing work instead, Presence Engine at ${P} a month includes a website tune-up in month one and upgrades after, and Growth at ${G} a month includes a full rebuild.`,
+        a: `Every new build is quoted in writing: fixed price, scope and delivery date before you pay. The price only changes if you approve a change. For ongoing work, Presence Engine at ${P} a month includes a website tune-up in month one and upgrades after, and Growth at ${G} a month includes a full rebuild in month one.`,
       },
       {
         q: 'How long does a website take?',
         a: 'Sales funnels and landing pages take 1 to 2 weeks. Brand websites take 3 to 4 weeks. Custom Next.js builds take 4 to 6 weeks, depending on complexity. The delivery date goes in the written scope before you pay, and days spent waiting on content or approvals from you move it.',
       },
       {
-        q: 'Which platforms do you build on?',
-        a: 'Next.js for custom builds, plus Framer, Webflow, WordPress, Kajabi, GoHighLevel and ClickFunnels. We recommend one based on speed, how much you want to edit yourself, and the tools you already pay for, and we explain the trade-off in plain words before you choose.',
+        q: 'What do I need to do?',
+        a: 'Join the free call, tell us the one action you want visitors to take, send your logo, photos and any existing copy, and approve the wireframe and the finished pages. We write the copy and handle the build. Late feedback moves the delivery date, so quick answers keep the date.',
       },
       {
         q: 'Do you write the copy?',
-        a: 'Yes. Every project includes conversion copywriting, written together with the design so the words and the layout point at the same next step. We do not design around placeholder text, and we will not let a good-looking site launch with copy that does not say what you do and who it is for.',
+        a: 'Yes. Every project includes conversion copywriting, written with the design so the words and layout point at the same next step. We do not design around placeholder text, and we will not launch a good-looking site with copy that does not say what you do and who it is for.',
       },
       {
         q: 'Can you redesign my existing site?',
-        a: 'Yes, and it is common. We start by looking at what is and is not working on the current site, including where visitors drop off if you have the data, so we keep what works and replace what does not instead of starting from a blank page.',
+        a: 'Yes, and it is common. We start by looking at what works and what does not on your current site, including where visitors drop off if you have the data. We keep what works and replace what does not, instead of starting from a blank page.',
       },
       {
-        q: 'Will I own the website?',
+        q: 'Do I own the website?',
         a: 'Yes, once it is paid in full. We build in accounts you own wherever we can: your domain, hosting and code repository are in your name and paid by you directly. On handover you get the code, documentation and a walkthrough, so any developer can work on it later.',
       },
       {
-        q: 'What happens after launch?',
-        a: 'Conversion tracking is set up at launch, and you get 14 days of free fixes for anything that does not work as the scope describes. After that you can keep us on Presence Engine or Growth to keep improving the site, hire anyone to extend it, or ask us to quote a change.',
+        q: 'What if I do not like the design?',
+        a: 'There is no cap on rounds within the agreed scope. We keep refining the copy, layout and flow until you sign off. New pages or features beyond the scope are a change request: we tell you the price and the effect on the date in writing, and nothing is charged until you approve it.',
       },
       {
-        q: 'How many revisions do I get?',
-        a: 'There is no cap on rounds within the agreed scope. We keep refining the copy, layout and flow until you sign off. New pages or features beyond the scope are a change request: we tell you the price and the effect on the date in writing, and nothing is charged until you approve it.',
+        q: 'How is this different from a freelancer, a template or an AI site builder?',
+        a: 'A template or AI builder gives you a layout. A freelancer builds what you brief. We write the copy, build around one action, set up conversion tracking and test on real phones. On a monthly plan, the same team keeps tuning the site and feeds it with content, so it improves after launch.',
+      },
+      {
+        q: 'What happens after launch?',
+        a: 'Conversion tracking is set up at launch, and you get 14 days of free fixes for anything that does not work as the scope describes. After that you can stay on Presence Engine or Growth so we keep improving the site, hire anyone to extend it, or ask us to quote a change.',
       },
       FAQ_CALL,
     ],
@@ -677,17 +703,18 @@ export const serviceContent: Record<string, ServiceContent> = {
   // AUTOMATIONS
   // ─────────────────────────────────────────────────────────────────────────
   automations: {
-    title: 'Marketing Automation Services for Founders | EchoPulse',
-    metaDescription: `Lead automation for founders: instant replies, follow-up emails, CRM and booking on Make.com, ManyChat or your CRM. Starts with the ${PI} Automation Audit.`,
-    h1: 'Marketing automation for founders and small businesses',
+    title: 'Marketing Automation Services for Small Business | EchoPulse',
+    metaDescription: `Marketing automation for founders, coaches and agents: instant replies, follow-ups and booking on Make.com, ManyChat or your CRM. Audit from ${PI}, one-off.`,
+    h1: 'Marketing automation for founders, coaches and small businesses',
     quickAnswer: [
-      'EchoPulse builds the automations that answer every enquiry, follow up with every lead and put only qualified people on your calendar, using Make.com, ManyChat, GoHighLevel or your existing CRM.',
-      `It is for founders, coaches and small businesses losing leads to slow replies, and it starts with the ${PI} Automation Audit, a one-off at the Pilot price, with full builds quoted at a fixed price in writing.`,
+      'Marketing automation is a set of systems that reply to every enquiry, follow up with every lead and put only qualified people on your calendar, built on Make.com, ManyChat, GoHighLevel or the CRM you already use.',
+      `It is for founders, coaches, business owners and real estate agents losing leads to slow replies, and it starts with the ${PI} ${AUTOMATION_AUDIT.name}, with full builds quoted at a fixed price in writing.`,
     ],
-    lede: 'Automation should give you time back for years, so we build in accounts you own, write every message from your brand brief, and keep the system simple enough to maintain.',
+    lede: 'Leads go cold when nobody answers fast. We map where yours do, then build the replies, follow-ups and booking in accounts you own.',
     whoFor: [
       'Founders answering the same DMs and emails by hand every day',
       'Coaches and consultants whose leads go cold before anyone follows up',
+      'Real estate agents who need every portal and social enquiry answered in minutes',
       'Small businesses with a CRM nobody keeps up to date',
       'Teams that want enquiries qualified before they reach the calendar',
     ],
@@ -721,7 +748,11 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'How long does setup take?',
-        a: 'Most full automation stacks are live in 10 to 14 business days from kickoff. A larger build across several platforms with custom integrations gets its own delivery date in the written scope. The Automation Audit puts your first automation live within 14 days, so you see it working before committing to the full stack.',
+        a: 'Most full automation stacks are live in 10 to 14 business days from kickoff. A larger build across several platforms with custom integrations gets its own delivery date in the written scope. The Automation Audit puts your first automation live within 14 days, so you see it working before you commit to the full stack.',
+      },
+      {
+        q: 'What do I need to do?',
+        a: 'Give us about an hour to walk through how leads reach you today, and access to the tools you already use. Then read and approve the messages we write, and answer test conversations before launch. You do not need to learn Make.com or ManyChat. We build it, test it and show you how it works.',
       },
       {
         q: 'Which tools do you build with?',
@@ -743,6 +774,10 @@ export const serviceContent: Record<string, ServiceContent> = {
         q: 'What if something breaks later?',
         a: 'Platforms change, and automations can break when they do. We watch the first 30 days after launch and fix what we find, and the first 14 days of fixes are free. After that, changes are quoted or billed at a rate we agree with you in advance, and the documentation lets anyone pick it up.',
       },
+      {
+        q: 'How is this different from a freelancer or setting it up myself in a no-code tool?',
+        a: 'The tools are the same. The difference is the thinking and the finish. We start by mapping where your leads go cold, write every message from your brand brief, test end to end, and hand over documented systems in your accounts. A fixed price and delivery date are agreed in writing before you pay.',
+      },
       FAQ_CALL,
     ],
     guides: [
@@ -758,12 +793,12 @@ export const serviceContent: Record<string, ServiceContent> = {
   'apps-software': {
     title: 'Custom Software Development for Small Businesses | EchoPulse',
     metaDescription: `Custom software for small businesses: dashboards, CRMs, client portals and AI tools at a fixed price, code in your GitHub. Start with a ${PI} Build Blueprint.`,
-    h1: 'Custom software and apps for small businesses',
+    h1: 'Custom software and apps for small businesses and founders',
     quickAnswer: [
-      'EchoPulse designs and builds custom software for small businesses, such as internal dashboards, CRMs, client portals, booking systems and AI assistants, at a fixed price with the code in your own GitHub.',
-      `It is for owners whose team works across spreadsheets and rented tools that almost fit, and it starts with the ${PI} ${BUILD_BLUEPRINT.name}: ${BUILD_BLUEPRINT.scope}.`,
+      'Custom software is a dashboard, CRM, client portal, booking system or AI assistant built around how your business already works, at a fixed price agreed in writing, with the code in your own GitHub.',
+      `It is for founders, business owners and growing teams running on spreadsheets and rented tools that almost fit, and it starts with the ${PI} ${BUILD_BLUEPRINT.name}: ${BUILD_BLUEPRINT.scope}.`,
     ],
-    lede: 'We built one operating system for every Whites & Brights outlet and still look after it, because software is something your business runs on for years, not a one-time delivery.',
+    lede: 'We built one operating system for every Whites & Brights outlet and still look after it. You get the price and date in writing first, working screens every week, and the code when you pay.',
     whoFor: [
       'Owners running the business on spreadsheets, WhatsApp and several rented tools',
       'Multi-location businesses that need every branch on one system',
@@ -801,12 +836,12 @@ export const serviceContent: Record<string, ServiceContent> = {
         a: 'Between 2 and 8 weeks, depending on scope. A single dashboard or portal sits at the short end. A product with logins, payments and several types of user, such as a SaaS MVP, takes 4 to 8 weeks. The delivery date goes in the written scope, and you see working screens every week.',
       },
       {
-        q: 'What have you built?',
-        a: 'For Whites & Brights, a laundry chain in Patna, we built one operating system for every outlet: 13 store screens, a head office panel that sees every outlet live, and Brighty, an assistant that answers staff in Hindi, Hinglish and English. By our estimate with the client, it has saved more than US$3,400 in running costs and losses since launch.',
+        q: 'What do I need to do, and do I need to be technical?',
+        a: 'No. You need to know what you want customers to experience and how you want your team to work. We turn that into software and explain each decision in plain words. Expect a scoping call, a short review of the clickable prototype, and feedback on the working screens each week during the build.',
       },
       {
-        q: 'I am not technical. Can I still work with you?',
-        a: 'Yes. You only need to know what you want customers to experience and how you want your team to work. We translate that into software and explain decisions in plain words. Most of the people we build for run service businesses, not engineering teams.',
+        q: 'What have you built?',
+        a: 'For Whites & Brights, a laundry chain in Patna, we built one operating system for every outlet: 13 store screens, a head office panel that sees every outlet live, and Brighty, an assistant that answers staff in Hindi, Hinglish and English. By our estimate with the client, it has saved more than US$3,400 in running costs and losses since launch.',
       },
       {
         q: 'Will I own the code?',
@@ -815,6 +850,10 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         q: 'Why not use an off-the-shelf tool instead?',
         a: 'Often you should, and we will say so. Custom makes sense when your team bends its work around tools that almost fit, when you pay for several subscriptions to do one job, or when the way you serve customers is what sets you apart. The Blueprint is where we check that honestly before you commit to a build.',
+      },
+      {
+        q: 'How is this different from a no-code tool or a freelancer?',
+        a: 'No-code tools are quick for simple flows, but you rent them and work inside their limits. A freelancer may build well, with the scope, price and handover left up to you. We write the scope and fixed price first, show working screens weekly, and hand over documented code in your own GitHub, with 14 days of free fixes.',
       },
       {
         q: 'What can an AI tool do for a small business?',
@@ -827,10 +866,6 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         q: 'Why a small team instead of a large dev agency?',
         a: 'You talk to the people building it. Lakshya Soni, the founder, leads the build and Shaurya leads design, with a small team around them and no account managers in between. Feedback goes straight to the person making the change, and the price and date are fixed in writing before work starts.',
-      },
-      {
-        q: 'Do you take equity instead of cash?',
-        a: 'No. A fixed price keeps the relationship simple: your equity stays yours, and our job is to ship working software on the date in the scope, not to negotiate a share of your company. If cash is the constraint, the Blueprint can scope a smaller first version.',
       },
       FAQ_CALL,
     ],
@@ -845,16 +880,17 @@ export const serviceContent: Record<string, ServiceContent> = {
   // ─────────────────────────────────────────────────────────────────────────
   'seo-aeo': {
     title: 'SEO and AI Search Services for Founders | EchoPulse',
-    metaDescription: `SEO and AI search for founders: pages, structured data and sourced blogs so Google and ChatGPT can find you. From ${P} a month. See the MagicBNB numbers.`,
+    metaDescription: `SEO and AI search for founders, coaches and agents: pages, structured data and sourced blogs so Google and ChatGPT can find you. From ${P} a month.`,
     h1: 'SEO and AI search services for founders and business owners',
     quickAnswer: [
-      'SEO and AI search, also called AEO, is the work of getting your site shown in Google results and quoted in answers from tools like ChatGPT, through clear pages, structured data and sourced content.',
-      `It is for founders, business owners, coaches and agents with a real offer who want buyers to find them over the long run, starting at ${P} a month on Presence Engine, with blogs on Growth at ${G} a month.`,
+      'SEO and AI search, also called AEO, is the work of making your site easy for Google, AI Overviews, ChatGPT, Claude, Gemini and Perplexity to find, read and quote, through clear pages, structured data and sourced content.',
+      `It is for founders, business owners, coaches and real estate agents with a real offer, starting at ${P} a month on Presence Engine, with 12 SEO blogs a month on Growth at ${G} a month.`,
     ],
-    lede: 'Search is slow and it compounds, so we go over the numbers with you, every week on Presence Engine, and keep improving the pages that are closest to page one.',
+    lede: 'Search is slow and it compounds. We fix the pages you have, publish sourced answers to your buyers\' questions, and go over the numbers with you every week.',
     whoFor: [
       'Founders and service businesses whose buyers research on Google or ChatGPT before they call',
-      'Local businesses that need a Google Business Profile that matches their site',
+      'Real estate agents and local businesses that need a Google Business Profile that matches their site',
+      'Coaches and consultants who want to be the answer when buyers ask AI tools',
       'Sites that are live but barely shown in search',
       'Teams that want sourced content rather than volume',
     ],
@@ -866,8 +902,8 @@ export const serviceContent: Record<string, ServiceContent> = {
     ],
     process: [
       { days: 'Week 1', title: 'Look at what is there', body: 'We read your site, your Search Console data if you have it and the questions your buyers search, then send a list of what to fix first.' },
-      { days: 'Month 1', title: 'Fix the pages', body: 'On Presence Engine: titles, structured data, your Google Business Profile and a website tune-up. On Growth: your website rebuilt in month one.' },
-      { days: 'Every month', title: 'Publish sourced content', body: 'On Growth, 12 long-form SEO blogs a month on the questions your buyers ask, each edited by a person.' },
+      { days: 'Month 1', title: 'Fix the pages', body: 'On Presence Engine: titles, structured data, your Google Business Profile and a website tune-up. On Growth: your website rebuilt in month one, and a full audit that includes what ChatGPT, Claude, Gemini and Perplexity say about you.' },
+      { days: 'Every month', title: 'Publish sourced content', body: 'On Growth, 12 long-form SEO blogs a month on the questions your buyers ask, 1,500 to 2,500 words, sourced and edited by a person.' },
       { days: 'Every week', title: 'Read the numbers', body: 'Impressions, clicks and positions on the weekly Presence Engine call, or on the weekly call and weekly audit on Growth, to decide what to edit next.' },
     ],
     priceTable: [
@@ -880,8 +916,36 @@ export const serviceContent: Record<string, ServiceContent> = {
     proof: ['magicbnb'],
     faq: [
       {
-        q: 'What is AEO?',
-        a: 'AEO, answer engine optimization, means making your pages easy for AI tools such as ChatGPT, Perplexity and Google\'s AI answers to read and quote. In practice it overlaps heavily with SEO: a clear definition near the top, question headings, short sourced answers, structured data, and a site search engines already trust.',
+        q: 'What is the difference between SEO and AEO?',
+        a: 'SEO gets your pages found in Google results. AEO, answer engine optimization, makes those pages easy for AI tools to read and quote in their answers. They overlap heavily: a clear answer near the top, question headings, sourced facts, structured data, and a site search engines already trust. We do both as one job.',
+      },
+      {
+        q: 'How much do SEO and AI search services cost?',
+        a: `Presence Engine, ${P} a month, covers your pages, Google Business Profile and structured data, with a website tune-up and no blogs. Growth, ${G} a month, adds 12 SEO blogs a month, a month-one AI search audit, the website rebuilt in month one and tuned monthly, funnel tracking, and a call and an audit every week. Both are month to month. The ${PI} Pilot includes 1 blog.`,
+      },
+      {
+        q: 'How long does SEO take to work?',
+        a: 'Months. New and changed pages take time to be crawled, tested and trusted, and competitive keywords take longer than long questions. Plan for the long run and judge progress month by month, by impressions and positions first, then clicks and enquiries as pages climb.',
+      },
+      {
+        q: 'What do I need to do?',
+        a: 'Give us access to your site, your Google Business Profile and Search Console if you have them, and tell us what you sell and who buys. After that, join the weekly call to go over the numbers and decide what to improve. You do not need to write, edit code or learn any SEO tools.',
+      },
+      {
+        q: 'How is this different from an SEO agency?',
+        a: 'You work with Lakshya Soni, the founder, and the prices are published. We cover Google and AI answers together, include the website work, and read your numbers with you every week. We do not guarantee positions, and we do not sell reports you cannot act on. We commit to the work and show what changed each month.',
+      },
+      {
+        q: 'How do Google, ChatGPT, Claude, Gemini and Perplexity choose what to show?',
+        a: 'Google ranks pages in its results, and AI Overviews draw on pages Google has indexed. ChatGPT, Claude, Gemini and Perplexity can search the web and link the sources they use. Nobody can buy a place in them. What helps is clear pages, plain answers, structured data and facts that match across your site and profiles. We do that work and promise no position or citation.',
+      },
+      {
+        q: 'Do you guarantee rankings or AI citations?',
+        a: 'No. Nobody outside Google controls rankings, and we do not publish AI citation counts. We commit to the work: the pages, the structured data, the sourced blogs and the regular review of your numbers, and we show you exactly what changed each month.',
+      },
+      {
+        q: 'Do I need blogs to rank?',
+        a: 'Not always. For many small businesses the first gains come from fixing the pages you have, the structured data and the Google Business Profile, which Presence Engine covers. Blogs help when your buyers ask many questions before they buy, and Growth includes 12 a month.',
       },
       {
         q: 'What is the MagicBNB result?',
@@ -890,26 +954,6 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         q: 'What is still not working on that account?',
         a: 'The click-through rate was still 0.44 percent from 18 August to 16 November 2026, conversions are few, a broken inbound link still sends visitors to a 404, and some pages compete with each other for the same query. The case study lists each one next to what worked.',
-      },
-      {
-        q: 'Do you guarantee rankings or AI citations?',
-        a: 'No. Nobody outside Google controls rankings, and we do not publish AI citation counts. We commit to the work: the pages, the structured data, the sourced blogs and the regular review of your numbers, and we show you exactly what changed each month.',
-      },
-      {
-        q: 'What do I get at each price?',
-        a: `Presence Engine, ${P} a month, covers your pages, Google Business Profile and structured data, with a website tune-up and no blogs. Growth, ${G} a month, includes 12 SEO blogs a month, the month-one AI search audit, the website rebuilt in month one and tuned monthly, funnel tracking, and a call and an audit every week. Both are month to month.`,
-      },
-      {
-        q: 'How long does SEO take to work?',
-        a: 'Months. New and changed pages take time to be crawled, tested and trusted, and competitive keywords take longer than long questions. Plan for the long run and judge progress month by month, by impressions and positions first, then clicks and enquiries as pages climb.',
-      },
-      {
-        q: 'Do I need blogs to rank?',
-        a: 'Not always. For many small businesses the first gains come from fixing the pages you have, the structured data and the Google Business Profile, which Presence Engine covers. Blogs help when your buyers ask many questions before they buy, and Growth includes 12 a month.',
-      },
-      {
-        q: 'Who is this not for?',
-        a: 'Anyone who needs customers this month, since search takes months. Sites with no product or offer yet. Anyone who wants a guaranteed position. And a very small site that mainly needs to look credible, where the Pilot, with its content audit and 30-day plan, is a better first step than a monthly plan.',
       },
       FAQ_CANCEL,
       FAQ_CALL,
