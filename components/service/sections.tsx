@@ -9,6 +9,8 @@
  */
 import Image from 'next/image';
 import Link from 'next/link';
+import PlanButton from '@/components/PlanButton';
+import type { BookablePlanKey } from '@/lib/links';
 import type { ServiceView } from './resolve';
 import type { ProofCard } from './proof';
 
@@ -172,10 +174,13 @@ export function ProcessTimeline({ view }: { view: ServiceView }) {
 
 /** "$299, one-off, 14 days" -> $299 + "one-off, 14 days"; "$399 a month" -> $399 + "a month". */
 function splitPrice(price: string): { amount: string; unit: string } {
-  const m = price.match(/^(\$[\d,]+|Free)[,\s]*(.*)$/);
+  const m = price.match(/^(\$\d[\d,]*\d|\$\d|Free)[,\s]*(.*)$/);
   if (!m) return { amount: price, unit: '' };
-  return { amount: m[1], unit: m[2] || (m[1] === 'Free' ? 'no card, no call' : '') };
+  return { amount: m[1], unit: m[2] || (m[1] === 'Free' ? 'back within 48 hours' : '') };
 }
+
+/** Which booking flow a price row opens. The free sample stays a plain link. */
+const PLAN_KEY: Record<string, BookablePlanKey> = { Pilot: 'pilot', 'Presence Engine': 'presence', Growth: 'growth', Custom: 'full' };
 
 export function PriceTable({ view }: { view: ServiceView }) {
   // A plan that does not include this service is not a choice on this page.
@@ -196,16 +201,25 @@ export function PriceTable({ view }: { view: ServiceView }) {
           {plans.map((row) => {
             const feat = row.plan === 'Growth';
             const { amount, unit } = splitPrice(row.price);
+            const key = PLAN_KEY[row.plan];
             return (
               <li key={row.plan} className={feat ? 'sp-plan sp-plan-feat' : 'sp-plan'}>
                 {feat ? <span className="sp-plan-badge">Everything handled</span> : null}
-                <h3 className="sp-plan-name">{row.href ? <Link href={row.href} className="sp-plan-link">{row.plan}</Link> : row.plan}</h3>
+                <h3 className="sp-plan-name">
+                  {!key && row.href ? <Link href={row.href} className="sp-plan-link">{row.plan}</Link> : row.plan}
+                </h3>
                 <p className="sp-plan-price">
                   <span className="sp-plan-amt">{amount}</span>
                   {unit ? <span className="sp-plan-unit">{unit}</span> : null}
                 </p>
                 <p className="sp-plan-inc">{row.includes}</p>
-                {row.href ? <span className="sp-plan-go" aria-hidden="true">See {row.plan} <Mark d={ARROW} size={13} /></span> : null}
+                {/* Paid plans open the intake form with this plan picked, then
+                    the booking calendar. Its button stretches over the card. */}
+                {key ? (
+                  <div className="sp-plan-cta"><PlanButton planKey={key} variant={feat ? 'primary' : 'secondary'} location="service_page" /></div>
+                ) : row.href ? (
+                  <span className="sp-plan-go" aria-hidden="true">Get 2 free edits <Mark d={ARROW} size={13} /></span>
+                ) : null}
               </li>
             );
           })}
@@ -216,7 +230,7 @@ export function PriceTable({ view }: { view: ServiceView }) {
               <h3 className="sp-plan-name">{row.plan}: <span className="sp-plan-band-price">{row.price.toLowerCase()}</span></h3>
               <p className="sp-plan-band-inc">{row.includes}</p>
             </div>
-            {row.href ? <Link href={row.href} className="sp-arrow-link">Talk it through on a call <Mark d={ARROW} size={15} /></Link> : null}
+            <div className="sp-plan-band-cta"><PlanButton planKey="full" variant="secondary" location="service_page" /></div>
           </div>
         ))}
         <div className="sp-price-foot">

@@ -209,7 +209,13 @@
 .ppg-checks-full li { font-size: 14px; line-height: 22px; }
 
 .ppg-card-cta { align-self: end; display: grid; gap: 12px; }
-.ppg-card-cta .plan-btn { width: 100%; justify-self: stretch; }
+.ppg-card-cta .plan-btn { width: 100%; justify-self: stretch; position: static; }
+/* The whole card opens the plan form: the button's ::after covers the card.
+   The Pilot name link sits above that layer so it still goes to /pilot. */
+.ppg-card { position: relative; cursor: pointer; }
+.ppg-card-cta .plan-btn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.ppg-card-name-link { position: relative; z-index: 1; }
+.ppg-card:has(.plan-btn:focus-visible) { outline: 3px solid var(--ppg-accent); outline-offset: 3px; }
 .ppg-card-terms { font-size: 13px; line-height: 19px; color: var(--ppg-muted); text-align: center; text-wrap: balance; }
 
 /* Featured: the dark card */
@@ -600,6 +606,8 @@
     .ppg-glance-item.is-featured:hover { border-color: var(--ppg-ink); box-shadow: 0 22px 40px -22px rgba(232, 84, 26, 0.7); }
     .ppg-glance-item:hover::after { transform: translateY(3px) rotate(45deg); opacity: 0.8; }
     .ppg-book:hover { transform: translateY(-2px); }
+    .ppg-card:hover .plan-btn:not(.plan-btn-primary) { background: #0C0C0B; border-color: #0C0C0B; color: #F2EEE7; }
+    .ppg-card:hover .plan-btn-arrow { transform: translateX(3px); }
     .ppg-fit-card:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -28px rgba(12, 12, 11, 0.35); }
     .ppg-guide-link:hover { padding-left: 6px; }
   }

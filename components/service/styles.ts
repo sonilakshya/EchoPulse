@@ -98,6 +98,14 @@ export const SERVICE_SECTIONS_CSS = `
 .sp-plan-feat .sp-plan-unit { color: rgba(242,238,231,0.6); }
 .sp-plan-inc { flex: 1; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--fn-line); font-size: 15px; line-height: 1.6; color: var(--fn-text); }
 .sp-plan-feat .sp-plan-inc { border-top-color: rgba(242,238,231,0.14); color: rgba(242,238,231,0.82); }
+.sp-plan-cta { margin-top: 20px; }
+.sp-plan-cta .plan-btn { width: 100%; position: static; padding: 0 16px; white-space: nowrap; font-size: 14.5px; }
+.sp-plan-cta .plan-btn::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
+.sp-plan:has(.plan-btn:focus-visible) { outline: 3px solid var(--fn-accent, #E8541A); outline-offset: 3px; }
+.sp-plan, .sp-plan-feat { cursor: pointer; }
+.sp-plan-band { position: relative; }
+.sp-plan-band-cta .plan-btn { position: static; }
+.sp-plan-band-cta .plan-btn::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
 .sp-plan-go { margin-top: 18px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--fn-ink); }
 .sp-plan-go svg { transition: transform .25s ease; }
 .sp-plan-feat .sp-plan-go { color: var(--fn-accent, #E8541A); }
@@ -105,6 +113,9 @@ export const SERVICE_SECTIONS_CSS = `
   .sp-plan:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--fn-accent, #E8541A) 45%, transparent); box-shadow: 0 24px 44px -28px rgba(12,12,11,0.35); }
   .sp-plan-feat:hover { border-color: #0C0C0B; box-shadow: 0 36px 70px -30px color-mix(in srgb, var(--fn-accent, #E8541A) 80%, transparent); }
   .sp-plan:hover .sp-plan-go svg { transform: translateX(3px); }
+  .sp-plan:hover .plan-btn:not(.plan-btn-primary) { background: #0C0C0B; border-color: #0C0C0B; color: #F2EEE7; }
+  .sp-plan:hover .plan-btn-arrow { transform: translateX(3px); }
+  .sp-plan-band:hover { border-color: color-mix(in srgb, var(--fn-accent, #E8541A) 45%, transparent); background: #fff; }
 }
 .sp-plan-band { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 22px 24px; border-radius: 20px; border: 1px dashed var(--fn-line); background: rgba(255,255,255,0.55); }
 .sp-plan-band-price { color: var(--fn-muted); font-weight: 700; }

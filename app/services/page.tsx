@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ICPBookButton from '@/components/icp/ICPBookButton';
-import { services } from '@/lib/serviceData';
 import { icps } from '@/lib/icpData';
 import Image from 'next/image';
 import { ICP_DESC, pickPosters } from '@/components/WhoWeWorkWith';
@@ -11,7 +10,7 @@ import { localMedia } from '@/lib/localMedia';
 import { withCovers } from '@/lib/blogLinks';
 
 import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH } from '@/lib/pricing';
-import { BOOK_CALL_LABEL, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
+import { BOOK_CALL_LABEL, BOOK_CALL_REASSURANCE } from '@/lib/links';
 import { ogImages } from '@/lib/ogImages';
 import { AUTOMATION_AUDIT, BUILD_BLUEPRINT, serviceContent } from '@/lib/serviceContent';
 import { faqNode, ldJson } from '@/components/service/schema';
@@ -21,15 +20,21 @@ import { SERVICE_SECTIONS_CSS } from '@/components/service/styles';
 import { ProcessTimeline, ProofBlock } from '@/components/service/sections';
 import { proofCards } from '@/components/service/proof';
 import type { ServiceView } from '@/components/service/resolve';
+import { resolvedGroups } from '@/components/services-index/data';
+import ServiceGroups from '@/components/services-index/ServiceGroups';
+import StartPanel from '@/components/services-index/StartPanel';
+import { SERVICES_INDEX_CSS } from '@/components/services-index/styles';
 
 /**
  * /services overview. It used to 404 (nothing lived at the folder root), and
  * the eight service pages had no hub linking them together.
  *
- * Owner's rule (Dec 2026): the service rows say what we do, not what it
- * costs. Prices appear once, in the plan matrix, which is built ONLY from the
- * scope lines in lib/pricing.ts. The free sample appears once, as a block
- * under the services list, never in the hero. Change a plan there, then here.
+ * Redesign (Dec 2026): the hero says what we do and for whom, with the three
+ * ways to start (free edits, Pilot, monthly plans) in a panel on the right.
+ * Below it, a short quotable answer paragraph, then the nine services as
+ * cards in three groups (components/services-index). Each card carries a
+ * price or plan hint built from lib/pricing.ts. The plan cards and matrix
+ * further down are built ONLY from the scope lines in lib/pricing.ts.
  */
 
 const SITE_URL = 'https://echopulse.media';
@@ -38,18 +43,22 @@ const SITE_URL = 'https://echopulse.media';
  * strings below are the fallbacks so the page never breaks while copy lands.
  */
 const HUB = serviceContent.hub;
-const TITLE = 'Services: Video, Social, Websites, SEO and Software';
-const PAGE_TITLE = HUB?.title?.trim() || `${TITLE} | EchoPulse Media`;
-const DESCRIPTION =
-  HUB?.metaDescription?.trim() ||
-  `Every EchoPulse service in one place: video editing, LinkedIn and social, blogs, ad creative, websites, automations, apps and SEO. Plans from ${PRESENCE.priceLabel} a month, start with 2 free edits.`;
+/**
+ * Title and description are set here, not from serviceContent.hub, because
+ * the hub entry is written for founders only and this page now speaks to
+ * founders, business owners, coaches and real estate agents. Keep the title
+ * under 60 characters and the description under 158.
+ */
+const H1 = 'Done-for-you content, marketing and software';
+const PAGE_TITLE = 'Done-for-You Content, Marketing and Software | EchoPulse';
+const DESCRIPTION = `Video, LinkedIn posts, blogs, ads, websites, SEO and AI search, automations and software for founders and business owners. Plans from ${PRESENCE.priceLabel} a month.`;
 const HUB_FAQ = HUB?.faq ?? [];
 
 /** The hub entry in the shape the shared service sections render. */
 const HUB_VIEW: ServiceView = {
   slug: '',
   name: 'Services',
-  h1: HUB?.h1?.trim() || null,
+  h1: H1,
   quickAnswer: HUB?.quickAnswer?.join(' ') ?? '',
   lede: HUB?.lede,
   subRest: '',
@@ -76,33 +85,6 @@ export const metadata: Metadata = {
 const P = PRESENCE.priceLabel;
 const G = GROWTH.priceLabel;
 const PI = PILOT.priceLabel;
-
-/**
- * What we actually do in each service, in one or two plain sentences: the
- * work, what you get, and what it does for you. Every line restates scope
- * already written in lib/serviceData.ts, lib/serviceContent.ts or
- * lib/pricing.ts. No prices here: they appear once, in the plan table below.
- */
-const WHAT_WE_DO: Record<string, string> = {
-  'personal-branding':
-    'We plan what you post, edit your short videos, write your LinkedIn posts from what you tell us, and publish everything you approve. Your website and Google profile are kept in step, so people who look you up find one clear story.',
-  'video-editing':
-    'We edit Reels, TikToks and Shorts with hooks, captions, pacing and music, and cut YouTube videos and podcast episodes into full edits and clips. Short-form edits come back within 48 hours.',
-  'linkedin-ghostwriting':
-    'We interview you for about an hour, then write LinkedIn posts and carousels from your own stories and opinions. You approve every post before it goes out, and we can schedule and publish it for you.',
-  'blog-production':
-    'We research, outline and write long-form blogs that answer what your buyers search for, with a working source link for every statistic. You approve the outline first, and a person edits every draft before you see it.',
-  'ad-creatives':
-    'We make static and video ads for Facebook, Instagram and LinkedIn from your own content, plus new versions of the ones that work. A monthly review shows which ads won and what to test next.',
-  'websites-funnels':
-    'We write and design your website, landing pages and funnels together, so every page leads to one next step. Each page is tested on real phones, and tracking is set up at launch so you can see where enquiries come from.',
-  automations:
-    'We set up instant replies to comments, DMs and form leads, follow-up emails and booking, using ManyChat, Make.com and your CRM. Leads that pass the rules you agree land on your calendar.',
-  'apps-software':
-    'We build the dashboards, CRMs, client portals and AI assistants your business runs on, shaped around how you already work. You get a written scope, a fixed price and a delivery date before you pay, and the code in your own GitHub.',
-  'seo-aeo':
-    'We fix your pages, structured data and Google Business Profile, then publish sourced content that answers what your buyers ask. The aim is to show up in Google results and be quoted in answers from tools like ChatGPT.',
-};
 
 const PLANS = [
   { name: FREE_SAMPLE.name, price: FREE_SAMPLE.priceLabel },
@@ -154,7 +136,7 @@ const MATRIX: { what: string; cells: [string, string, string, string] }[] = [
   { what: 'Long-form edits (YouTube or podcast)', cells: ['', '', '', '2 a month'] },
   { what: 'Extra clips from footage you have', cells: ['', '', 'Up to 5 a month', ''] },
   { what: 'Photo, carousel or social posts', cells: ['', '2', '8 a month', '20 a month'] },
-  { what: 'Long-form SEO blogs', cells: ['', '1', '', '12 a month'] },
+  { what: 'Long-form SEO blogs', cells: ['', '1', '2 a month', '12 a month'] },
   { what: 'Ad creatives', cells: ['', '', '', 'Included when you run ads, 6 a month'] },
   { what: 'Digital presence and AI search audit', cells: ['', 'Content audit', '', 'Full audit in month one, then a weekly audit'] },
   { what: 'Website', cells: ['', '', 'Tune-up, then upgrades', 'Rebuilt in month one'] },
@@ -164,6 +146,8 @@ const MATRIX: { what: string; cells: [string, string, string, string] }[] = [
 
 export default async function ServicesPage() {
   const posters = pickPosters();
+  const groups = resolvedGroups();
+  const ordered = groups.flatMap((g) => g.items);
   const hubGuides = await withCovers(HUB_VIEW.guides.map((g) => ({ slug: g.slug, title: g.anchor })));
   const graph = {
     '@context': 'https://schema.org',
@@ -171,18 +155,21 @@ export default async function ServicesPage() {
       {
         '@type': 'CollectionPage',
         '@id': `${SITE_URL}/services#page`,
-        name: HUB?.h1?.trim() || TITLE,
+        name: H1,
         description: DESCRIPTION,
         url: `${SITE_URL}/services`,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: services.map((s, i) => ({
+          name: 'EchoPulse Media services',
+          numberOfItems: ordered.length,
+          itemListElement: ordered.map(({ service: s, copy: c }, i) => ({
             '@type': 'ListItem',
             position: i + 1,
             url: `${SITE_URL}/services/${s.slug}`,
             name: s.name,
+            description: c.outcome,
           })),
         },
       },
@@ -203,50 +190,57 @@ export default async function ServicesPage() {
       <style>{FUNNEL_CSS}</style>
       <style>{SERVICE_SECTIONS_CSS}</style>
       <style>{CSS}</style>
+      <style>{SERVICES_INDEX_CSS}</style>
       <Nav />
       <main id="main" className="fn sh" style={{ ['--fn-accent' as string]: '#E8541A' }}>
-        {/* Hero: the H1, one line on what we do, one ask. Centred on phones. */}
-        <section className="sh-hero">
+        {/* Hero: what we do and for whom, one ask, and the three ways to start. */}
+        <section className="sx-hero">
+          <div className="fn-container sx-hero-grid">
+            <div>
+              <h1 className="fn-h1 sx-h1">{H1}</h1>
+              <p className="sx-lede">
+                For founders, business owners, coaches and real estate agents. We make your videos, posts and blogs, run your website and search, and build the automations and software behind them. You work directly with Lakshya, the founder.
+              </p>
+              <div className="sx-asks">
+                <ICPBookButton label={BOOK_CALL_LABEL} location="services_hero_book" accent="#E8541A" className="fn-btn" />
+                <p className="sx-reassure">{BOOK_CALL_REASSURANCE} You leave with the first three things to fix.</p>
+              </div>
+            </div>
+            <StartPanel />
+          </div>
+        </section>
+
+        {/* A self-contained answer an AI tool can quote, plus a jump index. */}
+        <section className="sx-answer" aria-labelledby="sx-answer-h">
           <div className="fn-container">
-            <h1 className="fn-h1 sh-h1">{HUB?.h1?.trim() || 'Marketing and software for founders'}</h1>
-            {HUB?.lede ? <p className="sh-lede">{HUB.lede}</p> : null}
-            <div className="sh-hero-asks">
-              <ICPBookButton label={BOOK_CALL_LABEL} location="services_hero_book" accent="#E8541A" className="fn-btn" />
+            <div className="sx-answer-grid">
+              <h2 id="sx-answer-h" className="sx-answer-h">What does EchoPulse Media do?</h2>
+              <div>
+                <p className="sx-answer-p">
+                  <Link href="/">EchoPulse Media</Link> is a done-for-you content, marketing and software studio for founders, business owners, business coaches and real estate agents. It edits short-form and long-form video, writes LinkedIn posts and SEO blogs, makes ad creatives, builds and runs websites, gets businesses found on Google and in AI answers, and builds automations and custom software. Clients work directly with Lakshya Soni, who founded it in 2025. You can start with 2 free edited videos or a {PI} 14-day Pilot, and monthly plans run from {P} to {G} a month.
+                </p>
+                <ul className="sx-jump" aria-label="Jump to a group of services">
+                  {groups.map((g) => (
+                    <li key={g.id}>
+                      <a href={`#${g.id}`}>{g.title} <span>{g.items.length}</span></a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* The services: name, then what we actually do in it. No prices here. */}
-        <section className="sh-sec" aria-labelledby="sh-list-h">
+        {/* The services, grouped. Each card is one link to its service page. */}
+        <div className="sx-services">
           <div className="fn-container">
-            <div className="sh-head">
-              <h2 id="sh-list-h" className="fn-h2 sh-h2">Our services</h2>
-              <p className="sh-sub">Nine ways we take work off your plate. Each page shows how it runs and what you get.</p>
-            </div>
-            <ul className="sh-list">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="sh-row" data-track-location={`services_card_${s.slug}`}>
-                    <span className="sh-row-head">
-                      <span className="sh-name">{s.name}</span>
-                      <span className="sh-arrow" aria-hidden="true">→</span>
-                    </span>
-                    <span className="sh-tag">{WHAT_WE_DO[s.slug] ?? s.tagline}</span>
-                    <span className="sh-more">Read the {s.name} page</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="sh-free">
-              <p className="sh-free-p">Not ready for a call? Send us footage and we will edit 2 videos free. They come back within 48 hours, and you keep the files.</p>
-              <a href={FREE_EDITS_URL} className="sh-free-link" data-track-location="services_free_edits">{FREE_EDITS_LABEL}</a>
-            </div>
+            <ServiceGroups groups={groups} />
           </div>
-        </section>
+        </div>
 
         <ProcessTimeline view={HUB_VIEW} />
 
-        <section className="sh-sec" aria-labelledby="sh-matrix-h">
+        <section id="plans" className="sh-sec sh-plans-sec" aria-labelledby="sh-matrix-h">
           <div className="fn-container">
             <div className="sh-head">
               <h2 id="sh-matrix-h" className="fn-h2 sh-h2">Plans, and what changes for you</h2>
@@ -377,39 +371,18 @@ export default async function ServicesPage() {
 const CSS = `
 .sh { background: #F2EEE7; color: #0C0C0B; }
 .sh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.sh-hero { padding: 200px 0 120px !important; }
-.sh-h1 { max-width: 16ch; margin: 0; }
-.sh-lede { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #3E3D3A; max-width: 56ch; }
 .sh-hero-asks { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
 .sh-sec { padding: 112px 0 !important; }
+.sh-h2 { text-wrap: balance; }
+.sh-plans-sec { scroll-margin-top: 80px; }
 .sh-h2 { margin: 0 0 40px; }
 .sh-head { margin: 0 0 40px; max-width: 720px; }
 .sh-head .sh-h2 { margin: 0; }
 .sh-sub { margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: #55524B; }
-.sh-h1, .sh-h2 { text-wrap: balance; }
-.sh-lede { text-wrap: pretty; }
 .sh-small { font-size: 14px; line-height: 1.6; color: #6E6B63; margin: 20px 0 0; max-width: 72ch; }
 .sh-small a { color: #0C0C0B; text-decoration-color: #E8541A; text-underline-offset: 3px; }
 
-/* Services: ruled rows in two columns, every row on the same left edge. */
-.sh-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; border-top: 1px solid rgba(12,12,11,0.12); }
-.sh-list > li { border-bottom: 1px solid rgba(12,12,11,0.12); }
-.sh-row { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 28px 0 32px; color: inherit; text-decoration: none; }
-.sh-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.sh-name { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; }
-.sh-arrow { font-weight: 700; color: #E8541A; transition: transform .2s; }
-.sh-row:hover .sh-name { color: #C9440F; }
-.sh-row:hover .sh-arrow { transform: translateX(4px); }
-.sh-row:focus-visible { outline: 3px solid #E8541A; outline-offset: 4px; border-radius: 4px; }
-.sh-tag { font-size: 16px; line-height: 1.5; color: #3E3D3A; }
-.sh-more { margin-top: 4px; font-size: 14px; font-weight: 700; color: #0C0C0B; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
 
-/* The free sample: one quiet block under the list, not in the hero. */
-.sh-free { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 28px 32px; border-radius: 16px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.12); }
-.sh-free-p { margin: 0; font-size: 17px; line-height: 1.6; color: #3E3D3A; max-width: 60ch; }
-.sh-free-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #0C0C0B; color: #0C0C0B; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.sh-free-link:hover { border-color: #E8541A; color: #C9440F; }
-.sh-free-link:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
 
 /* Plan matrix */
 .sh-plans { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 16px; align-items: stretch; padding-top: 14px; }
@@ -488,14 +461,9 @@ const CSS = `
 .sh .guides-section { padding: 112px 0 !important; }
 
 @media (max-width: 1024px) {
-  .sh-hero { padding: 168px 0 96px !important; }
   .sh-sec, .sh .guides-section { padding: 88px 0 !important; }
 }
 @media (max-width: 768px) {
-  /* Hero centred on phones; everything below stays on the left edge. */
-  .sh-hero { padding: 128px 0 48px !important; text-align: center; }
-  .sh-h1 { margin: 0 auto; max-width: 11ch; }
-  .sh-lede { margin: 18px auto 0; font-size: 17px; line-height: 1.55; max-width: 30ch; }
   .sh-hero-asks { flex-direction: column; align-items: center; gap: 12px; margin-top: 32px; }
   .sh-hero-asks .fn-btn { width: 100%; max-width: 320px; min-height: 56px; padding: 0 24px; white-space: normal; justify-content: center; text-align: center; line-height: 1.25; box-shadow: 0 10px 24px rgba(232,84,26,0.22); }
   .sh-head { margin: 0 0 28px; }
@@ -504,12 +472,6 @@ const CSS = `
   .sh-end .sh-hero-asks .fn-btn { max-width: none; }
   .sh-sec, .sh .guides-section { padding: 64px 0 !important; }
   .sh-h2 { margin-bottom: 28px; }
-  .sh-hero + .sh-sec { padding-top: 40px !important; }
-  .sh-free { margin-top: 32px; padding: 24px 20px; flex-direction: column; align-items: stretch; }
-  .sh-free-p { font-size: 16px; }
-  .sh-list { grid-template-columns: minmax(0, 1fr); }
-  .sh-row { padding: 24px 0 26px; }
-  .sh-name { font-size: 20px; }
   /* Plan matrix becomes one card per service on phones: no sideways scroll,
      and empty plan cells are dropped so each card lists only what is there. */
   .sh-table-wrap { overflow: visible; border: none; background: none; border-radius: 0; }

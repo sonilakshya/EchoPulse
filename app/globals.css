@@ -940,3 +940,10 @@ img, video {
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* Stretched card buttons: a transform on :active would make the button the
+   containing block for its ::after, shrinking the click area mid-press so the
+   click never lands. Keep these buttons untransformed. */
+.sp-plan-cta .plan-btn:active, .sp-plan-band-cta .plan-btn:active, .ppg-card-cta .plan-btn:active,
+.ppg-fit-link:active, .sx-link:active, .sp-plan-link:active,
+.icpp-cta .plan-btn:active, .icpp-band-cta .plan-btn:active { transform: none; }
