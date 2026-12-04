@@ -40,7 +40,7 @@ export default function Cursor() {
 
     let mx = innerWidth / 2, my = innerHeight / 2;
     let dx = mx, dy = my, rx = mx, ry = my;
-    let last = 0; let dark = false, hover = false, fc = 0, lx = -9, ly = -9, moved = false, snap = false;
+    let last = 0, sc = 1; let dark = false, hover = false, fc = 0, lx = -9, ly = -9, moved = false, snap = false;
 
     const set = (cls: string, on: boolean, el: HTMLElement) => el.classList.toggle(cls, on);
 
@@ -87,8 +87,10 @@ export default function Cursor() {
         dx = mx; dy = my;
         rx += (mx - rx) * k; ry += (my - ry) * k;
         dot.style.transform = `translate3d(${dx - 4}px,${dy - 4}px,0)`;
-        const rs = hover ? 44 : 28;
-        ring.style.transform = `translate3d(${rx - rs / 2}px,${ry - rs / 2}px,0)`;
+        // Ring grows on hover via scale in the same transform write, so no
+        // width/height transition forces layout while the pointer moves.
+        sc += ((hover ? 44 / 28 : 1) - sc) * (1 - Math.pow(1 - 0.22, dt / 16.67));
+        ring.style.transform = `translate3d(${rx - 14}px,${ry - 14}px,0) scale(${sc.toFixed(3)})`;
         if (++fc % 6 === 0) probe();
       } catch {
         /* one bad frame shouldn't stop the cursor — keep ticking */
@@ -231,11 +233,11 @@ export default function Cursor() {
     <>
       <style>{`
         .ep-cur-d, .ep-cur-r { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; border-radius: 50%; will-change: transform; contain: layout style paint; }
-        .ep-cur-d { width: 8px; height: 8px; background: #E8541A; }
-        .ep-cur-d.on-dark { background: #E8541A; }
-        .ep-cur-r { width: 28px; height: 28px; border: 1.5px solid rgba(12,12,11,.55); z-index: 9998; transition: width .28s cubic-bezier(.16,1,.3,1), height .28s cubic-bezier(.16,1,.3,1), border-color .18s ease; }
-        .ep-cur-r.on-dark { border-color: rgba(242,238,231,.7); }
-        .ep-cur-r.hovered { width: 44px; height: 44px; border-color: #E8541A; }
+        .ep-cur-d { width: 8px; height: 8px; background: #fff; mix-blend-mode: difference; }
+        .ep-cur-d.on-dark { background: #fff; }
+        .ep-cur-r { width: 28px; height: 28px; border: 1.5px solid #fff; mix-blend-mode: difference; z-index: 9998; }
+        .ep-cur-r.on-dark { border-color: #fff; }
+        .ep-cur-r.hovered { border-color: #fff; }
         @media (max-width: 768px), (pointer: coarse) { .ep-cur-d, .ep-cur-r { display: none !important; } }
       `}</style>
       <div ref={d} className="ep-cur-d" aria-hidden="true" />

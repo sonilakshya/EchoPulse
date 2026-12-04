@@ -131,8 +131,8 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
       }}
     >
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-        <div style={{ position: 'absolute', top: '-8%',  left: '-4%',  width: '420px', height: '420px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(232,84,26,0.09) 0%, transparent 70%)', filter: 'blur(80px)' }} />
-        <div style={{ position: 'absolute', bottom: '-8%', right: '-2%', width: '380px', height: '380px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%)', filter: 'blur(80px)' }} />
+        <div style={{ position: 'absolute', top: '-8%',  left: '-4%',  width: '420px', height: '420px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(232,84,26,0.07) 0%, transparent 70%)' }} />
+        <div style={{ position: 'absolute', bottom: '-8%', right: '-2%', width: '380px', height: '380px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.05) 0%, transparent 70%)' }} />
       </div>
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: '1180px', margin: '0 auto' }}>
@@ -145,9 +145,10 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
           animate={panelIn ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           style={{
-            background: 'rgba(255,255,255,0.32)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
+            // Solid tint instead of backdrop-filter: a blurred backdrop under
+            // four hover-lifting cards and the moving cursor made the browser
+            // re-blur the whole panel on every frame, which is what lagged.
+            background: 'rgba(255,255,255,0.5)',
             border: '1px solid rgba(255,255,255,0.7)',
             borderRadius: '28px',
             padding: '40px 36px 36px',
@@ -181,7 +182,7 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
             initial={{ opacity: 0 }}
             animate={{ opacity: ready ? 1 : 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 12px', background: 'rgba(255,255,255,0.55)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.85)', borderRadius: '100px', fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.3px', color: '#6E6B63', marginBottom: '28px' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 12px', background: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.85)', borderRadius: '100px', fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.3px', color: '#6E6B63', marginBottom: '28px' }}
           >
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981', display: 'inline-block', flexShrink: 0 }} />
             Showing {countryLabel}. Same price and scope worldwide. Start with 2 free edits, no card.
@@ -296,9 +297,7 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
               whileHover={{ y: -4 }}
               data-cursor-hover
               style={{
-                background: plan.featured ? '#0C0C0B' : 'rgba(255,255,255,0.62)',
-                backdropFilter: 'blur(28px) saturate(160%)',
-                WebkitBackdropFilter: 'blur(28px) saturate(160%)',
+                background: plan.featured ? '#0C0C0B' : 'rgba(255,255,255,0.86)',
                 border: plan.featured ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(255,255,255,0.88)',
                 borderRadius: '18px',
                 padding: '28px 24px',
