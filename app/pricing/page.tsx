@@ -148,7 +148,7 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
 }> = {
   pilot: {
     outcome: 'See real work on your own brand before you commit to anything.',
-    forWho: 'For any business that wants proof before a monthly plan.',
+    forWho: 'For any business owner who wants to see real work before paying monthly.',
     stats: [
       { n: '6', l: 'video edits' },
       { n: '2', l: 'posts' },
@@ -164,7 +164,7 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
   },
   presence: {
     outcome: 'Show up every week without running your content yourself.',
-    forWho: 'For real estate agents, coaches and local businesses.',
+    forWho: 'For business owners who want to show up every week and bring in more enquiries.',
     stats: [
       { n: '8 to 9', l: 'videos a month' },
       { n: '8', l: 'posts a month' },
@@ -180,7 +180,7 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
   },
   growth: {
     outcome: 'Built to get you found on Google and in AI answers, with every channel handled for you.',
-    forWho: 'For founders, e-commerce brands and growing businesses.',
+    forWho: 'For businesses ready to grow, with every channel handled and adjusted every week.',
     stats: [
       { n: String(GROWTH_MIX.blogs), l: 'SEO blogs a month' },
       { n: String(GROWTH_VIDEOS), l: 'videos a month' },
