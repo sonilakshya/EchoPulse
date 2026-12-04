@@ -37,7 +37,7 @@ const ENGINES: Engine[] = [
     logo: '/brand/ai/chatgpt.svg',
     alt: 'ChatGPT logo',
     how: 'ChatGPT can search the web and link to the sources it used. OpenAI says sites that block its OAI-SearchBot crawler are not shown in ChatGPT search answers.',
-    we: 'We check your site lets OAI-SearchBot in, and write pages that answer your buyers’ questions plainly.',
+    we: 'We check your site lets OAI‑SearchBot in, and write pages that answer your buyers’ questions plainly.',
   },
   {
     key: 'claude',
@@ -45,7 +45,7 @@ const ENGINES: Engine[] = [
     logo: '/brand/ai/claude.svg',
     alt: 'Claude logo',
     how: 'Claude can search the web and cites the pages it uses. Anthropic says blocking its Claude-SearchBot crawler can make a site show up less often in those results.',
-    we: 'We check your site lets Claude-SearchBot and Claude-User in, and keep your key facts clear on your own pages.',
+    we: 'We check your site lets Claude‑SearchBot and Claude‑User in, and keep your key facts clear on your own pages.',
   },
   {
     key: 'gemini',
@@ -81,13 +81,33 @@ const ENGINES: Engine[] = [
   },
 ];
 
+/** Marks shown in the moving bar only (no claims made about these). */
+const BAR: { name: string; logo: string }[][] = [
+  [
+    { name: 'ChatGPT', logo: '/brand/ai/chatgpt.svg' },
+    { name: 'Claude', logo: '/brand/ai/claude.svg' },
+    { name: 'Gemini', logo: '/brand/ai/gemini.svg' },
+    { name: 'Perplexity', logo: '/brand/ai/perplexity.svg' },
+    { name: 'Grok', logo: '/brand/ai/grok.svg' },
+    { name: 'Meta AI', logo: '/brand/ai/metaai.svg' },
+  ],
+  [
+    { name: 'Google AI Overviews', logo: '/brand/ai/google.svg' },
+    { name: 'Microsoft Copilot', logo: '/brand/ai/copilot.svg' },
+    { name: 'DeepSeek', logo: '/brand/ai/deepseek.svg' },
+    { name: 'Mistral Le Chat', logo: '/brand/ai/mistral.svg' },
+    { name: 'Bing', logo: '/brand/ai/bing.svg' },
+    { name: 'Qwen', logo: '/brand/ai/qwen.svg' },
+  ],
+];
+
 export default function AiEngines() {
-  // Two copies of the strip so the loop is seamless; the second is hidden from screen readers.
-  const strip = (hidden: boolean) => (
+  // Each row holds two copies of its marks so the loop is seamless; the copy is hidden from screen readers.
+  const row = (items: { name: string; logo: string }[], hidden: boolean) => (
     <ul className="sp-ai-strip" aria-hidden={hidden || undefined}>
-      {ENGINES.map((e) => (
-        <li key={e.key} className="sp-ai-chip">
-          <Image src={e.logo} alt={hidden ? '' : e.alt} width={28} height={28} unoptimized />
+      {items.map((e) => (
+        <li key={e.name} className="sp-ai-chip">
+          <Image src={e.logo} alt={hidden ? '' : `${e.name} logo`} width={32} height={32} unoptimized />
           <span>{e.name}</span>
         </li>
       ))}
@@ -103,8 +123,12 @@ export default function AiEngines() {
           </p>
         </div>
       </div>
-      <div className="sp-ai-marquee">
-        <div className="sp-ai-track">{strip(false)}{strip(true)}</div>
+      <div className="sp-ai-bar">
+        {BAR.map((items, i) => (
+          <div key={i} className="sp-ai-marquee">
+            <div className={i ? 'sp-ai-track sp-ai-rev' : 'sp-ai-track'}>{row(items, false)}{row(items, true)}</div>
+          </div>
+        ))}
       </div>
       <div className="fn-container">
         <h3 className="sp-ai-sub">What we do for each one</h3>
@@ -121,7 +145,6 @@ export default function AiEngines() {
             </li>
           ))}
         </ul>
-        <p className="sp-ai-legal">Product names and logos belong to their owners. We are not affiliated with or endorsed by any of them.</p>
       </div>
     </section>
   );

@@ -145,7 +145,8 @@ const ANSWER: string[] = [
   `EchoPulse Media starts with 2 free edited videos: send footage you already have and get them back within 48 hours.`,
   `The ${PILOT.name} costs ${PILOT.priceLabel}, one-off, for 14 days: ${PILOT_PHRASES.slice(0, 3).join(', ')}, a content audit and a 30-day plan.`,
   `${PRESENCE.name} costs ${PRESENCE.priceLabel} a month for 8 to 9 short-form videos and 8 photo or carousel posts a month, a call every week, posting and a website tune-up.`,
-  `The ${GROWTH.name} plan costs ${GROWTH.priceLabel} a month for ${GROWTH_MIX.socialPosts} social posts, ${GROWTH_MIX.blogs} SEO blogs, ${GROWTH_VIDEOS} videos (${GROWTH_MIX.longForm} of them long-form) and ${GROWTH_MIX.adCreatives} ad creatives a month, plus a website rebuild and a month-one audit of your site, socials and AI answers.`,
+  `The ${GROWTH.name} plan costs ${GROWTH.priceLabel} a month for ${GROWTH_MIX.socialPosts} social posts, ${GROWTH_MIX.blogs} SEO blogs, ${GROWTH_VIDEOS} videos and ${GROWTH_MIX.adCreatives} ad creatives a month.`,
+  `It also rebuilds your website and starts with an audit of your site, socials and what AI tools say about you.`,
   `Both monthly plans are month-to-month with no contract, every price is in US dollars, and larger scopes are quoted in writing.`,
 ];
 

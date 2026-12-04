@@ -129,17 +129,20 @@ export const SERVICE_SECTIONS_CSS = `
 .sp-proof-disclosure { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--fn-muted); }
 
 /* AI search engines (SEO and AI search page only) */
-.sp-ai-marquee { overflow: hidden; padding: 6px 0 4px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.sp-ai-track { display: flex; width: max-content; animation: sp-ai-scroll 32s linear infinite; }
-.sp-ai-marquee:hover .sp-ai-track { animation-play-state: paused; }
-.sp-ai-strip { list-style: none; margin: 0; padding: 0 8px; display: flex; gap: 16px; }
-.sp-ai-chip { display: flex; align-items: center; gap: 12px; padding: 14px 22px 14px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--fn-line); white-space: nowrap; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--fn-ink); }
-.sp-ai-chip img { display: block; width: 28px; height: 28px; }
+.sp-ai-bar { margin-top: 8px; padding: 26px 0; border-top: 1px solid var(--fn-line); border-bottom: 1px solid var(--fn-line); background: linear-gradient(180deg, #FBF9F5, #F4F0E8); display: grid; gap: 22px; }
+.sp-ai-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.sp-ai-track { display: flex; width: max-content; max-width: none; animation: sp-ai-scroll 46s linear infinite; }
+.sp-ai-rev { animation-direction: reverse; animation-duration: 52s; }
+.sp-ai-bar:hover .sp-ai-track { animation-play-state: paused; }
+.sp-ai-strip { flex: none; list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.sp-ai-chip { flex: none; display: flex; align-items: center; gap: 12px; padding: 0 36px; white-space: nowrap; font-size: 22px; font-weight: 800; letter-spacing: -0.025em; color: var(--fn-ink); position: relative; }
+.sp-ai-chip::after { content: ''; position: absolute; right: 0; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: color-mix(in srgb, var(--fn-ink) 18%, transparent); }
+.sp-ai-chip img { display: block; width: 32px; height: 32px; }
 @keyframes sp-ai-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .sp-ai-track { animation: none; width: auto; justify-content: center; }
   .sp-ai-marquee { -webkit-mask-image: none; mask-image: none; }
-  .sp-ai-strip { flex-wrap: wrap; justify-content: center; }
+  .sp-ai-strip { flex-wrap: wrap; justify-content: center; row-gap: 14px; }
   .sp-ai-strip[aria-hidden] { display: none; }
 }
 .sp-ai-sub { margin: 44px 0 18px; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: var(--fn-ink); }
@@ -149,13 +152,18 @@ export const SERVICE_SECTIONS_CSS = `
 .sp-ai-tile img { display: block; width: 26px; height: 26px; }
 .sp-ai-name { margin: 2px 0 4px; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--fn-ink); }
 .sp-ai-we { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--fn-text); }
-.sp-ai-legal { margin: 18px 0 0; font-size: 13px; line-height: 1.5; color: var(--fn-muted); }
 @media (max-width: 760px) {
   .sp-ai-list { grid-template-columns: minmax(0, 1fr); }
-  .sp-ai-chip { font-size: 15px; padding: 11px 18px 11px 12px; }
-  .sp-ai-chip img { width: 24px; height: 24px; }
+  .sp-ai-bar { padding: 20px 0; gap: 16px; }
+  .sp-ai-chip { font-size: 17px; padding: 0 22px; gap: 10px; }
+  .sp-ai-chip img { width: 26px; height: 26px; }
   .sp-ai-sub { margin-top: 32px; font-size: 20px; }
-  .sp-ai-row { padding: 18px 0; gap: 14px; }
+  .sp-ai-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 10px 14px; padding: 18px 0; }
+  .sp-ai-row > div { display: contents; }
+  .sp-ai-tile { width: 40px; height: 40px; border-radius: 12px; }
+  .sp-ai-tile img { width: 22px; height: 22px; }
+  .sp-ai-name { margin: 0; }
+  .sp-ai-we { grid-column: 1 / -1; font-size: 15px; }
 }
 
 /* FAQ questions are h3 inside summary, styled as before */
