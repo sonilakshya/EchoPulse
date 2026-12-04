@@ -176,8 +176,8 @@ export default async function CaseStudyRoute({ params }: { params: Promise<{ slu
             caption: heroImage.caption,
             creditText: 'EchoPulse Media',
             copyrightNotice: 'EchoPulse Media',
-            license: `${SITE_URL}/terms`,
-            acquireLicensePage: `${SITE_URL}/terms`,
+            license: `${SITE_URL}/terms#ownership`,
+            acquireLicensePage: `${SITE_URL}/terms#ownership`,
             creator: { '@id': `${SITE_URL}/#organization` },
           },
         }

@@ -145,6 +145,11 @@ const structuredData = {
         width: BRAND_LOGO.width,
         height: BRAND_LOGO.height,
         caption: BRAND_LOGO.caption,
+        creditText: "EchoPulse Media",
+        copyrightNotice: "EchoPulse Media",
+        license: "https://echopulse.media/terms#ownership",
+        acquireLicensePage: "https://echopulse.media/terms#ownership",
+        creator: { "@type": "Organization", name: "EchoPulse Media", url: "https://echopulse.media" },
       },
       image: BRAND_LOGO.url,
       description:
@@ -233,8 +238,9 @@ const structuredData = {
         caption: FOUNDER_PHOTO.caption,
         creditText: "EchoPulse Media",
         copyrightNotice: "EchoPulse Media",
-        license: "https://echopulse.media/terms",
-        acquireLicensePage: "https://echopulse.media/terms",
+        license: "https://echopulse.media/terms#ownership",
+        acquireLicensePage: "https://echopulse.media/terms#ownership",
+        creator: { "@type": "Organization", name: "EchoPulse Media", url: "https://echopulse.media" },
       },
     },
     {
