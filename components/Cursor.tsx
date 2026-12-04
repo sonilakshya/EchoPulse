@@ -40,7 +40,7 @@ export default function Cursor() {
 
     let mx = innerWidth / 2, my = innerHeight / 2;
     let dx = mx, dy = my, rx = mx, ry = my;
-    let dark = false, hover = false, fc = 0, lx = -9, ly = -9, moved = false, snap = false;
+    let last = 0; let dark = false, hover = false, fc = 0, lx = -9, ly = -9, moved = false, snap = false;
 
     const set = (cls: string, on: boolean, el: HTMLElement) => el.classList.toggle(cls, on);
 
@@ -78,8 +78,14 @@ export default function Cursor() {
       // the loop. A dead loop = frozen cursor that only a reload would fix.
       raf = requestAnimationFrame(tick);
       try {
-        dx += (mx - dx) * 0.20; dy += (my - dy) * 0.20;
-        rx += (mx - rx) * 0.10; ry += (my - ry) * 0.10;
+        // The dot sits exactly on the pointer (no easing), so the cursor never
+        // feels behind the hand. Only the ring trails, and its easing is
+        // frame-rate independent so 120 Hz screens do not make it lag more.
+        const now = performance.now();
+        const dt = Math.min(64, now - (last || now)); last = now;
+        const k = 1 - Math.pow(1 - 0.35, dt / 16.67);
+        dx = mx; dy = my;
+        rx += (mx - rx) * k; ry += (my - ry) * k;
         dot.style.transform = `translate3d(${dx - 4}px,${dy - 4}px,0)`;
         const rs = hover ? 44 : 28;
         ring.style.transform = `translate3d(${rx - rs / 2}px,${ry - rs / 2}px,0)`;
@@ -114,6 +120,7 @@ export default function Cursor() {
 
     const move = (e: MouseEvent) => {
       mx = e.clientX; my = e.clientY; moved = true;
+      dot.style.transform = `translate3d(${mx - 4}px,${my - 4}px,0)`;
       if (snap) { snap = false; dx = mx; dy = my; rx = mx; ry = my; }
       // Defensive: any real movement that isn't over a text input restores
       // the cursor. Cheap (string compares only when opacity is actually 0).
@@ -224,11 +231,11 @@ export default function Cursor() {
     <>
       <style>{`
         .ep-cur-d, .ep-cur-r { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; border-radius: 50%; will-change: transform; contain: layout style paint; }
-        .ep-cur-d { width: 8px; height: 8px; background: #fff; mix-blend-mode: difference; }
-        .ep-cur-d.on-dark { background: #fff; }
-        .ep-cur-r { width: 28px; height: 28px; border: 1.5px solid #fff; mix-blend-mode: difference; z-index: 9998; transition: width .28s cubic-bezier(.16,1,.3,1), height .28s cubic-bezier(.16,1,.3,1), border-color .18s ease; }
-        .ep-cur-r.on-dark { border-color: #fff; }
-        .ep-cur-r.hovered { width: 44px; height: 44px; border-color: #fff; }
+        .ep-cur-d { width: 8px; height: 8px; background: #E8541A; }
+        .ep-cur-d.on-dark { background: #E8541A; }
+        .ep-cur-r { width: 28px; height: 28px; border: 1.5px solid rgba(12,12,11,.55); z-index: 9998; transition: width .28s cubic-bezier(.16,1,.3,1), height .28s cubic-bezier(.16,1,.3,1), border-color .18s ease; }
+        .ep-cur-r.on-dark { border-color: rgba(242,238,231,.7); }
+        .ep-cur-r.hovered { width: 44px; height: 44px; border-color: #E8541A; }
         @media (max-width: 768px), (pointer: coarse) { .ep-cur-d, .ep-cur-r { display: none !important; } }
       `}</style>
       <div ref={d} className="ep-cur-d" aria-hidden="true" />
