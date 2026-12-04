@@ -232,6 +232,9 @@ const structuredData = {
         height: FOUNDER_PHOTO.height,
         caption: FOUNDER_PHOTO.caption,
         creditText: "EchoPulse Media",
+        copyrightNotice: "EchoPulse Media",
+        license: "https://echopulse.media/terms",
+        acquireLicensePage: "https://echopulse.media/terms",
       },
     },
     {

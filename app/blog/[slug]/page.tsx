@@ -245,7 +245,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           name: post.title,
           caption: `${post.title}: cover image from the EchoPulse Media blog`,
           creditText: 'EchoPulse Media',
-          copyrightNotice: 'EchoPulse Media',
+          copyrightNotice: `© ${new Date().getFullYear()} EchoPulse Media`,
+          license: `${SITE_URL}/terms`,
+          acquireLicensePage: `${SITE_URL}/terms`,
           creator: { '@id': `${SITE_URL}/#organization` },
         }
       : undefined,
