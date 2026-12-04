@@ -18,7 +18,7 @@ chartSource: "Vendors' own pricing pages and EchoPulse Media's /pricing"
 
 To get cited by ChatGPT, Perplexity and Google's AI answers in 2026, a page must be open to each platform's search crawler, indexed and snippet-eligible; ranking helps but is not required. Google's AI optimization guide, updated 10 July 2026, calls optimizing for generative AI search "still SEO". Rankings help but do not decide it: in March 2026, Ahrefs found about 38% of AI Overview citations ranked in Google's top 10.
 
-EchoPulse Media does this groundwork for founders. Crawlable pages, a Google Business Profile and structured data start at $399 a month on the Presence Engine plan. Growth, at $1,997, adds 4 sourced articles a month ([pricing](/pricing), [what the AI search work covers](/services/seo-aeo)).
+EchoPulse Media does this groundwork for founders. Crawlable pages, a Google Business Profile and structured data start at $399 a month on the Presence Engine plan. Growth, at $1,997, adds 12 sourced articles a month ([pricing](/pricing), [what the AI search work covers](/services/seo-aeo)).
 
 We read the crawler and search documentation of Google, OpenAI, Perplexity, Microsoft and Anthropic, plus the studies and pricing pages under Sources. Last checked: 25 November 2026.
 
@@ -143,7 +143,7 @@ Two official reports add platform data. Google's [Generative AI performance repo
 | Semrush AI Visibility Toolkit | $99 | 1 domain, 25 tracked prompts |
 | Ahrefs Brand Radar AI | From $199 | Prompt research and tracking; prompt packages $50 to $250 a month |
 | EchoPulse Media (us), Presence Engine | $399 | Pages, Google Business Profile and structured data, plus social content |
-| EchoPulse Media (us), Growth | $1,997 | Adds 4 sourced long-form SEO blogs a month |
+| EchoPulse Media (us), Growth | $1,997 | Adds 12 sourced long-form SEO blogs a month |
 | The Marketing Agency (Canada), GEO | $2,000 to $15,000 (currency not stated) | What most clients pay; no fixed tiers |
 | SEO.com, GEO services | From $3,000 | Audit, answer-first content, off-site mentions |
 | Profound | Not published | Enterprise only for brands since September 2026 |
@@ -152,7 +152,7 @@ Prices from each vendor's own page: [Peec AI](https://peec.ai/pricing), [Semrush
 
 ## Where does EchoPulse Media fit?
 
-For a founder whose pages, Business Profile and schema are not done, the Presence Engine at $399 a month covers them. The Growth plan at $1,997 a month adds 4 sourced long-form SEO blogs a month (1,500 to 2,500 words). The [blog production service](/services/blog-production) shows how each is researched. Plans are month-to-month.
+For a founder whose pages, Business Profile and schema are not done, the Presence Engine at $399 a month covers them. The Growth plan at $1,997 a month adds 12 sourced long-form SEO blogs a month (1,500 to 2,500 words). The [blog production service](/services/blog-production) shows how each is researched. Plans are month-to-month.
 
 ## When does this not apply?
 
