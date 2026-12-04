@@ -23,6 +23,7 @@ import {
 import WorkSamples, { type SampleClip } from '@/components/service/WorkSamples';
 import AiEngines from '@/components/service/AiEngines';
 import ServiceDiagram from '@/components/service-visuals/ServiceDiagram';
+import VideoHero, { type HeroClip } from '@/components/service-visuals/VideoHero';
 import { diagramFor } from '@/components/service-visuals/diagrams';
 
 // Only the slugs in lib/serviceData.ts are valid here. Without this, an
@@ -69,6 +70,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: ogImages(`service-${slug}`),
     },
   };
+}
+
+/**
+ * Real edits for the hero reel on the video-led service pages, picked by
+ * their local preview file so each page opens on work that fits its buyer.
+ */
+const HERO_REELS: Record<string, string[]> = {
+  'video-editing': ['075aea233bf55491', 'e2be16d5b35a3cbb', '152d0380f78b0154', '988cc012afff97e7', 'e1c3f5ee66c966d2', '33e5260cdbf75209'],
+  'personal-branding': ['988cc012afff97e7', '78a42d5d7c75f3c8', '6c9f8fb63467d920', 'e28d460c022bc77a', '9a4abee1b94bc1d5', '075aea233bf55491'],
+  'ad-creatives': ['c2f1fda91d4f3a26', '0f57d75495d2861d', '7b1e0fe97404d382', '50effd2b00d09e83', '2c00fbdf3a4cb5c7', '07560547cce8908b'],
+};
+
+function heroClips(slug: string): HeroClip[] {
+  const ids = HERO_REELS[slug];
+  if (!ids) return [];
+  const all = wallClips().map((c) => ({ id: c.id, brand: c.brand, label: c.label, poster: localMedia(c.poster), preview: localMedia(c.preview) }));
+  return ids.map((f) => all.find((c) => c.preview === `/media/${f}.mp4`)).filter((c): c is HeroClip => !!c);
 }
 
 /** Vertical clips for the video editing page, once each, served like /work. */
@@ -134,6 +152,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const graph = serviceGraph(view, view.quickAnswer);
 
   const samples = service.slug === 'video-editing' ? sampleClips() : [];
+  const reel = heroClips(service.slug);
+  const diagram = diagramFor(service);
 
   return (
     <>
@@ -149,7 +169,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           slots={{
             heroCopy: <HeroCopy view={view} tagline={service.tagline} accent={accent} />,
             quickAnswer: <QuickAnswerBand view={view} />,
-            heroVisual: <ServiceDiagram diagram={diagramFor(service)} accent={accent} id={service.slug} />,
+            heroVisual: reel.length >= 3
+              ? <VideoHero clips={reel} title={diagram.title} steps={diagram.stages} outputs={diagram.output.items} accent={accent} />
+              : <ServiceDiagram diagram={diagram} accent={accent} id={service.slug} />,
             work: samples.length ? <WorkSamples clips={samples} accent={accent} /> : undefined,
             fit: <FitSection view={view} />,
             aiEngines: service.slug === 'seo-aeo' ? <AiEngines /> : undefined,

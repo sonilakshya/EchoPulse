@@ -713,6 +713,8 @@ export default function ServicePageClient({
              stays on phones, under the ask. The old product mocks were
              hidden here because their labels dropped to 7 to 9px. */
           .svc-hero-visual { display: none; }
+          /* The video reel is the proof, so it stays on phones, under the ask. */
+          .svc-hero-visual:has(.vh) { display: block; max-width: none; margin-top: 40px; }
           .svc-hero-ticks { display: none !important; }
           .svc-work { padding: 0 0 72px !important; }
           .svc-work-head { padding-top: 40px; }
