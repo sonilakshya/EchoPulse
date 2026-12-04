@@ -194,7 +194,7 @@ const INCLUDES: {
         href: '/services/ad-creatives',
         label: 'Ad creatives',
         items: [
-          { name: 'Static, video and motion ads', text: 'On Growth, 4 static and 2 video ads a month. Video ads run 15 to 60 seconds.' },
+          { name: 'Static, video and motion ads', text: 'On Growth, if you run ads: 4 static and 2 video ads a month. Video ads run 15 to 60 seconds.' },
           { name: 'Hook variations', text: '3 to 5 variations for each top-performing ad, plus a monthly report on what won.' },
         ],
       },
@@ -269,7 +269,7 @@ const INCLUDES: {
           { name: 'Pages built to be quoted', text: 'A clear definition near the top, question-style headings and short sourced answers.' },
           { name: 'Sourced writing', text: 'Every statistic has a working source link, and a person edits each post.' },
           { name: 'Technical fixes', text: 'Titles, structured data and a Google Business Profile that matches the site.' },
-          { name: 'A monthly performance review', text: 'What the numbers did and what changes next.' },
+          { name: 'A weekly audit', text: 'On Growth, the numbers and the plan are checked every week, and we change what is not working.' },
         ],
       },
     ],
@@ -310,7 +310,7 @@ const FLOW: { title: string; what: string; you: string; time: string }[] = [
   },
   {
     title: 'Monthly work or handover',
-    what: 'On a monthly plan, Presence Engine has a 20 to 30 minute call every week and Growth has a monthly strategy call and performance review. After a build, the code moves to your GitHub with documentation and a walkthrough.',
+    what: 'On a monthly plan, Presence Engine has a 20 to 30 minute call every week. Growth has a call every week too, plus a weekly audit of the numbers and plan. After a build, the code moves to your GitHub with documentation and a walkthrough.',
     you: 'Keep going, change plan, or stop. For a build, take over the code and accounts.',
     time: 'Plans are month-to-month with no contract. Cancel with 14 days written notice. Builds include 14 days of free fixes after launch.',
   },
@@ -330,7 +330,7 @@ const STEPS: { price: string; name: string; detail: string }[] = [
   {
     price: `${PRESENCE.priceLabel} or ${GROWTH.priceLabel} a month`,
     name: `Monthly: ${PRESENCE.name} or ${GROWTH.name}`,
-    detail: `${PRESENCE.name} is a weekly call, video, posts and your website kept current. ${GROWTH.name} covers every channel, rebuilds the website in month one and takes 20% off any custom build. ${PROMISES.noContract}`,
+    detail: `${PRESENCE.name} is a weekly call, video, posts and your website kept current. ${GROWTH.name} is everything done for you: SEO and AI search, all your content, a website rebuilt in month one, a call and an audit every week, and 20% off any custom build. ${PROMISES.noContract}`,
   },
   {
     price: FULL_SYSTEM.priceLabel,
@@ -836,7 +836,7 @@ export default function WhatIsEchoPulseMediaPage() {
                 <td>
                   Email at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. A free 15-minute call booked on the{' '}
                   <a href={staticBookingUrl('what_is_comm')} data-track-location="what_is_comm" target="_blank" rel="noopener noreferrer">booking page</a>.
-                  On Presence Engine, a 20 to 30 minute call every week. On Growth, a monthly strategy call. You share footage by Google Drive, Dropbox or WeTransfer link.
+                  On Presence Engine, a 20 to 30 minute call every week. On Growth, a call every week too. You share footage by Google Drive, Dropbox or WeTransfer link.
                 </td>
               </tr>
               <tr><th scope="row">Currency</th><td>US dollars, the same price everywhere. Your bank or card issuer converts at its own rate. Clients in India may be charged in rupees.</td></tr>

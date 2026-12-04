@@ -213,7 +213,7 @@ export const PERSONAL_BRANDING: LandingPage = {
     },
     {
       q: 'What if I need more than this?',
-      a: `Growth at ${G} a month adds 20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips and 2 long-form edits, and 6 ad creatives a month.`,
+      a: `Growth at ${G} a month adds 20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips and 2 long-form edits, a weekly audit, a rebuilt website, and ad creatives if you run ads. It keeps the call every week.`,
     },
     {
       q: 'How do I start?',
@@ -333,7 +333,7 @@ export const SOCIAL_MEDIA: LandingPage = {
     },
     {
       q: 'What if we need more?',
-      a: `Growth at ${G} a month adds 20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips and 2 long-form edits, and 6 ad creatives a month.`,
+      a: `Growth at ${G} a month adds 20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips and 2 long-form edits, a weekly audit, a rebuilt website, and ad creatives if you run ads. It keeps the call every week.`,
     },
     {
       q: 'How do we start?',

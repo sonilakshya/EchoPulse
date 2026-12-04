@@ -53,7 +53,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         home: 0,
         q: 'How much does a content agency cost per month?',
-        a: `Ours is ${PRESENCE_PRICE} a month for the Presence Engine (8 to 9 edited videos, 8 posts, a weekly call and your website looked after) or ${GROWTH_PRICE} a month for Growth, month to month. Most agencies charge per deliverable, per hour or a flat retainer; we use a flat retainer for a defined output, so you know the bill. You can start with 2 free edits or the ${PILOT_PRICE} 14-day Pilot and keep everything either way.`,
+        a: `Ours is ${PRESENCE_PRICE} a month for the Presence Engine (8 to 9 edited videos, 8 posts, a weekly call and your website looked after) or ${GROWTH_PRICE} a month for Growth (SEO and AI search, all your content, your website, a weekly call and a weekly audit), month to month. Most agencies charge per deliverable, per hour or a flat retainer; we use a flat retainer for a defined output, so you know the bill. You can start with 2 free edits or the ${PILOT_PRICE} 14-day Pilot and keep everything either way.`,
         link: { href: '/pricing', label: 'See every price and what each plan includes' },
       },
       {
@@ -64,7 +64,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         home: 2,
         q: 'What is included in a monthly content retainer?',
-        a: `Two options. The Presence Engine at ${PRESENCE_PRICE} a month: a 20 to 30 minute call every week, 8 to 9 short videos, 8 posts, up to 5 free clips from footage you already have, a posting plan, and your website tuned up and kept current. Growth at ${GROWTH_PRICE} a month covers a bigger defined output across video, social, blogs and ads (20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips plus 2 long-form edits, and 6 ad creatives), plus strategy and monthly reporting. What is fixed on both: review before anything reaches you, a reply within 3 hours in the workday, and re-dos until you would post it under your own name. Book a free 15-minute call and we will say which one fits your channels.`,
+        a: `Two options. The Presence Engine at ${PRESENCE_PRICE} a month: a 20 to 30 minute call every week, 8 to 9 short videos, 8 posts, up to 5 free clips from footage you already have, a posting plan, and your website tuned up and kept current. Growth at ${GROWTH_PRICE} a month covers a bigger defined output across video, social and blogs (20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips plus 2 long-form edits), a call every week, a weekly audit of the numbers and plan, a rebuilt website, and ad creatives if you run ads. What is fixed on both: review before anything reaches you, and re-dos until you would post it under your own name. Book a free 15-minute call and we will say which one fits your channels.`,
       },
       {
         home: 1,

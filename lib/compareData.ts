@@ -71,7 +71,9 @@ export type ComparePageData = {
   trackPrefix: string;
 };
 
-const GROWTH_AD_LINE = GROWTH.scope.find((s) => s.startsWith('6 ad creatives')) ?? '6 ad creatives a month (4 static, 2 video)';
+const GROWTH_AD_LINE =
+  GROWTH.scope.find((s) => s.startsWith('Ad creatives included when you run ads')) ??
+  'Ad creatives included when you run ads: 6 a month (4 static, 2 video)';
 const PRESENCE_SEARCH_LINE =
   PRESENCE.scope.find((s) => s.startsWith('Pages, Google Business Profile')) ??
   'Pages, Google Business Profile and structured data so you show up on Google and ChatGPT';
@@ -317,8 +319,8 @@ export const AD_CREATIVE_COMPARE: ComparePageData = {
   echoPulse: {
     heading: 'Where EchoPulse fits',
     paragraphs: [
-      `EchoPulse Media is a small content studio. Ad creatives are part of the ${GROWTH.priceLabel} a month Growth plan: ${GROWTH_AD_LINE.charAt(0).toLowerCase()}${GROWTH_AD_LINE.slice(1)}. The same team makes your social content, blogs and website, so your ads say what the rest of your presence says.`,
-      'You work 1:1 with Lakshya Soni, the founder. He plans the ads with you each month, next to your posts and your site.',
+      `EchoPulse Media is a small content studio. Ad creatives are part of the ${GROWTH.priceLabel} a month Growth plan for businesses that run ads: 6 a month, 4 static and 2 video. The same team makes your social content, blogs and website, so your ads say what the rest of your presence says.`,
+      'You work 1:1 with Lakshya Soni, the founder. Lakshya plans the ads with you each month, next to your posts and your site.',
       'If you want the lowest price per ad, or 50 new concepts a week, a design subscription or a performance creative agency on this page will suit you better. We publish no ad-account results such as ROAS or CPA, so ask to see samples on the call.',
     ],
     facts: [
@@ -574,8 +576,8 @@ export const AI_SEARCH_COMPARE: ComparePageData = {
   echoPulse: {
     heading: 'Where EchoPulse fits',
     paragraphs: [
-      `EchoPulse Media is a small content studio. Search is part of the ${PRESENCE.priceLabel} a month Presence Engine: ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, run alongside your weekly video and posts. Growth, at ${GROWTH.priceLabel} a month, adds sourced long-form blogs that answer what your buyers ask.`,
-      'You work 1:1 with Lakshya Soni, the founder, with a call every week on Presence Engine. Search work takes months, so we plan it as part of a presence that builds over years. If you need enterprise prompt tracking across many markets, a specialist or a tool on this page will suit you better.',
+      `EchoPulse Media is a small content studio. Search is part of the ${PRESENCE.priceLabel} a month Presence Engine: ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, run alongside your weekly video and posts. Growth, at ${GROWTH.priceLabel} a month, adds sourced long-form blogs that answer what your buyers ask, a month-one AI search audit and a weekly audit of the numbers.`,
+      'You work 1:1 with Lakshya Soni, the founder, with a call every week on both monthly plans. Search work takes months, so we plan it as part of a presence that builds over years. If you need enterprise prompt tracking across many markets, a specialist or a tool on this page will suit you better.',
       'Our one published search case is MagicBNB, a software client: average daily Google impressions went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026, measured in Google Search Console. That is one client, not a typical result, and it measures impressions, not AI answers.',
     ],
     facts: [

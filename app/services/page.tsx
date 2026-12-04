@@ -112,39 +112,40 @@ const PLANS = [
 ];
 
 /**
- * Plan cards, outcome first. Every count is from lib/pricing.ts; the piece
- * totals are those counts added up (Growth: 10 + 10 + 2 + 20 + 12 + 6). The
+ * Plan cards, outcome first. Every count is from lib/pricing.ts. Growth shows
+ * no piece total or per-piece price (owner decision, 4 December 2026); its
+ * value line leads with the blogs and search, and ads are "included when you
+ * run ads", never counted. The
  * "what changes" lines restate scope as what the founder stops doing or
  * starts having, never a promised number.
  */
-const GROWTH_PIECES = 10 + 10 + 2 + 20 + 12 + 6;
 const PLAN_CARDS: {
   key: string; name: string; price: string; per: string; badge?: string; featured?: boolean;
   outcome: string; value: string; changes: string[]; gets: string[]; who: string;
 }[] = [
   {
     key: 'pilot', name: PILOT.name, price: PILOT.priceLabel, per: 'one-off, 14 days',
-    outcome: 'Test us on your own brand before you commit to anything.',
+    outcome: PILOT.tagline,
     value: '9 finished pieces, a content audit and a 30-day plan',
-    who: 'For any business owner who wants to see real work on their brand before paying monthly.',
+    who: 'For founders, business owners, coaches and real estate agents who want to see real work before paying monthly.',
     changes: ['You see real work on your brand in 14 days', 'You leave with a plan you can run with or without us'],
     gets: ['60-minute strategy session and brand brief', '6 short videos, 2 posts, 1 sourced blog', 'Content audit and 30-day plan'],
   },
   {
     key: 'presence', name: PRESENCE.name, price: PRESENCE.priceLabel, per: 'a month',
-    outcome: 'Show up every week without running your content yourself.',
+    outcome: PRESENCE.tagline,
     value: 'Up to 22 finished pieces a month, plus your website and Google profile',
-    who: 'For business owners who want to show up every week and bring in more enquiries, without filming more.',
+    who: 'For founders, business owners, coaches and agents who want to show up every week without filming more.',
     changes: ['You stop planning, editing and posting', 'Your site and Google profile stay current', 'A weekly call keeps it pointed at what works'],
     gets: ['8 to 9 short videos and up to 5 extra clips', '8 photo or carousel posts', 'Website tune-up, then upgrades', 'Google Business Profile and structured data', '20 to 30 minute call every week'],
   },
   {
     key: 'growth', name: GROWTH.name, price: GROWTH.priceLabel, per: 'a month', badge: 'Everything handled', featured: true,
-    outcome: 'Your whole marketing run for you: social, search, ads and your website.',
-    value: `${GROWTH_PIECES} finished pieces a month, about $${Math.round(GROWTH.priceUsd / GROWTH_PIECES)} each`,
-    who: 'For businesses ready to grow, with every channel handled and adjusted for them each week.',
-    changes: ['You know exactly how buyers find you, on Google and in AI answers, and what to fix first', 'You are visible every day on social, in Google and in ads', 'Your website is rebuilt to turn visitors into calls, with tracking on every step', 'Every week we check what is working and adjust the plan, so more goes into what brings in buyers'],
-    gets: ['12 SEO blogs a month, written to rank on Google and get quoted by AI', 'Full audit of your site, socials and what AI tools like ChatGPT and Claude say about you', '10 short videos, 10 clips and 2 long-form edits', '20 social posts across your platforms', '6 ad creatives (4 static, 2 video)', 'Website rebuilt in month one, tuned every month', 'Weekly check on the numbers and plan adjustments, plus a monthly strategy call', '20% off any custom app or software build'],
+    outcome: GROWTH.tagline,
+    value: '12 SEO blogs a month, plus your content, website and AI search handled. Ad creatives included when you run ads.',
+    who: 'For founders, business owners, coaches and agents ready to have their content, website and search handled.',
+    changes: ['You know how buyers find you on Google and in AI answers, and what to fix first', 'You show up every day on social and in Google, and in ads if you run them', 'Your website is rebuilt to turn visitors into calls, with tracking on every step', 'A call and an audit every week, so more goes into what brings in buyers'],
+    gets: ['12 SEO blogs a month, written to rank on Google and get quoted by AI', 'Month-one audit of your site, socials and what AI tools like ChatGPT and Claude say about you', '10 short videos, 10 clips and 2 long-form edits', '20 social posts across your platforms', 'Website rebuilt in month one, tuned every month', 'A call every week', 'Weekly audit: your numbers and plan checked and adjusted', 'Ad creatives included when you run ads: 6 a month (4 static, 2 video)', '20% off any custom app or software build'],
   },
 ];
 
@@ -154,11 +155,11 @@ const MATRIX: { what: string; cells: [string, string, string, string] }[] = [
   { what: 'Extra clips from footage you have', cells: ['', '', 'Up to 5 a month', ''] },
   { what: 'Photo, carousel or social posts', cells: ['', '2', '8 a month', '20 a month'] },
   { what: 'Long-form SEO blogs', cells: ['', '1', '', '12 a month'] },
-  { what: 'Ad creatives', cells: ['', '', '', '6 a month'] },
-  { what: 'Digital presence and AI search audit', cells: ['', 'Content audit', '', 'Full audit in month one, tracked monthly'] },
+  { what: 'Ad creatives', cells: ['', '', '', 'Included when you run ads, 6 a month'] },
+  { what: 'Digital presence and AI search audit', cells: ['', 'Content audit', '', 'Full audit in month one, then a weekly audit'] },
   { what: 'Website', cells: ['', '', 'Tune-up, then upgrades', 'Rebuilt in month one'] },
   { what: 'Google Business Profile and structured data', cells: ['', '', 'Yes', ''] },
-  { what: 'Strategy call', cells: ['', '60 min onboarding', 'Every week, 20 to 30 min', 'Monthly'] },
+  { what: 'Strategy call', cells: ['', '60 min onboarding', 'Every week, 20 to 30 min', 'Every week'] },
 ];
 
 export default async function ServicesPage() {

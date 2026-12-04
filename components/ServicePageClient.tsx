@@ -70,7 +70,7 @@ const comparisonsByService: Record<string, ComparisonRow[]> = {
     { feature: 'Starting point',      us: 'Your pages, structured data and Google Business Profile', them: 'Varies; ask what changes on your site in month one' },
     { feature: 'Sources',             us: 'Working source link on every statistic',         them: 'Varies; ask to see the sources' },
     { feature: 'Editing',             us: 'A person edits every piece before you see it',   them: 'Varies; ask who edits the drafts' },
-    { feature: 'Reporting',           us: 'Impressions, clicks and positions, weekly on Presence Engine or monthly on Growth', them: 'Varies by agency' },
+    { feature: 'Reporting',           us: 'Impressions, clicks and positions, checked every week on Presence Engine and Growth', them: 'Varies by agency' },
     { feature: 'Guarantees',          us: 'The work, not a position or a citation count',   them: 'Varies; a promised ranking is a reason to ask more questions' },
     { feature: 'Contract',            us: 'Month-to-month, 14 days notice',                 them: 'Varies by agency; check for a minimum term' },
   ],
@@ -80,11 +80,11 @@ const comparisonsByService: Record<string, ComparisonRow[]> = {
     { feature: 'Outline approval',    us: 'Required before drafting',                       them: 'Varies; ask whether you see outlines first' },
     { feature: 'Brief check',         us: 'Scored 8/10 against your brand brief before you see it', them: 'Varies; ask how drafts are checked' },
     { feature: 'With each post',      us: 'Title, meta description, slug and internal link suggestions', them: 'Varies; ask what comes with each post' },
-    { feature: 'Review',              us: 'Monthly performance review on Growth',           them: 'Varies by agency' },
+    { feature: 'Review',              us: 'Weekly audit and weekly call on Growth',         them: 'Varies by agency' },
     { feature: 'Start',               us: '14-day paid Pilot with 1 sourced blog',          them: 'Varies; often the first month paid upfront' },
   ],
   'ad-creatives': [
-    { feature: 'Output',              us: '6 a month on Growth (4 static, 2 video)',        them: 'Varies; often sold by hours a day or active requests' },
+    { feature: 'Output',              us: '6 a month on Growth when you run ads (4 static, 2 video)', them: 'Varies; often sold by hours a day or active requests' },
     { feature: 'Refresh',             us: 'New creative through the month, as ads tire',    them: 'Varies by provider' },
     { feature: 'Versions of winners', us: 'Made within your 6 creatives a month',           them: 'Varies; ask whether extra versions cost more' },
     { feature: 'Cost model',          us: 'Part of the Growth plan, month to month',        them: 'Varies; per piece, per hour or by ad spend' },
@@ -196,8 +196,8 @@ const pilotSeo: Promise = {
 const growthAds: Promise = {
   stat: '6',
   statLabel: 'Ad creatives a month',
-  headline: 'Part of Growth, month to month.',
-  body: 'Growth, at __GROWTH_PRICE__ a month, includes 6 ad creatives a month, 4 static and 2 video, made by the team that makes your content and website. The free sample and the Pilot do not include ads.',
+  headline: 'Included in Growth when you run ads.',
+  body: 'Growth, at __GROWTH_PRICE__ a month, includes 6 ad creatives a month for businesses that run ads, 4 static and 2 video, made by the team that makes your content and website. The free sample and the Pilot do not include ads.',
 };
 
 /**

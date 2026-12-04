@@ -387,7 +387,7 @@
 .ppg-row dd { font-size: 16px; line-height: 26px; color: var(--ppg-muted); text-wrap: pretty; }
 
 /* Who each plan fits */
-.ppg-fit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ppg-fit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .ppg-fit-card { padding: 24px; border-radius: 20px; background: var(--ppg-card); border: 1px solid var(--ppg-line); display: flex; flex-direction: column; }
 .ppg-fit-who { font-size: 19px; line-height: 26px; font-weight: 800; letter-spacing: -0.02em; }
 .ppg-fit-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ppg-ink); text-decoration: none; }

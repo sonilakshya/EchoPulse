@@ -56,8 +56,10 @@ const FEATURED_BADGE = 'Everything handled';
 
 /**
  * Growth's monthly output, counted from its scope lines in lib/pricing.ts:
- * 20 social posts, 12 SEO blogs, 10 short-form edits, 10 clips, 2 long-form
- * edits and 6 ad creatives. If a count changes there, change it here; in
+ * 20 social posts, 12 SEO blogs, 10 short-form edits, 10 clips and 2 long-form
+ * edits. Ad creatives (6 a month) are only made for businesses that run ads,
+ * so they are never added into a total. No per-piece price is shown anywhere
+ * (owner decision, 4 December 2026). If a count changes there, change it here; in
  * development, assertInScope() below throws when a count no longer appears in
  * the scope text, so the two cannot drift silently.
  */
@@ -67,14 +69,11 @@ const GROWTH_MIX = {
   shortEdits: 10,
   clips: 10,
   longForm: 2,
-  adCreatives: 6,
 } as const;
-/** Pieces a month on Growth (60 today). */
-const GROWTH_PIECES = Object.values(GROWTH_MIX).reduce((sum, n) => sum + n, 0);
+/** Ad creatives a month on Growth, for businesses that run ads. Never counted in a total. */
+const GROWTH_AD_CREATIVES = 6;
 /** Videos a month on Growth: short-form edits, clips and long-form edits (22 today). */
 const GROWTH_VIDEOS = GROWTH_MIX.shortEdits + GROWTH_MIX.clips + GROWTH_MIX.longForm;
-/** Rounded USD per piece on Growth ($33 today). Growth only; never compared across plans. */
-const GROWTH_PER_PIECE = Math.round(GROWTH.priceUsd / GROWTH_PIECES);
 
 /**
  * Throws in development when a phrase this page states about a plan is not in
@@ -98,10 +97,12 @@ const GROWTH_PHRASES = [
   `${GROWTH_MIX.shortEdits} short-form video edits`,
   `${GROWTH_MIX.clips} clips`,
   `${GROWTH_MIX.longForm} long-form edits`,
-  `${GROWTH_MIX.adCreatives} ad creatives`,
+  `Ad creatives included when you run ads: ${GROWTH_AD_CREATIVES} a month`,
   'Month-one audit',
   'ChatGPT, Claude, Gemini and Perplexity',
-  'plan adjusted every week',
+  'call every week',
+  'Weekly audit',
+  'checked and adjusted every week',
   'Website rebuilt',
 ];
 assertInScope(PILOT, PILOT_PHRASES);
@@ -147,8 +148,8 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
   points: string[];
 }> = {
   pilot: {
-    outcome: 'See real work on your own brand before you commit to anything.',
-    forWho: 'For any business owner who wants to see real work before paying monthly.',
+    outcome: PILOT.tagline,
+    forWho: 'For founders, business owners, coaches and real estate agents who want to see real work before paying monthly.',
     stats: [
       { n: '6', l: 'video edits' },
       { n: '2', l: 'posts' },
@@ -163,8 +164,8 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
     ],
   },
   presence: {
-    outcome: 'Show up every week without running your content yourself.',
-    forWho: 'For business owners who want to show up every week and bring in more enquiries.',
+    outcome: PRESENCE.tagline,
+    forWho: 'For founders, business owners, coaches and agents who want to show up every week without filming more.',
     stats: [
       { n: '8 to 9', l: 'videos a month' },
       { n: '8', l: 'posts a month' },
@@ -179,18 +180,18 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
     ],
   },
   growth: {
-    outcome: 'Built to get you found on Google and in AI answers, with every channel handled for you.',
-    forWho: 'For businesses ready to grow, with every channel handled and adjusted every week.',
+    outcome: GROWTH.tagline,
+    forWho: 'For founders, business owners, coaches and agents ready to have their content, website and search handled.',
     stats: [
       { n: String(GROWTH_MIX.blogs), l: 'SEO blogs a month' },
       { n: String(GROWTH_VIDEOS), l: 'videos a month' },
       { n: String(GROWTH_MIX.socialPosts), l: 'social posts a month' },
-      { n: String(GROWTH_MIX.adCreatives), l: 'ad creatives a month' },
+      { n: '1', l: 'call a week' },
     ],
     points: [
       `${GROWTH_MIX.blogs} SEO blogs a month, written to rank on Google and get quoted by AI.`,
       'A month-one audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you.',
-      'Your numbers checked every week, and the plan adjusted every week.',
+      'A call every week, and a weekly audit: your numbers and plan checked and adjusted.',
       'Your website rebuilt in month one, then tuned every month.',
     ],
   },
@@ -208,7 +209,7 @@ const ANSWER = {
     { key: 'free', pre: 'The free sample costs ', price: 'nothing', post: `: 2 short-form videos edited from footage you already have, back within 48 hours, with no card and no call.` },
     { key: 'pilot', pre: `The ${PILOT.name} costs `, price: PILOT.priceLabel, post: `, paid once, for 14 days of work: 6 short-form video edits, 2 static or carousel posts, 1 long-form SEO blog, a content audit and a 30-day plan.` },
     { key: 'presence', pre: `${PRESENCE.name} costs `, price: `${PRESENCE.priceLabel} a month`, post: ` for 8 to 9 short-form videos and 8 photo or carousel posts a month, a call every week, posting and a website tune-up.` },
-    { key: 'growth', pre: `${GROWTH.name} costs `, price: `${GROWTH.priceLabel} a month`, post: ` for ${GROWTH_MIX.blogs} SEO blogs, ${GROWTH_MIX.socialPosts} social posts, ${GROWTH_VIDEOS} videos and ${GROWTH_MIX.adCreatives} ad creatives a month, a website rebuilt in month one, and a month-one audit of what ChatGPT, Claude, Gemini and Perplexity say about your business.` },
+    { key: 'growth', pre: `${GROWTH.name} costs `, price: `${GROWTH.priceLabel} a month`, post: ` for ${GROWTH_MIX.blogs} SEO blogs, ${GROWTH_MIX.socialPosts} social posts and ${GROWTH_VIDEOS} videos a month, a call every week, a weekly audit of your numbers and plan, a website rebuilt in month one, and a month-one audit of what ChatGPT, Claude, Gemini and Perplexity say about your business. If you run ads, ${GROWTH_AD_CREATIVES} ad creatives a month are included.` },
   ],
   close: `Both monthly plans are month-to-month with no contract, every price is in US dollars, and larger scopes are quoted in writing.`,
 };
@@ -224,15 +225,15 @@ const COMPARE_PLANS: Plan[] = [FREE_SAMPLE, PILOT, PRESENCE, GROWTH];
  */
 const COMPARE: { label: string; href?: string; cells: [string, string, string, string] }[] = [
   { label: 'Billing', cells: ['No card, no call', 'One-off, 14 days', 'Monthly, cancel with 14 days notice', 'Monthly, cancel with 14 days notice'] },
-  { label: 'Strategy calls', cells: ['None', '60-minute onboarding session, recorded', '20 to 30 minutes every week', 'Onboarding session, then monthly, plus a quarterly brief refresh'] },
+  { label: 'Strategy calls', cells: ['None', '60-minute onboarding session, recorded', '20 to 30 minutes every week', 'A call every week, plus an onboarding session and a quarterly brief refresh'] },
   { label: 'Short-form video edits', href: '/services/video-editing', cells: ['2', '6', '8 to 9 a month, plus up to 5 extra clips from existing footage', '10 edits plus 10 clips a month'] },
   { label: 'Long-form video edits', href: '/services/video-editing', cells: ['None', 'None', 'None', '2 a month (YouTube or podcast)'] },
   { label: 'Photo and carousel posts', cells: ['None', '2', '8 a month', '20 social posts a month across platforms'] },
   { label: 'Long-form SEO blogs', href: '/services/blog-production', cells: ['None', '1 (1,500 words, sourced)', 'None', '12 a month (1,500 to 2,500 words, sourced)'] },
-  { label: 'Ad creatives', href: '/services/ad-creatives', cells: ['None', 'None', 'None', '6 a month (4 static, 2 video)'] },
+  { label: 'Ad creatives', href: '/services/ad-creatives', cells: ['None', 'None', 'None', 'Included when you run ads: 6 a month (4 static, 2 video)'] },
   { label: 'Website', href: '/services/websites-funnels', cells: ['None', 'None', 'Free tune-up in month one, then ongoing upgrades', 'Rebuilt in month one, tuned every month after'] },
   { label: 'Search and AI visibility', href: '/services/seo-aeo', cells: ['None', 'Content audit and 30-day plan', 'Pages, Google Business Profile and structured data', 'Full audit in month one of your site, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, then funnel optimization with conversion tracking'] },
-  { label: 'Planning', cells: ['None', '30-day plan', 'Monthly calendar, weekly shot list, posting plan', '30-day content calendar, numbers checked and plan adjusted every week, monthly performance review'] },
+  { label: 'Planning', cells: ['None', '30-day plan', 'Monthly calendar, weekly shot list, posting plan', '30-day content calendar every month, weekly audit of the numbers and plan, monthly performance review'] },
   { label: 'Turnaround', cells: ['48 hours', '48 hours on short-form edits', '48 hours on short-form edits', '48 hours on short-form edits'] },
   { label: 'You keep the files', cells: ['Yes', 'Yes', 'Yes', 'Yes'] },
   { label: 'Extras', cells: ['None', 'None', 'None', '20% off any custom app or software build'] },
@@ -273,8 +274,7 @@ const FIT: { icpKey: string; plan: string; why: string }[] = [
   { icpKey: 'real-estate', plan: PRESENCE.name, why: 'Listing tours, walkthroughs and agent intros every week, plus the Google Business Profile and site work that gets you found locally.' },
   { icpKey: 'coaches', plan: `${PILOT.name}, then ${PRESENCE.name}`, why: 'You already have recorded sessions and workshops. The Pilot turns them into six edited clips in 14 days. Presence keeps it going every week.' },
   { icpKey: 'business-owners', plan: PRESENCE.name, why: 'One person you can call every week who runs your content and keeps your website current, at a price that does not need a marketing budget line.' },
-  { icpKey: 'founders', plan: `${PRESENCE.name} or ${GROWTH.name}`, why: 'Presence Engine covers weekly video and posts. Growth adds blogs, ad creative and a rebuilt website when those need to run too.' },
-  { icpKey: 'dtc', plan: GROWTH.name, why: 'E-commerce brands need ad creative volume. Growth is the only plan with ad creatives in it, and the website and funnel work protects the click you paid for.' },
+  { icpKey: 'founders', plan: `${PRESENCE.name} or ${GROWTH.name}`, why: 'Presence Engine covers weekly video and posts. Growth adds blogs, a weekly audit, a rebuilt website and ad creative if you run ads.' },
 ];
 
 /**
@@ -289,12 +289,12 @@ const FAQ: { q: string; a: string; link?: { text: string; href: string } }[] = [
   },
   {
     q: 'How much does a done-for-you content agency cost per month?',
-    a: `At EchoPulse Media, ${PRESENCE.name} is ${PRESENCE.priceLabel} a month and covers ${PRESENCE_COVERS}. ${GROWTH.name} is ${GROWTH.priceLabel} a month and adds ${GROWTH_MIX.blogs} SEO blogs a month, long-form video, ad creatives, a website rebuild and the month-one audit. Both are month-to-month with no contract. For what other studios charge, see our guide to content agency costs.`,
+    a: `At EchoPulse Media, ${PRESENCE.name} is ${PRESENCE.priceLabel} a month and covers ${PRESENCE_COVERS}. ${GROWTH.name} is ${GROWTH.priceLabel} a month and adds ${GROWTH_MIX.blogs} SEO blogs a month, long-form video, a weekly audit, a website rebuild, the month-one audit and ad creatives if you run ads. Both are month-to-month with no contract. For what other studios charge, see our guide to content agency costs.`,
     link: { text: 'our guide to content agency costs', href: '/blog/content-agency-cost-per-month' },
   },
   {
     q: 'What do I get on the Growth plan?',
-    a: `${GROWTH.name} costs ${GROWTH.priceLabel} a month. It includes ${GROWTH_MIX.blogs} SEO blogs a month, ${GROWTH_MIX.socialPosts} social posts, ${GROWTH_MIX.shortEdits} short-form video edits, ${GROWTH_MIX.clips} clips, ${GROWTH_MIX.longForm} long-form edits and ${GROWTH_MIX.adCreatives} ad creatives a month. Month one starts with an audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you. Your website is rebuilt in month one. The numbers are checked and the plan is adjusted every week.`,
+    a: `${GROWTH.name} costs ${GROWTH.priceLabel} a month. It includes ${GROWTH_MIX.blogs} SEO blogs a month, ${GROWTH_MIX.socialPosts} social posts, ${GROWTH_MIX.shortEdits} short-form video edits, ${GROWTH_MIX.clips} clips, ${GROWTH_MIX.longForm} long-form edits a month. You get a call every week, and a weekly audit where the numbers and the plan are checked and adjusted. Month one starts with an audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, and your website is rebuilt. If you run ads, ${GROWTH_AD_CREATIVES} ad creatives a month are included (4 static, 2 video).`,
   },
   {
     q: 'Do I have to start with the Pilot?',
@@ -432,7 +432,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         </ul>
         {plan.key === 'growth' && (
           <p className="ppg-card-math">
-            {GROWTH_PIECES} pieces a month, about ${GROWTH_PER_PIECE} each, plus a rebuilt website.
+            {GROWTH_MIX.blogs} SEO blogs a month, plus your content, website and AI search handled. Ad creatives included when you run ads.
           </p>
         )}
       </div>

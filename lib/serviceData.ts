@@ -189,7 +189,7 @@ export const services: ServiceData[] = [
       { icon: '📊', title: 'Carousels', desc: 'Carousels count toward your monthly post total, with the slides designed by our design lead.' },
       { icon: '🎙️', title: 'Brand brief', desc: 'On the Pilot and Growth, a brand brief written up from your recorded strategy session: your offer, your buyers, your stories and the phrases to avoid. You keep it if you leave.' },
       { icon: '📅', title: 'Posted for you on Presence Engine', desc: 'A posting plan for what goes where and when, and we schedule and post every piece you approve. On other plans you get approved posts ready to paste.' },
-      { icon: '📈', title: 'The numbers', desc: 'On Presence Engine, the weekly call goes over impressions, comments, profile visits and messages from buyers. Growth includes a monthly performance review.' },
+      { icon: '📈', title: 'The numbers', desc: 'On Presence Engine, the weekly call goes over impressions, comments, profile visits and messages from buyers. Growth has the same weekly call, plus a weekly audit of the numbers and plan.' },
     ],
     result: {
       client: 'Onboarding Interview',
@@ -239,7 +239,7 @@ export const services: ServiceData[] = [
       { icon: '🔬', title: 'Sourced statistics', desc: 'Every statistic and quote has a working source link. If a number cannot be sourced, it comes out of the post.' },
       { icon: '🎯', title: 'Title, meta and slug', desc: 'Each post comes with a title, meta description, slug and internal link suggestions.' },
       { icon: '✅', title: 'Outline approval', desc: 'You approve each outline before we research or write, so no post arrives on a topic or angle you would not stand behind.' },
-      { icon: '📈', title: 'Monthly review on Growth', desc: 'A monthly performance review of what is ranking, what to refresh and what to write next.' },
+      { icon: '📈', title: 'Weekly audit on Growth', desc: 'Every week we check what is ranking, what to refresh and what to write next, and adjust the plan.' },
     ],
     result: {
       client: 'How we keep the quality high',
@@ -265,7 +265,7 @@ export const services: ServiceData[] = [
     slug: 'ad-creatives',
     name: 'Ad Creatives',
     tagline: 'Static and video ads, made from your content.',
-    heroSub: 'Static and video ads for paid social. Six ad creatives a month on Growth, 4 static and 2 video, including new versions of whatever is working, so your account always has fresh creative.',
+    heroSub: 'Static and video ads for paid social. If you run ads, Growth includes six ad creatives a month, 4 static and 2 video, including new versions of whatever is working, so your account always has fresh creative.',
     metaDescription: 'Ad creative on the Growth plan: 6 ads a month, 4 static and 2 video, including new versions of what is working, made by the team behind your content.',
     accentColor: '#3b82f6',
     problemHeadline: 'Your best ad will wear out. Have the next one ready.',
@@ -277,7 +277,7 @@ export const services: ServiceData[] = [
       'Generic ad templates that look identical to every competitor in your category',
     ],
     solutionHeadline: 'A creative subscription that ships before fatigue hits.',
-    solutionBody: 'Growth includes 6 ad creatives a month, 4 static and 2 video, built around new hooks for your audience. Delivery dates are set in each month\'s brief, and each creative is revised until you would run it.',
+    solutionBody: 'For businesses that run ads, Growth includes 6 ad creatives a month, 4 static and 2 video, built around new hooks for your audience. Delivery dates are set in each month\'s brief, and each creative is revised until you would run it.',
     methodTimeline: 'MONTHLY BRIEF, MONTH-TO-MONTH',
     steps: [
       { num: '01', title: 'Strategy and Hook Lab', body: 'Monthly creative kickoff: review last month\'s top performers, brainstorm new hooks, identify visual angles. Your team picks the angles you want produced.' },
@@ -506,7 +506,7 @@ export const services: ServiceData[] = [
     deliverables: [
       { icon: '🔎', title: `Presence Engine, ${PRESENCE_P} a month`, desc: 'Pages, Google Business Profile and structured data so you show up on Google and ChatGPT, plus a free website tune-up in month one. It does not include blogs.' },
       { icon: '📈', title: `Growth, ${GROWTH_P} a month`, desc: '12 long-form SEO blogs a month (1,500 to 2,500 words, sourced), the website rebuilt in month one and tuned every month after, and funnel optimization with conversion tracking.' },
-      { icon: '📊', title: 'A monthly performance review', desc: 'Growth includes a monthly review of what the numbers did and what changes next.' },
+      { icon: '📊', title: 'A weekly audit and a weekly call', desc: 'On Growth, the numbers and the plan are checked every week, and a call every week decides what changes next.' },
       { icon: '🧱', title: 'Pages built to be quoted', desc: 'A clear definition near the top of a page, question-style headings and short sourced answers, which are the parts search engines and AI tools lift.' },
       { icon: '✍️', title: 'Sourced writing', desc: 'Every statistic carries a working source link, and a person edits each post before it reaches you.' },
     ],
@@ -525,8 +525,8 @@ export const services: ServiceData[] = [
     faq: [
       { q: 'What is the MagicBNB result?', a: 'Daily Google impressions for magicbnb.io went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026. That is impressions, not sales. It came from the whole marketing system, and it is one case, so do not read it as typical. See /case-studies/magicbnb-seo-aeo for the export.' },
       { q: 'What is still not working on that case?', a: 'Click-through rate is still under half a percent, conversions are few, a broken inbound link still sends visitors to a 404, and some pages compete with each other for the same query. The case study lists each one with its status.' },
-      { q: 'Do you guarantee rankings or AI citations?', a: 'No. Nobody outside Google controls rankings, and we do not publish AI citation counts. We commit to the work: the pages, the structured data, the sourced blogs and the monthly review.' },
-      { q: 'What do I get at each price?', a: `Presence Engine, ${PRESENCE_P} a month, covers pages, Google Business Profile and structured data, with no blogs. Growth, ${GROWTH_P} a month, includes 12 SEO blogs a month, the website rebuilt in month one and tuned monthly, and funnel tracking. Both are month-to-month.` },
+      { q: 'Do you guarantee rankings or AI citations?', a: 'No. Nobody outside Google controls rankings, and we do not publish AI citation counts. We commit to the work: the pages, the structured data, the sourced blogs and the weekly audit on Growth.' },
+      { q: 'What do I get at each price?', a: `Presence Engine, ${PRESENCE_P} a month, covers pages, Google Business Profile and structured data, with no blogs. Growth, ${GROWTH_P} a month, includes 12 SEO blogs a month, the month-one AI search audit, the website rebuilt in month one and tuned monthly, funnel tracking, and a call and an audit every week. Both are month-to-month.` },
       { q: 'Who is this not for?', a: 'Anyone who needs customers this month, since search takes months. Sites with no product or offer yet. Anyone who wants a guaranteed position. And a very small site with a tight budget, where the free sample or the Pilot is a better first step.' },
       { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
     ],

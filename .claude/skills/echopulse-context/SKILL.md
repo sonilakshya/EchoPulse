@@ -41,6 +41,8 @@ All monthly plans are month-to-month. Full details: https://echopulse.media/pric
 - You keep the files whether or not you hire us.
 
 ### Pilot: $299 one-off, 14 days
+Subheading: Real work on your brand in 14 days, before any monthly plan.
+Who-line on the cards: For founders, business owners, coaches and real estate agents who want to see real work before paying monthly.
 - Onboarding strategy session (60 min, recorded) and a brand brief.
 - 6 short-form video edits.
 - 2 static or carousel posts, captions ready.
@@ -50,7 +52,8 @@ All monthly plans are month-to-month. Full details: https://echopulse.media/pric
 - No retainer. You keep everything made.
 
 ### Presence Engine: $399 a month
-For business owners who want to show up every week without filming more.
+Subheading: Your content done for you every week. Videos, posts and posting, with your site and Google profile kept current.
+Who-line on the cards: For founders, business owners, coaches and agents who want to show up every week without filming more.
 - A 20 to 30 minute call every week: plan the week, go over the numbers, decide what to improve.
 - Monthly content calendar, weekly shot list and help filming.
 - 8 to 9 short-form videos a month, edited to perform.
@@ -63,20 +66,23 @@ For business owners who want to show up every week without filming more.
 - No blogs on this plan.
 
 ### Growth: $1,997 a month (the featured plan, badge "Everything handled")
-For businesses ready to grow, with every channel handled and adjusted every week.
-- 12 long-form SEO blogs a month, written to rank on Google and be quoted in AI answers (1,500 to 2,500 words, sourced).
+Subheading: Everything done for you: SEO and AI search, all your content, your website. We find the problems and fix them.
+Who-line on the cards: For founders, business owners, coaches and agents ready to have their content, website and search handled.
+Target audience for plan copy: founders, business owners, business coaches and real estate agents. Never name e-commerce or DTC brands in plan copy (the /dtc page keeps its own content).
+- A call every week: plan the week, go over the numbers, decide what to improve. (Same "a call every week" wording as Presence Engine; no length is stated for Growth.)
+- Weekly audit: your numbers and the plan checked and adjusted every week, plus a monthly performance review.
 - Month-one full audit of your digital presence: site, Google profile, socials, and what ChatGPT, Claude, Gemini and Perplexity say when your ideal buyers ask about what you sell. Fixes ranked and tracked.
+- 12 long-form SEO blogs a month, written to rank on Google and be quoted in AI answers (1,500 to 2,500 words, sourced).
 - 20 social posts a month across the platforms your buyers use.
 - 10 short-form video edits, 10 clips and 2 long-form edits (YouTube or podcast) a month.
-- 6 ad creatives a month (4 static, 2 video).
 - Website rebuilt in month one, tuned every month after.
 - Funnel optimization with conversion tracking.
-- Numbers checked and the plan adjusted every week.
-- Monthly strategy call with a 30-day content calendar, and a monthly performance review.
+- A 30-day content calendar every month.
 - Onboarding strategy session and quarterly brand-brief refresh.
+- Ad creatives included when you run ads: 6 a month (4 static, 2 video). Not every business runs ads, so never lead with the ad count or use it as a headline number.
 - 20% off any custom app or software build.
-- Value line: 60 pieces a month (20 posts + 12 blogs + 10 edits + 10 clips + 2 long-form + 6 ads), about $33 each, plus a rebuilt website.
-- Do not promise weekly calls, posting for you or 3-hour replies on Growth unless Lakshya confirms it; those are Presence Engine promises.
+- Value line: "12 SEO blogs a month, plus your content, website and AI search handled. Ad creatives included when you run ads." Never show a "N pieces a month, about $X each" line for Growth (owner decision, 4 December 2026), and never count ad creatives in any total.
+- Do not promise posting for you or 3-hour replies on Growth unless Lakshya confirms it; those are Presence Engine promises.
 
 ### Custom: quoted on a call
 Bigger scopes (podcast or YouTube at volume, launches, software builds) are scoped in writing on a call. No published price. Link https://echopulse.media/book.
