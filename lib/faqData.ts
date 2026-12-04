@@ -58,13 +58,13 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'What is the best content agency under $500 a month?',
-        a: `We cannot say which agency is best, and we do not claim to be, but EchoPulse's Presence Engine is ${PRESENCE_PRICE} a month, so it is one option under $500. It includes a 20 to 30 minute call every week, 8 to 9 short-form videos, 8 photo or carousel posts, up to 5 extra clips from footage you already have, a posting plan and website upkeep. It does not include blogs or ad creative, which start in Growth at ${GROWTH_PRICE} a month. Whichever agency you compare, ask for the monthly deliverable count in numbers, who does the work, and how much notice you need to cancel.`,
+        a: `We cannot say which agency is best, and we do not claim to be, but EchoPulse's Presence Engine is ${PRESENCE_PRICE} a month, so it is one option under $500. It includes a 20 to 30 minute call every week, 8 to 9 short-form videos, 8 photo or carousel posts, 2 SEO blogs, up to 5 extra clips from footage you already have, a posting plan and website upkeep. Ad creative and 12 blogs a month come with Growth at ${GROWTH_PRICE} a month. Whichever agency you compare, ask for the monthly deliverable count in numbers, who does the work, and how much notice you need to cancel.`,
         link: { href: '/pricing', label: 'See what the Presence Engine includes' },
       },
       {
         home: 2,
         q: 'What is included in a monthly content retainer?',
-        a: `Two options. The Presence Engine at ${PRESENCE_PRICE} a month: a 20 to 30 minute call every week, 8 to 9 short videos, 8 posts, up to 5 free clips from footage you already have, a posting plan, and your website tuned up and kept current. Growth at ${GROWTH_PRICE} a month covers a bigger defined output across video, social and blogs (20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips plus 2 long-form edits), a call every week, a weekly audit of the numbers and plan, a rebuilt website, and ad creatives if you run ads. What is fixed on both: review before anything reaches you, and re-dos until you would post it under your own name. Book a free 15-minute call and we will say which one fits your channels.`,
+        a: `Two options. The Presence Engine at ${PRESENCE_PRICE} a month: a 20 to 30 minute call every week, 8 to 9 short videos, 8 posts, 2 SEO blogs, up to 5 free clips from footage you already have, a posting plan, and your website tuned up and kept current. Growth at ${GROWTH_PRICE} a month covers a bigger defined output across video, social and blogs (20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips plus 2 long-form edits), a call every week, a weekly audit of the numbers and plan, a rebuilt website, and ad creatives if you run ads. What is fixed on both: review before anything reaches you, and re-dos until you would post it under your own name. Book a free 15-minute call and we will say which one fits your channels.`,
       },
       {
         home: 1,
@@ -73,12 +73,12 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'How much does a LinkedIn ghostwriter for coaches cost?',
-        a: `At EchoPulse, LinkedIn posts for coaches come inside a plan rather than as a separate ghostwriting fee, and the entry price is ${PRESENCE_PRICE} a month. The Presence Engine includes 8 photo or carousel posts a month alongside 8 to 9 short videos, and Growth at ${GROWTH_PRICE} a month includes 20 social posts and 12 long-form blogs. The ${PILOT_PRICE} Pilot includes 2 posts if you want to see the writing first. Posts are built from a recorded onboarding session so they sound like you, and for what other ghostwriters charge we have a sourced guide.`,
+        a: `At EchoPulse, LinkedIn posts for coaches come inside a plan rather than as a separate ghostwriting fee, and the entry price is ${PRESENCE_PRICE} a month. The Presence Engine includes 8 photo or carousel posts a month alongside 8 to 9 short videos and 2 SEO blogs, and Growth at ${GROWTH_PRICE} a month includes 20 social posts and 12 long-form blogs. The ${PILOT_PRICE} Pilot includes 2 posts if you want to see the writing first. Posts are built from a recorded onboarding session so they sound like you, and for what other ghostwriters charge we have a sourced guide.`,
         link: { href: '/blog/how-much-does-linkedin-ghostwriting-cost-2026', label: 'LinkedIn ghostwriting pricing guide' },
       },
       {
         q: 'How much does real estate video editing cost per video?',
-        a: `On the Presence Engine, ${PRESENCE_PRICE} a month covers 8 to 9 edited videos, which works out to under $50 a video, and that price also includes 8 posts, a weekly call and website upkeep. The ${PILOT_PRICE} Pilot has 6 video edits but is a package with posts, a blog, a strategy session and a 30-day plan, so it is not a per-video price. The free sample is 2 edited videos from footage you already have, at no charge. For what other editors and agencies charge per video, see our sourced cost guide.`,
+        a: `On the Presence Engine, ${PRESENCE_PRICE} a month covers 8 to 9 edited videos, which works out to under $50 a video, and that price also includes 8 posts, 2 SEO blogs, a weekly call and website upkeep. The ${PILOT_PRICE} Pilot has 6 video edits but is a package with posts, a blog, a strategy session and a 30-day plan, so it is not a per-video price. The free sample is 2 edited videos from footage you already have, at no charge. For what other editors and agencies charge per video, see our sourced cost guide.`,
         link: { href: '/blog/real-estate-video-editing-cost', label: 'Real estate video editing cost guide' },
       },
     ],

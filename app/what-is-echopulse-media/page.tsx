@@ -74,7 +74,16 @@ export const metadata: Metadata = {
 const SHORT_DEFINITION =
   'EchoPulse Media is a growth partner for founders and businesses, founded in 2025 by Lakshya Soni and based in Bhopal, India.';
 
-const DEFINITION = `${SHORT_DEFINITION} It makes the content that builds the founder and the brand, builds websites, funnels and custom software such as CRMs, sets up AI and automation, and gets businesses found on Google and in AI answers. Clients are in the United States, the United Kingdom, Canada, Australia, Western Europe and India, and work starts with 2 free edits or a ${PILOT.priceLabel} Pilot, then monthly plans from ${PRESENCE.priceLabel}.`;
+/**
+ * The hero answer: the two sentences an answer engine can lift whole. The
+ * rest of the old one-paragraph definition (where clients are, how to start)
+ * now sits in the hero's Key facts card, and DEFINITION keeps the full
+ * paragraph for the FAQ and the AboutPage description so the schema still
+ * matches visible text.
+ */
+const HERO_ANSWER = `${SHORT_DEFINITION} It makes the content that builds the founder and the brand, builds websites, funnels and custom software such as CRMs, sets up AI and automation, and gets businesses found on Google and in AI answers.`;
+
+const DEFINITION = `${HERO_ANSWER} Clients are in the United States, the United Kingdom, Canada, Australia, Western Europe and India, and work starts with 2 free edits or a ${PILOT.priceLabel} Pilot, then monthly plans from ${PRESENCE.priceLabel}.`;
 
 const AREAS: {
   key: string;
@@ -330,7 +339,7 @@ const STEPS: { price: string; name: string; detail: string }[] = [
   {
     price: `${PRESENCE.priceLabel} or ${GROWTH.priceLabel} a month`,
     name: `Monthly: ${PRESENCE.name} or ${GROWTH.name}`,
-    detail: `${PRESENCE.name} is a weekly call, video, posts and your website kept current. ${GROWTH.name} is everything done for you: SEO and AI search, all your content, a website rebuilt in month one, a call and an audit every week, and 20% off any custom build. ${PROMISES.noContract}`,
+    detail: `${PRESENCE.name} is a weekly call, video, posts, 2 SEO blogs a month and your website kept current. ${GROWTH.name} is everything done for you: SEO and AI search with 12 SEO blogs a month, all your content, a website rebuilt in month one, a call and an audit every week, and 20% off any custom build. ${PROMISES.noContract}`,
   },
   {
     price: FULL_SYSTEM.priceLabel,
@@ -375,29 +384,17 @@ const CASES: { slug: string; figure: string; text: string; label: string }[] = [
     text: 'MagicBNB: average daily Google impressions, April 2026 against 1 to 16 November 2026 (Google Search Console). One client, not a typical result.',
     label: 'Read the MagicBNB case study',
   },
-  {
-    slug: 'working-with-god-rebuild',
-    figure: '$50 to $60 a month to $0',
-    text: 'Working With God: a coaching site rebuilt for a one-time $599, with no monthly platform bill. No traffic result is claimed.',
-    label: 'Read the Working With God case study',
-  },
-  {
-    slug: 'founder-200-real-estate-agents',
-    figure: '200+ agents',
-    text: 'Founder story: Lakshya edited for more than 200 Canadian real estate agents at a previous employer. They were that company\'s clients, not EchoPulse clients, and no result is claimed.',
-    label: 'Read the founder story',
-  },
 ];
 
 const FAQ: { q: string; a: string }[] = [
   { q: 'What is EchoPulse Media?', a: DEFINITION },
   {
     q: 'Is EchoPulse Media legit?',
-    a: 'Yes. EchoPulse Media is a real business, founded in 2025 and run by Lakshya Soni from Bhopal, India. You can check its work: magicbnb.io, whitesandbrights.com and workingwithgod.live are live client sites, the Whites and Brights app is on Google Play, and the MagicBNB case study shows the Search Console screenshots behind its numbers. It publishes no client counts and no results it cannot show.',
+    a: 'Yes. EchoPulse Media is a real business, founded in 2025 and run by Lakshya Soni from Bhopal, India. You can check its work: magicbnb.io and whitesandbrights.com are live client sites, the Whites and Brights app is on Google Play, and the MagicBNB case study shows the Search Console screenshots behind its numbers. It publishes no client counts and no results it cannot show.',
   },
   {
     q: 'Who owns EchoPulse Media?',
-    a: 'Lakshya Soni. He founded it in 2025 and owns it as a sole proprietor, trading as EchoPulse Media. Shaurya is a partner and the design lead.',
+    a: 'Lakshya Soni. Lakshya founded it in 2025 and owns it as a sole proprietor, trading as EchoPulse Media. Shaurya is a partner and the design lead.',
   },
   {
     q: 'Where is EchoPulse based?',
@@ -450,7 +447,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Can I see work before paying?',
-    a: 'Yes. Send footage you already have and EchoPulse returns 2 edited videos within 48 hours, with no card and no call. You keep the files. You can also book a free 15-minute call, where Lakshya tells you the first three things he would fix, with no obligation. The case studies link to live client work you can open yourself.',
+    a: 'Yes. Send footage you already have and EchoPulse returns 2 edited videos within 48 hours, with no card and no call. You keep the files. You can also book a free 15-minute call, where Lakshya tells you the first three things to fix, with no obligation. The case studies link to live client work you can open yourself.',
   },
   {
     q: 'Can I cancel a monthly plan?',
@@ -458,7 +455,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Why did Lakshya Soni start EchoPulse Media?',
-    a: 'He was a video editor at a Canadian real estate media company and edited for more than 200 Canadian real estate agents there. He saw agents paying premium prices for average edits, edits going out that he would not have signed, and editors treated as replaceable. He started EchoPulse in 2025 to do the opposite: the price is on the page, the person who hears the brief does the work, and nothing ships until you would post it under your own name.',
+    a: 'Lakshya was a video editor at a Canadian real estate media company and edited for more than 200 Canadian real estate agents there, and saw agents paying premium prices for average edits, edits going out that Lakshya would not have signed, and editors treated as replaceable. Lakshya started EchoPulse in 2025 to do the opposite: the price is on the page, the person who hears the brief does the work, and nothing ships until you would post it under your own name.',
   },
   {
     q: 'How long does a project take?',
@@ -484,6 +481,9 @@ export default function WhatIsEchoPulseMediaPage() {
         isPartOf: { '@id': `${SITE_URL}/#website` },
         inLanguage: 'en',
         breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
+        // The H1 and the two-sentence hero answer are the parts a voice or
+        // AI assistant should read out. Both are visible text.
+        speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.wi-h1', '.wi-lede'] },
         primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}/og/what-is-echopulse-media.png` },
       },
       {
@@ -524,33 +524,64 @@ export default function WhatIsEchoPulseMediaPage() {
             <span aria-hidden="true">/</span>
             <span>What is EchoPulse Media</span>
           </nav>
-          <p className="wi-eyebrow">Plain answer</p>
-          <h1 className="wi-h1">What is EchoPulse Media?</h1>
-          <p className="wi-lede">{DEFINITION}</p>
+          <div className="wi-hero-grid">
+            <div className="wi-hero-main">
+              <h1 className="wi-h1">What is EchoPulse Media?</h1>
+              <p className="wi-lede">{HERO_ANSWER}</p>
+
+              <p className="wi-status">
+                <span className="wi-status-dot" aria-hidden="true" />
+                <span><strong>Taking on new clients</strong> as of {LAST_VERIFIED}.</span>
+              </p>
+
+              <div className="wi-cta-row">
+                <ICPBookButton label={BOOK_CALL_LABEL} location="what_is_hero" accent={ACCENT} className="wi-btn wi-btn-primary" />
+                <Link href="/pricing" className="wi-btn wi-btn-secondary">See prices</Link>
+                <Link href="/" className="wi-quiet-link">
+                  Visit the EchoPulse Media homepage <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+              <p className="wi-reassure">{BOOK_CALL_REASSURANCE}</p>
+            </div>
+
+            <aside className="wi-card" aria-labelledby="key-facts-heading">
+              <h2 id="key-facts-heading" className="wi-card-title">Key facts</h2>
+              <dl className="wi-kf">
+                <div><dt>Founded</dt><dd>2025</dd></div>
+                <div><dt>Founder</dt><dd><Link href="/about/lakshya-soni">Lakshya Soni</Link></dd></div>
+                <div><dt>Based in</dt><dd>Bhopal, India</dd></div>
+                <div>
+                  <dt>What it does</dt>
+                  <dd>Content, websites and funnels, custom software such as CRMs, AI and automation, and SEO and AI search</dd>
+                </div>
+                <div><dt>Who it serves</dt><dd>Founders and businesses of every kind</dd></div>
+                <div>
+                  <dt>Clients in</dt>
+                  <dd>United States, United Kingdom, Canada, Australia, Western Europe and India</dd>
+                </div>
+                <div>
+                  <dt>How to start</dt>
+                  <dd>
+                    2 free edits or the {PILOT.priceLabel} Pilot, then monthly plans from {PRESENCE.priceLabel}.{' '}
+                    <Link href="/pricing">Prices</Link>
+                  </dd>
+                </div>
+                <div><dt>Website</dt><dd>echopulse.media</dd></div>
+              </dl>
+              <p className="wi-meta">Last verified: {LAST_VERIFIED}.</p>
+            </aside>
+          </div>
+
           <p className="wi-disambig">
             Not to be confused with the Echopulse thyroid treatment device made by Theraclion, the ECHOPulse
             echocardiogram research model, the EchoPulse heart diagnosis device from IIT (ISM) Dhanbad, the
             website echopulse.in, Rezono&apos;s EchoPulse BI tool, or EcoPulse in Austin, Texas. EchoPulse Media has
             no connection to any of them. Its only website is echopulse.media.
           </p>
-
-          <div className="wi-status" role="status">
-            <span className="wi-status-dot" aria-hidden="true" />
-            <span><strong>Taking on new clients</strong> as of {LAST_VERIFIED}. {PROMISES.replies}.</span>
-          </div>
-          <div className="wi-cta-row">
-            <Link href="/" className="wi-home-btn">Visit the EchoPulse Media homepage</Link>
-            <ICPBookButton label={BOOK_CALL_LABEL} location="what_is_hero" accent={ACCENT} size="lg" fullWidthMobile />
-            <Link href="/pricing" className="wi-text-link">See prices</Link>
-          </div>
-          <p className="wi-reassure">{BOOK_CALL_REASSURANCE}</p>
-
-          <p className="wi-meta">Last verified: {LAST_VERIFIED}.</p>
         </section>
 
         {/* ── Facts ──────────────────────────────────────────────────────── */}
         <section className="wi-facts-sec" id="facts" aria-labelledby="facts-heading">
-          <p className="wi-eyebrow">Facts</p>
           <h2 id="facts-heading" className="wi-h2">EchoPulse Media at a glance</h2>
           <table className="wi-table">
             <tbody>
@@ -592,18 +623,17 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── Why EchoPulse exists ───────────────────────────────────────── */}
         <section className="wi-why" id="why" aria-labelledby="why-heading">
-          <p className="wi-eyebrow">Why it exists</p>
           <h2 id="why-heading" className="wi-h2">Why EchoPulse exists</h2>
           <p>
-            Before EchoPulse, Lakshya Soni was a video editor at a Canadian real estate media company. He edited
+            Before EchoPulse, Lakshya Soni was a video editor at a Canadian real estate media company. Lakshya edited
             listing tours, agent brand videos and ads for more than 200 Canadian real estate agents. They were
-            that company&apos;s clients, not EchoPulse clients. From the editing desk he saw agents paying premium
-            prices for average edits, edits going out that he would not have signed, and editors treated as
+            that company&apos;s clients, not EchoPulse clients. From the editing desk Lakshya saw agents paying premium
+            prices for average edits, edits going out that Lakshya would not have signed, and editors treated as
             replaceable.
           </p>
           <p>
-            He started EchoPulse in 2025 to do the opposite. The price is on the page. The person who hears the
-            brief does the work. Nothing ships until you would post it under your own name. He had also seen
+            Lakshya started EchoPulse in 2025 to do the opposite. The price is on the page. The person who hears the
+            brief does the work. Nothing ships until you would post it under your own name. Lakshya had also seen
             founders manage five vendors who never talk to each other, so one small team now covers the content,
             the website, the software and the search work.{' '}
             <Link href="/case-studies/founder-200-real-estate-agents">Read the founder story</Link> or{' '}
@@ -613,7 +643,6 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── 2. What we do ──────────────────────────────────────────────── */}
         <section className="wi-do" aria-labelledby="do-heading">
-          <p className="wi-eyebrow">What we do</p>
           <h2 id="do-heading" className="wi-h2">Five areas, one team</h2>
           <p className="wi-intro">
             One team covers the work a growing business would otherwise split between a video editor, a web
@@ -667,8 +696,7 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── 5. Proof ───────────────────────────────────────────────────── */}
         <section className="wi-proof" aria-labelledby="proof-heading">
-          <p className="wi-eyebrow">Proof</p>
-          <h2 id="proof-heading" className="wi-h2">Five case studies you can check</h2>
+          <h2 id="proof-heading" className="wi-h2">Three case studies you can check</h2>
           <p className="wi-intro">Each one names the client and says how the figure was measured. One client is never a typical result.</p>
           <ul className="wi-cases">
             {cases.map((c) => (
@@ -692,15 +720,13 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── Verify ─────────────────────────────────────────────────────── */}
         <section className="wi-verify" id="verify" aria-labelledby="verify-heading">
-          <p className="wi-eyebrow">Check it yourself</p>
           <h2 id="verify-heading" className="wi-h2">How to verify EchoPulse Media</h2>
           <p className="wi-intro">You do not have to take our word for it. Each item below is public.</p>
           <ol className="wi-verify-list">
             <li>
               Open the client sites:{' '}
-              <a href="https://magicbnb.io" target="_blank" rel="noopener noreferrer">magicbnb.io</a>,{' '}
-              <a href="https://whitesandbrights.com" target="_blank" rel="noopener noreferrer">whitesandbrights.com</a> and{' '}
-              <a href="https://workingwithgod.live" target="_blank" rel="noopener noreferrer">workingwithgod.live</a>.
+              <a href="https://magicbnb.io" target="_blank" rel="noopener noreferrer">magicbnb.io</a> and{' '}
+              <a href="https://whitesandbrights.com" target="_blank" rel="noopener noreferrer">whitesandbrights.com</a>.
               Each one is live and matches its case study.
             </li>
             <li>
@@ -711,7 +737,7 @@ export default function WhatIsEchoPulseMediaPage() {
               <Link href="/case-studies/magicbnb-seo-aeo#export">See the Google Search Console screenshots behind the MagicBNB numbers.</Link>
             </li>
             <li>
-              Check the founder: <Link href="/about/lakshya-soni">Lakshya Soni&apos;s page</Link> lists his background and his LinkedIn.
+              Check the founder: <Link href="/about/lakshya-soni">Lakshya Soni&apos;s page</Link> lists Lakshya&apos;s background and LinkedIn.
             </li>
             <li>
               <a href={staticBookingUrl('what_is_verify')} data-track-location="what_is_verify" target="_blank" rel="noopener noreferrer">Book a free 15-minute call</a>{' '}
@@ -722,7 +748,6 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── How working with EchoPulse goes ────────────────────────────── */}
         <section className="wi-flow-sec" id="process" aria-labelledby="flow-heading">
-          <p className="wi-eyebrow">The process</p>
           <h2 id="flow-heading" className="wi-h2">How working with EchoPulse goes</h2>
           <p className="wi-intro">
             Five steps, from first contact to ongoing work. Each one says what you do and how long it takes.
@@ -743,7 +768,6 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── 3. How we work with you ────────────────────────────────────── */}
         <section className="wi-how" aria-labelledby="how-heading">
-          <p className="wi-eyebrow">How we work with you</p>
           <h2 id="how-heading" className="wi-h2">Start small, then go monthly or build</h2>
           <ol className="wi-steps">
             {STEPS.map((s, i) => (
@@ -765,8 +789,8 @@ export default function WhatIsEchoPulseMediaPage() {
             <h3>What happens on the 15-minute call</h3>
             <ul>
               <li>You talk to Lakshya, the founder, not a sales rep.</li>
-              <li>He looks at your site and your last few posts and tells you the first three things he would fix.</li>
-              <li>If a build or automation fits, you get a written scope, a fixed price and a delivery date afterwards. If it does not fit your stage, he says so.</li>
+              <li>Lakshya looks at your site and your last few posts and tells you the first three things to fix.</li>
+              <li>If a build or automation fits, you get a written scope, a fixed price and a delivery date afterwards. If it does not fit your stage, Lakshya says so.</li>
               <li>No obligation to buy anything.</li>
             </ul>
           </div>
@@ -774,7 +798,6 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── 4. Who it is for, and not for ──────────────────────────────── */}
         <section className="wi-who" aria-labelledby="who-heading">
-          <p className="wi-eyebrow">Who it is for</p>
           <h2 id="who-heading" className="wi-h2">Founders and businesses of every kind</h2>
           <ul className="wi-tags" aria-label="Kinds of business EchoPulse works with">
             {FOR_TYPES.map((t) => (
@@ -807,7 +830,6 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── 6. The team ────────────────────────────────────────────────── */}
         <section className="wi-team" aria-labelledby="team-heading">
-          <p className="wi-eyebrow">The team</p>
           <h2 id="team-heading" className="wi-h2">A small team, no account managers</h2>
           <ul className="wi-people">
             <li>
@@ -825,7 +847,6 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── Communication and payment ──────────────────────────────────── */}
         <section className="wi-comm" id="communication" aria-labelledby="comm-heading">
-          <p className="wi-eyebrow">Working together</p>
           <h2 id="comm-heading" className="wi-h2">How we communicate and get paid</h2>
           <table className="wi-table">
             <tbody>
@@ -851,7 +872,6 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── Policies ───────────────────────────────────────────────────── */}
         <section className="wi-policies" id="policies" aria-labelledby="policies-heading">
-          <p className="wi-eyebrow">Policies</p>
           <h2 id="policies-heading" className="wi-h2">Terms and privacy</h2>
           <ul className="wi-policy-list">
             <li>
@@ -867,7 +887,6 @@ export default function WhatIsEchoPulseMediaPage() {
 
         {/* ── 7. FAQ ─────────────────────────────────────────────────────── */}
         <section className="wi-faq" aria-labelledby="faq-heading">
-          <p className="wi-eyebrow">Questions</p>
           <h2 id="faq-heading" className="wi-h2">Questions about EchoPulse Media</h2>
           <dl className="wi-faq-list">
             {FAQ.map((f) => (
@@ -880,16 +899,16 @@ export default function WhatIsEchoPulseMediaPage() {
         </section>
 
         {/* ── 8. CTA ─────────────────────────────────────────────────────── */}
-        <section className="wi-cta">
-          <div className="wi-status wi-status-dark">
+        <section className="wi-cta" aria-labelledby="cta-heading">
+          <p className="wi-status wi-status-dark">
             <span className="wi-status-dot" aria-hidden="true" />
             <span><strong>Taking on new clients</strong></span>
-          </div>
-          <h2 className="wi-h2">Tell us where the business is stuck</h2>
-          <p>Book a free 15-minute call and Lakshya will tell you the first three things he would fix, whether that is content, the website, a manual process or search.</p>
+          </p>
+          <h2 id="cta-heading" className="wi-h2">Tell us where the business is stuck</h2>
+          <p>Book a free 15-minute call and Lakshya will tell you the first three things to fix, whether that is content, the website, a manual process or search.</p>
           <div className="wi-cta-row">
-            <ICPBookButton label={BOOK_CALL_LABEL} location="what_is_page" accent={ACCENT} size="lg" fullWidthMobile />
-            <Link href="/pricing" className="wi-text-link wi-text-link-dark">See prices</Link>
+            <ICPBookButton label={BOOK_CALL_LABEL} location="what_is_page" accent={ACCENT} className="wi-btn wi-btn-primary" />
+            <Link href="/pricing" className="wi-btn wi-btn-secondary wi-btn-dark">See prices</Link>
           </div>
           <p className="wi-reassure wi-reassure-dark">
             Prefer a direct link?{' '}
@@ -899,40 +918,75 @@ export default function WhatIsEchoPulseMediaPage() {
 
         <style>{`
           .wi-page { background: #F2EEE7; color: #0C0C0B; font-family: Inter, sans-serif; overflow-x: clip; }
-          .wi-page > section { max-width: 960px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid rgba(12,12,11,0.08); }
+          .wi-page > section { max-width: 1120px; margin: 0 auto; padding: 72px 24px; border-top: 1px solid rgba(12,12,11,0.08); box-sizing: border-box; }
           .wi-page p, .wi-page li, .wi-page dd { line-height: 1.7; color: #4A4740; font-size: 16px; }
           .wi-page a { color: #0C0C0B; font-weight: 600; text-decoration: underline; text-decoration-color: ${ACCENT}; text-underline-offset: 3px; overflow-wrap: anywhere; }
           .wi-page a:hover { color: ${ACCENT}; }
 
-          .wi-eyebrow { font-size: 10px !important; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #8A867D !important; margin: 0 0 12px; }
-          .wi-h1 { font-size: clamp(36px, 5.4vw, 62px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; margin: 0 0 24px; }
-          .wi-h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin: 0 0 20px; }
+          .wi-h1 { font-size: clamp(40px, 5.2vw, 68px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; margin: 0 0 24px; color: #0C0C0B; }
+          .wi-h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin: 0 0 18px; color: #0C0C0B; }
           .wi-h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin: 44px 0 16px; }
           .wi-intro { max-width: 700px; margin: 0 0 28px; }
 
-          .wi-hero { padding-top: 140px !important; border-top: none !important; }
-          .wi-crumb { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #8A867D; margin-bottom: 32px; }
-          .wi-crumb { align-items: center; }
-          .wi-crumb a { color: #6E6B63; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
-          .wi-lede { font-size: 19px !important; color: #2E2C28 !important; max-width: 780px; margin: 0 0 28px; }
-          .wi-disambig { max-width: 780px; margin: 0 0 24px; padding-left: 14px; border-left: 3px solid ${ACCENT}; font-size: 14.5px !important; color: #4A4740 !important; line-height: 1.65; }
-          .wi-meta { font-size: 13.5px !important; color: #8A867D !important; margin: 28px 0 0; }
-          .wi-meta a { font-weight: 500; color: #6E6B63; }
+          /* Hero */
+          .wi-page > .wi-hero { padding-top: 140px; padding-bottom: 72px; border-top: none; }
+          .wi-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: #8A867D; margin: 0 0 28px; }
+          .wi-page .wi-crumb a { color: #6E6B63; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
+          .wi-page .wi-crumb a:hover { color: ${ACCENT}; }
+          .wi-hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 56px; align-items: start; }
+          .wi-hero-main { min-width: 0; }
+          .wi-page .wi-lede { font-size: 19px; line-height: 1.65; color: #2E2C28; max-width: 580px; margin: 0 0 28px; }
 
-          .wi-status { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; background: rgba(22,163,74,0.1); border: 1px solid rgba(22,163,74,0.28); font-size: 14px; color: #14532D; line-height: 1.45; margin: 0 0 20px; }
-          .wi-status strong { color: #14532D; font-weight: 800; }
-          .wi-status-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22,163,74,0.18); }
-          .wi-status-dark { background: rgba(74,222,128,0.12); border-color: rgba(74,222,128,0.35); color: #BBF7D0; }
-          .wi-status-dark strong { color: #BBF7D0; }
+          .wi-page .wi-status { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; background: rgba(22,163,74,0.09); border: 1px solid rgba(22,163,74,0.26); font-size: 13.5px; line-height: 1.4; color: #14532D; margin: 0 0 24px; }
+          .wi-page .wi-status strong { color: #14532D; font-weight: 800; }
+          .wi-status-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 3px rgba(22,163,74,0.18); }
+          .wi-page .wi-status-dark { background: rgba(74,222,128,0.12); border-color: rgba(74,222,128,0.35); color: #BBF7D0; }
+          .wi-page .wi-status-dark strong { color: #BBF7D0; }
           .wi-status-dark .wi-status-dot { background: #4ADE80; }
 
-          .wi-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
-          .wi-text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
-          .wi-home-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border: 1.5px solid #0C0C0B; border-radius: 999px; color: #0C0C0B; font-weight: 700; font-size: 16px; text-decoration: none; background: transparent; }
-          .wi-home-btn:hover { background: #0C0C0B; color: #F2EEE7; }
-          .wi-page a.wi-home-btn { text-decoration: none; color: #0C0C0B; }
-          .wi-page a.wi-home-btn:hover { text-decoration: none; color: #F2EEE7; background: #0C0C0B; }
-          .wi-reassure { font-size: 14px !important; color: #6E6B63 !important; margin: 12px 0 0; }
+          /* CTA row: every control is 52px tall and centred on one line. */
+          .wi-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+          .wi-page .wi-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 52px; padding: 0 26px; border-radius: 999px; border: 1.5px solid transparent; font-family: Inter, sans-serif; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
+          .wi-page .wi-btn-primary { color: #fff; box-shadow: 0 6px 20px rgba(232,84,26,0.28); }
+          .wi-page .wi-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(232,84,26,0.34); }
+          .wi-page a.wi-btn-secondary { color: #0C0C0B; background: transparent; border-color: #0C0C0B; }
+          .wi-page a.wi-btn-secondary:hover { color: #F2EEE7; background: #0C0C0B; }
+          .wi-page a.wi-btn-dark { color: #F2EEE7; border-color: rgba(242,238,231,0.7); }
+          .wi-page a.wi-btn-dark:hover { color: #0C0C0B; background: #F2EEE7; border-color: #F2EEE7; }
+          .wi-page .wi-btn:focus-visible, .wi-page .wi-quiet-link:focus-visible { outline: 2px solid ${ACCENT}; outline-offset: 3px; }
+          .wi-page a.wi-quiet-link { display: inline-flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 6px; font-size: 15px; font-weight: 600; color: #4A4740; text-decoration: none; }
+          .wi-page a.wi-quiet-link:hover { color: ${ACCENT}; }
+          .wi-page .wi-reassure { font-size: 14px; color: #6E6B63; margin: 12px 0 0; }
+
+          /* Key facts card */
+          .wi-card { box-sizing: border-box; padding: 28px 28px 22px; border-radius: 24px; background: #FBF9F5; border: 1px solid rgba(12,12,11,0.1); box-shadow: 0 1px 2px rgba(12,12,11,0.04), 0 12px 32px rgba(12,12,11,0.06); }
+          .wi-card-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 14px; color: #0C0C0B; }
+          .wi-kf { margin: 0; }
+          .wi-kf > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-top: 1px solid rgba(12,12,11,0.08); }
+          .wi-kf dt { font-size: 13.5px; font-weight: 600; color: #6E6B63; line-height: 1.55; }
+          .wi-page .wi-kf dd { margin: 0; font-size: 15px; line-height: 1.55; color: #0C0C0B; font-weight: 500; }
+          .wi-page .wi-meta { font-size: 13px; color: #8A867D; margin: 0; padding-top: 14px; border-top: 1px solid rgba(12,12,11,0.08); }
+          .wi-page .wi-disambig { max-width: 820px; margin: 48px 0 0; font-size: 13px; line-height: 1.65; color: #8A867D; }
+
+          .wi-people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+          .wi-table { width: 100%; max-width: 880px; border-collapse: collapse; border-top: 1px solid rgba(12,12,11,0.12); }
+          .wi-faq-list { margin: 0; max-width: 820px; }
+
+          .wi-page > .wi-cta { max-width: none; background: #0C0C0B; border-top: none; padding: 88px max(24px, calc((100% - 1072px) / 2)) 120px; }
+          .wi-cta .wi-h2 { color: #F2EEE7; }
+          .wi-page .wi-cta p { max-width: 640px; color: rgba(242,238,231,0.75); margin: 0 0 28px; }
+          .wi-page .wi-cta .wi-status { margin: 0 0 20px; }
+          .wi-page .wi-cta .wi-status-dark { color: #BBF7D0; }
+          .wi-page .wi-cta p.wi-reassure-dark { color: rgba(242,238,231,0.6); margin: 16px 0 0; font-size: 14px; }
+          .wi-page .wi-reassure-dark a { color: #F2EEE7; }
+          .wi-page a { color: #0C0C0B; font-weight: 600; text-decoration: underline; text-decoration-color: ${ACCENT}; text-underline-offset: 3px; overflow-wrap: anywhere; }
+          .wi-page a:hover { color: ${ACCENT}; }
+
+          .wi-h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin: 44px 0 16px; }
+          .wi-intro { max-width: 700px; margin: 0 0 28px; }
+
+
+
 
           .wi-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
           .wi-area { position: relative; padding: 26px 24px 18px; border: 1px solid rgba(12,12,11,0.1); border-radius: 20px; background: rgba(255,255,255,0.5); display: flex; flex-direction: column; }
@@ -985,13 +1039,11 @@ export default function WhatIsEchoPulseMediaPage() {
           .wi-tools { max-width: 780px; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,0.55); border: 1px solid rgba(12,12,11,0.08); margin: 0 0 4px; font-size: 15.5px !important; }
           .wi-tools strong { color: #0C0C0B; }
 
-          .wi-people { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
           .wi-people li { display: flex; flex-direction: column; gap: 4px; padding: 22px; border: 1px solid rgba(12,12,11,0.1); border-radius: 18px; background: rgba(255,255,255,0.5); }
           .wi-person-name { font-size: 19px; font-weight: 800; color: #0C0C0B; letter-spacing: -0.02em; }
           .wi-person-name a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; }
           .wi-person-role { font-size: 14.5px; font-weight: 600; color: #2E2C28; }
           .wi-person-note { font-size: 14.5px; color: #4A4740; line-height: 1.55; }
-          .wi-table { width: 100%; border-collapse: collapse; border-top: 1px solid rgba(12,12,11,0.12); }
           .wi-table th, .wi-table td { text-align: left; vertical-align: top; padding: 14px 0; border-bottom: 1px solid rgba(12,12,11,0.08); font-size: 15.5px; line-height: 1.65; }
           .wi-table th { width: 190px; padding-right: 24px; font-weight: 700; color: #0C0C0B; }
           .wi-table td { color: #4A4740; overflow-wrap: anywhere; }
@@ -1000,17 +1052,11 @@ export default function WhatIsEchoPulseMediaPage() {
           .wi-verify-list li { counter-increment: verify; position: relative; padding: 16px 18px 16px 62px; border: 1px solid rgba(12,12,11,0.1); border-radius: 16px; background: rgba(255,255,255,0.5); font-size: 15.5px; }
           .wi-verify-list li::before { content: counter(verify); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: #0C0C0B; color: #F2EEE7; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
 
-          .wi-faq-list { margin: 0; }
           .wi-faq-list > div { padding: 20px 0; border-bottom: 1px solid rgba(12,12,11,0.08); }
           .wi-faq-list > div:last-child { border-bottom: none; }
           .wi-faq-list dt { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
           .wi-faq-list dd { margin: 0; }
 
-          .wi-page > .wi-cta { max-width: none; background: #0C0C0B; border-top: none; padding: 80px max(24px, calc((100% - 912px) / 2)) 120px; }
-          .wi-cta .wi-h2 { color: #F2EEE7; }
-          .wi-cta p { max-width: 640px; color: rgba(242,238,231,0.75); margin: 0 0 24px; }
-          .wi-page .wi-text-link-dark, .wi-page .wi-reassure-dark a { color: #F2EEE7; }
-          .wi-page .wi-reassure-dark { color: rgba(242,238,231,0.6) !important; margin: 16px 0 0; }
 
           .wi-why p { max-width: 720px; margin: 0 0 16px; }
           .wi-why p:last-child { margin-bottom: 0; }
@@ -1042,22 +1088,28 @@ export default function WhatIsEchoPulseMediaPage() {
           .wi-policy-list a { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; text-decoration-thickness: 2px; }
           .wi-policy-list span { font-size: 15px; line-height: 1.6; color: #4A4740; }
 
-          @media (max-width: 860px) {
+          @media (max-width: 900px) {
+            .wi-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+            .wi-page .wi-lede { max-width: 640px; }
+            .wi-card { max-width: 640px; }
             .wi-incl-grid, .wi-policy-list { grid-template-columns: 1fr; }
             .wi-incl:last-child:nth-child(odd) { grid-column: auto; }
             .wi-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .wi-people { grid-template-columns: 1fr; }
           }
           @media (max-width: 760px) {
-            .wi-page > section { padding: 48px 16px; }
-            .wi-hero { padding-top: 110px !important; }
-            .wi-lede { font-size: 17.5px !important; }
+            .wi-page > section { padding: 52px 20px; }
+            .wi-page > .wi-hero { padding-top: 110px; padding-bottom: 52px; }
+            .wi-page .wi-lede { font-size: 17.5px; }
+            .wi-people { grid-template-columns: 1fr; }
+            .wi-card { padding: 22px 20px 18px; border-radius: 20px; }
+            .wi-kf > div { grid-template-columns: 100px minmax(0, 1fr); gap: 12px; }
+            .wi-page .wi-disambig { margin-top: 36px; }
             .wi-areas, .wi-not-list, .wi-cases, .wi-steps { grid-template-columns: 1fr; }
             .wi-area:last-child:nth-child(odd) { grid-column: auto; }
             .wi-steps li { flex-direction: row; align-items: flex-start; }
             .wi-step-num { flex: 0 0 32px; }
-            .wi-status { border-radius: 16px; align-items: flex-start; }
-            .wi-status-dot { margin-top: 6px; }
+            .wi-page .wi-status { border-radius: 14px; align-items: flex-start; }
+            .wi-status-dot { margin-top: 5px; }
             .wi-table, .wi-table tbody, .wi-table tr, .wi-table th, .wi-table td { display: block; width: 100%; }
             .wi-table tr { padding: 14px 0; border-bottom: 1px solid rgba(12,12,11,0.08); }
             .wi-table th, .wi-table td { padding: 0; border-bottom: none; }
@@ -1071,9 +1123,14 @@ export default function WhatIsEchoPulseMediaPage() {
             .wi-verify-list li { padding: 14px 14px 14px 56px; }
             .wi-verify-list li::before { left: 14px; top: 14px; }
             .wi-cases li:last-child:nth-child(odd) { grid-column: auto; }
-            .wi-cta-row { align-items: stretch; flex-direction: column; gap: 6px; }
-            .wi-text-link { justify-content: center; }
-            .wi-page > .wi-cta { padding: 56px 16px 112px; }
+            .wi-cta-row { flex-direction: column; align-items: stretch; gap: 10px; }
+            .wi-page .wi-btn { width: 100%; }
+            .wi-page a.wi-quiet-link { justify-content: center; min-height: 48px; }
+            .wi-page > .wi-cta { padding: 60px 20px 112px; }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .wi-page .wi-btn { transition: none; }
+            .wi-page .wi-btn-primary:hover { transform: none; }
           }
         `}</style>
       </main>

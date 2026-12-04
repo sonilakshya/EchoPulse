@@ -89,11 +89,23 @@ function heroClips(slug: string): HeroClip[] {
   return ids.map((f) => all.find((c) => c.preview === `/media/${f}.mp4`)).filter((c): c is HeroClip => !!c);
 }
 
-/** Vertical clips for the video editing page, once each, served like /work. */
+/**
+ * Clips for the video editing page's sample rail, in this order. Picked by
+ * local preview file after checking frames: no celebrity footage, no clips
+ * naming a brokerage brand in captions, nothing aimed at e-commerce.
+ */
+const SAMPLE_ORDER = [
+  '075aea233bf55491', '6d7ee5d53ba3525c', '152d0380f78b0154', '988cc012afff97e7', 'e2be16d5b35a3cbb',
+  '33e5260cdbf75209', '119b872bc25451d3', '9a4abee1b94bc1d5', '7b1e0fe97404d382', '33b76b7861db6daa',
+  'e4cd39f901319add', '78a42d5d7c75f3c8', 'e28d460c022bc77a', '6c9f8fb63467d920', 'c2f1fda91d4f3a26',
+  '49f578c07c43817b', '70f49c8ca8b53529', '0f57d75495d2861d', '2c00fbdf3a4cb5c7', 'e1c3f5ee66c966d2',
+  '4fe237d696e33038', '270308c24997ed35', 'ef004b6de599b5db', '50effd2b00d09e83',
+];
+
 function sampleClips(): SampleClip[] {
-  return wallClips()
-    .filter((c) => c.orientation !== 'horizontal' && !c.youtube && c.preview)
-    .slice(0, 10)
+  const all = wallClips().filter((c) => !c.youtube && c.preview);
+  return SAMPLE_ORDER.map((f) => all.find((c) => localMedia(c.preview) === `/media/${f}.mp4`))
+    .filter((c): c is NonNullable<typeof c> => !!c)
     .map((c) => ({
       id: c.id,
       brand: c.brand,

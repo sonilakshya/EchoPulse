@@ -504,7 +504,7 @@ export const services: ServiceData[] = [
       { num: '03', title: 'Read the numbers and adjust', body: 'Each month we review impressions, clicks and positions, and decide which pages to improve and what to write next.' },
     ],
     deliverables: [
-      { icon: '🔎', title: `Presence Engine, ${PRESENCE_P} a month`, desc: 'Pages, Google Business Profile and structured data so you show up on Google and ChatGPT, plus a free website tune-up in month one. It does not include blogs.' },
+      { icon: '🔎', title: `Presence Engine, ${PRESENCE_P} a month`, desc: 'Pages, Google Business Profile and structured data so you show up on Google and ChatGPT, plus a free website tune-up in month one and 2 SEO blogs a month.' },
       { icon: '📈', title: `Growth, ${GROWTH_P} a month`, desc: '12 long-form SEO blogs a month (1,500 to 2,500 words, sourced), the website rebuilt in month one and tuned every month after, and funnel optimization with conversion tracking.' },
       { icon: '📊', title: 'A weekly audit and a weekly call', desc: 'On Growth, the numbers and the plan are checked every week, and a call every week decides what changes next.' },
       { icon: '🧱', title: 'Pages built to be quoted', desc: 'A clear definition near the top of a page, question-style headings and short sourced answers, which are the parts search engines and AI tools lift.' },
@@ -526,7 +526,7 @@ export const services: ServiceData[] = [
       { q: 'What is the MagicBNB result?', a: 'Daily Google impressions for magicbnb.io went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026. That is impressions, not sales. It came from the whole marketing system, and it is one case, so do not read it as typical. See /case-studies/magicbnb-seo-aeo for the export.' },
       { q: 'What is still not working on that case?', a: 'Click-through rate is still under half a percent, conversions are few, a broken inbound link still sends visitors to a 404, and some pages compete with each other for the same query. The case study lists each one with its status.' },
       { q: 'Do you guarantee rankings or AI citations?', a: 'No. Nobody outside Google controls rankings, and we do not publish AI citation counts. We commit to the work: the pages, the structured data, the sourced blogs and the weekly audit on Growth.' },
-      { q: 'What do I get at each price?', a: `Presence Engine, ${PRESENCE_P} a month, covers pages, Google Business Profile and structured data, with no blogs. Growth, ${GROWTH_P} a month, includes 12 SEO blogs a month, the month-one AI search audit, the website rebuilt in month one and tuned monthly, funnel tracking, and a call and an audit every week. Both are month-to-month.` },
+      { q: 'What do I get at each price?', a: `Presence Engine, ${PRESENCE_P} a month, covers pages, Google Business Profile, structured data and 2 SEO blogs a month. Growth, ${GROWTH_P} a month, includes 12 SEO blogs a month, the month-one AI search audit, the website rebuilt in month one and tuned monthly, funnel tracking, and a call and an audit every week. Both are month-to-month.` },
       { q: 'Who is this not for?', a: 'Anyone who needs customers this month, since search takes months. Sites with no product or offer yet. Anyone who wants a guaranteed position. And a very small site with a tight budget, where the free sample or the Pilot is a better first step.' },
       { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
     ],

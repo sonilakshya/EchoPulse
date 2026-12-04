@@ -57,6 +57,54 @@ export function LandingIntro({ page }: { page: LandingPage }) {
   const c = page.compare;
   return (
     <div className="fn lp" style={{ ['--fn-accent' as string]: ACCENT }}>
+      {/* The plain answer, first, for search and AI answers. */}
+      {page.what ? (
+        <section className="lp-sec lp-sec-tight" aria-labelledby="lp-what-h">
+          <div className="fn-container">
+            <div className="lp-answer">
+              <h2 id="lp-what-h" className="lp-answer-q">{page.what.question}</h2>
+              {page.what.text.map((t) => <p key={t}>{t}</p>)}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Why choose us: reasons, then the side-by-side table. */}
+      {page.why ? (
+        <section className="lp-sec lp-why" aria-labelledby="lp-why-h">
+          <div className="fn-container">
+            <h2 id="lp-why-h" className="fn-h2 lp-h2">{page.why.heading}</h2>
+            <p className="lp-intro">{page.why.intro}</p>
+            <ol className="lp-reasons">
+              {page.why.reasons.map((r, i) => (
+                <li key={r.title}>
+                  <span className="lp-reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="lp-h3">{r.title}</h3>
+                  <p>{r.body}</p>
+                </li>
+              ))}
+            </ol>
+            <h3 id="lp-vs-h" className="lp-vs-h">{page.why.tableHeading}</h3>
+            <div className="lp-vs" role="table" aria-labelledby="lp-vs-h">
+              <div className="lp-vs-row lp-vs-head" role="row">
+                <span role="columnheader"><span className="sr-only">What</span></span>
+                <span role="columnheader" className="lp-vs-us">EchoPulse</span>
+                <span role="columnheader">Typical package</span>
+              </div>
+              {page.why.table.map((r) => (
+                <div key={r.feature} className="lp-vs-row" role="row">
+                  <span role="rowheader" className="lp-vs-f">{r.feature}</span>
+                  <span role="cell" className="lp-vs-us" data-label="EchoPulse">{r.us}</span>
+                  <span role="cell" className="lp-vs-them" data-label="Typical package">{r.them}</span>
+                </div>
+              ))}
+            </div>
+            <p className="lp-small">{page.why.tableNote}</p>
+            <Asks page={page} where="why" />
+          </div>
+        </section>
+      ) : null}
+
       {/* What you get. */}
       <section className="lp-sec" aria-labelledby="lp-get-h">
         <div className="fn-container">
@@ -80,7 +128,9 @@ export function LandingIntro({ page }: { page: LandingPage }) {
       <section className="lp-sec" aria-labelledby="lp-compare-h">
         <div className="fn-container">
           <h2 id="lp-compare-h" className="fn-h2 lp-h2">{page.answer.question}</h2>
-          <p className="lp-intro">{c.summary}</p>
+          {page.what
+            ? page.answer.text.map((t) => <p key={t} className="lp-intro lp-intro-p">{t}</p>)
+            : <p className="lp-intro">{c.summary}</p>}
           <div className="lp-table-wrap" role="region" aria-labelledby="lp-compare-h" tabIndex={0}>
             <table className="lp-table">
               <thead>
@@ -247,12 +297,34 @@ const CSS = `
 .lp-fit li { font-size: 16px; line-height: 1.6; color: #3E3D3A; }
 
 .lp-faq { max-width: 860px; margin-bottom: 8px; }
+
+.lp-sec-tight { padding: 0 0 24px !important; }
+.lp-answer { max-width: 860px; padding: 32px 36px; border-radius: 18px; background: #fff; border: 1px solid rgba(12,12,11,0.1); border-left: 4px solid ${ACCENT}; }
+.lp-answer-q { margin: 0 0 12px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #0C0C0B; }
+.lp-answer p { margin: 0 0 10px; font-size: 17px; line-height: 1.65; color: #3E3D3A; }
+.lp-answer p:last-child { margin-bottom: 0; }
+.lp-intro-p + .lp-intro-p { margin-top: -16px; }
+.lp-reasons { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: none; }
+.lp-reasons > li { padding: 28px; border-radius: 16px; background: rgba(255,255,255,0.7); border: 1px solid rgba(12,12,11,0.1); transition: transform .25s ease, border-color .25s ease; }
+.lp-reasons > li:hover { transform: translateY(-3px); border-color: rgba(232,84,26,0.45); }
+.lp-reasons p { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #3E3D3A; }
+.lp-reason-n { display: block; font-size: 13px; font-weight: 800; color: ${ACCENT}; margin-bottom: 14px; letter-spacing: 0.04em; }
+.lp-vs-h { margin: 64px 0 20px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.lp-vs { border-radius: 16px; overflow: hidden; border: 1px solid rgba(12,12,11,0.12); background: #fff; }
+.lp-vs-row { display: grid; grid-template-columns: 1.1fr 1.6fr 1.6fr; border-bottom: 1px solid rgba(12,12,11,0.08); }
+.lp-vs-row:last-child { border-bottom: none; }
+.lp-vs-row > span { padding: 16px 20px; font-size: 15px; line-height: 1.5; color: #4A4740; }
+.lp-vs-head > span { font-size: 13px; font-weight: 800; color: #0C0C0B; background: rgba(12,12,11,0.04); }
+.lp-vs-head .lp-vs-us { background: #0C0C0B; color: #fff; }
+.lp-vs-f { font-weight: 700; color: #0C0C0B !important; }
+.lp-vs-row .lp-vs-us { background: #FBEDE5; color: #0C0C0B; font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lp-faq-q { margin: 0; font: inherit; letter-spacing: inherit; }
 
 @media (max-width: 1024px) {
   .lp-hero { padding: 168px 0 88px !important; }
   .lp-sec { padding: 88px 0 !important; }
-  .lp-gets, .lp-proof-grid, .lp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-gets, .lp-proof-grid, .lp-steps, .lp-reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
   /* Hero centred on phones; every section below keeps the left edge. */
@@ -262,7 +334,23 @@ const CSS = `
   .lp-sec { padding: 64px 0 !important; }
   .lp-h2 { margin-bottom: 28px; }
   .lp-intro { margin: -12px 0 24px; font-size: 16px; }
-  .lp-gets, .lp-proof-grid, .lp-steps, .lp-fit { grid-template-columns: minmax(0, 1fr); }
+  .lp-gets, .lp-proof-grid, .lp-steps, .lp-fit, .lp-reasons { grid-template-columns: minmax(0, 1fr); }
+  .lp-sec-tight { padding: 0 0 8px !important; }
+  .lp-answer { padding: 22px 20px; }
+  .lp-answer-q { font-size: 19px; }
+  .lp-answer p { font-size: 16px; }
+  .lp-reasons { gap: 12px; }
+  .lp-reasons > li { padding: 22px 20px; }
+  .lp-vs-h { margin: 44px 0 16px; font-size: 20px; }
+  /* Side-by-side becomes one card per row on phones, us above them. */
+  .lp-vs { border: none; background: none; border-radius: 0; display: grid; gap: 10px; }
+  .lp-vs-head { display: none; }
+  .lp-vs-row { grid-template-columns: 1fr; border: 1px solid rgba(12,12,11,0.12); border-radius: 14px; overflow: hidden; background: #fff; }
+  .lp-vs-row > span { padding: 12px 16px; }
+  .lp-vs-f { padding-bottom: 4px !important; font-size: 15px; }
+  .lp-vs-row .lp-vs-us, .lp-vs-them { display: grid; grid-template-columns: 92px 1fr; gap: 10px; }
+  .lp-vs-row .lp-vs-us::before, .lp-vs-them::before { content: attr(data-label); font-size: 12px; font-weight: 700; color: #6E6B63; }
+  .lp-vs-row .lp-vs-us::before { color: #C9440F; }
   .lp-proof-card { padding: 24px; }
   .lp-asks { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 32px; }
   .lp-asks .fn-btn { width: 100%; }

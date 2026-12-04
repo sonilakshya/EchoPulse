@@ -49,6 +49,8 @@
 .ppg p, .ppg h1, .ppg h2, .ppg h3, .ppg ul, .ppg ol, .ppg dl, .ppg dd { margin: 0; }
 .ppg ul, .ppg ol { list-style: none; padding: 0; }
 .ppg [id] { scroll-margin-top: 112px; }
+/* The free box lands mid-screen with the plan buttons still in view above it. */
+.ppg #free-sample { scroll-margin-top: max(112px, 42vh); }
 
 .ppg-sr {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -113,7 +115,7 @@
   transition: transform .35s var(--ppg-ease), border-color .2s ease, box-shadow .35s var(--ppg-ease);
 }
 .ppg-glance-item::after {
-  content: ''; position: absolute; top: 20px; right: 20px; width: 8px; height: 8px;
+  display: none; content: ''; position: absolute; top: 20px; right: 20px; width: 8px; height: 8px;
   border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor;
   transform: rotate(45deg); opacity: 0.35; transition: transform .3s var(--ppg-ease), opacity .2s ease;
 }
@@ -207,6 +209,7 @@
 .ppg-checks-full li { font-size: 14px; line-height: 22px; }
 
 .ppg-card-cta { align-self: end; display: grid; gap: 12px; }
+.ppg-card-cta .plan-btn { width: 100%; justify-self: stretch; }
 .ppg-card-terms { font-size: 13px; line-height: 19px; color: var(--ppg-muted); text-align: center; text-wrap: balance; }
 
 /* Featured: the dark card */
@@ -388,12 +391,16 @@
 
 /* Who each plan fits */
 .ppg-fit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.ppg-fit-card { padding: 24px; border-radius: 20px; background: var(--ppg-card); border: 1px solid var(--ppg-line); display: flex; flex-direction: column; }
-.ppg-fit-who { font-size: 19px; line-height: 26px; font-weight: 800; letter-spacing: -0.02em; }
-.ppg-fit-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ppg-ink); text-decoration: none; }
-.ppg-fit-link svg { color: var(--ppg-muted); transition: transform .25s var(--ppg-ease), color .2s ease; }
-.ppg-fit-link:hover span { text-decoration: underline; text-decoration-color: var(--ppg-accent); text-underline-offset: 4px; }
-.ppg-fit-link:hover svg { transform: translateX(3px); color: var(--ppg-accent); }
+.ppg-fit-card { position: relative; padding: 28px 26px 26px; border-radius: 20px; background: var(--ppg-card); border: 1px solid var(--ppg-line); display: flex; flex-direction: column; gap: 4px; transition: transform .3s var(--ppg-ease), border-color .2s ease, box-shadow .3s var(--ppg-ease); }
+.ppg-fit-who { font-size: 19px; line-height: 25px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+/* The whole card is the link: the anchor's ::after covers the card. */
+.ppg-fit-link { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; color: var(--ppg-ink); text-decoration: none; }
+.ppg-fit-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.ppg-fit-link svg { flex: none; margin-top: 4px; width: 30px; height: 30px; padding: 8px; border-radius: 50%; border: 1px solid var(--ppg-line-2); color: var(--ppg-ink); transition: transform .25s var(--ppg-ease), background-color .2s ease, color .2s ease, border-color .2s ease; }
+.ppg-fit-card:hover { border-color: rgba(232, 84, 26, 0.45); }
+.ppg-fit-card:hover .ppg-fit-link svg { background: var(--ppg-accent); border-color: var(--ppg-accent); color: #fff; transform: translateX(2px); }
+.ppg-fit-card:has(.ppg-fit-link:focus-visible) { outline: 3px solid var(--ppg-accent); outline-offset: 3px; }
+.ppg-fit-link:focus-visible { outline: none; }
 .ppg-fit-plan {
   align-self: flex-start; margin: 4px 0 12px !important; padding: 4px 12px; border-radius: 999px;
   background: var(--ppg-accent-soft); color: #A8380C; font-size: 13px; line-height: 20px; font-weight: 700;
@@ -547,7 +554,7 @@
   .ppg-switch { display: block; }
   .ppg-row { grid-template-columns: 1fr; padding: 20px 0; }
   .ppg-fit { grid-template-columns: 1fr; gap: 12px; }
-  .ppg-fit-card { padding: 20px; }
+  .ppg-fit-card { padding: 22px 20px; }
   .ppg-faq-qt { font-size: 17px; line-height: 24px; }
   .ppg-faq-q { min-height: 64px; }
   .ppg-faq-a { padding-right: 0; padding-bottom: 24px; }
@@ -593,6 +600,7 @@
     .ppg-glance-item.is-featured:hover { border-color: var(--ppg-ink); box-shadow: 0 22px 40px -22px rgba(232, 84, 26, 0.7); }
     .ppg-glance-item:hover::after { transform: translateY(3px) rotate(45deg); opacity: 0.8; }
     .ppg-book:hover { transform: translateY(-2px); }
+    .ppg-fit-card:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -28px rgba(12, 12, 11, 0.35); }
     .ppg-guide-link:hover { padding-left: 6px; }
   }
 

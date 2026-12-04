@@ -79,9 +79,48 @@ export default function WorkSamples({ clips, accent }: { clips: SampleClip[]; ac
     return () => window.removeEventListener('resize', updateEdges);
   }, [updateEdges]);
 
+  // Slow drift. The list is rendered twice, so when the rail has moved one
+  // full set it jumps back by exactly that width and the loop never ends.
+  // Holds while hovered, focused, touched, while a clip is open, off screen,
+  // and for a few seconds after the arrows are used. Off under reduced motion.
+  const hold = useRef(0);
+  const hovering = useRef(false);
+  const playing = useRef(false);
+  useEffect(() => { playing.current = !!open; }, [open]);
+  useEffect(() => {
+    const r = railRef.current;
+    if (!r || clips.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0, last = 0, pos = r.scrollLeft, visible = false, mine = false;
+    const setWidth = () => {
+      const items = r.children;
+      const a = items[0] as HTMLElement | undefined;
+      const b = items[clips.length] as HTMLElement | undefined;
+      return a && b ? b.offsetLeft - a.offsetLeft : 0;
+    };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '100px' });
+    io.observe(r);
+    const onScroll = () => { if (!mine) { pos = r.scrollLeft; hold.current = performance.now() + 2500; } mine = false; };
+    r.addEventListener('scroll', onScroll, { passive: true });
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(64, now - last) : 16; last = now;
+      if (!visible || hovering.current || playing.current || now < hold.current || r.matches(':focus-within')) return;
+      const w = setWidth();
+      if (!w) return;
+      pos += 0.028 * dt; // about 28px a second
+      if (pos >= w) pos -= w;
+      mine = true;
+      r.scrollLeft = pos;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); r.removeEventListener('scroll', onScroll); };
+  }, [clips.length]);
+
   const page = (dir: 1 | -1) => {
     const r = railRef.current;
     if (!r) return;
+    hold.current = performance.now() + 4000;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     r.scrollBy({ left: dir * Math.max(r.clientWidth * 0.8, 240), behavior: reduce ? 'auto' : 'smooth' });
   };
@@ -93,19 +132,28 @@ export default function WorkSamples({ clips, accent }: { clips: SampleClip[]; ac
       <div className="ws-controls fn-container">
         <p className="ws-hint">Press any clip to watch it with sound.</p>
         <div className="ws-arrows">
-          <button type="button" className="ws-arrow" onClick={() => page(-1)} disabled={edges.start} aria-label="Previous clips">
+          <button type="button" className="ws-arrow" onClick={() => page(-1)} aria-label="Previous clips">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
           </button>
-          <button type="button" className="ws-arrow" onClick={() => page(1)} disabled={edges.end} aria-label="More clips">
+          <button type="button" className="ws-arrow" onClick={() => page(1)} aria-label="More clips">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
           </button>
         </div>
       </div>
-      <ul ref={railRef} className="ws-rail" onScroll={updateEdges} aria-label="Video editing work samples">
-        {clips.map((c) => (
-          <li key={c.id} className="ws-item">
+      <ul
+        ref={railRef}
+        className="ws-rail"
+        onScroll={updateEdges}
+        aria-label="Video editing work samples"
+        onMouseEnter={() => { hovering.current = true; }}
+        onMouseLeave={() => { hovering.current = false; }}
+        onTouchStart={() => { hold.current = performance.now() + 5000; }}
+      >
+        {[...clips, ...clips].map((c, i) => (
+          <li key={`${c.id}-${i}`} className="ws-item" aria-hidden={i >= clips.length ? true : undefined}>
             <button
               type="button"
+              tabIndex={i >= clips.length ? -1 : undefined}
               className="ws-card"
               data-cursor-hover
               aria-haspopup="dialog"
@@ -171,7 +219,7 @@ export default function WorkSamples({ clips, accent }: { clips: SampleClip[]; ac
         .ws-arrow:hover:not(:disabled) { background: rgba(255,255,255,0.1); border-color: rgba(242,238,231,0.4); }
         .ws-arrow:disabled { opacity: 0.3; cursor: default; }
         .ws-arrow:focus-visible, .ws-card:focus-visible, .ws-close:focus-visible { outline: 3px solid var(--ws-acc); outline-offset: 3px; }
-        .ws-rail { list-style: none; margin: 0; display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: max(56px, calc((100vw - 1088px) / 2)); padding: 4px max(56px, calc((100vw - 1088px) / 2)) 12px; scrollbar-width: none; }
+        .ws-rail { list-style: none; margin: 0; display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: max(56px, calc((100vw - 1088px) / 2)); padding: 4px max(56px, calc((100vw - 1088px) / 2)) 12px; scrollbar-width: none; }
         .ws-rail::-webkit-scrollbar { display: none; }
         .ws-item { flex: 0 0 auto; scroll-snap-align: start; }
         .ws-card { position: relative; display: block; width: 203px; height: 360px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #1a1a19; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.28); color: #fff; text-align: left; font-family: Inter, sans-serif; }

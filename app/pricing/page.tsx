@@ -90,7 +90,7 @@ function assertInScope(plan: Plan, phrases: string[]) {
 }
 
 const PILOT_PHRASES = ['6 short-form video edits', '2 static or carousel posts', '1 long-form SEO blog', 'content audit', '30-day plan', 'strategy session (60 min'];
-const PRESENCE_PHRASES = ['8 to 9 short-form videos', '8 photo or carousel posts', 'call every week', 'website tune-up', 'Google Business Profile', 'Up to 5 extra clips', 'post every approved piece'];
+const PRESENCE_PHRASES = ['8 to 9 short-form videos', '8 photo or carousel posts', 'call every week', 'website tune-up', 'Google Business Profile', 'Up to 5 extra clips', 'post every approved piece', '2 SEO blogs a month'];
 const GROWTH_PHRASES = [
   `${GROWTH_MIX.socialPosts} social posts`,
   `${GROWTH_MIX.blogs} SEO blogs`,
@@ -109,7 +109,7 @@ assertInScope(PILOT, PILOT_PHRASES);
 assertInScope(PRESENCE, PRESENCE_PHRASES);
 assertInScope(GROWTH, GROWTH_PHRASES);
 
-const PRESENCE_COVERS = `8 to 9 short-form videos and 8 photo or carousel posts a month, a call every week, posting, a website tune-up and Google Business Profile work`;
+const PRESENCE_COVERS = `8 to 9 short-form videos, 8 photo or carousel posts and 2 SEO blogs a month, a call every week, posting, a website tune-up and Google Business Profile work`;
 
 /** 160 characters or fewer for search snippets (160 when written). */
 const DESCRIPTION = `Done-for-you content, video and website plans in USD: 2 free edits, a ${PILOT.priceLabel} 14-day ${PILOT.name}, ${PRESENCE.name} at ${PRESENCE.priceLabel} a month, ${GROWTH.name} at ${GROWTH.priceLabel} a month. No contract.`;
@@ -138,14 +138,13 @@ export const metadata: Metadata = {
 
 /**
  * What each card says before the full scope list: the outcome first, who it
- * suits, four counts, then the lines that matter most. Every count and line
+ * suits, four counts, then the full scope, always open. Every count and line
  * restates the plan's scope in lib/pricing.ts (checked by the phrases above).
  */
 const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
   outcome: string;
   forWho: string;
   stats: { n: string; l: string }[];
-  points: string[];
 }> = {
   pilot: {
     outcome: PILOT.tagline,
@@ -156,12 +155,6 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
       { n: '1', l: 'SEO blog' },
       { n: '14', l: 'days' },
     ],
-    points: [
-      'A 60-minute strategy session and a brand brief.',
-      '6 short videos, 2 posts and 1 sourced SEO blog.',
-      'A content audit and a 30-day plan you keep.',
-      'One payment. Nothing monthly unless you choose it.',
-    ],
   },
   presence: {
     outcome: PRESENCE.tagline,
@@ -169,14 +162,8 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
     stats: [
       { n: '8 to 9', l: 'videos a month' },
       { n: '8', l: 'posts a month' },
-      { n: 'Up to 5', l: 'extra clips a month' },
+      { n: '2', l: 'SEO blogs a month' },
       { n: '1', l: 'call a week' },
-    ],
-    points: [
-      'A 20 to 30 minute call every week to plan and check the numbers.',
-      'We schedule and post every approved piece for you.',
-      'A free website tune-up in month one, then ongoing upgrades.',
-      'Google Business Profile and page work so you show up on Google and ChatGPT.',
     ],
   },
   growth: {
@@ -187,12 +174,6 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
       { n: String(GROWTH_VIDEOS), l: 'videos a month' },
       { n: String(GROWTH_MIX.socialPosts), l: 'social posts a month' },
       { n: '1', l: 'call a week' },
-    ],
-    points: [
-      `${GROWTH_MIX.blogs} SEO blogs a month, written to rank on Google and get quoted by AI.`,
-      'A month-one audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you.',
-      'A call every week, and a weekly audit: your numbers and plan checked and adjusted.',
-      'Your website rebuilt in month one, then tuned every month.',
     ],
   },
 };
@@ -208,7 +189,7 @@ const ANSWER = {
   plans: [
     { key: 'free', pre: 'The free sample costs ', price: 'nothing', post: `: 2 short-form videos edited from footage you already have, back within 48 hours, with no card and no call.` },
     { key: 'pilot', pre: `The ${PILOT.name} costs `, price: PILOT.priceLabel, post: `, paid once, for 14 days of work: 6 short-form video edits, 2 static or carousel posts, 1 long-form SEO blog, a content audit and a 30-day plan.` },
-    { key: 'presence', pre: `${PRESENCE.name} costs `, price: `${PRESENCE.priceLabel} a month`, post: ` for 8 to 9 short-form videos and 8 photo or carousel posts a month, a call every week, posting and a website tune-up.` },
+    { key: 'presence', pre: `${PRESENCE.name} costs `, price: `${PRESENCE.priceLabel} a month`, post: ` for 8 to 9 short-form videos, 8 photo or carousel posts and 2 SEO blogs a month, a call every week, posting and a website tune-up.` },
     { key: 'growth', pre: `${GROWTH.name} costs `, price: `${GROWTH.priceLabel} a month`, post: ` for ${GROWTH_MIX.blogs} SEO blogs, ${GROWTH_MIX.socialPosts} social posts and ${GROWTH_VIDEOS} videos a month, a call every week, a weekly audit of your numbers and plan, a website rebuilt in month one, and a month-one audit of what ChatGPT, Claude, Gemini and Perplexity say about your business. If you run ads, ${GROWTH_AD_CREATIVES} ad creatives a month are included.` },
   ],
   close: `Both monthly plans are month-to-month with no contract, every price is in US dollars, and larger scopes are quoted in writing.`,
@@ -229,7 +210,7 @@ const COMPARE: { label: string; href?: string; cells: [string, string, string, s
   { label: 'Short-form video edits', href: '/services/video-editing', cells: ['2', '6', '8 to 9 a month, plus up to 5 extra clips from existing footage', '10 edits plus 10 clips a month'] },
   { label: 'Long-form video edits', href: '/services/video-editing', cells: ['None', 'None', 'None', '2 a month (YouTube or podcast)'] },
   { label: 'Photo and carousel posts', cells: ['None', '2', '8 a month', '20 social posts a month across platforms'] },
-  { label: 'Long-form SEO blogs', href: '/services/blog-production', cells: ['None', '1 (1,500 words, sourced)', 'None', '12 a month (1,500 to 2,500 words, sourced)'] },
+  { label: 'Long-form SEO blogs', href: '/services/blog-production', cells: ['None', '1 (1,500 words, sourced)', '2 a month (1,500 words, sourced)', '12 a month (1,500 to 2,500 words, sourced)'] },
   { label: 'Ad creatives', href: '/services/ad-creatives', cells: ['None', 'None', 'None', 'Included when you run ads: 6 a month (4 static, 2 video)'] },
   { label: 'Website', href: '/services/websites-funnels', cells: ['None', 'None', 'Free tune-up in month one, then ongoing upgrades', 'Rebuilt in month one, tuned every month after'] },
   { label: 'Search and AI visibility', href: '/services/seo-aeo', cells: ['None', 'Content audit and 30-day plan', 'Pages, Google Business Profile and structured data', 'Full audit in month one of your site, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, then funnel optimization with conversion tracking'] },
@@ -274,7 +255,7 @@ const FIT: { icpKey: string; plan: string; why: string }[] = [
   { icpKey: 'real-estate', plan: PRESENCE.name, why: 'Listing tours, walkthroughs and agent intros every week, plus the Google Business Profile and site work that gets you found locally.' },
   { icpKey: 'coaches', plan: `${PILOT.name}, then ${PRESENCE.name}`, why: 'You already have recorded sessions and workshops. The Pilot turns them into six edited clips in 14 days. Presence keeps it going every week.' },
   { icpKey: 'business-owners', plan: PRESENCE.name, why: 'One person you can call every week who runs your content and keeps your website current, at a price that does not need a marketing budget line.' },
-  { icpKey: 'founders', plan: `${PRESENCE.name} or ${GROWTH.name}`, why: 'Presence Engine covers weekly video and posts. Growth adds blogs, a weekly audit, a rebuilt website and ad creative if you run ads.' },
+  { icpKey: 'founders', plan: `${PRESENCE.name} or ${GROWTH.name}`, why: 'Presence Engine covers weekly video, posts and 2 SEO blogs a month. Growth adds 12 blogs a month, a weekly audit, a rebuilt website and ad creative if you run ads.' },
 ];
 
 /**
@@ -424,9 +405,10 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         ))}
       </dl>
 
+      {/* The full scope, always visible: no "Everything in" dropdown. */}
       <div className="ppg-card-points">
-        <ul className="ppg-checks" aria-label={`${plan.name} highlights`}>
-          {copy.points.map((line) => (
+        <ul className="ppg-checks" aria-label={`Everything in ${plan.name}`}>
+          {plan.scope.map((line) => (
             <li key={line}><Check />{line}</li>
           ))}
         </ul>
@@ -437,21 +419,8 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         )}
       </div>
 
-      <details className="ppg-more">
-        <summary className="ppg-more-sum">
-          <span>Everything in {plan.name} ({plan.scope.length})</span>
-          <span className="ppg-more-icon" aria-hidden="true" />
-        </summary>
-        <ul className="ppg-checks ppg-checks-full" aria-label={`Everything in ${plan.name}`}>
-          {plan.scope.map((line) => (
-            <li key={line}><Check />{line}</li>
-          ))}
-        </ul>
-      </details>
-
       <div className="ppg-card-cta">
         <PlanButton planKey={plan.key as BookablePlanKey} variant={featured ? 'primary' : 'secondary'} />
-        {plan.terms && <p className="ppg-card-terms">{plan.terms}</p>}
       </div>
     </Rise>
   );
@@ -619,7 +588,7 @@ export default function PricingPage() {
             </div>
 
             <p className="ppg-only">
-              Growth is the only plan with monthly blogs, ad creative, long-form video and a full website rebuild.
+              Growth takes blogs from 2 to 12 a month, and is the only plan with ad creative, long-form video and a full website rebuild.
             </p>
 
             <Rise className="ppg-free" id="free-sample">

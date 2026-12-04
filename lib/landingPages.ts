@@ -60,6 +60,17 @@ export type LandingPage = {
   notForYou: string[];
   faqHeading: string;
   faq: { q: string; a: string }[];
+  /** Optional plain definition block under the hero, for search and AI answers. */
+  what?: { question: string; text: string[] };
+  /** Optional "why choose us" section: reasons, then a side-by-side table. */
+  why?: {
+    heading: string;
+    intro: string;
+    reasons: { title: string; body: string }[];
+    tableHeading: string;
+    table: { feature: string; us: string; them: string }[];
+    tableNote: string;
+  };
 };
 
 const P = PRESENCE.priceLabel; // $399
@@ -78,7 +89,7 @@ const echoRow: CompareRow = {
 const sharedSteps = [
   {
     title: 'A free 15-minute call',
-    body: 'You talk to Lakshya Soni, the founder. He looks at your site and recent posts and tells you the first three things he would fix.',
+    body: 'You talk to Lakshya Soni, the founder, who looks at your site and recent posts. You get the first three things to fix, whether or not you hire us.',
   },
   {
     title: 'Plan the month',
@@ -135,7 +146,7 @@ export const PERSONAL_BRANDING: LandingPage = {
   notIncluded: [
     'Replying to comments and DMs. Those conversations are yours.',
     'PR, press placements and speaking bookings.',
-    `Long-form blogs and ad creative. Those start in Growth at ${G} a month.`,
+    `Ad creative, and more than 2 blogs a month. Growth at ${G} a month has 12 blogs and ad creatives.`,
   ],
   compare: {
     question: 'How do personal branding services for founders compare on price?',
@@ -225,45 +236,93 @@ export const PERSONAL_BRANDING: LandingPage = {
 export const SOCIAL_MEDIA: LandingPage = {
   slug: 'done-for-you-social-media-management',
   track: 'smm',
-  metaTitle: `Done-for-You Social Media Management: ${P} a Month`,
-  metaDescription: `Done-for-you social media management for ${P} a month: 8 to 9 short videos and 8 photo or carousel posts, scheduled and posted for you, plus your website kept current. Month to month.`,
+  metaTitle: `Done-for-You Social Media Management | ${P} a Month`,
+  metaDescription: `Done-for-you social media management: 8 to 9 edited short videos and 8 posts a month, filmed with you and posted for you, plus a weekly call. ${P} a month.`,
   serviceType: 'Done-for-you social media management',
-  audience: 'Business owners, founders and coaches',
+  audience: 'Founders, business owners, coaches and real estate agents',
   hero: {
     eyebrow: 'Done-for-you social media management',
-    line1: 'Social media management',
-    line2Plain: 'for small businesses, ',
+    line1: 'Done-for-you social media',
+    line2Plain: 'management, ',
     line2Accent: `${P} a month.`,
-    sub: 'We plan your content, help you film, edit 8 to 9 short videos and write 8 posts a month, then post everything you approve. Your website is kept current too.',
+    sub: 'For founders, business owners, coaches and real estate agents. We plan your month, help you film, edit your videos, write your posts and post everything you approve. One team, one call a week, and your website kept current too.',
     subStrong: 'Start with 2 free edits.',
     stats: [
-      { value: P, label: 'a month, month to month' },
-      { value: '8 to 9', label: 'short videos posted a month' },
-      { value: '8', label: 'photo or carousel posts' },
-      { value: '3h', label: 'reply window every workday' },
+      { value: '8 to 9', label: 'edited short videos a month' },
+      { value: '8', label: 'photo or carousel posts a month' },
+      { value: 'Weekly', label: 'call with the founder' },
+      { value: '2 free', label: 'edits before you pay' },
     ],
+  },
+  what: {
+    question: 'What is done-for-you social media management?',
+    text: [
+      'Done-for-you social media management means a team plans, makes and posts your content for you, so your accounts stay active without you running them. You approve the work. They do the rest.',
+      `At EchoPulse Media that is video-led: every month you get 8 to 9 edited short videos, 8 photo or carousel posts and 2 SEO blogs, a weekly shot list with help filming, and every approved piece scheduled and posted. It costs ${P} a month, month to month, and includes your website and Google Business Profile.`,
+    ],
+  },
+  why: {
+    heading: 'Why owners choose EchoPulse',
+    intro: 'Cheaper services exist, and so do bigger agencies. This is what you get here that most published social media packages do not include.',
+    reasons: [
+      {
+        title: 'Video every month, not just graphics',
+        body: 'You get 8 to 9 edited short videos a month, plus up to 5 extra clips from footage you already have. Most packages in our price comparison below are built on static posts, with video as an add-on or a handful of reels.',
+      },
+      {
+        title: 'We help you film',
+        body: 'Every week you get a shot list that says what to record, and we help you film it. You are never left wondering what to post or staring at a blank camera.',
+      },
+      {
+        title: 'The founder on your weekly call',
+        body: 'A 20 to 30 minute call every week with Lakshya Soni, the founder: plan the week, look at the numbers, decide what to change. You talk to the person answerable for the result, not a ticket queue.',
+      },
+      {
+        title: 'Your website and Google profile included',
+        body: 'Social sends people to your site, so we keep it working. A free tune-up in month one, ongoing upgrades, and your Google Business Profile, so you show up on Google and ChatGPT as well as in the feed.',
+      },
+      {
+        title: 'Try it before you commit',
+        body: `Start with 2 free edits from footage you already have, or the ${PI} Pilot for 14 days. After that it is month to month, and you keep everything we make.`,
+      },
+      {
+        title: 'Clear prices and a clear scope',
+        body: 'Every price is published. What is included is in writing, and what is not is said up front: comments and DMs stay with you, and we do not run paid ads on this plan.',
+      },
+    ],
+    tableHeading: 'EchoPulse compared with a typical social media package',
+    table: [
+      { feature: 'Content each month', us: '8 to 9 edited short videos, 8 photo or carousel posts and 2 SEO blogs', them: 'Mostly static posts; video often an add-on' },
+      { feature: 'Filming', us: 'Weekly shot list and help filming', them: 'Varies; often you supply the content' },
+      { feature: 'Who you talk to', us: 'Lakshya, the founder, on a call every week', them: 'Varies; often an account manager' },
+      { feature: 'Website and Google profile', us: 'Included: tune-up, upgrades, Google Business Profile', them: 'Usually a separate service' },
+      { feature: 'Posting', us: 'Every approved piece scheduled and posted', them: 'Usually included' },
+      { feature: 'Commitment', us: 'Month to month, after 2 free edits or a 14-day Pilot', them: 'Varies; some ask for a 3-month term' },
+      { feature: 'Price', us: `${P} a month, published`, them: '$99 to $3,150+ a month in our comparison below' },
+    ],
+    tableNote: 'The "typical package" column summarises the published packages in the price comparison below. Check any provider\'s own page before you decide.',
   },
   answer: {
     question: 'How much does done-for-you social media management cost?',
     text: [
-      `Of the services we found that publish a monthly price, done-for-you social media management ran from $99 a month for 10 posts on one channel ($99 Social) to $3,150 a month and up (WebFX). The cheapest package we found that bundles edited reels with posting was $499 (255 Advertising). $99 Social also sells short videos as an add-on, 4 a month from $99. Prices read on 25 November 2026.`,
-      `EchoPulse is ${P} a month, month to month, for 8 to 9 short videos and 8 photo or carousel posts, scheduled and posted for you, plus your website kept current. Replying to comments and DMs is not included.`,
+      `Of the services we found that publish a monthly price, done-for-you social media management ran from $99 a month for 10 posts on one channel ($99 Social) to $3,150 a month and up (WebFX). The cheapest package we found that bundles edited reels with posting was $499 (255 Advertising). Prices read on 25 November 2026.`,
+      `EchoPulse is ${P} a month, month to month, for 8 to 9 edited short videos, 8 photo or carousel posts and 2 SEO blogs, scheduled and posted for you, plus your website kept current. Replying to comments and DMs is not included.`,
     ],
   },
-  getEyebrow: 'What we do every month',
+  getEyebrow: 'What you get every month',
   getHeading: 'From an idea to a posted video, without you in the middle.',
   gets: [
-    { title: 'A plan every month', body: 'A monthly content calendar and a weekly shot list, so every week starts with a plan.' },
-    { title: 'Help filming', body: 'The weekly shot list says what to film, and we help you film it.' },
-    { title: '8 to 9 short videos', body: 'Short videos edited with hooks, captions and pacing, every month. Plus up to 5 extra clips a month cut from footage you already have, at no extra cost.' },
-    { title: '8 photo or carousel posts', body: 'Photo or carousel posts with captions ready, so the feed is not only video.' },
-    { title: 'Scheduled and posted', body: 'We schedule and post every piece you approve, on a posting plan that says what goes where and when.' },
-    { title: 'Your website kept current', body: 'A free tune-up in month one and ongoing upgrades, plus your Google Business Profile, so people who find you on social find a site that works.' },
+    { title: 'A plan, a shot list and a weekly call', body: 'A monthly content calendar, a weekly shot list so you know what to film, and a 20 to 30 minute call every week to go over the numbers and decide what to change.' },
+    { title: '8 to 9 edited short videos', body: 'Hooks, captions, pacing and music, back within 48 hours of footage. Plus up to 5 extra clips a month from footage you already have, at no extra cost.' },
+    { title: '8 photo or carousel posts', body: 'Written and designed with captions ready, so your feed is not only video.' },
+    { title: 'Scheduled and posted', body: 'A posting plan that says what goes where and when. We post every piece you approve. Nothing goes out without your yes.' },
+    { title: '2 SEO blogs a month', body: 'Sourced articles of about 1,500 words that answer what your buyers search, so Google and ChatGPT have something to find and quote.' },
+    { title: 'Website and Google profile', body: 'A free tune-up in month one, ongoing upgrades, and your Google Business Profile and structured data kept current.' },
   ],
   notIncluded: [
     'Replying to comments and DMs (community management). Those stay with you.',
     'Running or managing paid ads.',
-    `Long-form blogs and ad creative. Those start in Growth at ${G} a month.`,
+    `Ad creatives, and more than 2 SEO blogs a month. Growth at ${G} a month has 12 blogs and ad creatives.`,
   ],
   compare: {
     question: 'How do done-for-you social media management prices compare?',
@@ -312,6 +371,22 @@ export const SOCIAL_MEDIA: LandingPage = {
   faqHeading: 'Questions owners ask before handing over their social media',
   faq: [
     {
+      q: 'What is done-for-you social media management?',
+      a: 'A team plans, makes and posts your content for you, so your accounts stay active without you running them. At EchoPulse that means a monthly plan, a weekly shot list with help filming, 8 to 9 edited short videos, 8 photo or carousel posts and 2 SEO blogs a month, all scheduled and posted once you approve them.',
+    },
+    {
+      q: 'How much does done-for-you social media management cost?',
+      a: `Published prices we found run from $99 a month for static posts on one channel to $3,150 a month and up for large agencies. EchoPulse is ${P} a month, month to month, for video and posts made and posted for you, plus your website kept current.`,
+    },
+    {
+      q: 'Why choose EchoPulse over a cheaper service?',
+      a: 'Cheaper packages are usually static posts on one channel. With EchoPulse you get edited short videos every month, help filming, a weekly call with the founder, and your website and Google Business Profile looked after, for one monthly price with no lock-in.',
+    },
+    {
+      q: 'Which platforms do you post to?',
+      a: 'The ones your buyers use, usually Instagram, Facebook, LinkedIn, TikTok and YouTube Shorts. We agree the list and what goes where on the first call, and each video is exported for the platform it is posted to.',
+    },
+    {
       q: 'Do you actually post for us?',
       a: 'Yes. We schedule and post every piece you approve, on the posting plan we agree. Nothing goes out without your approval.',
     },
@@ -320,20 +395,24 @@ export const SOCIAL_MEDIA: LandingPage = {
       a: 'No. Community management is not included. Replies to your buyers should come from you, and we would rather say so up front.',
     },
     {
-      q: 'How much content do we get each month?',
-      a: '8 to 9 short videos and 8 photo or carousel posts, plus up to 5 extra clips cut from footage you already have.',
+      q: 'Do we need to film?',
+      a: 'A little, most weeks. The weekly shot list tells you what to record, we help you film it, and phone footage is fine. Extra clips can also be cut from footage you already have.',
     },
     {
-      q: 'Do we need to film?',
-      a: 'A little, most weeks. You get a shot list and help, and extra clips can come from footage you already have.',
+      q: 'How fast are videos edited?',
+      a: 'Short-form edits come back within 48 hours of us receiving the footage, and each one is redone until you would post it under your own name.',
+    },
+    {
+      q: 'Who owns the content?',
+      a: 'You do. You keep every file we make, whether or not you continue.',
     },
     {
       q: 'Is there a contract?',
-      a: 'No contract. It is month to month.',
+      a: 'No contract. It is month to month, with 14 days notice to cancel.',
     },
     {
       q: 'What if we need more?',
-      a: `Growth at ${G} a month adds 20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips and 2 long-form edits, a weekly audit, a rebuilt website, and ad creatives if you run ads. It keeps the call every week.`,
+      a: `Growth at ${G} a month takes blogs to 12 a month and adds 20 social posts, more video including long-form edits, a weekly audit, a rebuilt website, and ad creatives when you run ads. It keeps the call every week.`,
     },
     {
       q: 'How do we start?',

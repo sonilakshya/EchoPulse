@@ -170,29 +170,55 @@ export function ProcessTimeline({ view }: { view: ServiceView }) {
 
 /* ── Price table ───────────────────────────────────────────────────────── */
 
+/** "$299, one-off, 14 days" -> $299 + "one-off, 14 days"; "$399 a month" -> $399 + "a month". */
+function splitPrice(price: string): { amount: string; unit: string } {
+  const m = price.match(/^(\$[\d,]+|Free)[,\s]*(.*)$/);
+  if (!m) return { amount: price, unit: '' };
+  return { amount: m[1], unit: m[2] || (m[1] === 'Free' ? 'no card, no call' : '') };
+}
+
 export function PriceTable({ view }: { view: ServiceView }) {
   // A plan that does not include this service is not a choice on this page.
   const rows = view.priceTable.filter((r) => !/^not included/i.test(r.includes.trim()));
   if (!rows.length) return null;
+  const custom = rows.filter((r) => /quoted/i.test(r.price));
+  const plans = rows.filter((r) => !custom.includes(r));
   return (
     <section className="fn-section fn-cream sp-price" aria-labelledby="sp-price-h">
       <div className="fn-container">
         <div className="fn-head">
           <h2 id="sp-price-h" className="fn-h2">What it costs, <span className="sp-acc">and what you get.</span></h2>
         </div>
-        <ul className={`sp-plans sp-plans-${Math.min(rows.length, 4)}`}>
-          {rows.map((row) => {
+        {/* Plans in one even row; Custom sits under them as a full-width band
+            instead of wrapping onto a second row on its own. Each card is one
+            link: the name's anchor stretches over the whole card. */}
+        <ul className={`sp-plans sp-plans-${Math.min(plans.length, 4)}`}>
+          {plans.map((row) => {
             const feat = row.plan === 'Growth';
+            const { amount, unit } = splitPrice(row.price);
             return (
               <li key={row.plan} className={feat ? 'sp-plan sp-plan-feat' : 'sp-plan'}>
                 {feat ? <span className="sp-plan-badge">Everything handled</span> : null}
-                <h3 className="sp-plan-name">{row.href ? <Link href={row.href}>{row.plan}</Link> : row.plan}</h3>
-                <p className="sp-plan-price">{row.price}</p>
+                <h3 className="sp-plan-name">{row.href ? <Link href={row.href} className="sp-plan-link">{row.plan}</Link> : row.plan}</h3>
+                <p className="sp-plan-price">
+                  <span className="sp-plan-amt">{amount}</span>
+                  {unit ? <span className="sp-plan-unit">{unit}</span> : null}
+                </p>
                 <p className="sp-plan-inc">{row.includes}</p>
+                {row.href ? <span className="sp-plan-go" aria-hidden="true">See {row.plan} <Mark d={ARROW} size={13} /></span> : null}
               </li>
             );
           })}
         </ul>
+        {custom.map((row) => (
+          <div key={row.plan} className="sp-plan-band">
+            <div>
+              <h3 className="sp-plan-name">{row.plan}: <span className="sp-plan-band-price">{row.price.toLowerCase()}</span></h3>
+              <p className="sp-plan-band-inc">{row.includes}</p>
+            </div>
+            {row.href ? <Link href={row.href} className="sp-arrow-link">Talk it through on a call <Mark d={ARROW} size={15} /></Link> : null}
+          </div>
+        ))}
         <div className="sp-price-foot">
           {view.priceNote ? <p className="sp-price-note">{view.priceNote}</p> : null}
           <Link href="/pricing" className="sp-arrow-link">

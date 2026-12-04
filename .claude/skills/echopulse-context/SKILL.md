@@ -52,18 +52,19 @@ Who-line on the cards: For founders, business owners, coaches and real estate ag
 - No retainer. You keep everything made.
 
 ### Presence Engine: $399 a month
-Subheading: Your content done for you every week. Videos, posts and posting, with your site and Google profile kept current.
+Subheading: Your content done for you every week. Videos, posts, 2 SEO blogs a month and posting, with your site and Google profile kept current.
 Who-line on the cards: For founders, business owners, coaches and agents who want to show up every week without filming more.
 - A 20 to 30 minute call every week: plan the week, go over the numbers, decide what to improve.
 - Monthly content calendar, weekly shot list and help filming.
 - 8 to 9 short-form videos a month, edited to perform.
 - 8 photo or carousel posts a month, captions ready.
+- 2 SEO blogs a month, written to rank on Google and get quoted by AI (1,500 words, sourced).
 - Up to 5 extra clips a month cut from footage you already have, free.
 - A posting plan; we schedule and post every approved piece. (Replying to comments and DMs is not included.)
 - Free website tune-up in month one, then ongoing upgrades.
 - Pages, Google Business Profile and structured data so you show up on Google and in AI answers.
 - Replies within 3 hours in the workday.
-- No blogs on this plan.
+- Blogs: 2 a month here; Growth has 12.
 
 ### Growth: $1,997 a month (the featured plan, badge "Everything handled")
 Subheading: Everything done for you: SEO and AI search, all your content, your website. We find the problems and fix them.
