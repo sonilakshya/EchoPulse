@@ -115,6 +115,12 @@ export type LandingPlan = {
   forLine: string;
   lines: string[];
   featured?: boolean;
+  /** Small pill above the name on the featured card. */
+  badge?: string;
+  /** A bold first line, e.g. what the plan adds over the one below it. */
+  lead?: string;
+  /** A short value line under the price, shown on the featured card. */
+  vs?: string;
 };
 
 export const LANDING_PLANS: LandingPlan[] = [
@@ -146,21 +152,25 @@ export const LANDING_PLANS: LandingPlan[] = [
       'Website and Google Business Profile kept current',
       'A 20 to 30 minute call every week',
     ],
-    featured: true,
   },
   {
     key: 'growth',
     name: GROWTH.name,
     price: G,
     per: 'a month, month to month',
-    forLine: 'Content, website and search, all handled.',
+    forLine: 'We run your content, your website and your search, so the work turns into enquiries.',
+    vs: '6 times the SEO blogs and 2.5 times the posts of Presence Engine',
+    lead: 'Everything in Presence Engine, plus:',
     lines: [
-      '12 SEO blogs a month',
-      '20 social posts a month',
+      '12 SEO blogs a month (Presence Engine has 2)',
+      '20 social posts a month (Presence Engine has 8)',
       '10 short videos, 10 clips and 2 long-form edits a month',
-      'Website rebuilt in month one',
+      'Website rebuilt in month one, then tuned every month',
+      'Month-one audit of what ChatGPT, Gemini and Perplexity say about you',
       'Weekly audit of your numbers and a call every week',
     ],
+    featured: true,
+    badge: 'Everything handled',
   },
 ];
 

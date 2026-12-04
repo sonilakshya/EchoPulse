@@ -84,14 +84,17 @@ function Plans({ page }: { page: LandingPage }) {
     <section className="lp-sec" id="plans" aria-labelledby="lp-plans-h">
       <div className="fn-container">
         <h2 id="lp-plans-h" className="fn-h2 lp-h2">Plans and prices</h2>
-        <p className="lp-intro">Try us for 14 days, or start monthly. Monthly plans are month to month, and you keep everything we make.</p>
+        <p className="lp-intro">If you want the content to turn into enquiries, Growth is the plan where we run all of it: content, website and search. Monthly plans are month to month, and you keep everything we make.</p>
         <div className="lp-plans">
           {LANDING_PLANS.map((p) => (
             <article key={p.key} className={p.featured ? 'lp-plan lp-plan-featured' : 'lp-plan'} aria-labelledby={`lp-plan-${p.key}`}>
+              {p.badge && <span className="lp-plan-badge">{p.badge}</span>}
               <h3 id={`lp-plan-${p.key}`} className="lp-plan-name">{p.name}</h3>
               <p className="lp-plan-price"><strong>{p.price}</strong> <span>{p.per}</span></p>
               <p className="lp-plan-for">{p.forLine}</p>
+              {p.vs && <p className="lp-plan-vs">{p.vs}</p>}
               <ul className="lp-plan-list">
+                {p.lead && <li className="lp-plan-lead">{p.lead}</li>}
                 {p.lines.map((l) => <li key={l}><Check />{l}</li>)}
               </ul>
               <div className="lp-plan-cta">
@@ -390,7 +393,13 @@ const CSS = `
 
 .lp-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .lp-plan { position: relative; display: flex; flex-direction: column; padding: 32px 28px; border-radius: 18px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.12); }
-.lp-plan-featured { background: #fff; border: 2px solid ${ACCENT}; box-shadow: 0 12px 32px rgba(12,12,11,0.08); }
+.lp-plan-featured { background: #0C0C0B; border: 1px solid #0C0C0B; color: #F2EEE7; box-shadow: 0 28px 56px -28px rgba(232,84,26,0.55), 0 12px 32px rgba(12,12,11,0.18); }
+.lp-plan-featured .lp-plan-name, .lp-plan-featured .lp-plan-price strong { color: #fff; }
+.lp-plan-featured .lp-plan-price span, .lp-plan-featured .lp-plan-for, .lp-plan-featured .lp-plan-list li { color: rgba(242,238,231,0.82); }
+.lp-plan-featured .lp-plan-list { border-top-color: rgba(242,238,231,0.16); }
+.lp-plan-badge { position: absolute; top: -13px; left: 28px; padding: 5px 12px; border-radius: 999px; background: ${ACCENT}; color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+.lp-plan-vs { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(232,84,26,0.16); color: #FFB08F; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.lp-plan-list li.lp-plan-lead { display: block; font-weight: 700; color: #fff; }
 .lp-plan-name { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
 .lp-plan-price { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .lp-plan-price strong { font-size: 40px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: #0C0C0B; }
