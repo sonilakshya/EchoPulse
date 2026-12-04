@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useGeoPrice } from '@/lib/useGeoPrice';
 import { type BookablePlanKey } from '@/lib/links';
@@ -173,7 +174,8 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
             transition={{ delay: 0.2 }}
             style={{ color: '#6E6B63', fontSize: '14px', maxWidth: '620px', lineHeight: 1.6, margin: '0 0 16px' }}
           >
-            The terms on every plan: {PROMISES.replies.toLowerCase()}, {PROMISES.turnaround.toLowerCase()}, work {PROMISES.revisions.toLowerCase()}, and no contract.
+            The terms on every plan: {PROMISES.replies.toLowerCase()}, {PROMISES.turnaround.toLowerCase()}, work {PROMISES.revisions.toLowerCase()}, and no contract.{' '}
+            <Link href="/pricing" className="pricing-full-link" data-track-location="home_pricing_full" style={{ color: '#0C0C0B', fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#E8541A', textDecorationThickness: '2px', textUnderlineOffset: '4px' }}>See full pricing</Link>
           </motion.p>
 
           {/* Region indicator */}

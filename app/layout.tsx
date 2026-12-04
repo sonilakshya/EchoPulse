@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     template: "%s | EchoPulse Media",
   },
   description:
-    "Done-for-you videos, posts and websites for founders, coaches, real estate agents and business owners, from $399 a month. Start with 2 free edits.",
+    "Done-for-you video, content, websites and AI search for founders and business owners. Short videos, LinkedIn posts and blogs that bring in clients.",
   applicationName: "EchoPulse Media",
   authors: [{ name: "Lakshya Soni", url: "https://www.linkedin.com/in/lakshyasoni/" }],
   creator: "Lakshya Soni",

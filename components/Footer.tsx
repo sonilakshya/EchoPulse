@@ -219,7 +219,6 @@ export default function Footer() {
             // at as the founder's canonical entity page. It was holding
             // position ~4 purely on Google's crawl memory with nothing
             // reinforcing it internally.
-            { label: 'About', href: '/about' },
             { label: 'Work', href: '/work' },
             { label: 'Case studies', href: '/case-studies' },
             { label: 'See pricing', href: '/pricing' },
@@ -228,7 +227,6 @@ export default function Footer() {
             { label: 'Pilot', href: '/pilot' },
             { label: 'FAQ', href: '/faq' },
             { label: 'Free resources', href: '/resources' },
-            { label: 'Offcut (free tool)', href: '/resources/offcut' },
             { label: 'What is EchoPulse Media', href: '/what-is-echopulse-media' },
             { label: 'Blog', href: '/blog' },
             { label: 'Terms of Service', href: '/terms' },

@@ -9,11 +9,11 @@ const DESCRIPTION =
   'Every edit in one wall: listing reels, founder videos, podcast clips and brand films cut by EchoPulse Media. Move your mouse to explore, click to watch.';
 
 export const metadata: Metadata = {
-  title: 'Work: Video Edits by EchoPulse Media',
+  title: { absolute: 'Our Work | EchoPulse Media' },
   description: DESCRIPTION,
   alternates: { canonical },
   openGraph: {
-    title: 'Work | EchoPulse Media',
+    title: 'Our Work | EchoPulse Media',
     description: DESCRIPTION,
     url: canonical,
     siteName: 'EchoPulse Media',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Work | EchoPulse Media',
+    title: 'Our Work | EchoPulse Media',
     description: DESCRIPTION,
     images: ogImages('work'),
   },

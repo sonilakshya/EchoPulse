@@ -50,7 +50,7 @@ const HUB = serviceContent.hub;
  * under 60 characters and the description under 158.
  */
 const H1 = 'Done-for-you content, marketing and software';
-const PAGE_TITLE = 'Done-for-You Content, Marketing and Software | EchoPulse';
+const PAGE_TITLE = 'Services | EchoPulse Media';
 const DESCRIPTION = `Video, LinkedIn posts, blogs, ads, websites, SEO and AI search, automations and software for founders and business owners. Plans from ${PRESENCE.priceLabel} a month.`;
 const HUB_FAQ = HUB?.faq ?? [];
 

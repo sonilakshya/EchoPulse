@@ -73,6 +73,9 @@ export default function Services() {
         .sv-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin: 0 0 36px; }
         .sv-h2 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; margin: 0; max-width: 16ch; }
         .sv-lede { font-size: 16px; line-height: 1.6; color: #D9D4CA; margin: 0; max-width: 52ch; }
+        .sv-all { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: #F2EEE7; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+        .sv-all:hover { color: #E8541A; }
+        .sv-all:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
         .sv-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(242,238,231,0.18); }
         .sv-item[data-sv="wait"] { opacity: 0; transform: translate3d(0, 14px, 0); }
         .sv-item[data-sv="in"] { opacity: 1; transform: none; transition: opacity 0.6s var(--sv-ease) var(--sv-delay, 0ms), transform 0.6s var(--sv-ease) var(--sv-delay, 0ms); }
@@ -114,6 +117,7 @@ export default function Services() {
         <div className="sv-head">
           <h2 id="sv-heading" className="sv-h2">Eight services. One team that does the work.</h2>
           <p className="sv-lede">Lakshya handles strategy, editing, writing and builds. Shaurya designs. Each row says what you receive and which plan includes it.</p>
+          <Link href="/services" className="sv-all" data-track-location="home_services_all">See all services</Link>
         </div>
         <ul className="sv-list" ref={listRef}>
           {services.map((s, i) => (

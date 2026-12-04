@@ -115,11 +115,11 @@ const PRESENCE_COVERS = `8 to 9 short-form videos, 8 photo or carousel posts and
 const DESCRIPTION = `Done-for-you content, video and website plans in USD: 2 free edits, a ${PILOT.priceLabel} 14-day ${PILOT.name}, ${PRESENCE.name} at ${PRESENCE.priceLabel} a month, ${GROWTH.name} at ${GROWTH.priceLabel} a month. No contract.`;
 
 export const metadata: Metadata = {
-  title: { absolute: 'EchoPulse Media Pricing: $299 Pilot, $399 or $1,997 a Month' },
+  title: { absolute: 'Pricing | EchoPulse Media' },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/pricing` },
   openGraph: {
-    title: 'EchoPulse Media Pricing: $299 Pilot, $399 and $1,997 a Month',
+    title: 'Pricing | EchoPulse Media',
     description:
       'Free sample, $299 Pilot, $399 a month Presence Engine, $1,997 a month Growth. What each includes, what it does not, and how billing works.',
     url: `${SITE_URL}/pricing`,
@@ -129,7 +129,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EchoPulse Media Pricing: $299 Pilot, $399 and $1,997 a Month',
+    title: 'Pricing | EchoPulse Media',
     description:
       'Free sample, $299 Pilot, $399 a month Presence Engine, $1,997 a month Growth. What each includes, what it does not, and how billing works.',
     images: ogImages('pricing'),

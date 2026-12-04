@@ -566,9 +566,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <p>
                 <b>Written by Lakshya Soni</b>, founder of EchoPulse Media. EchoPulse Media is a
                 done-for-you content, website and AI search studio based in Bhopal, India, working with
-                founders, coaches and service businesses in the US, UK, Canada and Australia. Plans start
-                at $399 a month, with <Link href="/free-edits">2 free edits</Link> to try the work first.{' '}
-                <Link href="/about/lakshya-soni">About Lakshya</Link>.
+                founders, coaches and service businesses in the US, UK, Canada and Australia. See{' '}
+                <Link href="/services">our services</Link>, <Link href="/work">our work</Link> and{' '}
+                <Link href="/pricing">pricing</Link>, or start with <Link href="/free-edits">2 free edits</Link>.
               </p>
             </aside>
             <style>{`

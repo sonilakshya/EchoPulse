@@ -11,7 +11,7 @@ export type NavLink = { label: string; href: string };
 // Default (homepage) links. ICP landing pages pass their own on-page anchor
 // set via the `links` prop so the nav stays DRY instead of a forked component.
 const HOMEPAGE_LINKS: NavLink[] = [
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   // Was "Work" pointing at the homepage video showcase. A nav slot is the most
   // valuable internal link on the site, and it was spending it on a carousel
   // with no numbers on it. /case-studies carries the only measured proof we
