@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { DUR, EASE } from '@/lib/motion';
 
@@ -14,6 +15,8 @@ export interface SwitcherPlan {
 
 export interface SwitcherRow {
   label: string;
+  /** Optional service page the row label links to. */
+  href?: string;
   cells: string[];
 }
 
@@ -103,7 +106,7 @@ export default function CompareSwitcher({
                 const value = r.cells[active];
                 return (
                   <div key={r.label} className="ppg-sw-row" data-none={value === 'None' ? '' : undefined}>
-                    <dt>{r.label}</dt>
+                    <dt>{r.href ? <Link href={r.href} className="ppg-row-link">{r.label}</Link> : r.label}</dt>
                     <dd>{value}</dd>
                   </div>
                 );

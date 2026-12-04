@@ -216,8 +216,8 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
                   aria-roledescription="slide"
                   aria-label={`${plan.tier} plan ${i + 1} of ${plans.length}`}
                 >
-                  {plan.featured && (
-                    <span className="pms-badge">Best Value</span>
+                  {plan.featured && plan.badge && (
+                    <span className="pms-badge">{plan.badge}</span>
                   )}
 
                   <h3 className="pms-name">{plan.tier}</h3>

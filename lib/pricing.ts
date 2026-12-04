@@ -103,7 +103,6 @@ export const PRESENCE: Plan = {
   ],
   terms: 'No card to book. Month to month, 14 days notice to cancel.',
   cta: 'Book a free 15-minute call',
-  featured: true,
 };
 
 export const GROWTH: Plan = {
@@ -116,9 +115,9 @@ export const GROWTH: Plan = {
   badge: 'Full coverage',
   scope: [
     'Onboarding strategy session + quarterly brand-brief refresh',
-    'Full audit of your digital presence in month one: your site, Google profile and socials, plus what ChatGPT, Claude, Gemini and Perplexity say when your ideal buyers ask about what you sell, with the fixes ranked and tracked in every monthly review',
+    'Month-one audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, with fixes tracked monthly',
     '20 social posts a month across the platforms your buyers use',
-    '12 long-form SEO blogs a month, written to rank on Google and be quoted in AI answers (1,500 to 2,500 words, sourced)',
+    '12 SEO blogs a month, written to rank on Google and get quoted by AI (1,500 to 2,500 words, sourced)',
     '10 short-form video edits + 10 clips + 2 long-form edits (YouTube or podcast)',
     '6 ad creatives a month (4 static, 2 video)',
     'Website rebuilt in month one, tuned every month after',
@@ -129,6 +128,7 @@ export const GROWTH: Plan = {
   ],
   terms: 'No card to book. Month to month, 14 days notice to cancel.',
   cta: 'Book a free 15-minute call',
+  featured: true,
 };
 
 export const FULL_SYSTEM: Plan = {

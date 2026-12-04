@@ -75,7 +75,7 @@ const GROWTH_AD_LINE = GROWTH.scope.find((s) => s.startsWith('6 ad creatives')) 
 const PRESENCE_SEARCH_LINE =
   PRESENCE.scope.find((s) => s.startsWith('Pages, Google Business Profile')) ??
   'Pages, Google Business Profile and structured data so you show up on Google and ChatGPT';
-const GROWTH_BLOG_LINE = GROWTH.scope.find((s) => s.startsWith('12 long-form SEO blogs')) ?? '12 long-form SEO blogs a month (1,500 to 2,500 words, sourced)';
+const GROWTH_BLOG_LINE = GROWTH.scope.find((s) => s.startsWith('12 SEO blogs')) ?? '12 SEO blogs a month (1,500 to 2,500 words, sourced)';
 
 /* ────────────────────────────────────────────────────────────────────────── */
 /* 1. Ad creative agencies                                                   */
