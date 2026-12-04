@@ -128,6 +128,36 @@ export const SERVICE_SECTIONS_CSS = `
 .sp-proof-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: auto; padding-top: 22px; }
 .sp-proof-disclosure { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--fn-muted); }
 
+/* AI search engines (SEO and AI search page only) */
+.sp-ai-marquee { overflow: hidden; padding: 6px 0 4px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.sp-ai-track { display: flex; width: max-content; animation: sp-ai-scroll 32s linear infinite; }
+.sp-ai-marquee:hover .sp-ai-track { animation-play-state: paused; }
+.sp-ai-strip { list-style: none; margin: 0; padding: 0 8px; display: flex; gap: 16px; }
+.sp-ai-chip { display: flex; align-items: center; gap: 12px; padding: 14px 22px 14px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--fn-line); white-space: nowrap; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--fn-ink); }
+.sp-ai-chip img { display: block; width: 28px; height: 28px; }
+@keyframes sp-ai-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .sp-ai-track { animation: none; width: auto; justify-content: center; }
+  .sp-ai-marquee { -webkit-mask-image: none; mask-image: none; }
+  .sp-ai-strip { flex-wrap: wrap; justify-content: center; }
+  .sp-ai-strip[aria-hidden] { display: none; }
+}
+.sp-ai-sub { margin: 44px 0 18px; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: var(--fn-ink); }
+.sp-ai-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.sp-ai-row { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-top: 1px solid var(--fn-line); }
+.sp-ai-tile { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #fff; border: 1px solid var(--fn-line); }
+.sp-ai-tile img { display: block; width: 26px; height: 26px; }
+.sp-ai-name { margin: 2px 0 4px; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--fn-ink); }
+.sp-ai-we { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--fn-text); }
+.sp-ai-legal { margin: 18px 0 0; font-size: 13px; line-height: 1.5; color: var(--fn-muted); }
+@media (max-width: 760px) {
+  .sp-ai-list { grid-template-columns: minmax(0, 1fr); }
+  .sp-ai-chip { font-size: 15px; padding: 11px 18px 11px 12px; }
+  .sp-ai-chip img { width: 24px; height: 24px; }
+  .sp-ai-sub { margin-top: 32px; font-size: 20px; }
+  .sp-ai-row { padding: 18px 0; gap: 14px; }
+}
+
 /* FAQ questions are h3 inside summary, styled as before */
 .sp-faq-q { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
 

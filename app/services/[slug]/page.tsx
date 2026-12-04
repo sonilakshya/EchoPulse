@@ -21,6 +21,7 @@ import {
   ServiceFAQ,
 } from '@/components/service/sections';
 import WorkSamples, { type SampleClip } from '@/components/service/WorkSamples';
+import AiEngines from '@/components/service/AiEngines';
 import ServiceDiagram from '@/components/service-visuals/ServiceDiagram';
 import { diagramFor } from '@/components/service-visuals/diagrams';
 
@@ -151,6 +152,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             heroVisual: <ServiceDiagram diagram={diagramFor(service)} accent={accent} id={service.slug} />,
             work: samples.length ? <WorkSamples clips={samples} accent={accent} /> : undefined,
             fit: <FitSection view={view} />,
+            aiEngines: service.slug === 'seo-aeo' ? <AiEngines /> : undefined,
             process: <ProcessTimeline view={view} />,
             pricing: <PriceTable view={view} />,
             proof: <ProofBlock cards={proofCards(view.proof, service.slug)} />,
