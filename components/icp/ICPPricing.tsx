@@ -140,8 +140,8 @@ export default function ICPPricing({ cards }: { cards: IcpPlanCards }) {
         .icpp-points li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.5; color: var(--fn-text); text-wrap: pretty; }
         .icpp-card-feat .icpp-points li { color: rgba(242,238,231,0.86); }
         .icpp-check { margin-top: 3px; color: var(--fn-accent, #E8541A); }
-        .icpp-cta { margin-top: 24px; align-self: end; }
-        .icpp-cta .plan-btn, .icpp-band-cta .plan-btn { position: static; min-height: 48px; }
+        .icpp-cta { margin-top: 24px; align-self: stretch; width: 100%; }
+        .icpp-cta .plan-btn, .icpp-band-cta .plan-btn { position: static; min-height: 48px; width: 100%; padding: 0 16px; white-space: nowrap; }
         .icpp-cta .plan-btn::after, .icpp-band-cta .plan-btn::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
         .icpp-card:has(.plan-btn:focus-visible), .icpp-band:has(.plan-btn:focus-visible) { outline: 3px solid var(--fn-accent, #E8541A); outline-offset: 3px; }
         .icpp-card .plan-btn:focus-visible, .icpp-band .plan-btn:focus-visible { outline: none; }
