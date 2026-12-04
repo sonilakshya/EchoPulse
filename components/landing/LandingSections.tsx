@@ -103,9 +103,6 @@ function Plans({ page }: { page: LandingPage }) {
             </article>
           ))}
         </div>
-        <p className="lp-small">Bigger scopes, such as podcast editing at volume or a software build, are quoted on a call.{' '}
-          <Link href="/pricing" className="lp-inline" data-track-location={`${page.track}_plans_pricing`}>See the full scope of every plan</Link>.
-        </p>
         <FreeEdits page={page} />
       </div>
     </section>
@@ -363,8 +360,9 @@ const CSS = `
 
 .lp-check { flex: 0 0 auto; color: ${ACCENT}; }
 
-.lp-free { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 28px; border-radius: 16px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.12); }
-.lp-free-p { margin: 0; font-size: 16px; line-height: 1.6; color: #3E3D3A; max-width: 60ch; }
+.lp-free { margin-top: 16px; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 28px; border-radius: 18px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.12); }
+.lp-free-p { margin: 0; flex: 1 1 auto; font-size: 16px; line-height: 1.55; color: #3E3D3A; max-width: 62ch; }
+.lp-free-link { flex: 0 0 auto; }
 .lp-free-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #0C0C0B; color: #0C0C0B; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .lp-free-link:hover { border-color: ${ACCENT}; color: #C9440F; }
 .lp-free-link:focus-visible { outline: 3px solid ${ACCENT}; outline-offset: 3px; }
@@ -489,6 +487,7 @@ const CSS = `
   .lp-sec { padding: 88px 0 !important; }
   .lp-gets, .lp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-plans { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .lp-free { max-width: 560px; flex-direction: column; align-items: stretch; text-align: left; }
   .lp-plan-featured { order: -1; }
 }
 @media (max-width: 768px) {
@@ -531,7 +530,7 @@ const CSS = `
   .lp-asks .fn-btn { width: 100%; }
   .lp-hero-asks { align-items: center; margin-top: 32px; }
   .lp-hero-asks .fn-btn { max-width: 340px; min-height: 56px; padding: 0 28px; white-space: normal; text-align: center; line-height: 1.25; }
-  .lp-free { margin-top: 24px; padding: 20px; flex-direction: column; align-items: stretch; }
+  .lp-free { margin-top: 16px; padding: 24px 20px; flex-direction: column; align-items: stretch; }
   .lp-free-p { font-size: 16px; }
   .lp-close { padding: 40px 20px; border-radius: 20px; }
   .lp-close-p { font-size: 16px; }
