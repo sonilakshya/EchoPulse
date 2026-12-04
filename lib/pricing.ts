@@ -116,9 +116,10 @@ export const GROWTH: Plan = {
   badge: 'Full coverage',
   scope: [
     'Onboarding strategy session + quarterly brand-brief refresh',
+    'Full audit of your digital presence in month one: your site, Google profile and socials, plus what ChatGPT, Claude, Gemini and Perplexity say when your ideal buyers ask about what you sell, with the fixes ranked and tracked in every monthly review',
     '20 social posts a month across the platforms your buyers use',
-    '4 long-form SEO blogs a month (1,500 to 2,500 words, sourced)',
-    '12 short-form video edits + 12 clips + 2 long-form edits (YouTube or podcast)',
+    '12 long-form SEO blogs a month, written to rank on Google and be quoted in AI answers (1,500 to 2,500 words, sourced)',
+    '10 short-form video edits + 10 clips + 2 long-form edits (YouTube or podcast)',
     '6 ad creatives a month (4 static, 2 video)',
     'Website rebuilt in month one, tuned every month after',
     'Funnel optimization with conversion tracking',
@@ -162,7 +163,7 @@ export const PRICING_CARDS: Plan[] = VISIBLE_PLANS.filter((p) => p.key !== 'free
 
 /** One-line ladder for FAQs, llms.txt and outreach. */
 export const PRICE_LADDER_SENTENCE =
-  'Start with 2 free edited videos. Then a $299 14-day Pilot, a $399-a-month Presence Engine, or the $1,997-a-month Growth plan. Bigger scopes are quoted on a call. Everything is month-to-month.';
+  'Start with 2 free edited videos. Then a $299 14-day Pilot, a $399-a-month Presence Engine, or the $1,997-a-month Growth plan. Bigger scopes are quoted on a call. Both monthly plans are month-to-month.';
 
 /** Promises that appear next to prices. Use these words, not variants. */
 export const PROMISES = {
@@ -173,13 +174,52 @@ export const PROMISES = {
   noContract: 'Month-to-month. No contract.',
 } as const;
 
-/** schema.org Offer nodes for the Organization. Hidden plans are excluded. */
+/** The day the prices or plan scopes last changed. Used by /pricing, its schema and the sitemap. */
+export const PRICES_UPDATED_ISO = '2026-12-04';
+export const PRICES_UPDATED_LABEL = '4 December 2026';
+
+const ORG_ID = 'https://echopulse.media/#organization';
+const MONTHLY: PlanKey[] = ['presence', 'growth'];
+
+/**
+ * schema.org Offer nodes, one per priced plan (Custom has no price and is
+ * left out). Each offers a Service, not a Product, so no merchant-listing
+ * rules apply. Monthly plans carry a UnitPriceSpecification per month; the
+ * Pilot is a one-off 14-day engagement.
+ */
 export function pricingOffers() {
-  return PRICING_CARDS.filter((p) => p.priceUsd > 0).map((p) => ({
-    '@type': 'Offer',
-    name: p.name,
-    price: String(p.priceUsd),
-    priceCurrency: 'USD',
-    description: `${p.per}. ${p.scope.join('; ')}.`,
-  }));
+  const site = 'https://echopulse.media';
+  return VISIBLE_PLANS.filter((p) => p.key !== 'full').map((p) => {
+    const monthly = MONTHLY.includes(p.key);
+    const scope = p.scope.map((s) => s.replace(/\.$/, '')).join('; ');
+    const price = String(p.priceUsd);
+    return {
+      '@type': 'Offer',
+      '@id': `${site}/pricing#offer-${p.key}`,
+      name: p.name,
+      url: p.key === 'free' ? `${site}/free-edits` : `${site}/pricing`,
+      price,
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      priceSpecification: monthly
+        ? {
+            '@type': 'UnitPriceSpecification',
+            price,
+            priceCurrency: 'USD',
+            unitCode: 'MON',
+            unitText: 'month',
+            referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+            billingDuration: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+          }
+        : { '@type': 'PriceSpecification', price, priceCurrency: 'USD' },
+      ...(p.key === 'pilot' ? { eligibleDuration: { '@type': 'QuantitativeValue', value: 14, unitCode: 'DAY' } } : {}),
+      itemOffered: {
+        '@type': 'Service',
+        name: p.name,
+        description: `${p.tagline} ${scope}.`,
+        provider: { '@id': ORG_ID },
+      },
+      offeredBy: { '@id': ORG_ID },
+    };
+  });
 }

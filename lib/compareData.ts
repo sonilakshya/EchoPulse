@@ -75,7 +75,7 @@ const GROWTH_AD_LINE = GROWTH.scope.find((s) => s.startsWith('6 ad creatives')) 
 const PRESENCE_SEARCH_LINE =
   PRESENCE.scope.find((s) => s.startsWith('Pages, Google Business Profile')) ??
   'Pages, Google Business Profile and structured data so you show up on Google and ChatGPT';
-const GROWTH_BLOG_LINE = GROWTH.scope.find((s) => s.startsWith('4 long-form SEO blogs')) ?? '4 long-form SEO blogs a month (1,500 to 2,500 words, sourced)';
+const GROWTH_BLOG_LINE = GROWTH.scope.find((s) => s.startsWith('12 long-form SEO blogs')) ?? '12 long-form SEO blogs a month (1,500 to 2,500 words, sourced)';
 
 /* ────────────────────────────────────────────────────────────────────────── */
 /* 1. Ad creative agencies                                                   */
@@ -209,7 +209,7 @@ const AD_PROVIDERS: Provider[] = [
     forWho: 'Founders and service businesses that want ad creative made by the same small team that makes their content and site, with the founder on the account.',
     price: `${GROWTH.priceLabel}/month (Growth). Ad creatives are not in the ${PRESENCE.priceLabel} Presence Engine or the ${PILOT.priceLabel} Pilot.`,
     published: true,
-    included: `${GROWTH_AD_LINE}, alongside 20 social posts, 4 long-form blogs, video edits and the website on the same plan.`,
+    included: `${GROWTH_AD_LINE}, alongside 20 social posts, 12 long-form blogs, video edits and the website on the same plan.`,
     term: 'Month to month.',
     isEchoPulse: true,
   },

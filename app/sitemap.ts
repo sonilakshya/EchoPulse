@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { PRICES_UPDATED_ISO } from '@/lib/pricing';
 import { services } from '@/lib/serviceData';
 import { icps } from '@/lib/icpData';
 import { urlFor, sanityClient } from '@/lib/sanity';
@@ -39,7 +40,7 @@ export const dynamic = 'force-dynamic';
 /** Fixed dates for pages that change by hand. Bump when the page changes. */
 const TERMS_UPDATED = new Date('2026-05-28');
 const PRIVACY_UPDATED = new Date('2026-11-10');
-const PRICING_UPDATED = new Date('2026-11-10');
+const PRICING_UPDATED = new Date(PRICES_UPDATED_ISO);
 /**
  * The rest of the static pages. Only the homepage keeps `new Date()`: it is
  * the one page whose sections genuinely move with every deploy. Everything

@@ -135,7 +135,7 @@ export const services: ServiceData[] = [
       { num: '03', title: 'You Approve and Ship', body: 'Revisions until you are satisfied. We deliver master file plus mobile-optimized exports for every platform you publish to.' },
     ],
     deliverables: [
-      { icon: '🎬', title: 'Short-form edits', desc: 'Reels, TikToks and Shorts with hooks, captions, pacing and music, exported for each platform. 8 to 9 a month on Presence Engine, 12 a month on Growth.' },
+      { icon: '🎬', title: 'Short-form edits', desc: 'Reels, TikToks and Shorts with hooks, captions, pacing and music, exported for each platform. 8 to 9 a month on Presence Engine, 10 a month on Growth.' },
       { icon: '📺', title: 'YouTube long-form', desc: 'Vlogs, educational videos and video essays, cut for the platform. Growth includes 2 long-form edits a month; more are quoted on Custom.' },
       { icon: '🎙️', title: 'Podcast edits and highlights', desc: 'Full episode edits count toward the 2 long-form edits a month on Growth, or are quoted on Custom, with highlight clips counted in your monthly clip total.' },
       { icon: '🎓', title: 'Course module editing', desc: 'Lecture cuts, lower thirds, chapter markers and branded intros for Kajabi, Teachable, Thinkific or Skool. Quoted on Custom.' },
@@ -505,7 +505,7 @@ export const services: ServiceData[] = [
     ],
     deliverables: [
       { icon: '🔎', title: `Presence Engine, ${PRESENCE_P} a month`, desc: 'Pages, Google Business Profile and structured data so you show up on Google and ChatGPT, plus a free website tune-up in month one. It does not include blogs.' },
-      { icon: '📈', title: `Growth, ${GROWTH_P} a month`, desc: '4 long-form SEO blogs a month (1,500 to 2,500 words, sourced), the website rebuilt in month one and tuned every month after, and funnel optimization with conversion tracking.' },
+      { icon: '📈', title: `Growth, ${GROWTH_P} a month`, desc: '12 long-form SEO blogs a month (1,500 to 2,500 words, sourced), the website rebuilt in month one and tuned every month after, and funnel optimization with conversion tracking.' },
       { icon: '📊', title: 'A monthly performance review', desc: 'Growth includes a monthly review of what the numbers did and what changes next.' },
       { icon: '🧱', title: 'Pages built to be quoted', desc: 'A clear definition near the top of a page, question-style headings and short sourced answers, which are the parts search engines and AI tools lift.' },
       { icon: '✍️', title: 'Sourced writing', desc: 'Every statistic carries a working source link, and a person edits each post before it reaches you.' },
@@ -526,7 +526,7 @@ export const services: ServiceData[] = [
       { q: 'What is the MagicBNB result?', a: 'Daily Google impressions for magicbnb.io went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026. That is impressions, not sales. It came from the whole marketing system, and it is one case, so do not read it as typical. See /case-studies/magicbnb-seo-aeo for the export.' },
       { q: 'What is still not working on that case?', a: 'Click-through rate is still under half a percent, conversions are few, a broken inbound link still sends visitors to a 404, and some pages compete with each other for the same query. The case study lists each one with its status.' },
       { q: 'Do you guarantee rankings or AI citations?', a: 'No. Nobody outside Google controls rankings, and we do not publish AI citation counts. We commit to the work: the pages, the structured data, the sourced blogs and the monthly review.' },
-      { q: 'What do I get at each price?', a: `Presence Engine, ${PRESENCE_P} a month, covers pages, Google Business Profile and structured data, with no blogs. Growth, ${GROWTH_P} a month, includes 4 SEO blogs a month, the website rebuilt in month one and tuned monthly, and funnel tracking. Both are month-to-month.` },
+      { q: 'What do I get at each price?', a: `Presence Engine, ${PRESENCE_P} a month, covers pages, Google Business Profile and structured data, with no blogs. Growth, ${GROWTH_P} a month, includes 12 SEO blogs a month, the website rebuilt in month one and tuned monthly, and funnel tracking. Both are month-to-month.` },
       { q: 'Who is this not for?', a: 'Anyone who needs customers this month, since search takes months. Sites with no product or offer yet. Anyone who wants a guaranteed position. And a very small site with a tight budget, where the free sample or the Pilot is a better first step.' },
       { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
     ],

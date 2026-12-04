@@ -126,7 +126,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       rowFree('2 short-form videos edited from footage you already have, back within 48 hours. You keep the files.'),
       rowPilot('Strategy session and brand brief, 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan.'),
       rowPresence('A weekly call, 8 to 9 short videos and 8 posts a month, posting done for you, a website tune-up and search basics.'),
-      rowGrowth('20 social posts, 4 SEO blogs, 12 short-form edits plus 12 clips and 2 long-form edits, 6 ad creatives and a website rebuild.'),
+      rowGrowth('20 social posts, 12 SEO blogs, 10 short-form edits plus 10 clips and 2 long-form edits, 6 ad creatives and a website rebuild.'),
       rowCustom('More volume, a launch, or a website, automation or software build, with scope, price and delivery date in writing.'),
     ],
     priceNote: 'Prices are flat in US dollars worldwide. Monthly plans are month to month, and builds are fixed price in writing before you pay.',
@@ -215,7 +215,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       rowFree('2 short-form videos edited from footage you already have, back within 48 hours, so you can judge the work first.'),
       rowPilot('Recorded strategy session and brand brief, 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan.'),
       rowPresence('A weekly call, 8 to 9 short videos and 8 photo or carousel posts a month, posting done for you, a website tune-up, and pages and a Google Business Profile so you show up on Google and ChatGPT.'),
-      rowGrowth('20 social posts, 4 SEO blogs, 12 short-form edits plus 12 clips and 2 long-form edits, 6 ad creatives, a website rebuild and a monthly review.'),
+      rowGrowth('20 social posts, 12 SEO blogs, 10 short-form edits plus 10 clips and 2 long-form edits, 6 ad creatives, a website rebuild and a monthly review.'),
       rowCustom('More volume, a launch, or a website or app build alongside, with scope, price and delivery date in writing before you pay.'),
     ],
     priceNote: 'Monthly plans are month to month, and you keep everything we make whether or not you continue.',
@@ -227,7 +227,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'How much does personal branding cost with EchoPulse?',
-        a: `The first 2 edited videos are free. The Pilot is ${PI} for 14 days. Presence Engine, at ${P} a month, covers the weekly call, 8 to 9 short videos, 8 posts, posting and your website. Growth, at ${G} a month, includes 20 social posts, 4 blogs, 12 short-form edits, 6 ad creatives and a website rebuild, with a monthly strategy call. Bigger scopes are quoted in writing first.`,
+        a: `The first 2 edited videos are free. The Pilot is ${PI} for 14 days. Presence Engine, at ${P} a month, covers the weekly call, 8 to 9 short videos, 8 posts, posting and your website. Growth, at ${G} a month, includes 20 social posts, 12 blogs, 10 short-form edits, 6 ad creatives and a website rebuild, with a monthly strategy call. Bigger scopes are quoted in writing first.`,
       },
       {
         q: 'Who will I actually work with?',
@@ -302,7 +302,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       rowFree('2 short-form videos edited from footage you already have, back within 48 hours. You keep the files.'),
       rowPilot('6 short-form video edits with a 48-hour turnaround each, plus 2 posts, 1 blog, a content audit and a 30-day plan.'),
       rowPresence('8 to 9 short-form videos a month, up to 5 extra clips from footage you have, a weekly shot list, help filming and posting.'),
-      rowGrowth('12 short-form edits, 12 clips and 2 long-form edits (YouTube or podcast) a month, alongside every other channel.'),
+      rowGrowth('10 short-form edits, 10 clips and 2 long-form edits (YouTube or podcast) a month, alongside every other channel.'),
       rowCustom('Podcast or YouTube editing at volume, course modules and launch content, with a fixed price in writing first.'),
     ],
     priceNote: 'Every edit is re-done until you would ship it under your own name, and you keep every file.',
@@ -314,7 +314,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'How much does video editing cost?',
-        a: `The first 2 edits are free. The Pilot is ${PI} for 14 days and includes 6 short-form edits. Presence Engine is ${P} a month for 8 to 9 short videos plus up to 5 extra clips, and Growth is ${G} a month for 12 edits, 12 clips and 2 long-form edits. Larger volumes are quoted in writing before you pay.`,
+        a: `The first 2 edits are free. The Pilot is ${PI} for 14 days and includes 6 short-form edits. Presence Engine is ${P} a month for 8 to 9 short videos plus up to 5 extra clips, and Growth is ${G} a month for 10 edits, 10 clips and 2 long-form edits. Larger volumes are quoted in writing before you pay.`,
       },
       {
         q: 'What kinds of video do you edit?',
@@ -441,11 +441,11 @@ export const serviceContent: Record<string, ServiceContent> = {
   // ─────────────────────────────────────────────────────────────────────────
   'blog-production': {
     title: 'SEO Blog Writing Services for Startups | EchoPulse',
-    metaDescription: `SEO blog writing for startups: 1,500 to 2,500 word posts, every statistic sourced, edited by a person. 1 blog in the ${PI} Pilot, 4 a month on Growth.`,
+    metaDescription: `SEO blog writing for startups: 1,500 to 2,500 word posts, every statistic sourced, edited by a person. 1 blog in the ${PI} Pilot, 12 a month on Growth.`,
     h1: 'SEO blog writing for startups and founders',
     quickAnswer: [
       'EchoPulse writes long-form blog posts that answer the questions your buyers search on Google and ask ChatGPT, with a working source link on every statistic and a person editing every draft.',
-      `It is for startups and founder-led businesses that want search traffic built on accurate content, starting with 1 blog in the ${PI} Pilot, or 4 blogs a month on Growth at ${G} a month.`,
+      `It is for startups and founder-led businesses that want search traffic built on accurate content, starting with 1 blog in the ${PI} Pilot, or 12 blogs a month on Growth at ${G} a month.`,
     ],
     lede: 'Blogs pay off over months and years, so we choose topics from what your buyers actually search and keep improving the posts that start to rank.',
     whoFor: [
@@ -469,7 +469,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     priceTable: [
       rowPilot('1 long-form SEO blog (1,500 words, sourced), plus a content audit and a 30-day plan.'),
       rowPresence('Not included. Presence Engine covers your pages, Google Business Profile and structured data, but no blogs.'),
-      rowGrowth('4 long-form SEO blogs a month (1,500 to 2,500 words, sourced), with a monthly performance review.'),
+      rowGrowth('12 long-form SEO blogs a month (1,500 to 2,500 words, sourced), with a monthly performance review.'),
       rowCustom('More posts than Growth, or a launch, scoped with a fixed price in writing before you pay.'),
     ],
     priceNote: 'Every statistic carries a working source link, and nothing is published until you approve it.',
@@ -477,7 +477,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     faq: [
       {
         q: 'How much does a blog post cost with EchoPulse?',
-        a: `Blogs come inside plans rather than per post. The ${PI} Pilot includes 1 long-form blog of about 1,500 words, alongside 6 short-form edits, 2 posts, an audit and a 30-day plan. Growth, at ${G} a month, includes 4 blogs a month of 1,500 to 2,500 words, plus every other channel. Larger volumes are quoted in writing.`,
+        a: `Blogs come inside plans rather than per post. The ${PI} Pilot includes 1 long-form blog of about 1,500 words, alongside 6 short-form edits, 2 posts, an audit and a 30-day plan. Growth, at ${G} a month, includes 12 blogs a month of 1,500 to 2,500 words, plus every other channel. Larger volumes are quoted in writing.`,
       },
       {
         q: 'How long are the blogs?',
@@ -548,7 +548,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     priceTable: [
       rowPilot('Not included. The Pilot covers 6 short-form edits, 2 posts, 1 blog, a content audit and a 30-day plan.'),
       rowPresence('Not included. Presence Engine covers short videos, posts, posting and your website.'),
-      rowGrowth('6 ad creatives a month (4 static, 2 video), plus 12 short-form edits, 20 social posts, 4 blogs and a monthly performance review.'),
+      rowGrowth('6 ad creatives a month (4 static, 2 video), plus 10 short-form edits, 20 social posts, 12 blogs and a monthly performance review.'),
       rowCustom('More ad volume than Growth, or a launch, scoped with a fixed price in writing before you pay.'),
     ],
     priceNote: 'Each creative is revised until you would run it, and you keep every file.',
@@ -556,7 +556,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     faq: [
       {
         q: 'How much do ad creatives cost?',
-        a: `Ad creatives are part of Growth, ${G} a month, month to month. That includes 6 ad creatives a month, 4 static and 2 video, plus 12 short-form edits, 12 clips, 2 long-form edits, 20 social posts and 4 blogs. If you need more ad volume or a launch, we quote it in writing before you pay.`,
+        a: `Ad creatives are part of Growth, ${G} a month, month to month. That includes 6 ad creatives a month, 4 static and 2 video, plus 10 short-form edits, 10 clips, 2 long-form edits, 20 social posts and 12 blogs. If you need more ad volume or a launch, we quote it in writing before you pay.`,
       },
       {
         q: 'Which platforms do you make ads for?',
@@ -867,13 +867,13 @@ export const serviceContent: Record<string, ServiceContent> = {
     process: [
       { days: 'Week 1', title: 'Look at what is there', body: 'We read your site, your Search Console data if you have it and the questions your buyers search, then send a list of what to fix first.' },
       { days: 'Month 1', title: 'Fix the pages', body: 'On Presence Engine: titles, structured data, your Google Business Profile and a website tune-up. On Growth: your website rebuilt in month one.' },
-      { days: 'Every month', title: 'Publish sourced content', body: 'On Growth, 4 long-form SEO blogs a month on the questions your buyers ask, each edited by a person.' },
+      { days: 'Every month', title: 'Publish sourced content', body: 'On Growth, 12 long-form SEO blogs a month on the questions your buyers ask, each edited by a person.' },
       { days: 'Every week', title: 'Read the numbers', body: 'Impressions, clicks and positions on the weekly Presence Engine call, or in the monthly review on Growth, to decide what to edit next.' },
     ],
     priceTable: [
       rowPilot('1 sourced SEO blog, plus a content audit and a 30-day plan.'),
       rowPresence('Pages, Google Business Profile and structured data so you show up on Google and ChatGPT, plus a website tune-up in month one. No blogs.'),
-      rowGrowth('4 long-form SEO blogs a month, the website rebuilt in month one and tuned monthly, funnel tracking and a monthly review.'),
+      rowGrowth('A full audit in month one of your site, Google profile and what AI tools say about you, then 12 long-form SEO blogs a month, the website rebuilt and tuned monthly, funnel tracking and a monthly review.'),
       rowCustom('More content than Growth, or a site build alongside, scoped with a fixed price in writing first.'),
     ],
     priceNote: 'We commit to the work, not to a ranking or a citation count.',
@@ -897,7 +897,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'What do I get at each price?',
-        a: `Presence Engine, ${P} a month, covers your pages, Google Business Profile and structured data, with a website tune-up and no blogs. Growth, ${G} a month, includes 4 SEO blogs a month, the website rebuilt in month one and tuned monthly, funnel tracking and a monthly review. Both are month to month.`,
+        a: `Presence Engine, ${P} a month, covers your pages, Google Business Profile and structured data, with a website tune-up and no blogs. Growth, ${G} a month, includes 12 SEO blogs a month, the website rebuilt in month one and tuned monthly, funnel tracking and a monthly review. Both are month to month.`,
       },
       {
         q: 'How long does SEO take to work?',
@@ -905,7 +905,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'Do I need blogs to rank?',
-        a: 'Not always. For many small businesses the first gains come from fixing the pages you have, the structured data and the Google Business Profile, which Presence Engine covers. Blogs help when your buyers ask many questions before they buy, and Growth includes 4 a month.',
+        a: 'Not always. For many small businesses the first gains come from fixing the pages you have, the structured data and the Google Business Profile, which Presence Engine covers. Blogs help when your buyers ask many questions before they buy, and Growth includes 12 a month.',
       },
       {
         q: 'Who is this not for?',

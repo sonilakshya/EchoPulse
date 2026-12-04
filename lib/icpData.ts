@@ -309,8 +309,8 @@ export const icps: IcpData[] = [
       growth: [
         'Onboarding strategy session + quarterly brand-brief refresh',
         '20 social posts per month (listings, market updates, personal-brand agent content)',
-        '4 long-form SEO blogs per month (neighborhood and market guides, optimized for search and AI answer engines)',
-        '12 property reels and listing cuts + 12 clipped pieces + 2 long-form (full walkthroughs, tours)',
+        '12 long-form SEO blogs per month (neighborhood and market guides, optimized for search and AI answer engines)',
+        '10 property reels and listing cuts + 10 clipped pieces + 2 long-form (full walkthroughs, tours)',
         '6 ad creatives per month (4 listing ads + 2 lead-gen ads built to book viewings)',
         'Conversion-built listing or agent site, rebuilt in month one and tuned every month after',
         'Funnel optimization with lead tracking and A/B testing built in',
@@ -462,8 +462,8 @@ export const icps: IcpData[] = [
       growth: [
         'Onboarding strategy session + quarterly brand-brief refresh',
         '20 social posts per month, LinkedIn-led personal brand across your channels',
-        '4 long-form SEO authority blogs per month (own your category in search and AI answer engines)',
-        '12 founder short-form edits + 12 clipped content pieces + 2 long-form (YouTube, podcast)',
+        '12 long-form SEO authority blogs per month (own your category in search and AI answer engines)',
+        '10 founder short-form edits + 10 clipped content pieces + 2 long-form (YouTube, podcast)',
         '6 ad creatives per month (4 static + 2 video) to amplify your best-performing posts',
         'Conversion-built site that turns profile visits into booked calls, tuned monthly',
         'Inbound funnel optimization with conversion tracking and A/B testing built in',
@@ -625,8 +625,8 @@ export const icps: IcpData[] = [
       growth: [
         'Onboarding strategy session + quarterly brand-brief refresh',
         '20 nurture-and-authority social posts per month that fill your roster',
-        '4 long-form SEO blogs per month (problem-aware and nurture content, optimized for search and AI answer engines)',
-        '12 short-form edits + 12 clipped content pieces + 2 long-form (program promo, webinar and session cuts)',
+        '12 long-form SEO blogs per month (problem-aware and nurture content, optimized for search and AI answer engines)',
+        '10 short-form edits + 10 clipped content pieces + 2 long-form (program promo, webinar and session cuts)',
         '6 ad creatives per month (4 lead-magnet and offer ads + 2 webinar video ads)',
         'Conversion-built funnel and site, rebuilt in month one and tuned every month after',
         'Nurture funnel optimization with conversion tracking and A/B testing built in',

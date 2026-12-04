@@ -64,7 +64,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         home: 2,
         q: 'What is included in a monthly content retainer?',
-        a: `Two options. The Presence Engine at ${PRESENCE_PRICE} a month: a 20 to 30 minute call every week, 8 to 9 short videos, 8 posts, up to 5 free clips from footage you already have, a posting plan, and your website tuned up and kept current. Growth at ${GROWTH_PRICE} a month covers a bigger defined output across video, social, blogs and ads (20 social posts, 4 long-form blogs, 12 short-form edits plus 12 clips plus 2 long-form edits, and 6 ad creatives), plus strategy and monthly reporting. What is fixed on both: review before anything reaches you, a reply within 3 hours in the workday, and re-dos until you would post it under your own name. Book a free 15-minute call and we will say which one fits your channels.`,
+        a: `Two options. The Presence Engine at ${PRESENCE_PRICE} a month: a 20 to 30 minute call every week, 8 to 9 short videos, 8 posts, up to 5 free clips from footage you already have, a posting plan, and your website tuned up and kept current. Growth at ${GROWTH_PRICE} a month covers a bigger defined output across video, social, blogs and ads (20 social posts, 12 long-form blogs, 10 short-form edits plus 10 clips plus 2 long-form edits, and 6 ad creatives), plus strategy and monthly reporting. What is fixed on both: review before anything reaches you, a reply within 3 hours in the workday, and re-dos until you would post it under your own name. Book a free 15-minute call and we will say which one fits your channels.`,
       },
       {
         home: 1,
@@ -73,7 +73,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'How much does a LinkedIn ghostwriter for coaches cost?',
-        a: `At EchoPulse, LinkedIn posts for coaches come inside a plan rather than as a separate ghostwriting fee, and the entry price is ${PRESENCE_PRICE} a month. The Presence Engine includes 8 photo or carousel posts a month alongside 8 to 9 short videos, and Growth at ${GROWTH_PRICE} a month includes 20 social posts and 4 long-form blogs. The ${PILOT_PRICE} Pilot includes 2 posts if you want to see the writing first. Posts are built from a recorded onboarding session so they sound like you, and for what other ghostwriters charge we have a sourced guide.`,
+        a: `At EchoPulse, LinkedIn posts for coaches come inside a plan rather than as a separate ghostwriting fee, and the entry price is ${PRESENCE_PRICE} a month. The Presence Engine includes 8 photo or carousel posts a month alongside 8 to 9 short videos, and Growth at ${GROWTH_PRICE} a month includes 20 social posts and 12 long-form blogs. The ${PILOT_PRICE} Pilot includes 2 posts if you want to see the writing first. Posts are built from a recorded onboarding session so they sound like you, and for what other ghostwriters charge we have a sourced guide.`,
         link: { href: '/blog/how-much-does-linkedin-ghostwriting-cost-2026', label: 'LinkedIn ghostwriting pricing guide' },
       },
       {

@@ -174,7 +174,7 @@ const RAW_PAGES: NichePageRaw[] = [
       free: '2 short videos cut from a listing tour or an agent clip you already have. Captions, hooks, pacing and music, ready to post.',
       pilot: '6 listing or agent-brand reels, 2 posts, 1 blog, a content audit and a 30-day plan, with a recorded onboarding session.',
       presence: '8 to 9 listing, neighborhood and market update videos a month, up to 5 extra clips from tours you already have, a weekly call and a shot list for the next listing.',
-      growth: '12 listing cuts, 12 clips, 2 long-form tours, 6 ad creatives, 20 social posts, 4 blogs and an agent site rebuilt in month one.',
+      growth: '10 listing cuts, 10 clips, 2 long-form tours, 6 ad creatives, 20 social posts, 12 blogs and an agent site rebuilt in month one.',
       custom: 'More volume than Growth, or a site or app build next to the edits. Written scope, fixed price and a delivery date before you pay.',
     },
     proof: {
@@ -386,7 +386,7 @@ const RAW_PAGES: NichePageRaw[] = [
       free: '2 short videos cut from a listing tour. Run them as organic posts or as video ads.',
       pilot: '6 short-form edits you can run as video ads, 2 static or carousel posts, a content audit and a 30-day plan.',
       presence: 'No ad creatives in this plan. 8 to 9 edited videos a month that you can upload as video ads yourself, plus a weekly call about what is working.',
-      growth: '6 ad creatives a month, 4 static and 2 video, plus 12 listing cuts, 12 clips, 20 social posts and 4 blogs.',
+      growth: '6 ad creatives a month, 4 static and 2 video, plus 10 listing cuts, 10 clips, 20 social posts and 12 blogs.',
       custom: 'A larger ad engine across more channels, scoped in writing with a fixed price and a delivery date before you pay.',
     },
     ladderNote: 'Static ads are only in Growth. Below that, your ads are video.',
@@ -489,7 +489,7 @@ const RAW_PAGES: NichePageRaw[] = [
       free: '2 short videos cut from a talk, session or episode you already have. Captions, hooks and pacing, ready to post.',
       pilot: '6 short-form edits from your talks, sessions or episodes, 2 posts, 1 blog, a content audit and a 30-day plan.',
       presence: '8 to 9 short-form videos a month from your talks, episodes and sessions, plus up to 5 extra clips cut free. Weekly call and shot list.',
-      growth: '12 short-form edits, 12 clips and 2 long-form pieces (program promo, webinar and session cuts), plus 20 posts, 4 blogs, 6 ad creatives and a rebuilt funnel.',
+      growth: '10 short-form edits, 10 clips and 2 long-form pieces (program promo, webinar and session cuts), plus 20 posts, 12 blogs, 6 ad creatives and a rebuilt funnel.',
       custom: 'Course module libraries, webinar replays and masterclass cuts at volume, with a written scope and fixed price before you pay.',
     },
     proof: {
@@ -589,7 +589,7 @@ const RAW_PAGES: NichePageRaw[] = [
       free: 'Not writing. The sample is 2 video edits from your footage, so you can judge the team before you spend anything.',
       pilot: '2 posts or carousels from a recorded onboarding session and brand brief, plus 6 short-form edits, 1 blog and a 30-day plan.',
       presence: '8 photo or carousel posts a month in your voice, with a content calendar and a weekly call.',
-      growth: '20 social posts a month, plus 4 blogs, 12 short-form edits, 6 ad creatives and a funnel built to convert.',
+      growth: '20 social posts a month, plus 12 blogs, 10 short-form edits, 6 ad creatives and a funnel built to convert.',
       custom: 'A higher volume of posts alongside long-form, podcast or course work, with a written scope and fixed price before you pay.',
     },
     proof: {
@@ -787,14 +787,14 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         title: `${GROW_P} a month`,
-        body: '20 social posts, 4 SEO blogs, short-form video, 6 ad creatives and a site tuned every month.',
+        body: '20 social posts, 12 SEO blogs, short-form video, 6 ad creatives and a site tuned every month.',
       },
     ],
     ladder: {
       free: 'Not writing. The sample is 2 video edits from footage you have, so you can judge the team first.',
       pilot: '2 LinkedIn posts or carousels in your voice, 6 founder short-form edits, 1 SEO blog, a content audit and a 30-day plan.',
       presence: '8 photo or carousel posts a month in your voice, 8 to 9 founder videos, a weekly call and a free website tune-up in month one.',
-      growth: '20 social posts a month, 4 SEO blogs, 12 founder short-form edits, 6 ad creatives and a site tuned monthly.',
+      growth: '20 social posts a month, 12 SEO blogs, 10 founder short-form edits, 6 ad creatives and a site tuned monthly.',
       custom: 'Higher volume, podcast or YouTube editing at scale, or a site or app build alongside, scoped in writing with a fixed price.',
     },
     proof: {
@@ -892,14 +892,14 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         title: `${GROW_P} a month`,
-        body: 'Growth, month-to-month. More of everything, including 4 SEO blogs a month and 6 ad creatives.',
+        body: 'Growth, month-to-month. More of everything, including 12 SEO blogs a month and 6 ad creatives.',
       },
     ],
     ladder: {
       free: 'Not writing. 2 edited videos from footage you already have, so you can judge the work before paying.',
       pilot: '2 posts or carousels in your voice from a recorded onboarding session, 6 short-form edits, 1 sourced blog, a content audit and a 30-day plan, over 14 days.',
       presence: '8 to 9 short-form videos and 8 photo or carousel posts a month, a weekly call, a posting plan and a website tune-up in month one.',
-      growth: '20 social posts, 4 SEO blogs, 12 short-form edits plus 12 clips, 6 ad creatives and a monthly review.',
+      growth: '20 social posts, 12 SEO blogs, 10 short-form edits plus 10 clips, 6 ad creatives and a monthly review.',
       custom: 'More volume, podcast or YouTube editing at scale, or a build alongside. Scoped in writing with a fixed price before you pay.',
     },
     ladderNote: 'Prices are per month and you can cancel with 14 days notice after the Pilot.',
@@ -998,14 +998,14 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         title: 'Grow or stop',
-        body: `Growth at ${GROW_P} a month adds 12 clips, 2 long-form edits, posts, blogs and ads. Everything is month-to-month.`,
+        body: `Growth at ${GROW_P} a month adds 10 clips, 2 long-form edits, posts, blogs and ads. Everything is month-to-month.`,
       },
     ],
     ladder: {
       free: '2 short videos cut from a talk, podcast or demo you already have. Captions, hooks, pacing and music, ready to post.',
       pilot: '6 founder short-form edits (talking head, demo, podcast clip), 2 LinkedIn posts or carousels, 1 SEO blog, a content audit and a 30-day plan.',
       presence: '8 to 9 founder short-form videos a month, plus up to 5 extra clips cut free from talks, podcasts or demos you already have. Weekly call and shot list.',
-      growth: '12 founder short-form edits, 12 clips and 2 long-form edits for YouTube or podcast, plus 20 social posts, 4 blogs and 6 ad creatives.',
+      growth: '10 founder short-form edits, 10 clips and 2 long-form edits for YouTube or podcast, plus 20 social posts, 12 blogs and 6 ad creatives.',
       custom: 'Podcast or YouTube editing at volume, or a build alongside, with a written scope and fixed price before you pay.',
     },
     proof: {
@@ -1094,7 +1094,7 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         title: `Growth at ${GROW_P} a month`,
-        body: '6 ad creatives a month plus 12 short-form edits and 12 clips. A kickoff on angles at the start and a performance review at the end.',
+        body: '6 ad creatives a month plus 10 short-form edits and 10 clips. A kickoff on angles at the start and a performance review at the end.',
       },
       {
         title: 'You run the account, we refill it',
@@ -1105,7 +1105,7 @@ const RAW_PAGES: NichePageRaw[] = [
       free: '2 short videos cut from your UGC, creator or product footage. Run them as organic posts or as video ads.',
       pilot: '6 short-form edits you can run as video ads, 2 static or carousel posts, a content audit and a 30-day plan.',
       presence: 'No ad creatives in this plan. 8 to 9 edited videos a month and up to 5 extra clips that you can upload as video ads yourself, with a weekly call.',
-      growth: '6 ad creatives a month, 4 static and 2 video, plus 12 short-form edits, 12 clips, 2 long-form edits, 20 social posts and 4 blogs.',
+      growth: '6 ad creatives a month, 4 static and 2 video, plus 10 short-form edits, 10 clips, 2 long-form edits, 20 social posts and 12 blogs.',
       custom: 'A larger creative engine across more channels, with a written scope and fixed price before you pay.',
     },
     ladderNote: 'Static ads are only in Growth. Under it, your ads are video.',
@@ -1209,7 +1209,7 @@ const RAW_PAGES: NichePageRaw[] = [
       free: '2 short videos cut from UGC, creator clips or product footage you already have. Hooks, captions and pacing, ready to post.',
       pilot: '6 short-form edits, 2 static or carousel posts, 1 blog, a content audit and a 30-day plan.',
       presence: '8 to 9 short-form videos a month, plus up to 5 extra clips cut free from footage you already have. Weekly call and shot list.',
-      growth: '12 short-form edits, 12 clips and 2 long-form edits, plus 6 ad creatives (4 static, 2 video), 20 social posts and 4 blogs.',
+      growth: '10 short-form edits, 10 clips and 2 long-form edits, plus 6 ad creatives (4 static, 2 video), 20 social posts and 12 blogs.',
       custom: 'Bigger edit volume or a launch, with a written scope and fixed price before you pay.',
     },
     proof: {
@@ -1309,7 +1309,7 @@ const RAW_PAGES: NichePageRaw[] = [
       free: '2 short videos cut from a job-site clip or a talking-head recording you already have. Captions, pacing and music, ready to post.',
       pilot: '6 short-form edits, 2 posts, 1 SEO blog, a content audit and a 30-day plan. Includes a recorded onboarding session.',
       presence: '8 to 9 short-form videos a month, plus up to 5 extra clips cut free from footage you already have. Weekly call, shot list and a free website tune-up in month one.',
-      growth: '12 short-form edits, 12 clips and 2 long-form edits, plus 20 social posts, 4 SEO blogs, 6 ad creatives and a site tuned every month.',
+      growth: '10 short-form edits, 10 clips and 2 long-form edits, plus 20 social posts, 12 SEO blogs, 6 ad creatives and a site tuned every month.',
       custom: 'More video than Growth, or a site or build alongside, with a written scope and fixed price before you pay.',
     },
     proof: {
@@ -1414,7 +1414,7 @@ const RAW_PAGES: NichePageRaw[] = [
       free: 'Not a site. The free sample is 2 video edits, and the clips can go on your new pages.',
       pilot: 'No site build. 6 short-form edits, 2 posts, 1 SEO blog, a content audit and a 30-day plan.',
       presence: 'A free website tune-up in month one, then ongoing upgrades. Pages, Google Business Profile and structured data, plus 8 to 9 videos a month.',
-      growth: 'A site rebuilt in month one and tuned every month, funnel optimization with conversion tracking, plus 4 SEO blogs, 20 posts and 6 ad creatives.',
+      growth: 'A site rebuilt in month one and tuned every month, funnel optimization with conversion tracking, plus 12 SEO blogs, 20 posts and 6 ad creatives.',
       custom: 'A stand-alone site or funnel build, with a written scope and fixed price before you pay. There is no published price for a stand-alone build.',
     },
     ladderNote: 'A stand-alone build is quoted on a call. The plans are for owners who also want content every month.',

@@ -113,11 +113,11 @@ const PLANS = [
 
 /**
  * Plan cards, outcome first. Every count is from lib/pricing.ts; the piece
- * totals are those counts added up (Growth: 12 + 12 + 2 + 20 + 4 + 6). The
+ * totals are those counts added up (Growth: 10 + 10 + 2 + 20 + 12 + 6). The
  * "what changes" lines restate scope as what the founder stops doing or
  * starts having, never a promised number.
  */
-const GROWTH_PIECES = 12 + 12 + 2 + 20 + 4 + 6;
+const GROWTH_PIECES = 10 + 10 + 2 + 20 + 12 + 6;
 const PLAN_CARDS: {
   key: string; name: string; price: string; per: string; badge?: string; featured?: boolean;
   outcome: string; value: string; changes: string[]; gets: string[]; who: string;
@@ -143,18 +143,19 @@ const PLAN_CARDS: {
     outcome: 'Your whole marketing run for you: social, search, ads and your website.',
     value: `${GROWTH_PIECES} finished pieces a month, about $${Math.round(GROWTH.priceUsd / GROWTH_PIECES)} each`,
     who: 'For founders ready to hand off marketing completely.',
-    changes: ['You are visible every day on social, in Google and in ads', 'Your website is rebuilt to turn visitors into calls, with tracking on every step', 'Every month we read the numbers with you and put more into what works'],
-    gets: ['12 short videos, 12 clips and 2 long-form edits', '20 social posts across your platforms', '4 sourced SEO blogs', '6 ad creatives (4 static, 2 video)', 'Website rebuilt in month one, tuned every month', 'Monthly strategy call and performance review', '20% off any custom app or software build'],
+    changes: ['You know exactly how buyers find you, on Google and in AI answers, and what to fix first', 'You are visible every day on social, in Google and in ads', 'Your website is rebuilt to turn visitors into calls, with tracking on every step', 'Every month we read the numbers with you and put more into what works'],
+    gets: ['Full audit of your site, socials and what AI tools like ChatGPT and Claude say about you', '10 short videos, 10 clips and 2 long-form edits', '20 social posts across your platforms', '12 SEO blogs written to rank on Google and get quoted by AI', '6 ad creatives (4 static, 2 video)', 'Website rebuilt in month one, tuned every month', 'Monthly strategy call and performance review', '20% off any custom app or software build'],
   },
 ];
 
 const MATRIX: { what: string; cells: [string, string, string, string] }[] = [
-  { what: 'Short-form video edits', cells: ['2', '6', '8 to 9 a month', '12 a month, plus 12 clips'] },
+  { what: 'Short-form video edits', cells: ['2', '6', '8 to 9 a month', '10 a month, plus 10 clips'] },
   { what: 'Long-form edits (YouTube or podcast)', cells: ['', '', '', '2 a month'] },
   { what: 'Extra clips from footage you have', cells: ['', '', 'Up to 5 a month', ''] },
   { what: 'Photo, carousel or social posts', cells: ['', '2', '8 a month', '20 a month'] },
-  { what: 'Long-form SEO blogs', cells: ['', '1', '', '4 a month'] },
+  { what: 'Long-form SEO blogs', cells: ['', '1', '', '12 a month'] },
   { what: 'Ad creatives', cells: ['', '', '', '6 a month'] },
+  { what: 'Digital presence and AI search audit', cells: ['', 'Content audit', '', 'Full audit in month one, tracked monthly'] },
   { what: 'Website', cells: ['', '', 'Tune-up, then upgrades', 'Rebuilt in month one'] },
   { what: 'Google Business Profile and structured data', cells: ['', '', 'Yes', ''] },
   { what: 'Strategy call', cells: ['', '60 min onboarding', 'Every week, 20 to 30 min', 'Monthly'] },
