@@ -1,0 +1,180 @@
+/* EchoPulse post design system.
+   The same tokens as echopulse.media (app/globals.css, components/icp/funnelStyles.ts),
+   scaled for 1080px wide social canvases. Every size here is in px at 1x of the
+   canvas; render.js exports at 1x for upload and 2x for retina previews.
+
+   Fonts: Inter Display for headlines and numbers, Inter for everything else.
+   Installed fonts win; the Google Fonts import is the fallback (Inter's optical
+   size axis gives the display cut at large sizes). */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=block');
+
+:root {
+  --cream: #F2EEE7;      /* page background, the default canvas */
+  --ink: #0C0C0B;        /* text, dark canvas, featured card */
+  --orange: #E8541A;     /* the only accent */
+  --orange-deep: #C9440F;/* orange for small text on cream (contrast) */
+  --orange-soft: #FFB08F;/* orange text on ink */
+  --grey: #5A574F;       /* body text on cream */
+  --grey2: #A8A49B;      /* hints, slide counter */
+  --line: rgba(12,12,11,0.12);
+  --card: rgba(255,255,255,0.62);
+  --white: #FFFFFF;
+  --on-ink: #F2EEE7;
+  --on-ink-muted: rgba(242,238,231,0.72);
+  --line-ink: rgba(242,238,231,0.16);
+  --pad: 88px;           /* outer margin on a 1080 canvas */
+  --radius: 28px;        /* cards (site uses 16 to 20 at 1x; posts are seen smaller) */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #d9d5cd; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: 'ss01' 0, 'cv11' 1; }
+.d, h1, h2, .num, .price { font-family: 'Inter Display', 'Inter', system-ui, sans-serif; }
+
+/* ---------- Canvas ----------
+   One .slide per exported image. Pick a size class. */
+.slide { position: relative; overflow: hidden; background: var(--cream); color: var(--ink); display: flex; flex-direction: column; padding: var(--pad); margin: 0 0 40px; }
+.s-portrait { width: 1080px; height: 1350px; }   /* Instagram and LinkedIn feed, carousels (default) */
+.s-square   { width: 1080px; height: 1080px; }
+.s-story    { width: 1080px; height: 1920px; --pad: 96px; } /* keep 250px clear top and bottom for app UI */
+.s-landscape{ width: 1200px; height: 627px; --pad: 64px; }  /* LinkedIn link image, X, blog OG */
+.s-yt       { width: 1280px; height: 720px; --pad: 64px; }  /* YouTube thumbnail */
+
+.ink   { background: var(--ink); color: var(--on-ink); }
+.orange{ background: var(--orange); color: #fff; }
+.white { background: var(--white); }
+
+/* ---------- Frame: brand row and footer ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 16px; font-weight: 800; font-size: 28px; letter-spacing: -0.02em; }
+.brand img { width: 52px; height: 52px; border-radius: 12px; display: block; }
+.brand b { color: var(--orange); font-weight: 800; }
+.count { font-size: 24px; font-weight: 600; color: var(--grey2); font-variant-numeric: tabular-nums; }
+.ink .count { color: rgba(242,238,231,0.45); }
+
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.body.start { justify-content: flex-start; padding-top: 72px; }
+.body.end { justify-content: flex-end; }
+
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 24px; font-weight: 600; color: var(--grey); }
+.ink .foot { color: var(--on-ink-muted); }
+.swipe { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; color: var(--ink); }
+.ink .swipe { color: var(--on-ink); }
+.swipe svg { width: 28px; height: 28px; }
+
+/* ---------- Type ----------
+   Headlines: 900, tight tracking, balanced wrap. The second clause in orange
+   is the house move ("What it costs, <span class=o>and what you get.</span>"). */
+.h-xxl { font-family: 'Inter Display','Inter',sans-serif; font-weight: 900; font-size: 128px; line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
+.h-xl  { font-family: 'Inter Display','Inter',sans-serif; font-weight: 900; font-size: 96px;  line-height: 1.0;  letter-spacing: -0.04em;  text-wrap: balance; }
+.h-l   { font-family: 'Inter Display','Inter',sans-serif; font-weight: 900; font-size: 72px;  line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.h-m   { font-family: 'Inter Display','Inter',sans-serif; font-weight: 800; font-size: 52px;  line-height: 1.1;  letter-spacing: -0.03em;  text-wrap: balance; }
+.h-s   { font-family: 'Inter Display','Inter',sans-serif; font-weight: 800; font-size: 38px;  line-height: 1.18; letter-spacing: -0.02em; }
+.o { color: var(--orange); }
+.ink .o { color: var(--orange); }
+.orange .o { color: var(--ink); }
+
+.lead { font-size: 38px; line-height: 1.45; font-weight: 400; color: var(--grey); max-width: 30ch; text-wrap: pretty; }
+.ink .lead { color: var(--on-ink-muted); }
+.p    { font-size: 32px; line-height: 1.5; color: var(--grey); text-wrap: pretty; }
+.ink .p { color: var(--on-ink-muted); }
+.small{ font-size: 24px; line-height: 1.5; color: var(--grey); }
+.ink .small { color: var(--on-ink-muted); }
+.strong { font-weight: 700; color: var(--ink); }
+.ink .strong { color: #fff; }
+.mt-s { margin-top: 24px; } .mt-m { margin-top: 40px; } .mt-l { margin-top: 64px; } .mt-xl { margin-top: 96px; }
+
+/* ---------- Building blocks ---------- */
+/* Card: frosted white on cream, 1px hairline. Never blur, never gradient. */
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 48px; }
+.white .card, .card.solid { background: #fff; }
+.card.dark { background: var(--ink); color: var(--on-ink); border-color: var(--ink); box-shadow: 0 40px 80px -40px rgba(232,84,26,0.55), 0 16px 40px rgba(12,12,11,0.18); }
+.card.dark .p, .card.dark .small { color: var(--on-ink-muted); }
+.ink .card { background: rgba(242,238,231,0.06); border-color: var(--line-ink); }
+
+/* Pill: the only badge. Orange fill, white text, never uppercase. */
+.pill { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 10px 22px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 24px; font-weight: 700; line-height: 1.2; }
+.pill.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.ink .pill.ghost { color: var(--on-ink); border-color: var(--line-ink); }
+
+/* Check list: orange ticks, one line of meaning per item. */
+.checks { list-style: none; display: grid; gap: 22px; }
+.checks li { display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: start; font-size: 32px; line-height: 1.4; }
+.checks li::before { content: ''; width: 34px; height: 34px; margin-top: 4px; background: var(--orange); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; }
+.checks.cross li::before { background: var(--grey2); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E"); }
+
+/* Numbered steps: ink circle with white number (orange on the active one). */
+.steps { display: grid; gap: 28px; }
+.step { display: grid; grid-template-columns: 72px 1fr; gap: 28px; align-items: start; }
+.step .n { width: 72px; height: 72px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-family: 'Inter Display','Inter',sans-serif; font-weight: 900; font-size: 32px; }
+.step.on .n { background: var(--orange); }
+.ink .step .n { background: var(--on-ink); color: var(--ink); }
+.step h3 { font-family: 'Inter Display','Inter',sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.02em; line-height: 1.15; }
+.step p { margin-top: 8px; font-size: 28px; line-height: 1.45; color: var(--grey); }
+.ink .step p { color: var(--on-ink-muted); }
+
+/* Big number: a real, sourced figure only. */
+.num { font-weight: 900; font-size: 220px; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.num.m { font-size: 140px; }
+.num-label { margin-top: 20px; font-size: 32px; line-height: 1.4; color: var(--grey); max-width: 26ch; }
+.ink .num-label { color: var(--on-ink-muted); }
+.source { font-size: 22px; line-height: 1.45; color: var(--grey2); }
+
+/* Price block: amount big, unit small and muted. Prices only from the echopulse-context skill. */
+.price { font-weight: 900; font-size: 96px; letter-spacing: -0.04em; line-height: 1; }
+.price small { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 500; letter-spacing: 0; color: var(--grey); margin-left: 12px; }
+.card.dark .price small, .ink .price small { color: var(--on-ink-muted); }
+
+/* Before / after or us / them columns. */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.vs .card { padding: 40px; }
+.vs h3 { font-size: 30px; font-weight: 800; margin-bottom: 24px; }
+.vs .checks li { font-size: 28px; }
+
+/* Rule and split helpers. */
+.rule { height: 2px; background: var(--line); border: 0; }
+.ink .rule { background: var(--line-ink); }
+.row { display: flex; gap: 24px; align-items: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+/* Founder sign-off: round photo, name, role. Lakshya only. */
+.founder { display: flex; align-items: center; gap: 24px; }
+.founder img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+.founder b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.01em; }
+.founder span { font-size: 24px; color: var(--grey); }
+.ink .founder span { color: var(--on-ink-muted); }
+
+/* Photo panel (founder or a real frame from client work). */
+.photo { border-radius: var(--radius); overflow: hidden; background: #ddd; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* CTA button look (static image, so it is a shape, not a link). */
+.cta { display: inline-flex; align-items: center; gap: 16px; align-self: flex-start; min-height: 96px; padding: 0 48px; border-radius: 999px; background: var(--orange); color: #fff; font-weight: 700; font-size: 34px; box-shadow: 0 16px 40px rgba(12,12,11,0.16); }
+.cta svg { width: 32px; height: 32px; }
+.cta.ink-btn { background: var(--ink); }
+.ink .cta.ink-btn { background: var(--on-ink); color: var(--ink); }
+
+/* Quote. Real words only, from Lakshya or a named client who agreed. */
+.quote { font-family: 'Inter Display','Inter',sans-serif; font-weight: 800; font-size: 64px; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+.quote::before { content: '\201C'; display: block; font-size: 160px; line-height: 0.6; color: var(--orange); margin-bottom: 24px; }
+
+/* Data bars (horizontal), drawn from real numbers by the build script. */
+.bars { display: grid; gap: 28px; }
+.bar { display: grid; gap: 10px; }
+.bar .lbl { display: flex; justify-content: space-between; font-size: 26px; font-weight: 600; }
+.bar .lbl b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.bar .track { height: 28px; border-radius: 999px; background: rgba(12,12,11,0.08); overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 999px; background: var(--ink); }
+.bar.hi .fill { background: var(--orange); }
+.ink .bar .track { background: rgba(242,238,231,0.1); }
+.ink .bar .fill { background: var(--on-ink); }
+.ink .bar.hi .fill { background: var(--orange); }
+
+/* Orange corner mark: the one decorative element allowed, used sparingly. */
+.mark { position: absolute; right: var(--pad); top: var(--pad); width: 88px; height: 88px; }
+.mark i { display: block; height: 14px; border-radius: 7px; background: var(--orange); margin-bottom: 12px; }
+.mark i:nth-child(1) { width: 60%; } .mark i:nth-child(2) { width: 100%; } .mark i:nth-child(3) { width: 80%; }
+
+/* Keep a hyphenated phrase on one line ("15-minute", "month-to-month"). */
+.nw { white-space: nowrap; }
