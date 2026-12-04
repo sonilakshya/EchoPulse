@@ -169,7 +169,7 @@ const COMPARE: { label: string; href?: string; cells: [string, string, string, s
   { label: 'Ad creatives', href: '/services/ad-creatives', cells: ['None', 'None', 'None', '6 a month (4 static, 2 video)'] },
   { label: 'Website', href: '/services/websites-funnels', cells: ['None', 'None', 'Free tune-up in month one, then ongoing upgrades', 'Rebuilt in month one, tuned every month after'] },
   { label: 'Search and AI visibility', href: '/services/seo-aeo', cells: ['None', 'Content audit and 30-day plan', 'Pages, Google Business Profile and structured data', 'Full audit in month one of your site, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, then funnel optimization with conversion tracking'] },
-  { label: 'Planning', cells: ['None', '30-day plan', 'Monthly calendar, weekly shot list, posting plan', '30-day content calendar, monthly performance review'] },
+  { label: 'Planning', cells: ['None', '30-day plan', 'Monthly calendar, weekly shot list, posting plan', '30-day content calendar, numbers checked and plan adjusted every week, monthly performance review'] },
   { label: 'Turnaround', cells: ['48 hours', '48 hours on short-form edits', '48 hours on short-form edits', '48 hours on short-form edits'] },
   { label: 'Replies', cells: ['Email', 'Within 3 hours in the workday', 'Within 3 hours in the workday', 'Within 3 hours in the workday'] },
   { label: 'You keep the files', cells: ['Yes', 'Yes', 'Yes', 'Yes'] },

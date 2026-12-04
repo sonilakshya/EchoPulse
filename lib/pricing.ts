@@ -123,7 +123,7 @@ export const GROWTH: Plan = {
     'Website rebuilt in month one, tuned every month after',
     'Funnel optimization with conversion tracking',
     'Monthly strategy call with a 30-day content calendar',
-    'Monthly performance review',
+    'Weekly check on the numbers, with the plan adjusted every week, plus a monthly performance review',
     '20% off any custom app or software build',
   ],
   terms: 'No card to book. Month to month, 14 days notice to cancel.',

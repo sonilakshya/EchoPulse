@@ -215,7 +215,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       rowFree('2 short-form videos edited from footage you already have, back within 48 hours, so you can judge the work first.'),
       rowPilot('Recorded strategy session and brand brief, 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan.'),
       rowPresence('A weekly call, 8 to 9 short videos and 8 photo or carousel posts a month, posting done for you, a website tune-up, and pages and a Google Business Profile so you show up on Google and ChatGPT.'),
-      rowGrowth('20 social posts, 12 SEO blogs, 10 short-form edits plus 10 clips and 2 long-form edits, 6 ad creatives, a website rebuild and a monthly review.'),
+      rowGrowth('20 social posts, 12 SEO blogs, 10 short-form edits plus 10 clips and 2 long-form edits, 6 ad creatives, a website rebuild, weekly plan adjustments and a monthly review.'),
       rowCustom('More volume, a launch, or a website or app build alongside, with scope, price and delivery date in writing before you pay.'),
     ],
     priceNote: 'Monthly plans are month to month, and you keep everything we make whether or not you continue.',
@@ -384,7 +384,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     priceTable: [
       rowPilot('2 static or carousel posts with captions, written after a recorded 60-minute strategy session.'),
       rowPresence('8 photo or carousel posts a month, captions ready, scheduled and posted for you, plus a weekly call and 8 to 9 short videos.'),
-      rowGrowth('20 social posts a month across the platforms your buyers use, a quarterly brand-brief refresh and a monthly review.'),
+      rowGrowth('20 social posts a month across the platforms your buyers use, a quarterly brand-brief refresh, weekly plan adjustments and a monthly review.'),
       rowCustom('More volume than Growth, or a launch, scoped with a fixed price in writing before you pay.'),
     ],
     priceNote: 'Carousels count toward the monthly post total, and nothing is posted until you approve it.',
@@ -868,7 +868,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { days: 'Week 1', title: 'Look at what is there', body: 'We read your site, your Search Console data if you have it and the questions your buyers search, then send a list of what to fix first.' },
       { days: 'Month 1', title: 'Fix the pages', body: 'On Presence Engine: titles, structured data, your Google Business Profile and a website tune-up. On Growth: your website rebuilt in month one.' },
       { days: 'Every month', title: 'Publish sourced content', body: 'On Growth, 12 long-form SEO blogs a month on the questions your buyers ask, each edited by a person.' },
-      { days: 'Every week', title: 'Read the numbers', body: 'Impressions, clicks and positions on the weekly Presence Engine call, or in the monthly review on Growth, to decide what to edit next.' },
+      { days: 'Every week', title: 'Read the numbers', body: 'Impressions, clicks and positions on the weekly Presence Engine call, or in the weekly check on Growth, to decide what to edit next.' },
     ],
     priceTable: [
       rowPilot('1 sourced SEO blog, plus a content audit and a 30-day plan.'),
