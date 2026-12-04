@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ogImages } from '@/lib/ogImages';
-import { getIcp, icps } from '@/lib/icpData';
-import { videosForIcp } from '@/lib/videos';
+import { getIcp, icps, icpFaq } from '@/lib/icpData';
+import { videosForIcp, wallClips, cloudinaryParts, type IcpKey, type VideoEntry } from '@/lib/videos';
+import { localMedia } from '@/lib/localMedia';
+import type { HeroClip } from '@/components/service-visuals/VideoHero';
 import ICPPage from '@/components/icp/ICPPage';
 import { getGuidesFor } from '@/lib/blogLinks';
 import { AREA_SERVED } from '@/lib/schema';
@@ -13,6 +15,39 @@ const SITE_URL = 'https://echopulse.media';
 // path under this dynamic segment 404 instead of rendering an empty page, so
 // /[icp] can't swallow unknown top-level URLs.
 export const dynamicParams = false;
+
+/**
+ * Real edits for each buyer page's hero, by local preview file
+ * (public/media/<hash>.mp4). Picked after checking frames: only clips from the
+ * vetted service-page set, no celebrity footage, no brokerage branding, and on
+ * every page but /dtc nothing aimed at e-commerce. Real estate shows only
+ * property and agent reels.
+ */
+const ICP_HERO_REELS: Record<IcpKey, string[]> = {
+  'real-estate': ['119b872bc25451d3', 'e4cd39f901319add', '152d0380f78b0154', '270308c24997ed35', '70f49c8ca8b53529', '2c00fbdf3a4cb5c7'],
+  founders: ['075aea233bf55491', '78a42d5d7c75f3c8', '33e5260cdbf75209', '9a4abee1b94bc1d5', 'e28d460c022bc77a', '33b76b7861db6daa'],
+  coaches: ['988cc012afff97e7', 'e2be16d5b35a3cbb', '6d7ee5d53ba3525c', '78a42d5d7c75f3c8', '33b76b7861db6daa', '4fe237d696e33038'],
+  'business-owners': ['e1c3f5ee66c966d2', '33e5260cdbf75209', '7b1e0fe97404d382', '4fe237d696e33038', 'c2f1fda91d4f3a26', '0f57d75495d2861d'],
+  dtc: ['0f57d75495d2861d', 'c2f1fda91d4f3a26', '50effd2b00d09e83', '7b1e0fe97404d382', 'ef004b6de599b5db', '075aea233bf55491'],
+};
+
+function heroClipsFor(icp: IcpKey): HeroClip[] {
+  const all = wallClips().filter((c) => !c.youtube && c.preview);
+  return ICP_HERO_REELS[icp]
+    .map((h) => all.find((c) => localMedia(c.preview) === `/media/${h}.mp4`))
+    .filter((c): c is NonNullable<typeof c> => !!c)
+    .map((c) => ({ id: c.id, brand: c.brand, label: c.label, poster: localMedia(c.poster), preview: localMedia(c.preview) }));
+}
+
+/** The work rail: the hero's clips first, in the same order, then the rest. */
+function orderWork(list: VideoEntry[], hero: HeroClip[]): VideoEntry[] {
+  const rank = (v: VideoEntry) => {
+    const p = cloudinaryParts(v.url);
+    const i = p ? hero.findIndex((h) => h.id === `${p.cloud}/${p.path}`) : -1;
+    return i === -1 ? hero.length : i;
+  };
+  return list.map((v, i) => ({ v, i, r: rank(v) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.v);
+}
 
 export function generateStaticParams() {
   return icps.map((i) => ({ icp: i.key }));
@@ -54,7 +89,8 @@ export default async function IcpLandingPage({ params }: { params: Promise<{ icp
   const data = getIcp(icp);
   if (!data) notFound();
 
-  const pageVideos = videosForIcp(data.key);
+  const heroClips = heroClipsFor(data.key);
+  const pageVideos = orderWork(videosForIcp(data.key), heroClips);
   // Internal links into the blog (the audit found these pages linked to 0 posts).
   const guides = await getGuidesFor({ icp: data.key }, 6);
   const url = `${SITE_URL}/${data.key}`;
@@ -78,7 +114,7 @@ export default async function IcpLandingPage({ params }: { params: Promise<{ icp
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: data.faq.map((f) => ({
+    mainEntity: icpFaq(data).map((f) => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -99,7 +135,7 @@ export default async function IcpLandingPage({ params }: { params: Promise<{ icp
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <ICPPage data={data} videos={pageVideos} guides={guides} />
+      <ICPPage data={data} videos={pageVideos} guides={guides} heroClips={heroClips} />
     </>
   );
 }

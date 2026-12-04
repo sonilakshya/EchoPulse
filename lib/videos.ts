@@ -151,7 +151,7 @@ export function videoPosterSrc(src: string, w = 400): string | null {
 //   full     the proper file, loaded only when a tile is opened
 
 /** Resolve an embed-player or delivery URL to { cloud, rest } on res.cloudinary.com. */
-function cloudinaryParts(src: string): { cloud: string; path: string } | null {
+export function cloudinaryParts(src: string): { cloud: string; path: string } | null {
   if (src.includes('player.cloudinary.com/embed')) {
     try {
       const u = new URL(src);

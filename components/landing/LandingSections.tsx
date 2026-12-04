@@ -55,6 +55,11 @@ function FreeEdits({ page }: { page: LandingPage }) {
 
 export function LandingIntro({ page }: { page: LandingPage }) {
   const c = page.compare;
+  // One "Typical package" column by default; several (freelancer, agency, DIY) when a page names them.
+  const themLabels = page.why?.themLabels?.length ? page.why.themLabels : ['Typical package'];
+  const vsCols = themLabels.length > 1
+    ? ({ ['--lp-vs-cols' as string]: `1fr 1.35fr repeat(${themLabels.length}, minmax(0, 1fr))` })
+    : undefined;
   return (
     <div className="fn lp" style={{ ['--fn-accent' as string]: ACCENT }}>
       {/* The plain answer, first, for search and AI answers. */}
@@ -85,17 +90,19 @@ export function LandingIntro({ page }: { page: LandingPage }) {
               ))}
             </ol>
             <h3 id="lp-vs-h" className="lp-vs-h">{page.why.tableHeading}</h3>
-            <div className="lp-vs" role="table" aria-labelledby="lp-vs-h">
+            <div className={themLabels.length > 1 ? 'lp-vs lp-vs-multi' : 'lp-vs'} role="table" aria-labelledby="lp-vs-h" style={vsCols}>
               <div className="lp-vs-row lp-vs-head" role="row">
                 <span role="columnheader"><span className="sr-only">What</span></span>
                 <span role="columnheader" className="lp-vs-us">EchoPulse</span>
-                <span role="columnheader">Typical package</span>
+                {themLabels.map((l) => <span key={l} role="columnheader">{l}</span>)}
               </div>
               {page.why.table.map((r) => (
                 <div key={r.feature} className="lp-vs-row" role="row">
                   <span role="rowheader" className="lp-vs-f">{r.feature}</span>
                   <span role="cell" className="lp-vs-us" data-label="EchoPulse">{r.us}</span>
-                  <span role="cell" className="lp-vs-them" data-label="Typical package">{r.them}</span>
+                  {[r.them, ...(r.more ?? [])].slice(0, themLabels.length).map((v, i) => (
+                    <span key={themLabels[i]} role="cell" className="lp-vs-them" data-label={themLabels[i]}>{v}</span>
+                  ))}
                 </div>
               ))}
             </div>
@@ -223,7 +230,7 @@ export function LandingDetails({ page }: { page: LandingPage }) {
       {/* FAQ: native details, the same text as the FAQPage schema. */}
       <section className="lp-sec" aria-labelledby="lp-faq-h">
         <div className="fn-container">
-          <h2 id="lp-faq-h" className="fn-h2 lp-h2">Questions</h2>
+          <h2 id="lp-faq-h" className="fn-h2 lp-h2">{page.faqTitle ?? 'Questions'}</h2>
           <div className="fn-faq lp-faq">
             {page.faq.map((f) => (
               <details key={f.q}>
@@ -235,6 +242,23 @@ export function LandingDetails({ page }: { page: LandingPage }) {
           <Asks page={page} where="faq" />
         </div>
       </section>
+
+      {/* Optional internal links: pricing, the service page and the guides. */}
+      {page.links ? (
+        <section className="lp-sec lp-sec-links" aria-labelledby="lp-links-h">
+          <div className="fn-container">
+            <h2 id="lp-links-h" className="fn-h2 lp-h2">{page.links.heading}</h2>
+            <ul className="lp-links">
+              {page.links.items.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="lp-links-a" data-track-location={`${page.track}_links`}>{l.label}</Link>
+                  <p>{l.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -320,6 +344,14 @@ const CSS = `
 .lp-vs-row .lp-vs-us { background: #FBEDE5; color: #0C0C0B; font-weight: 600; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lp-faq-q { margin: 0; font: inherit; letter-spacing: inherit; }
+.lp-vs-multi .lp-vs-row { grid-template-columns: var(--lp-vs-cols); }
+.lp-vs-multi .lp-vs-row > span { padding: 16px; font-size: 14px; }
+.lp-sec-links { padding-top: 0 !important; }
+.lp-links { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; border-top: 1px solid rgba(12,12,11,0.12); }
+.lp-links > li { padding: 16px 0 20px; border-bottom: 1px solid rgba(12,12,11,0.12); }
+.lp-links-a { display: inline-flex; align-items: center; min-height: 44px; color: #0C0C0B; font-size: 17px; font-weight: 700; text-decoration: underline; text-decoration-color: ${ACCENT}; text-underline-offset: 4px; }
+.lp-links-a:focus-visible { outline: 3px solid ${ACCENT}; outline-offset: 3px; }
+.lp-links p { margin: 2px 0 0; font-size: 15px; line-height: 1.6; color: #6E6B63; }
 
 @media (max-width: 1024px) {
   .lp-hero { padding: 168px 0 88px !important; }
@@ -334,7 +366,7 @@ const CSS = `
   .lp-sec { padding: 64px 0 !important; }
   .lp-h2 { margin-bottom: 28px; }
   .lp-intro { margin: -12px 0 24px; font-size: 16px; }
-  .lp-gets, .lp-proof-grid, .lp-steps, .lp-fit, .lp-reasons { grid-template-columns: minmax(0, 1fr); }
+  .lp-gets, .lp-proof-grid, .lp-steps, .lp-fit, .lp-reasons, .lp-links { grid-template-columns: minmax(0, 1fr); }
   .lp-sec-tight { padding: 0 0 8px !important; }
   .lp-answer { padding: 22px 20px; }
   .lp-answer-q { font-size: 19px; }
@@ -345,7 +377,8 @@ const CSS = `
   /* Side-by-side becomes one card per row on phones, us above them. */
   .lp-vs { border: none; background: none; border-radius: 0; display: grid; gap: 10px; }
   .lp-vs-head { display: none; }
-  .lp-vs-row { grid-template-columns: 1fr; border: 1px solid rgba(12,12,11,0.12); border-radius: 14px; overflow: hidden; background: #fff; }
+  .lp-vs-row, .lp-vs-multi .lp-vs-row { grid-template-columns: 1fr; border: 1px solid rgba(12,12,11,0.12); border-radius: 14px; overflow: hidden; background: #fff; }
+  .lp-vs-multi .lp-vs-row > span { padding: 12px 16px; font-size: 15px; }
   .lp-vs-row > span { padding: 12px 16px; }
   .lp-vs-f { padding-bottom: 4px !important; font-size: 15px; }
   .lp-vs-row .lp-vs-us, .lp-vs-them { display: grid; grid-template-columns: 92px 1fr; gap: 10px; }

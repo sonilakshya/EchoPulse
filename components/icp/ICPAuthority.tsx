@@ -29,7 +29,6 @@ export default function ICPAuthority({
       <div className="fn-container">
         <div className="fn-split">
           <Reveal className="fn-split-sticky">
-            <p className="fn-eyebrow" style={{ color: accent }}>{data.eyebrow}</p>
             <h2 className="fn-h2">
               {data.headline} <span style={{ color: accent }}>{data.headlineAccent}</span>
             </h2>
@@ -95,7 +94,7 @@ export default function ICPAuthority({
 
         .auth-split { margin-top: 16px; }
         .auth-split-solo { margin-top: 80px; }
-        .auth-side-tag { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+        .auth-side-tag { font-size: 14px; font-weight: 800; letter-spacing: -0.005em; }
         .auth-side-title { margin: 8px 0 24px; }
         .auth-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
         .auth-points li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.6; color: #3E3D3A; }

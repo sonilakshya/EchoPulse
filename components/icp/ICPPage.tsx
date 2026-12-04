@@ -1,58 +1,63 @@
 import Link from 'next/link';
 import Nav, { type NavLink } from '@/components/Nav';
 import Footer from '@/components/Footer';
-import Pricing from '@/components/Pricing';
+import ICPPricing from './ICPPricing';
 import GuidesSection from '@/components/GuidesSection';
 import NicheLinks from '@/components/niche/NicheLinks';
+import VideoHero, { type HeroClip } from '@/components/service-visuals/VideoHero';
 import type { Guide } from '@/lib/blogLinks';
-import { type IcpData, AGENCY_COMPARISON } from '@/lib/icpData';
+import { type IcpData, icpFaq, icpPriceSentence } from '@/lib/icpData';
 import { type VideoEntry } from '@/lib/videos';
 import { BOOK_CALL_LABEL_LONG, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
-import { PILOT, PROMISES } from '@/lib/pricing';
+import { PILOT } from '@/lib/pricing';
 import Reveal from './Reveal';
 import ICPBookButton from './ICPBookButton';
 import ICPFaq from './ICPFaq';
 import ICPWork from './ICPWork';
 import ICPHeroDevice from './ICPHeroDevice';
 import ICPAuthority from './ICPAuthority';
-import Prose, { sentences } from './Prose';
 import { FUNNEL_CSS, CHECK_PATH, ARROW_PATH } from './funnelStyles';
 import { PAGES_UPDATED_LABEL, PAGES_UPDATED_ISO } from '@/lib/siteMeta';
 
-const WEIGHT_LABEL: Record<IcpData['services'][number]['weight'], string> = {
-  Core: 'Start here',
-  High: 'High impact',
-  Medium: 'Add as you scale',
-};
-
-// On-page nav for the ICP variant. All same-page anchors. Blog is intentionally
-// omitted here (the homepage nav keeps it); these standalone pages have no blog
-// section to route to.
+// On-page nav for the ICP variant. All same-page anchors.
 const ICP_NAV_LINKS: NavLink[] = [
   { label: 'Work', href: '#work' },
-  { label: 'Why now', href: '#why' },
-  { label: 'Services', href: '#services' },
+  { label: 'How it works', href: '#how' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
 ];
-const ICP_SECTION_IDS = ['work', 'why', 'services', 'pricing', 'faq'];
+const ICP_SECTION_IDS = ['work', 'how', 'pricing', 'faq'];
 
-// Facts only, each one already promised in the risk-reversal cards below and
-// in lib/pricing.ts. Sits under the hero ask so the reassurance is in view at
-// the moment of deciding, not five sections later.
+// Three short facts under the hero ask, each promised in lib/pricing.ts.
 const HERO_PROOF = ['48-hour turnaround', 'Month to month', 'Founder reviews every piece'];
 
-/**
- * The service grid is three columns. Five services used to leave two cards
- * orphaned on the second row. The lead (Core) card now widens to fill the
- * gap, so every row is full whatever the count.
- */
-function serviceSpans(n: number): { cols: 2 | 3; wideFirst: boolean; wideLast: boolean } {
-  if (n === 4 || n === 2) return { cols: 2, wideFirst: false, wideLast: false };
-  if (n % 3 === 2) return { cols: 3, wideFirst: true, wideLast: false };
-  if (n % 3 === 1) return { cols: 3, wideFirst: true, wideLast: true };
-  return { cols: 3, wideFirst: false, wideLast: false };
-}
+/** Four reasons, each one a fact a buyer can check. */
+const WHY = [
+  { t: 'You work with Lakshya directly', d: 'Lakshya Soni, the founder, plans your content, joins your calls and signs off on every piece. Shaurya leads design. No account manager in between.' },
+  { t: 'Edits back in 48 hours', d: 'Short-form edits come back within 48 hours and are redone until you would post them under your own name.' },
+  { t: 'Try it before a monthly plan', d: `Start with 2 free edits from footage you already have, then a ${PILOT.priceLabel} 14-day Pilot. Monthly plans are month to month.` },
+  { t: 'You keep everything', d: 'Every video, post, blog and page we make is yours, whether or not you continue.' },
+];
+
+/** Proof: the two clients we can name, facts from their case studies. */
+const PROOF = [
+  {
+    client: 'MagicBNB',
+    what: 'Short-term rental analytics software',
+    did: 'We rebuilt the site, planned and wrote the article library, ran the founder videos and the ads, and set up the tracking.',
+    result: 'Average daily Google impressions went from 5.8 in April 2026 to 4,803 from 1 to 16 November 2026 (Google Search Console). One client, not a typical result.',
+    href: '/case-studies/magicbnb-seo-aeo',
+    link: 'Read the MagicBNB case study',
+  },
+  {
+    client: 'Whites & Brights',
+    what: 'Laundry and dry-cleaning chain, Patna, India',
+    did: 'We designed and built the operating system the outlets run on and the Android app customers order from, and we run their AI-driven marketing.',
+    result: 'The outlets run day to day on the system we built, and customers order through the app.',
+    href: '/case-studies/whites-and-brights-operating-system',
+    link: 'Read the Whites & Brights case study',
+  },
+];
 
 function Icon({ d, size = 16 }: { d: string; size?: number }) {
   return (
@@ -62,35 +67,36 @@ function Icon({ d, size = 16 }: { d: string; size?: number }) {
   );
 }
 
-export default function ICPPage({ data, videos, guides = [] }: { data: IcpData; videos: VideoEntry[]; guides?: Guide[] }) {
+export default function ICPPage({
+  data,
+  videos,
+  guides = [],
+  heroClips = [],
+}: {
+  data: IcpData;
+  videos: VideoEntry[];
+  guides?: Guide[];
+  heroClips?: HeroClip[];
+}) {
   const accent = data.accentColor;
-  // One statistics block per page. Where the education section carries its own
-  // sourced figures, those are the ones shown and this band is skipped.
-  const hasAuthorityStats = (data.authority.stats?.length ?? 0) > 0;
-  const stats = hasAuthorityStats ? [] : data.stats.slice(0, 4);
-  // Describes the animated pipeline for screen readers and crawlers.
-  const deviceAlt = `How EchoPulse works for ${data.name.toLowerCase()}: ${data.pipeline.input.label.toLowerCase()}, and EchoPulse produces ${data.pipeline.outputs
-    .map((o) => o.label.toLowerCase())
-    .join(', ')}, driving ${data.pipeline.outcomes.join(', then ').toLowerCase()}.`;
-  const svc = serviceSpans(data.services.length);
-  // A hero sub of more than three sentences keeps its first two in the hero;
-  // the rest, word for word, joins the services intro where it describes
-  // what the plans include.
-  const subParts = sentences(data.heroSub);
-  const heroSub = subParts.length > 3 ? subParts.slice(0, 2).join(' ') : data.heroSub;
-  const subRest = subParts.length > 3 ? subParts.slice(2).join(' ') : '';
+  // The audience as it reads mid-sentence: "founders and operators",
+  // "DTC and e-commerce brands".
+  const audience = data.key === 'dtc' ? 'DTC and e-commerce brands' : data.name.toLowerCase().replace(' & ', ' and ');
+  const core = data.services[0];
+  const faq = icpFaq(data);
 
-  // Risk reversal. Prices and terms come from lib/pricing.ts.
-  const risk = [
-    { t: '2 free edits first', d: 'Send footage you already have and get 2 edited videos back within 48 hours. No card, no call. You keep them either way.', link: true },
-    { t: `${PILOT.priceLabel} Pilot, 14 days`, d: 'Real deliverables on your brand before any monthly plan. You keep everything we make, whether you continue or not.' },
-    { t: 'No contracts', d: 'Month to month after the Pilot, cancel with 14 days written notice. We have to earn the next month, every month.' },
-    { t: 'Redone until right', d: 'If a deliverable does not sound like you, we redo it at no charge until you would post it under your own name.' },
-    { t: '48-hour turnaround', d: 'Standard on short-form edits, with senior review before anything reaches you. Owner-operated, 3-hour replies in every workday.' },
-    // Naming who touches the work is verifiable and true, which is the
-    // strongest proof a studio without testimonials has.
-    { t: 'You know who does the work', d: 'Lakshya Soni runs the studio and signs off on every deliverable before it ships. Shaurya leads design. Named people, not a rotating account team you have to re-brief.' },
+  // How it works: the same four steps everywhere; step two speaks in this
+  // audience's words (from the pipeline config).
+  const steps = [
+    { t: 'Book a free 15-minute call', d: 'Lakshya looks at your site and your last few posts and names the first three things to fix.' },
+    { t: data.pipeline.input.label, d: `${data.pipeline.input.detail}.` },
+    { t: 'We make it and post it', d: 'Short-form edits come back within 48 hours. You approve, we schedule and post.' },
+    { t: 'We check the numbers every week', d: 'A weekly call on what worked, what to change and what to make next.' },
   ];
+
+  const deviceAlt = `How EchoPulse works for ${audience}: ${data.pipeline.input.label.toLowerCase()}, and EchoPulse produces ${data.pipeline.outputs
+    .map((o) => o.label.toLowerCase())
+    .join(', ')}.`;
 
   return (
     <>
@@ -98,30 +104,23 @@ export default function ICPPage({ data, videos, guides = [] }: { data: IcpData; 
 
       {/* id="main": target of the layout's skip-to-content link. */}
       <main id="main" className="fn icp" style={{ ['--fn-accent' as string]: accent }}>
-        {/* ── 1. HERO (ink): one headline, one sub, one ask, the visual ── */}
+        {/* ── 1. HERO (ink): headline, short lede, one ask, real edits ── */}
         <section className="icp-hero fn-ink" data-dark-bg="true">
           <div aria-hidden="true" className="icp-hero-wash" style={{ background: `radial-gradient(ellipse 60% 55% at 78% 30%, ${accent}14 0%, ${accent}00 70%)` }} />
           <div className="fn-container icp-hero-grid">
             <div className="icp-hero-copy">
-              {/* The audience phrase a buyer actually types, above an H1 that is
-                  pure benefit copy. */}
-              {data.eyebrow && (
-                <p className="fn-eyebrow icp-hero-eyebrow" style={{ color: accent }}>
-                  {data.eyebrow}
-                </p>
-              )}
               <h1 className="fn-h1 icp-h1">
                 {data.heroHeadline}
                 {data.heroHeadlineAccent && (
                   <> <span style={{ color: accent }}>{data.heroHeadlineAccent}</span></>
                 )}
               </h1>
-              <p className="fn-lead icp-hero-sub">{heroSub}</p>
+              <p className="fn-lead icp-hero-sub">{data.heroSub}</p>
               <div className="fn-actions icp-hero-actions">
                 <ICPBookButton label={BOOK_CALL_LABEL_LONG} location="icp_hero" accent={accent} className="fn-btn" />
               </div>
               <p className="fn-alt-ask">
-                Not ready for a call? <Link href={FREE_EDITS_URL}>{FREE_EDITS_LABEL}</Link> first, no card needed.
+                Not ready for a call? <Link href={FREE_EDITS_URL}>{FREE_EDITS_LABEL}</Link> first.
               </p>
               <ul className="fn-proof" aria-label="What every plan includes">
                 {HERO_PROOF.map((p) => (
@@ -130,37 +129,106 @@ export default function ICPPage({ data, videos, guides = [] }: { data: IcpData; 
               </ul>
             </div>
             <div className="icp-hero-visual">
-              <ICPHeroDevice accent={accent} alt={deviceAlt} pipeline={data.pipeline} />
+              {heroClips.length >= 3 ? (
+                <VideoHero
+                  clips={heroClips}
+                  title={`Edits we cut for ${audience}`}
+                  steps={[
+                    { label: data.pipeline.input.label, detail: data.pipeline.input.detail },
+                    { label: 'We edit and write', detail: 'Short-form back within 48 hours' },
+                    { label: 'We post it', detail: 'After you approve it' },
+                  ]}
+                  outputs={data.pipeline.outputs.map((o) => o.label)}
+                  accent={accent}
+                />
+              ) : (
+                <ICPHeroDevice accent={accent} alt={deviceAlt} pipeline={data.pipeline} />
+              )}
             </div>
           </div>
         </section>
 
-        {/* ── 2. WORK (ink), directly under the hero ── */}
-        <section id="work" className="fn-ink icp-work" data-dark-bg="true">
-          <div className="fn-container icp-work-head">
-            <Reveal>
-              <p className="fn-eyebrow">Work in this space</p>
-              <h2 className="fn-h2">
-                Edits we cut for <span style={{ color: accent }}>{data.name.toLowerCase()}</span>.
-              </h2>
+        {/* ── 2. THE ANSWER (cream): one self-contained paragraph an AI tool
+             can quote, with the price line from lib/pricing.ts ── */}
+        <section className="fn-cream icp-answer" aria-labelledby="icp-answer-h">
+          <div className="fn-container icp-answer-in">
+            <h2 id="icp-answer-h" className="icp-answer-h">What EchoPulse Media does for {audience}</h2>
+            <div>
+              <p className="icp-answer-p">{data.answer} {icpPriceSentence()}</p>
+              <p className="icp-answer-links">
+                <Link href={`/services/${core.slug}`} className="fn-textlink">How {core.name.toLowerCase()} works</Link>
+                <Link href="/pricing" className="fn-textlink">See every plan</Link>
+                <Link href="/case-studies" className="fn-textlink">Case studies</Link>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 3. WHAT YOU GET (paper): outcomes as cards, services as links ── */}
+        <section className="fn-section fn-paper icp-get" aria-labelledby="icp-get-h">
+          <div className="fn-container">
+            <Reveal className="fn-head">
+              <h2 id="icp-get-h" className="fn-h2">What you get, <span style={{ color: accent }}>and what it is for.</span></h2>
             </Reveal>
+            <ul className="icp-get-grid">
+              {data.deliverables.map((d) => (
+                <li key={d.title} className="icp-get-card">
+                  <h3 className="icp-get-t">{d.title}</h3>
+                  <p className="icp-get-d">{d.desc}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="icp-svc">
+              <p className="icp-svc-label">How each part works:</p>
+              <ul className="icp-svc-chips">
+                {data.services.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}`} className="icp-chip">{s.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 4. HOW IT WORKS (ink): four steps, then the ask ── */}
+        <section id="how" className="fn-section fn-ink" data-dark-bg="true" aria-labelledby="icp-how-h">
+          <div className="fn-container">
+            <Reveal className="fn-head">
+              <h2 id="icp-how-h" className="fn-h2">How it works, <span style={{ color: accent }}>start to first post.</span></h2>
+            </Reveal>
+            <ol className="icp-steps">
+              {steps.map((s, i) => (
+                <li key={s.t} className="icp-step">
+                  <span className="icp-step-n" aria-hidden="true">{i + 1}</span>
+                  <h3 className="icp-step-t">{s.t}</h3>
+                  <p className="icp-step-d">{s.d}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="icp-mid-ask">
+              <p className="icp-mid-ask-text">
+                <strong>Want this running for you?</strong> 15 minutes with Lakshya, who names the first three things to fix.
+              </p>
+              <ICPBookButton label={BOOK_CALL_LABEL_LONG} location="icp_mid" accent={accent} className="fn-btn" />
+            </div>
+          </div>
+        </section>
+
+        {/* ── 5. WORK (ink): this audience's own edits first ── */}
+        <section id="work" className="fn-ink icp-work" data-dark-bg="true" aria-labelledby="icp-work-h">
+          <div className="fn-container icp-work-head">
+            <h2 id="icp-work-h" className="fn-h2">
+              More edits we cut for <span style={{ color: accent }}>{audience}</span>.
+            </h2>
           </div>
           {videos.length > 0 ? (
             <ICPWork videos={videos} accent={accent} />
           ) : (
             <div className="fn-container">
-              {/* Telling someone proof exists but they must book a call to see
-                  it asks for commitment before giving evidence. Name the gap
-                  and hand over the one real, permissioned case study. */}
               <div className="icp-work-placeholder">
-                We have not published work for this segment yet, and we are not going to
-                dress up someone else&apos;s as if we had.{' '}
-                <Link href="/case-studies/magicbnb-seo-aeo" style={{ color: accent, fontWeight: 700 }}>
-                  Read the MagicBNB case study
-                </Link>
-                , with a real Search Console export published with the client&apos;s permission,
-                and the open problems still on the account listed at the bottom of it. It is a
-                different industry, and you can judge the work on its own terms.
+                We have not published work for this segment yet.{' '}
+                <Link href="/work" style={{ color: accent, fontWeight: 700 }}>See all our work</Link>.
               </div>
             </div>
           )}
@@ -174,63 +242,14 @@ export default function ICPPage({ data, videos, guides = [] }: { data: IcpData; 
           )}
         </section>
 
-        {/* ── 3. WHY NOW (cream): heading left, short paragraphs right ── */}
-        <section id="why" className="fn-section fn-cream">
-          <div className="fn-container fn-split">
-            <Reveal className="fn-split-sticky">
-              <p className="fn-eyebrow" style={{ color: accent }}>Why this matters in 2026</p>
-              <h2 className="fn-h2">
-                {data.whyNow.headline}{' '}
-                <span style={{ color: accent }}>{data.whyNow.headlineAccent}</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <Prose paragraphs={data.whyNow.body} />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ── 4. MARKET FIGURES (ink), only where the education section has
-             no sourced figures of its own ── */}
-        {stats.length > 0 && (
-          <section className="fn-section fn-ink" data-dark-bg="true">
-            <div className="fn-container">
-              <Reveal className="fn-head">
-                <p className="fn-eyebrow">The market reality</p>
-                <h2 className="fn-h2">
-                  The numbers are already <span style={{ color: accent }}>on your side.</span>
-                </h2>
-              </Reveal>
-              <Reveal>
-                <div className={`icp-stat-grid icp-stat-grid-${stats.length}`}>
-                  {stats.map((s) => (
-                    <div key={s.label} className="icp-stat-block">
-                      <div className="icp-stat-num" style={{ color: accent }}>{s.value}</div>
-                      <div className="icp-stat-meaning">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-              <p className="fn-small icp-stat-note">
-                These are industry figures showing the opportunity in your market. They are not results EchoPulse Media is claiming for a specific client.
-              </p>
-            </div>
-          </section>
-        )}
-
-        {/* ── 5. EDUCATION (paper): reframe, sourced evidence, both sides,
-             handed conclusion. The founder background closes it where one
-             exists. ── */}
+        {/* ── 6. EDUCATION (paper): the case for this audience, sourced ── */}
         <ICPAuthority
           data={data.authority}
           accent={accent}
           footer={
             data.founderStory ? (
               <div className="icp-founder">
-                <div>
-                  <p className="fn-eyebrow" style={{ color: accent }}>Who edits your work</p>
-                  <h3 className="fn-h3 icp-founder-h">{data.founderStory.heading}</h3>
-                </div>
+                <h3 className="fn-h3 icp-founder-h">{data.founderStory.heading}</h3>
                 <div>
                   <p className="fn-body icp-founder-p">{data.founderStory.body}</p>
                   <Link href={data.founderStory.href} className="fn-textlink">
@@ -242,168 +261,87 @@ export default function ICPPage({ data, videos, guides = [] }: { data: IcpData; 
           }
         />
 
-        {/* ── 6. SERVICES (cream), in priority order ── */}
-        <section id="services" className="fn-section fn-cream">
+        {/* ── 7. WHY ECHOPULSE (cream): four checkable reasons ── */}
+        <section className="fn-section fn-cream" aria-labelledby="icp-why-h">
           <div className="fn-container">
             <Reveal className="fn-head">
-              <p className="fn-eyebrow" style={{ color: accent }}>What we run for you</p>
-              <h2 className="fn-h2">One team. <span style={{ color: accent }}>Every channel you need.</span></h2>
-              <p className="fn-lead">{subRest ? `${subRest} ` : ''}{data.starterStack}</p>
+              <h2 id="icp-why-h" className="fn-h2">Why {audience} pick <span style={{ color: accent }}>EchoPulse Media.</span></h2>
             </Reveal>
-            <div className={`fn-grid fn-grid-${svc.cols}`}>
-              {data.services.map((s, i) => {
-                const core = s.weight === 'Core';
-                const wide = (svc.wideFirst && i === 0) || (svc.wideLast && i === data.services.length - 1);
-                return (
-                  <Reveal key={s.slug} delay={Math.min(i * 0.05, 0.25)} className={wide ? 'fn-span-2' : undefined}>
-                    <a
-                      href={`/services/${s.slug}`}
-                      className="fn-card icp-svc-card"
-                      style={core ? { borderColor: `${accent}55`, background: `${accent}0a` } : undefined}
-                    >
-                      <span className="icp-svc-weight" style={{ color: core ? accent : '#6E6B63', borderColor: core ? `${accent}55` : 'rgba(12,12,11,0.14)' }}>
-                        {WEIGHT_LABEL[s.weight]}
-                      </span>
-                      <h3 className="fn-h3">{s.name}</h3>
-                      <p>{s.why}</p>
-                      <span className="icp-svc-link">
-                        How it works
-                        <Icon d={ARROW_PATH} size={14} />
-                      </span>
-                    </a>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 7. WHAT YOU GET (ink), closed by the mid-page ask ── */}
-        <section className="fn-section fn-ink" data-dark-bg="true">
-          <div className="fn-container">
-            <Reveal className="fn-head">
-              <p className="fn-eyebrow">What paying us actually buys</p>
-              <h2 className="fn-h2">What each piece of work <span style={{ color: accent }}>is there to do.</span></h2>
-            </Reveal>
-            <ol className="fn-rows">
-              {data.deliverables.map((d, i) => (
-                <Reveal as="li" key={d.title} delay={Math.min(i * 0.04, 0.2)}>
-                  <span className="fn-num" style={{ color: accent }}>{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="fn-h3" style={{ color: '#F2EEE7' }}>{d.title}</h3>
-                  <p>{d.desc}</p>
-                </Reveal>
+            <ul className="icp-why">
+              {WHY.map((w) => (
+                <li key={w.t} className="icp-why-card">
+                  <span className="icp-why-mark" aria-hidden="true"><Icon d={CHECK_PATH} size={14} /></span>
+                  <h3 className="icp-why-t">{w.t}</h3>
+                  <p className="icp-why-d">{w.d}</p>
+                </li>
               ))}
-            </ol>
-            <Reveal>
-              <div className="icp-mid-ask">
-                <p className="icp-mid-ask-text">
-                  <strong>Want this running for you?</strong> 15 minutes with the founder, who tells you the first three things he would fix.
-                </p>
-                <ICPBookButton label={BOOK_CALL_LABEL_LONG} location="icp_mid" accent={accent} className="fn-btn" />
-              </div>
-            </Reveal>
+            </ul>
           </div>
         </section>
 
-        {/* ── 8. COMPARISON (cream) ── */}
-        <section className="fn-section fn-cream">
+        {/* ── 8. PROOF (paper): the two clients we can name ── */}
+        <section className="fn-section fn-paper" aria-labelledby="icp-proof-h">
           <div className="fn-container">
             <Reveal className="fn-head">
-              <p className="fn-eyebrow" style={{ color: accent }}>EchoPulse Media vs a generic agency</p>
-              <h2 className="fn-h2">The honest difference, <span style={{ color: accent }}>line by line.</span></h2>
+              <h2 id="icp-proof-h" className="fn-h2">What we built <span style={{ color: accent }}>for real clients.</span></h2>
             </Reveal>
-            <Reveal>
-              <div className="fn-cmp" role="table" aria-label="EchoPulse Media compared with a generic agency">
-                <div className="fn-cmp-row fn-cmp-head" role="row">
-                  <div role="columnheader">What matters</div>
-                  <div role="columnheader" style={{ color: accent }}>EchoPulse Media</div>
-                  <div role="columnheader">Generic agency</div>
-                </div>
-                {AGENCY_COMPARISON.map((row) => (
-                  <div key={row.feature} className="fn-cmp-row" role="row">
-                    <div className="fn-cmp-feature" role="rowheader">{row.feature}</div>
-                    <div role="cell">
-                      <span className="fn-cmp-mark" style={{ color: accent }} aria-hidden="true">✓</span>
-                      <span><span className="icp-sr">EchoPulse Media: </span>{row.us}</span>
-                    </div>
-                    <div className="fn-cmp-them" role="cell">
-                      <span className="fn-cmp-mark" style={{ color: '#B3412E' }} aria-hidden="true">✕</span>
-                      <span><span className="icp-sr">Generic agency: </span>{row.them}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ── 9. RISK REVERSAL (paper): six cards, two full rows of three ── */}
-        <section className="fn-section fn-paper">
-          <div className="fn-container">
-            <Reveal className="fn-head">
-              <p className="fn-eyebrow" style={{ color: accent }}>Why trying us is safe</p>
-              <h2 className="fn-h2">Built so the risk sits <span style={{ color: accent }}>on our side.</span></h2>
-            </Reveal>
-            <div className="fn-grid fn-grid-3">
-              {risk.map((item, i) => (
-                <Reveal key={item.t} delay={Math.min(i * 0.05, 0.2)}>
-                  <div className="fn-card">
-                    <span className="fn-num" style={{ color: accent }}>{String(i + 1).padStart(2, '0')}</span>
-                    <h3 className="fn-h3">{item.t}</h3>
-                    <p>{item.d}</p>
-                    {item.link && (
-                      <Link href={FREE_EDITS_URL} className="fn-textlink icp-risk-link">
-                        {FREE_EDITS_LABEL}
-                      </Link>
-                    )}
-                  </div>
-                </Reveal>
+            <div className="icp-proof">
+              {PROOF.map((p) => (
+                <article key={p.client} className="icp-proof-card" aria-labelledby={`icp-proof-${p.client.replace(/\W+/g, '')}`}>
+                  <h3 id={`icp-proof-${p.client.replace(/\W+/g, '')}`} className="icp-proof-client">{p.client}</h3>
+                  <p className="icp-proof-what">{p.what}</p>
+                  <p className="icp-proof-did">{p.did}</p>
+                  <p className="icp-proof-result">{p.result}</p>
+                  <Link href={p.href} className="icp-proof-link">
+                    {p.link} <Icon d={ARROW_PATH} size={14} />
+                  </Link>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── 10. PRICING: the shared pricing component, segment copy ── */}
+        {/* ── 9. PRICING: compact cards; the full scope is on /pricing ── */}
         <section id="pricing" className="icp-pricing-wrap">
-          <Pricing pricingCopy={data.pricingCopy} />
+          <ICPPricing cards={data.planCards} />
+        </section>
+
+        {/* ── 10. FAQ (cream): pricing question first; same list as the
+             FAQPage JSON-LD in app/[icp]/page.tsx ── */}
+        <section id="faq" className="fn-section fn-cream" aria-labelledby="icp-faq-h">
+          <div className="fn-container fn-split">
+            <Reveal className="fn-split-sticky">
+              <h2 id="icp-faq-h" className="fn-h2">Questions {audience} <span style={{ color: accent }}>ask before booking.</span></h2>
+            </Reveal>
+            <ICPFaq faq={faq} accent={accent} />
+          </div>
         </section>
 
         {/* ── 11. GUIDES (ink) ── */}
         <GuidesSection
           dark
-          heading={`Guides for ${data.name.toLowerCase()}`}
-          intro="Pricing guides, comparisons and how-tos we wrote for this audience. Read them first; the call is shorter when you have."
+          heading={`Guides for ${audience}`}
+          intro="Pricing guides, comparisons and how-tos we wrote for this audience."
           guides={guides}
         />
 
-        {/* ── 12. FAQ (cream): heading left, answers right ── */}
-        <section id="faq" className="fn-section fn-cream">
-          <div className="fn-container fn-split">
-            <Reveal className="fn-split-sticky">
-              <p className="fn-eyebrow" style={{ color: accent }}>Questions, answered</p>
-              <h2 className="fn-h2">The things buyers ask <span style={{ color: accent }}>before signing.</span></h2>
-            </Reveal>
-            <ICPFaq faq={data.faq} accent={accent} />
-          </div>
-        </section>
-
-        {/* ── 13. BY SERVICE ── */}
+        {/* ── 12. BY SERVICE ── */}
         <NicheLinks mode="icp" value={data.key} />
 
-        {/* ── 14. FINAL ASK (ink) ── */}
+        {/* ── 13. FINAL ASK (ink) ── */}
         <section className="fn-section fn-ink icp-final" data-dark-bg="true">
           <div aria-hidden="true" className="icp-hero-wash" style={{ background: `radial-gradient(ellipse 55% 60% at 50% 45%, ${accent}12 0%, ${accent}00 70%)` }} />
           <div className="fn-container fn-final">
             <Reveal>
               <h2 className="fn-h2">Ready to stop doing it all yourself?</h2>
               <p className="fn-lead">
-                15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.
+                15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and names the first three things to fix.
               </p>
               <div className="fn-actions">
                 <ICPBookButton label={BOOK_CALL_LABEL_LONG} location="icp_final" accent={accent} className="fn-btn" />
               </div>
               <p className="fn-alt-ask">
-                Start with <Link href={FREE_EDITS_URL}>2 free edited videos</Link>, then a {PILOT.priceLabel} 14-day Pilot. {PROMISES.noContract}
+                Or start with <Link href={FREE_EDITS_URL}>2 free edited videos</Link>, then a {PILOT.priceLabel} 14-day Pilot.
               </p>
               <p className="fn-byline">
                 Written and reviewed by <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder. Last updated{' '}
@@ -418,91 +356,121 @@ export default function ICPPage({ data, videos, guides = [] }: { data: IcpData; 
 
       <style>{FUNNEL_CSS}</style>
       <style>{`
-        .icp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
         /* Hero */
-        .icp-hero { position: relative; overflow: hidden; padding: 152px 0 64px; }
+        .icp-hero { position: relative; overflow: hidden; padding: 148px 0 72px; }
         .icp-hero-wash { position: absolute; inset: 0; pointer-events: none; }
-        .icp-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
-        .icp-h1 { max-width: 15ch; }
-        .icp-hero-sub { margin-bottom: 40px; max-width: 34em; }
-        .icp-hero-visual { width: 100%; max-width: 400px; justify-self: end; }
+        .icp-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+        .icp-h1 { max-width: 14ch; }
+        .icp-hero-sub { margin-top: 24px; margin-bottom: 32px; max-width: 34em; }
+        .icp-hero-visual { width: 100%; max-width: 460px; justify-self: end; }
 
-        /* Work strip, continuing the hero's dark field */
-        .icp-work { padding: 64px 0 96px; scroll-margin-top: 96px; }
-        .icp-work-head { margin-bottom: 40px; }
-        .icp-work .icp-rail { padding-left: max(56px, calc((100vw - 1088px) / 2)) !important; padding-right: max(56px, calc((100vw - 1088px) / 2)) !important; }
-        .icp-work-resource { margin: 16px 0 0; text-align: center; font-size: 15px; line-height: 1.6; color: rgba(242,238,231,0.66); }
-        .icp-work-resource a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; display: inline-flex; min-height: 44px; align-items: center; }
-        .icp-work-placeholder { border: 1px dashed rgba(242,238,231,0.25); border-radius: 16px; padding: 48px 32px; text-align: center; color: rgba(242,238,231,0.66); font-size: 16px; line-height: 1.65; max-width: 720px; margin: 0 auto; }
+        /* Answer band */
+        .icp-answer { padding: 72px 0; border-bottom: 1px solid var(--fn-line); }
+        .icp-answer-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px 64px; align-items: start; }
+        .icp-answer-h { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+        .icp-answer-p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--fn-text); max-width: 66ch; }
+        .icp-answer-links { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
+        .icp-answer-links .fn-textlink { text-decoration-color: color-mix(in srgb, var(--fn-accent) 60%, transparent); text-decoration-thickness: 1.5px; font-weight: 700; }
 
-        /* Stats */
-        .icp-stat-grid { display: grid; gap: 1px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; overflow: hidden; }
-        .icp-stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
-        .icp-stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
-        .icp-stat-grid-2 { grid-template-columns: repeat(2, 1fr); }
-        .icp-stat-block { background: #0C0C0B; padding: 40px 32px; height: 100%; }
-        .icp-stat-num { font-size: clamp(40px, 4.4vw, 56px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 16px; }
-        .icp-stat-meaning { font-size: 15px; line-height: 1.55; color: rgba(242,238,231,0.66); }
-        .icp-stat-note { margin: 24px 0 0; font-style: italic; max-width: 720px; }
+        /* What you get */
+        .icp-get-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .icp-get-card { padding: 26px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--fn-line); }
+        .icp-get-t { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 800; letter-spacing: -0.015em; }
+        .icp-get-d { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--fn-text); }
+        .icp-svc { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+        .icp-svc-label { margin: 0; font-size: 15px; font-weight: 700; color: var(--fn-ink); }
+        .icp-svc-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+        .icp-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--fn-line); background: #fff; font-size: 14px; font-weight: 600; color: var(--fn-ink); text-decoration: none; transition: border-color .2s ease; }
+        .icp-chip:focus-visible { outline: 3px solid var(--fn-accent); outline-offset: 2px; }
 
-        /* Founder background, closing the education section */
-        .icp-founder { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 80px; margin-top: 80px; padding-top: 48px; border-top: 1px solid rgba(12,12,11,0.12); }
-        .icp-founder-h { font-size: 24px; margin: 0; max-width: 20ch; }
-        .icp-founder-p { margin: 0 0 8px; }
-
-        /* Services */
-        .icp-svc-card { min-height: 240px; }
-        .icp-svc-weight { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; border: 1px solid; margin-bottom: 24px; white-space: nowrap; }
-        .icp-svc-card p { flex: 1; margin-bottom: 24px; }
-        .icp-svc-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #0C0C0B; }
-
-        /* Mid-page ask */
-        .icp-mid-ask { margin-top: 56px; padding: 32px 40px; border-radius: 16px; border: 1px solid rgba(242,238,231,0.14); background: rgba(255,255,255,0.035); display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+        /* How it works */
+        .icp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .icp-step { padding: 24px; border-radius: 18px; border: 1px solid var(--fn-line-dark); background: rgba(255,255,255,0.035); }
+        .icp-step-n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--fn-accent); color: #0C0C0B; font-size: 14px; font-weight: 800; }
+        .icp-step-t { margin: 16px 0 0; font-size: 18px; line-height: 1.3; font-weight: 800; letter-spacing: -0.015em; color: #F2EEE7; }
+        .icp-step-d { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(242,238,231,0.68); }
+        .icp-mid-ask { margin-top: 40px; padding: 28px 32px; border-radius: 18px; border: 1px solid rgba(242,238,231,0.14); background: rgba(255,255,255,0.035); display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
         .icp-mid-ask-text { margin: 0; font-size: 17px; line-height: 1.55; color: rgba(242,238,231,0.72); max-width: 52ch; }
         .icp-mid-ask-text strong { color: #F2EEE7; display: block; font-size: 20px; margin-bottom: 4px; letter-spacing: -0.01em; }
 
-        .icp-risk-link { margin-top: 16px; }
+        /* Work strip */
+        .icp-work { padding: 8px 0 96px; scroll-margin-top: 96px; }
+        .icp-work-head { margin-bottom: 32px; }
+        .icp-work .icp-rail { padding-left: max(56px, calc((100vw - 1088px) / 2)) !important; padding-right: max(56px, calc((100vw - 1088px) / 2)) !important; }
+        .icp-work-resource { margin: 16px 0 0; text-align: center; font-size: 15px; line-height: 1.6; color: rgba(242,238,231,0.66); }
+        .icp-work-resource a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; display: inline-flex; min-height: 44px; align-items: center; }
+        .icp-work-placeholder { border: 1px dashed rgba(242,238,231,0.25); border-radius: 16px; padding: 40px 28px; text-align: center; color: rgba(242,238,231,0.66); font-size: 16px; line-height: 1.65; max-width: 720px; margin: 0 auto; }
+
+        /* Founder background, closing the education section */
+        .icp-founder { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 80px; margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(12,12,11,0.12); }
+        .icp-founder-h { font-size: 24px; margin: 0; max-width: 20ch; }
+        .icp-founder-p { margin: 0 0 8px; }
+
+        /* Why EchoPulse */
+        .icp-why { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .icp-why-card { padding: 24px; border-radius: 18px; background: #fff; border: 1px solid var(--fn-line); }
+        .icp-why-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--fn-accent) 16%, transparent); color: var(--fn-accent); }
+        .icp-why-t { margin: 14px 0 0; font-size: 17px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; }
+        .icp-why-d { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--fn-text); }
+
+        /* Proof */
+        .icp-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .icp-proof-card { display: flex; flex-direction: column; padding: 28px; border-radius: 20px; background: #fff; border: 1px solid var(--fn-line); }
+        .icp-proof-client { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+        .icp-proof-what { margin: 4px 0 0; font-size: 14px; color: var(--fn-muted); }
+        .icp-proof-did { margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: var(--fn-text); }
+        .icp-proof-result { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--fn-accent) 8%, transparent); font-size: 15px; line-height: 1.55; color: var(--fn-ink); font-weight: 600; }
+        .icp-proof-link { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--fn-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fn-accent) 60%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+        .icp-proof-link svg { color: var(--fn-accent); }
+        .icp-proof-link:focus-visible { outline: 3px solid var(--fn-accent); outline-offset: 3px; border-radius: 4px; }
+
         .icp-pricing-wrap { scroll-margin-top: 96px; background: #F2EEE7; }
         .icp-final { overflow: hidden; }
         .icp-final .fn-container { position: relative; z-index: 1; }
 
+        @media (hover: hover) {
+          .icp-chip:hover { border-color: var(--fn-accent); }
+        }
         /* The site swaps the system cursor for a custom dot only on a fine
            pointer; touch keeps its affordance. */
         @media (hover: hover) and (pointer: fine) {
-          .icp-book-btn, .icp-faq-card, .icp-svc-card { cursor: none; }
+          .icp-book-btn, .icp-faq-card { cursor: none; }
         }
 
         @media (max-width: 1024px) {
-          .icp-hero { padding: 136px 0 56px; }
-          .icp-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-          .icp-hero-visual { justify-self: start; max-width: 380px; }
-          .icp-stat-grid-4 { grid-template-columns: repeat(2, 1fr); }
+          .icp-hero { padding: 132px 0 56px; }
+          .icp-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+          .icp-hero-visual { justify-self: start; max-width: 460px; }
+          .icp-answer-in { grid-template-columns: minmax(0, 1fr); }
+          .icp-get-grid, .icp-why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .icp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .icp-founder { grid-template-columns: minmax(0, 1fr); }
           .icp-work .icp-rail { padding-left: 40px !important; padding-right: 40px !important; }
         }
         @media (max-width: 768px) {
-          /* globals.css forces section padding on phones; the hero states its
-             own so the eyebrow clears the fixed nav pill. */
-          .icp-hero { padding: 112px 0 48px !important; }
-          .icp-work { padding: 48px 0 72px !important; }
-          .icp-h1 { font-size: 36px; letter-spacing: -0.03em !important; line-height: 1.04 !important; }
-          .icp-hero-sub { margin-bottom: 32px; }
-          .icp-hero-visual { justify-self: center; max-width: 340px; }
-          .fn-proof { margin-top: 24px; flex-direction: column; gap: 8px; }
-          .icp-work .icp-rail { padding-left: 24px !important; padding-right: 24px !important; }
-          .icp-work-head { margin-bottom: 32px; }
-          .icp-stat-grid-2, .icp-stat-grid-3, .icp-stat-grid-4 { grid-template-columns: 1fr 1fr; }
-          .icp-stat-grid > *:last-child:nth-child(odd) { grid-column: 1 / -1; }
-          .icp-stat-block { padding: 24px 16px; }
-          .icp-stat-meaning { font-size: 15px; }
-          .icp-founder { margin-top: 56px; padding-top: 40px; }
-          .icp-svc-card { min-height: 0; }
-          .icp-mid-ask { padding: 24px; margin-top: 40px; }
+          /* globals.css forces section padding on phones; the hero states its own. */
+          .icp-hero { padding: 108px 0 48px !important; }
+          .icp .fn-container { padding-left: 20px; padding-right: 20px; }
+          .icp-h1 { font-size: 36px; letter-spacing: -0.03em !important; line-height: 1.05 !important; }
+          .icp-hero-sub { font-size: 17px; margin-top: 16px; margin-bottom: 24px; }
+          .icp-hero-actions .fn-btn { width: 100%; }
+          .icp-hero-visual { justify-self: stretch; max-width: none; }
+          .fn-proof { margin-top: 20px; gap: 8px 20px; }
+          .icp-answer { padding: 48px 0; }
+          .icp-answer-h { font-size: 21px; }
+          .icp-answer-p { font-size: 17px; }
+          .icp-get-grid, .icp-why, .icp-steps, .icp-proof { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+          .icp-get-card, .icp-why-card, .icp-step { padding: 20px; }
+          .icp-proof-card { padding: 22px 20px; }
+          .icp-work { padding: 0 0 64px !important; }
+          .icp-work .icp-rail { padding-left: 20px !important; padding-right: 20px !important; }
+          .icp-founder { margin-top: 48px; padding-top: 32px; }
+          .icp-mid-ask { padding: 22px 20px; margin-top: 28px; }
           .icp-mid-ask .fn-btn { width: 100%; }
         }
         @media (max-width: 374px) {
           .icp-h1 { font-size: 32px; }
+          .icp .fn-container { padding-left: 16px; padding-right: 16px; }
           .icp-work .icp-rail { padding-left: 16px !important; padding-right: 16px !important; }
         }
       `}</style>

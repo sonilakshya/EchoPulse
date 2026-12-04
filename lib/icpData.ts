@@ -1,5 +1,6 @@
 import type { IcpKey } from './videos';
-import type { PricingCopy } from '@/components/Pricing';
+import { PILOT, PRESENCE, GROWTH } from './pricing';
+import type { IcpPlanCards } from '@/components/icp/ICPPricing';
 import type { PipelineConfig } from '@/components/icp/ICPPipelineAnimation';
 
 // ─── ICP landing-page data ───────────────────────────────────────────────────
@@ -109,6 +110,14 @@ export interface IcpData {
   heroHeadlineAccent?: string;
   /** Sub-headline under the H1. */
   heroSub: string;
+  /**
+   * A self-contained answer near the top of the page, written to be quoted on
+   * its own by AI tools: who EchoPulse serves here and what it does. No prices
+   * (the page appends those from lib/pricing.ts).
+   */
+  answer: string;
+  /** The pricing question this audience searches for; answered from lib/pricing.ts. */
+  priceQuestion: string;
   /** Primary + secondary SEO keywords for this segment (woven into copy). */
   keywords: string[];
   /** "Why this matters in 2026" — the honest problem/market-shift section. */
@@ -140,12 +149,11 @@ export interface IcpData {
   /** 3–5 segment-specific FAQs (also emitted as FAQPage JSON-LD). */
   faq: { q: string; a: string }[];
   /**
-   * Optional per-segment pricing feature copy. Same 3 tiers, same prices, same
-   * deliverable counts — only the WORDING of each feature line changes to read
-   * native to this audience. Omit it and the page renders the default homepage
-   * copy. DTC + business-owners intentionally omit it for now.
+   * Pricing card copy for this audience: a who-line and 4 to 5 highlights per
+   * plan, each true to that plan's scope in lib/pricing.ts. Prices are not
+   * set here. The full scope is on /pricing.
    */
-  pricingCopy?: PricingCopy;
+  planCards: IcpPlanCards;
 }
 
 export const icps: IcpData[] = [
@@ -163,10 +171,13 @@ export const icps: IcpData[] = [
     // agents skip video"), which is interesting but not about them. This leads
     // with the moment the listing is actually won or lost — the seller deciding
     // who markets their home — because that's the decision the reader is in.
-    heroHeadline: 'Sellers pick the agent who markets like a pro.',
-    heroHeadlineAccent: 'We make you look like one.',
+    heroHeadline: 'Listing reels and agent videos,',
+    heroHeadlineAccent: 'edited for you.',
     heroSub:
-      'Cinematic property reels, listing walkthroughs, personal-brand video, and Meta ads that book viewings instead of racking up views. You shoot on your phone or we direct the shoot. We edit. You list.',
+      'Shoot on your phone, or we direct the shoot. We edit the reels, post them, and keep your site and Google profile current so sellers find you.',
+    answer:
+      'EchoPulse Media is a done-for-you content studio for real estate agents and teams. We edit listing reels, walkthroughs and agent videos from footage you shoot on your phone, or we direct the shoot. We write neighborhood and market guide blogs, post everything you approve, and keep your website and Google Business Profile current so sellers and buyers find you on Google and in AI answers like ChatGPT. Short-form edits come back within 48 hours, and you work directly with the founder, Lakshya Soni.',
+    priceQuestion: 'How much does real estate video editing cost?',
     keywords: ['real estate video editing', 'property reels', 'listing video', 'real estate content marketing'],
     whyNow: {
       headline: 'Buyers tour online first.',
@@ -181,7 +192,7 @@ export const icps: IcpData[] = [
       { value: '73%', label: 'of homeowners prefer an agent who uses video (NAR, 2025)' },
       { value: '26%', label: 'of agents use video on every listing. That gap is your edge.' },
       { value: '48 hr', label: 'turnaround on short-form edits' },
-      { value: '2', label: 'free edits to start, no card' },
+      { value: '2', label: 'free edits to start' },
     ],
     pipeline: {
       input: { label: 'You shoot the listing', detail: 'Phone footage, or we direct the shoot' },
@@ -266,6 +277,41 @@ export const icps: IcpData[] = [
       linkLabel: 'Use the room-by-room listing video shot list',
       href: '/resources/listing-video-shot-list',
     },
+    // Pricing card copy: one who-line and 4 to 5 highlights per plan, each a
+    // restatement of the plan's scope in lib/pricing.ts. Prices come from
+    // lib/pricing.ts; the full scope is on /pricing.
+    planCards: {
+      pilot: {
+        who: 'For agents who want to see real work before paying monthly.',
+        points: [
+          '6 listing or agent-brand reels, edited to perform',
+          '2 just listed, just sold or market update posts',
+          '1 neighborhood or market guide blog (1,500 words, sourced)',
+          'Content audit and a 30-day listing-content plan',
+          'No retainer. You keep everything made.',
+        ],
+      },
+      presence: {
+        who: 'For agents who want to show up every week without filming more.',
+        points: [
+          '8 to 9 listing walkthroughs and market videos a month',
+          '8 just listed, just sold and area-guide posts a month',
+          '2 neighborhood or market guide blogs a month, written to rank on Google',
+          'Google Business Profile and neighborhood pages kept current',
+          'We schedule and post every approved piece',
+        ],
+      },
+      growth: {
+        who: 'For agents and teams ready to have content, site and search handled.',
+        points: [
+          '12 neighborhood and market guides a month, written to rank and get quoted by AI',
+          '20 social posts a month: listings, market updates and your brand',
+          '10 property reels, 10 clips and 2 full walkthrough edits a month',
+          'Listing or agent site rebuilt in month one, tuned every month after',
+          'Month-one audit of what ChatGPT, Claude, Gemini and Perplexity say about you',
+        ],
+      },
+    },
     faq: [
       { q: 'Do I have to shoot the footage myself?', a: 'Either works. If you have a phone or a drone and a steady hand, shoot it and send us the raw clips, and we will guide you on what to capture. If you would rather not, we direct the shot list so a local videographer (or you) captures exactly what the edit needs. Then we handle the cinematic edit, captions, music, and exports.' },
       // These were two FAQs asking the same question. One covered turnaround,
@@ -282,46 +328,6 @@ export const icps: IcpData[] = [
       { q: 'What formats do you deliver for?', a: 'Vertical reels for Instagram, TikTok, and YouTube Shorts; horizontal cuts for YouTube and listing-site embeds; and MLS/portal-ready MP4 exports. One shoot, every format you list on.' },
       { q: 'I tried a videographer once and the turnaround killed me. How is this different?', a: 'That is the exact frustration this is built for. You get a 48-hour standard cycle, a shared folder you drop footage into, revisions until you are satisfied, and one team that knows real estate shot grammar, not a one-off freelancer you have to re-brief every time.' },
     ],
-    // Same 3 tiers, same prices, same counts as the default. Only the wording
-    // reframes video toward listings/reels, blogs toward market-guide SEO,
-    // social toward listing + agent-brand content, ads toward booking viewings.
-    pricingCopy: {
-      pilot: [
-        'Onboarding strategy session (60 min, recorded) + brand brief',
-        '6 listing or agent-brand reels, edited to perform',
-        '2 static or carousel posts (just listed, just sold, market update), captions ready',
-        '1 long-form SEO blog (a neighborhood or market guide buyers search for)',
-        'Content audit + 30-day listing-content plan',
-        '48-hour turnaround on short-form edits, revised until you are happy',
-        'No retainer commitment. You keep everything made.',
-      ],
-      presence: [
-        'A 20 to 30 minute call every week: plan the week, go over the numbers, decide what to improve',
-        'Monthly content calendar, weekly shot list and help filming walkthroughs on your phone',
-        '8 to 9 listing walkthroughs, neighborhood videos and market updates a month, edited to perform',
-        '8 photo or carousel posts a month (just listed, just sold, area guides), captions ready',
-        'Up to 5 extra clips a month cut from listing tours you already have, free',
-        'A posting plan, and we schedule and post every approved piece for you',
-        'Free website tune-up in month one, then ongoing upgrades',
-        'Neighborhood and bio pages, Google Business Profile and structured data so sellers find you on Google and ChatGPT',
-        'Replies within 3 hours in the workday',
-      ],
-      growth: [
-        'A call every week: plan the week, go over the numbers, decide what to improve',
-        'Weekly audit: your numbers and the plan checked and adjusted every week, plus a monthly review of which listings pull leads',
-        'Month-one audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, with fixes ranked and tracked',
-        '12 long-form SEO blogs per month (neighborhood and market guides, written to rank on Google and get quoted by AI)',
-        '20 social posts per month (listings, market updates, personal-brand agent content)',
-        '10 property reels and listing cuts + 10 clipped pieces + 2 long-form (full walkthroughs, tours)',
-        'Conversion-built listing or agent site, rebuilt in month one and tuned every month after',
-        'Funnel optimization with lead tracking',
-        'A 30-day listing-content calendar every month',
-        'Onboarding strategy session + quarterly brand-brief refresh',
-        'Ad creatives included when you run ads: 6 a month (4 listing ads + 2 lead-gen ads built to book viewings)',
-        '48-hour turnaround on short-form edits, as standard',
-        '20% off any custom app or software build (IDX tools, lead portals, agent CRMs)',
-      ],
-    },
   },
 
   // ── 2. Founders & Operators — core segment ─────────────────────────────────
@@ -341,10 +347,13 @@ export const icps: IcpData[] = [
     // buyers now decide before they ever contact you, so being absent during
     // that window costs deals. That's a revenue problem, and founders take
     // revenue problems seriously.
-    heroHeadline: 'Your buyers decide before they ever contact you.',
-    heroHeadlineAccent: 'Be there when they do.',
+    heroHeadline: 'Done-for-you content for founders,',
+    heroHeadlineAccent: 'found on Google and AI.',
     heroSub:
-      'Most of the B2B decision happens before the first call: they read, they watch, they shortlist. We edit the video and write the LinkedIn posts that put you in that window, as one team. Blogs and ad creative come with the Growth plan. You record, we handle the rest.',
+      'You record. We edit your videos, write your LinkedIn posts and blogs, post them, and get you found on Google and in AI answers.',
+    answer:
+      'EchoPulse Media is a done-for-you content studio for founders and operators. We edit your short-form videos and podcast clips, write LinkedIn posts in your voice and SEO blogs on your category, post everything you approve, and keep your website ready so buyers who research you find you on Google and in AI answers like ChatGPT and Perplexity. Short-form edits come back within 48 hours, and you work directly with the founder, Lakshya Soni.',
+    priceQuestion: 'How much does done-for-you content for founders cost?',
     keywords: ['done-for-you content studio', 'founder-led content', 'content for SaaS founders', 'LinkedIn content for founders'],
     whyNow: {
       headline: 'Your buyers decide before they ever call.',
@@ -430,53 +439,48 @@ export const icps: IcpData[] = [
       { slug: 'websites-funnels',      name: 'Websites & Funnels', why: 'The destination that converts the attention into booked calls.',                                                        weight: 'Medium' },
     ],
     starterStack: 'Start with LinkedIn Ghostwriting + Short-Form Video + Blog. Add Automations once volume justifies it.',
+    // Pricing card copy: one who-line and 4 to 5 highlights per plan, each a
+    // restatement of the plan's scope in lib/pricing.ts. Prices come from
+    // lib/pricing.ts; the full scope is on /pricing.
+    planCards: {
+      pilot: {
+        who: 'For founders who want to see real work before paying monthly.',
+        points: [
+          '6 founder short-form edits: talking head, demo or podcast clip',
+          '2 LinkedIn posts or carousels in your voice',
+          '1 long-form SEO blog on your category (1,500 words, sourced)',
+          'Content audit and a 30-day inbound plan',
+          'No retainer. You keep everything made.',
+        ],
+      },
+      presence: {
+        who: 'For founders who want to show up every week without filming more.',
+        points: [
+          '8 to 9 founder short-form videos a month',
+          '8 LinkedIn posts or carousels a month in your voice',
+          '2 SEO blogs a month, written to rank on Google and get quoted by AI',
+          'A 20 to 30 minute call every week to plan and review the numbers',
+          'We schedule and post every approved piece',
+        ],
+      },
+      growth: {
+        who: 'For founders ready to have content, website and search handled.',
+        points: [
+          '12 SEO authority blogs a month, written to rank and get quoted by AI',
+          '20 social posts a month, led by LinkedIn',
+          '10 short-form edits, 10 clips and 2 long-form edits (YouTube or podcast) a month',
+          'Website rebuilt in month one to turn profile visits into booked calls',
+          'Month-one audit of what ChatGPT, Claude, Gemini and Perplexity say about you',
+        ],
+      },
+    },
     faq: [
       { q: 'Will the content actually sound like me, not a generic ghostwriter?', a: 'That is the whole point. We open with a recorded onboarding session of about an hour to pull your actual words, opinions, and hot takes, then build a brand brief every writer and editor reads before touching a draft. If the first batch does not sound like you, we redo it at no charge.' },
       { q: 'Can a small team actually handle a full content pipeline?', a: 'The studio is owner-operated. Lakshya Soni runs it, Shaurya leads design, and every deliverable gets senior review before it reaches you. The volume in Growth is scoped to what the team ships on a 48-hour cycle, not stretched past what it can actually review.' },
       { q: 'I already work with a freelancer or two. Can you slot in?', a: 'Yes. You can start by handing us the channel that eats the most of your time, often LinkedIn or video, and add more once you have seen the work. You do not have to fire anyone to start.' },
       { q: 'How much of my time does this take each month?', a: 'After onboarding, plan on 2 to 3 hours a month with us: the weekly call, batched approvals, and sending raw footage for video. The heavy lift is the onboarding interview up front. After that, you approve, we produce.' },
-      { q: 'Do you lock me into a contract?', a: 'No. After the $299 14-day Pilot, plans are month-to-month, cancel with 14 days written notice. We would rather earn the next month than trap you in it.' },
+      { q: 'Do you lock me into a contract?', a: 'No. After the $299 14-day Pilot, plans are month to month. We would rather earn the next month than trap you in it.' },
     ],
-    // Closest to the default. Explicitly founder-voiced: LinkedIn-led personal
-    // brand, category-authority SEO blogs, founder talking-head short-form,
-    // inbound pipeline framing.
-    pricingCopy: {
-      pilot: [
-        'Onboarding strategy session (60 min, recorded) + brand brief',
-        '6 founder short-form edits (talking head, demo, podcast clip)',
-        '2 LinkedIn posts or carousels in your voice, ready to post',
-        '1 long-form SEO blog (category authority, sourced)',
-        'Content audit + 30-day inbound plan',
-        '48-hour turnaround on short-form edits, revised until you are happy',
-        'No retainer commitment. You keep everything made.',
-      ],
-      presence: [
-        'A 20 to 30 minute call every week: plan the week, go over the numbers, decide what to improve',
-        'Monthly content calendar, weekly shot list and help filming',
-        '8 to 9 founder short-form videos a month (talking head, demo, podcast clips), edited to perform',
-        '8 LinkedIn posts or carousels a month in your voice, ready to post',
-        'Up to 5 extra clips a month cut from talks, podcasts or demos you already have, free',
-        'A posting plan, and we schedule and post every approved piece for you',
-        'Free website tune-up in month one, then ongoing upgrades',
-        'Comparison and use-case pages plus structured data so buyers find you on Google and ChatGPT',
-        'Replies within 3 hours in the workday',
-      ],
-      growth: [
-        'A call every week: plan the week, go over the numbers, decide what to improve',
-        'Weekly audit: your numbers and the plan checked and adjusted every week, plus a monthly review tied to inbound pipeline',
-        'Month-one audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, with fixes ranked and tracked',
-        '12 long-form SEO authority blogs per month, written to rank on Google and get quoted by AI',
-        '20 social posts per month, LinkedIn-led personal brand across your channels',
-        '10 founder short-form edits + 10 clipped content pieces + 2 long-form (YouTube, podcast)',
-        'Conversion-built site that turns profile visits into booked calls, rebuilt in month one and tuned monthly',
-        'Inbound funnel optimization with conversion tracking',
-        'A 30-day thought-leadership calendar every month',
-        'Onboarding strategy session + quarterly brand-brief refresh',
-        'Ad creatives included when you run ads: 6 a month (4 static + 2 video) to amplify your best posts',
-        '48-hour turnaround on short-form edits, as standard',
-        '20% off any custom app or software build (MVPs, dashboards, internal tools)',
-      ],
-    },
   },
 
   // ── 3. Coaches & Course Creators ───────────────────────────────────────────
@@ -494,10 +498,13 @@ export const icps: IcpData[] = [
     metaDescription:
       'Content and funnels for coaches and course creators running cohorts, ongoing programs or memberships: video and posts from $399 a month, funnels on Growth.',
     eyebrow: 'For Coaches & Course Creators',
-    heroHeadline: 'Fill your roster',
-    heroHeadlineAccent: 'without living in the DMs.',
+    heroHeadline: 'Content for coaches,',
+    heroHeadlineAccent: 'cut from your sessions.',
     heroSub:
-      'Content that fills the top of your funnel, ad creative that scales what works, and the nurture sequence that sells whether you run cohorts, an ongoing coaching program, or a membership. The machine runs when your energy does not.',
+      'Send us your talks, sessions and episodes. We turn them into short videos, posts and blogs, post them, and get you found on Google and in AI answers.',
+    answer:
+      'EchoPulse Media is a done-for-you content studio for coaches, consultants and course creators. We cut short videos from your talks, sessions and episodes, write authority posts and SEO blogs on the problems your clients search for, and post everything you approve. On the Growth plan we also rebuild the funnel and site that turn viewers into booked calls. Short-form edits come back within 48 hours, and you work directly with the founder, Lakshya Soni.',
+    priceQuestion: 'How much does a content agency for coaches cost?',
     keywords: ['content for coaches', 'course launch content', 'evergreen short-form', 'funnel content for creators'],
     whyNow: {
       headline: 'Cold traffic to a sales page',
@@ -587,6 +594,41 @@ export const icps: IcpData[] = [
       { slug: 'blog-production',       name: 'Blog Production',       why: 'Evergreen organic discovery for coaches who want SEO, not just paid.',                                                 weight: 'Medium' },
     ],
     starterStack: 'Start with Funnel + Automations (nurture) + Short-Form Video. Add Ad Creatives to scale once the funnel converts.',
+    // Pricing card copy: one who-line and 4 to 5 highlights per plan, each a
+    // restatement of the plan's scope in lib/pricing.ts. Prices come from
+    // lib/pricing.ts; the full scope is on /pricing.
+    planCards: {
+      pilot: {
+        who: 'For coaches who want to see real work before paying monthly.',
+        points: [
+          '6 short-form edits from your talks, sessions or episodes',
+          '2 authority posts or carousels, captions ready',
+          '1 long-form SEO blog that feeds your funnel (1,500 words, sourced)',
+          'Content audit and a 30-day content plan',
+          'No retainer. You keep everything made.',
+        ],
+      },
+      presence: {
+        who: 'For coaches who want to show up every week without filming more.',
+        points: [
+          '8 to 9 short-form videos a month from your talks and sessions',
+          '8 authority posts or carousels a month',
+          '2 SEO blogs a month on the problems your clients search for',
+          'Up to 5 extra clips a month from episodes you already have, free',
+          'We schedule and post every approved piece',
+        ],
+      },
+      growth: {
+        who: 'For coaches ready to have content, funnel and search handled.',
+        points: [
+          '12 SEO blogs a month that bring in and warm up future clients',
+          '20 authority and nurture posts a month',
+          '10 short-form edits, 10 clips and 2 long-form webinar or session cuts a month',
+          'Funnel and site rebuilt in month one, with conversion tracking',
+          'Month-one audit of what ChatGPT, Claude, Gemini and Perplexity say about you',
+        ],
+      },
+    },
     faq: [
       { q: 'I already have a course or coaching platform. Do you replace it?', a: 'No, we build the funnel that feeds it. Lead magnet, opt-in, nurture sequence, and booking or sales page that pour warm leads into whatever you already run on, whether that is a cohort platform, an ongoing coaching program, or a membership (Kajabi, Teachable, Thinkific, Skool, and the rest).' },
       { q: 'Can you edit my course modules too, not just marketing content?', a: 'Yes. Module editing, including lecture cuts, lower thirds, chapter markers, and branded intros, is part of our video service, alongside the evergreen short-form that fills your funnel.' },
@@ -602,46 +644,6 @@ export const icps: IcpData[] = [
       // built on trust.
       { q: 'Will the nurture automation feel fake or manipulative to my audience?', a: 'Only if a stranger writes it. We build the sequence from your own voice and the way you already talk to clients, so a message triggered by an email open reads like a personal follow-up rather than a drip campaign. You approve the sequence before it goes live and can pull any message that does not sound like you.' },
     ],
-    // Same tiers and counts. Video reframed to course promo, testimonial and
-    // results clips, and launch/webinar cuts; blogs to launch/nurture SEO;
-    // social to authority and audience-nurture; ads to launch and lead-magnet.
-    pricingCopy: {
-      pilot: [
-        'Onboarding strategy session (60 min, recorded) + brand brief',
-        '6 short-form edits from your talks, sessions or episodes',
-        '2 authority posts or carousels, captions ready',
-        '1 long-form SEO blog (a problem-aware article that feeds your funnel)',
-        'Content audit + 30-day content plan',
-        '48-hour turnaround on short-form edits, revised until you are happy',
-        'No retainer commitment. You keep everything made.',
-      ],
-      presence: [
-        'A 20 to 30 minute call every week: plan the week, go over the numbers, decide what to improve',
-        'Monthly content calendar, weekly shot list and help filming',
-        '8 to 9 short-form videos a month from your talks, episodes and sessions, edited to perform',
-        '8 authority posts or carousels a month, captions ready',
-        'Up to 5 extra clips a month cut from talks and episodes you already have, free',
-        'A posting plan, and we schedule and post every approved piece for you',
-        'Free website tune-up in month one, then ongoing upgrades',
-        'Program and topic pages plus structured data so clients find you on Google and ChatGPT',
-        'Replies within 3 hours in the workday',
-      ],
-      growth: [
-        'A call every week: plan the week, go over the numbers, decide what to improve',
-        'Weekly audit: your numbers and the plan checked and adjusted every week, plus a monthly review tied to opt-ins and enrollments',
-        'Month-one audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, with fixes ranked and tracked',
-        '12 long-form SEO blogs per month (problem-aware and nurture content, written to rank on Google and get quoted by AI)',
-        '20 nurture-and-authority social posts per month that fill your roster',
-        '10 short-form edits + 10 clipped content pieces + 2 long-form (program promo, webinar and session cuts)',
-        'Conversion-built funnel and site, rebuilt in month one and tuned every month after',
-        'Nurture funnel optimization with conversion tracking',
-        'A 30-day content calendar every month',
-        'Onboarding strategy session + quarterly brand-brief refresh',
-        'Ad creatives included when you run ads: 6 a month (4 lead-magnet and offer ads + 2 webinar video ads)',
-        '48-hour turnaround on short-form edits, as standard',
-        '20% off any custom app or software build (course platforms, membership portals, quiz funnels)',
-      ],
-    },
   },
 
   // ── 4. DTC & E-Commerce ────────────────────────────────────────────────────
@@ -654,10 +656,13 @@ export const icps: IcpData[] = [
     metaDescription:
       'Ad creative for DTC and e-commerce brands: 6 static and video ads a month on the $1,997 Growth plan, plus short-form edits and landing pages.',
     eyebrow: 'For DTC & E-Commerce Brands',
-    heroHeadline: 'Creative dies in days.',
-    heroHeadlineAccent: 'We refill the tank on subscription.',
+    heroHeadline: 'DTC content and ad creative,',
+    heroHeadlineAccent: 'made every month.',
     heroSub:
-      'Fresh static and video ads every week, plus the store, the funnels, and the email. Fatigue stops killing your CPA, so you test and the winners scale.',
+      'Short videos, posts and SEO blogs every month, plus fresh static and video ads when you run them. Your brand gets found on Google and in AI answers.',
+    answer:
+      'EchoPulse Media is a done-for-you content studio that also works with DTC and e-commerce brands. We edit short-form and UGC-style videos from footage you already have, make posts and SEO blogs, and post everything you approve. On the Growth plan you also get 6 ad creatives a month when you run ads, and a rebuilt site with conversion tracking. Short-form edits come back within 48 hours, and you work directly with the founder, Lakshya Soni.',
+    priceQuestion: 'How much does DTC ad creative and content cost?',
     keywords: ['DTC ad creative', 'UGC video ads', 'ad creative subscription', 'ecommerce content'],
     whyNow: {
       headline: 'Creative fatigue is the bottleneck now.',
@@ -676,7 +681,7 @@ export const icps: IcpData[] = [
       { value: '6/mo', label: 'ad creatives on Growth, 4 static and 2 video' },
       { value: '3-5', label: 'hook variations cut from each ad that is working' },
       { value: '48 hr', label: 'turnaround on short-form edits' },
-      { value: '2', label: 'free edits to start, no card' },
+      { value: '2', label: 'free edits to start' },
     ],
     pipeline: {
       input: { label: 'You send product and brief', detail: 'Product footage, UGC, or brand assets' },
@@ -754,6 +759,41 @@ export const icps: IcpData[] = [
       { slug: 'blog-production',  name: 'SEO Content',                 why: 'Product and education content for brands playing the organic long game.',                        weight: 'Medium' },
     ],
     starterStack: 'Start with the Ad Creatives subscription + Video Editing. Add Email/SMS automations to lift LTV.',
+    // Pricing card copy: one who-line and 4 to 5 highlights per plan, each a
+    // restatement of the plan's scope in lib/pricing.ts. Prices come from
+    // lib/pricing.ts; the full scope is on /pricing.
+    planCards: {
+      pilot: {
+        who: 'For brands that want to see real work before paying monthly.',
+        points: [
+          '6 short-form video edits from footage you already have',
+          '2 static or carousel posts, captions ready',
+          '1 long-form SEO blog (1,500 words, sourced)',
+          'Content audit and a 30-day plan',
+          'No retainer. You keep everything made.',
+        ],
+      },
+      presence: {
+        who: 'For brands that want fresh content every week without more shoots.',
+        points: [
+          '8 to 9 short-form videos a month, edited to perform',
+          '8 photo or carousel posts a month, captions ready',
+          '2 SEO blogs a month on what your buyers search for',
+          'Up to 5 extra clips a month from footage you already have, free',
+          'We schedule and post every approved piece',
+        ],
+      },
+      growth: {
+        who: 'For brands ready to have content, website and search handled.',
+        points: [
+          '12 SEO blogs a month, written to rank on Google and get quoted by AI',
+          '10 short-form edits, 10 clips and 2 long-form edits a month',
+          '20 social posts a month across the platforms your buyers use',
+          'Website rebuilt in month one, with conversion tracking',
+          'When you run ads: 6 ad creatives a month (4 static, 2 video)',
+        ],
+      },
+    },
     faq: [
       { q: 'How many ad variants do I get per month?', a: 'On Growth, 6 a month: 4 static and 2 video, plus 3 to 5 hook variations cut from whichever ad is working. Ads are not in the Presence Engine. If you need more volume than that, it is a Custom scope, agreed in writing on a call before you pay.' },
       { q: 'Do you do UGC-style ads or only polished brand content?', a: 'Both. UGC-style is quicker and cheaper to make in volume, so we use it to test more ideas, and we keep polished work for the concepts that prove themselves. We mix formats and let your own results decide what scales.' },
@@ -779,10 +819,13 @@ export const icps: IcpData[] = [
     metaDescription:
       'Content and websites for local and national service businesses: video, posts, 2 SEO blogs and your Google profile from $399 a month, 12 blogs on Growth. 2 free edits first.',
     eyebrow: 'For Local and National Service Businesses',
-    heroHeadline: 'Get inbound leads',
-    heroHeadlineAccent: 'instead of chasing cold ones.',
+    heroHeadline: 'Content for service businesses,',
+    heroHeadlineAccent: 'found on Google and AI.',
     heroSub:
-      'Content that ranks, a site that converts, and automations that catch every lead, while you run the business instead of the outreach treadmill.',
+      'We make your videos, posts and blogs, keep your site and Google profile current, and post it all, so customers searching for what you do find you.',
+    answer:
+      'EchoPulse Media is a done-for-you content studio for business owners and service companies, local or national. We make short videos from job, shop and team footage, write SEO blogs on what your customers search for, post everything you approve, and keep your website and Google Business Profile current so customers find you on Google and in AI answers. Short-form edits come back within 48 hours, and you work directly with the founder, Lakshya Soni.',
+    priceQuestion: 'How much does content marketing for a service business cost?',
     keywords: ['content marketing for local business', 'inbound lead content', 'content for service businesses', 'SEO lead generation'],
     whyNow: {
       headline: 'Outbound gets more expensive every year.',
@@ -869,6 +912,41 @@ export const icps: IcpData[] = [
       { slug: 'ad-creatives',          name: 'Ad Creatives',          why: 'Paid to accelerate once the organic base is proven.',                                              weight: 'Medium' },
     ],
     starterStack: 'Start with Blog/SEO + Websites & Funnels + Automations.',
+    // Pricing card copy: one who-line and 4 to 5 highlights per plan, each a
+    // restatement of the plan's scope in lib/pricing.ts. Prices come from
+    // lib/pricing.ts; the full scope is on /pricing.
+    planCards: {
+      pilot: {
+        who: 'For business owners who want to see real work before paying monthly.',
+        points: [
+          '6 short-form edits from job, shop or team footage you already have',
+          '2 static or carousel posts, captions ready',
+          '1 long-form SEO blog on what your customers search for',
+          'Content audit and a 30-day plan',
+          'No retainer. You keep everything made.',
+        ],
+      },
+      presence: {
+        who: 'For business owners who want to show up every week without filming more.',
+        points: [
+          '8 to 9 short-form videos a month',
+          '8 photo or carousel posts a month, captions ready',
+          '2 SEO blogs a month on what your customers search for',
+          'Google Business Profile, pages and structured data kept current',
+          'We schedule and post every approved piece',
+        ],
+      },
+      growth: {
+        who: 'For business owners ready to have content, website and search handled.',
+        points: [
+          '12 SEO blogs a month, written to rank on Google and get quoted by AI',
+          'Website rebuilt in month one, with conversion tracking',
+          'Month-one audit of your site, Google profile and what AI tools say about you',
+          '20 social posts and 10 short-form edits a month',
+          'A call every week and a weekly check of your numbers and plan',
+        ],
+      },
+    },
     faq: [
       { q: 'How long until SEO content actually brings in leads?', a: 'Honest answer: SEO and blogging typically take 3 to 6 months before meaningful organic traffic. That is industry standard, not something anyone can compress. The upside is it compounds: once it ranks, it brings leads month after month at a fraction of outbound cost. We set these timelines in writing before month one.' },
       { q: 'Will this work with the CRM and tools I already use?', a: 'Usually yes. Automations route leads into the CRM, calendar or job-management tool you already run on rather than forcing you onto new software. Tell us your stack on the onboarding call. If a direct integration does not exist we build a bridge with Zapier, Make or a webhook so leads still land where your team actually works.' },
@@ -881,4 +959,22 @@ export const icps: IcpData[] = [
 
 export function getIcp(key: string): IcpData | undefined {
   return icps.find((i) => i.key === key);
+}
+
+/** One sentence on price, from lib/pricing.ts, appended to each page's answer. */
+export function icpPriceSentence(): string {
+  return `Plans start with 2 free edits, then a ${PILOT.priceLabel} 14-day ${PILOT.name}. ${PRESENCE.name} is ${PRESENCE.priceLabel} a month and ${GROWTH.name} is ${GROWTH.priceLabel} a month, both month to month.`;
+}
+
+/**
+ * The FAQ shown on an ICP page and emitted as its FAQPage JSON-LD, so the two
+ * always match: the audience's pricing question first (answered from
+ * lib/pricing.ts), then the page's own questions.
+ */
+export function icpFaq(data: IcpData): { q: string; a: string }[] {
+  const price = {
+    q: data.priceQuestion,
+    a: `At EchoPulse Media you can start with 2 free edited videos, then a ${PILOT.priceLabel} ${PILOT.name}: 14 days, 6 short-form edits, 2 posts and 1 SEO blog, paid once. ${PRESENCE.name} is ${PRESENCE.priceLabel} a month for 8 to 9 short-form videos, 8 posts and 2 SEO blogs a month, with posting and a weekly call. ${GROWTH.name} is ${GROWTH.priceLabel} a month for 12 SEO blogs, 20 social posts and 22 video edits a month, a website rebuilt in month one and a month-one audit of what AI tools say about you. Both monthly plans are month to month. Every line of each plan is on the pricing page.`,
+  };
+  return [price, ...data.faq];
 }
