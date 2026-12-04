@@ -33,7 +33,7 @@ export default function GuidesSection({
           <Link href="/blog" className="gd-all">All guides <span aria-hidden="true">→</span></Link>
         </div>
         <ul className="gd-grid">
-          {guides.map((g) => (
+          {guides.slice(0, 3).map((g) => (
             <li key={g.slug}>
               <Link href={`/blog/${g.slug}`} data-cursor-hover className="gd-card">
                 <span className="gd-cover">
