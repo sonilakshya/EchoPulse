@@ -553,3 +553,49 @@ with WebFetch on 2026-12-05.
     EchoPulse claims: prices match lib/pricing.ts yes ($299 Pilot, 14 days, 60-min recorded session and brand brief, month-to-month); client or experience claims none
     Competitors and people: clean (FounderWord, Shopify, G2, Success, iubenda, Entrepreneur, HubSpot described from their own pages)
     Google guidelines: clean (illustrations labelled; no fake experience; fair housing section quotes the regulation and says it is not legal advice)
+
+Note: the Part D verdicts above were run on the first draft. The post was revised on 2026-12-05
+(coordinator request); independent G9 and G9F reviewers will run on the revised file.
+
+---
+
+# Part E. Revision research (2026-12-05, all opened with WebFetch today)
+
+Every quote below is word for word as WebFetch returned it (tool limit about 125 characters).
+
+| # | Use in post | URL | Quote | Primary? |
+| --- | --- | --- | --- | --- |
+| E1 | Google AI content review | https://developers.google.com/search/docs/fundamentals/using-gen-ai-content | "It is critical to manually factcheck and review all AI-generated content for accuracy and trustworthiness before publishing." (no last-updated date shown) | Primary |
+| E2 | Google automation / spam | https://developers.google.com/search/blog/2023/02/google-search-and-ai-content | Title "Google Search's guidance about AI-generated content", dated "Wednesday, February 8, 2023"; "Using automation[dashes in source]including AI[dashes]to generate content with the primary purpose of manipulating ranking in search results" (post quotes only the part after "automation") | Primary |
+| E3 | LinkedIn AI profile writing | https://www.linkedin.com/help/linkedin/answer/a1444194 | Title "Enhance your profile with LinkedIn's Profile Writing Assistance"; "This feature is available only to a select group of LinkedIn Premium subscribers."; buttons "Show me options" (headline) and "Show me an option" (About); "Last updated: 1 day ago" | Primary |
+| E4 | Opendoor formula | https://www.opendoor.com/articles/how-to-build-a-personal-brand-as-a-real-estate-agent | "I help [target client] in [market/area] [achieve specific outcome] by [your unique approach or differentiator]." (page calls it a unique value proposition); "Updated April 20, 2026" | Primary for its own content |
+| E5 | Entrepreneurs HQ formula | https://entrepreneurshq.com/personal-branding-statement-examples/ | "I help [audience] get [outcome] through [method or POV], backed by [proof]."; "Anything below 8 out of 10 needs another draft."; "Updated: July 28, 2026"; no real estate example | Primary for its own content |
+| E6 | April Dunford statement | https://www.aprildunford.com/ | Headline "Tighten Your Positioning and Build a Pitch that Sells."; "I help B2B tech companies tighten and fine-tune their positioning, and build a killer sales pitch that drives revenue." (19 words, our count) | Primary (own site) |
+| E7 | Amy Porterfield statement | https://www.amyporterfield.com/ | Headline "Modern Online Marketing. Million-Dollar Women."; "So now, it's my mission to help female founders master their business without being left to follow advice that doesn't align, doesn't sit well, or doesn't understand where we truly want to go in our careers and lives." (38 words, our count; the tool also returned the opening portion as a separate quote) | Primary (own site) |
+| E8 | Justin Welsh statement | https://www.justinwelsh.me/ | Headline "Hi, I'm Justin Welsh."; "I'm a writer, 8-figure solopreneur, former tech executive and investor, serial relocator, and craft beer lover." (16 words) | Primary (own site) |
+| E9 | SERHANT. statement | https://serhant.com/ | Headline "Make a Move For Your Future"; "Earth's Most Followed and Subscribed to Real Estate Brand" (9 words) | Primary (own site) |
+| E10 | Shopify 4 Cs and definition | https://www.shopify.com/blog/personal-brand-statement | "A personal brand statement is a short paragraph focusing on your strengths and expertise" (truncated); 4 Cs: Clarity, Consistency, Credibility, Competitiveness (names from the page; descriptions summarised by the tool); "Updated on Dec 1, 2026"; does not address mentioning your company | Primary for its own content |
+| E11 | FounderWord process | https://founderword.com/guides/personal-brand-positioning-statement | Four passes and "A 45-minute solo workshop" heading; mistakes list; "Your content pillars come from the unique view and the buyer problem, not from a trending list."; "CTAs point at one next step: a DM prompt, a list, a site page or a call."; no Geoffrey Moore mention; tests pass/fail, no score; no place field | Competitor |
+| E12 | Gap re-check, all 5 top results | Shopify, Success, G2, iubenda, Entrepreneur | Each answered "No" to a scored test and "No" to a real estate agent example (quotes in Part D gap check and the revision session) | n/a |
+| E13 | Moore origin | https://groups.csail.mit.edu/mac/users/hal/misc/elevator.html and https://en.wikipedia.org/wiki/Crossing_the_Chasm | "This template comes from Crossing the Chasm, by Geoffrey Moore."; "1991 marketing book by Geoffrey A. Moore."; "(1991, revised 1999 and 2014)" | Secondary |
+
+Re-confirmed today (unchanged figures): NAR 90%, 92%, 88%, 7,125, July 2025 to June 2026, 5 Nov 2026;
+LinkedIn 77%, 83%, 1,299, 14 Jan to 5 Feb 2026, 10 Jun 2026; Real Estate News 4 in 10 and 1%;
+ICF 122,974 (15 Sep 2025); 24 CFR 100.75 text; LinkedIn Help headline/About (no limit), custom URL
+3 to 100; Google bylines and ProfilePage quotes; YouGov 85% (no source or method named, 24 Feb 2022);
+PR Daily 82% ("...communicates openly via", 28 Mar 2012; no survey name in the article); HubSpot
+"75% of Americans trust someone with a personal brand," and "63% are likely to buy from someone with
+a personal brand."; Brand Builders Group trends page has neither 75% nor 63%.
+
+Our numbers in the revision: workshop timings (our suggestion, labelled); 60 minutes total; 10 post
+angles (illustration); "I help" example 18 words; public statement scores and word counts (our
+arithmetic); "15 phrases" in the prompt is a placeholder instruction, not a claim.
+
+Dropped as unverifiable in the revision:
+- No real statement from a named real estate agent's own site was quoted (SERHANT. is a brokerage
+  brand line); no named coach site gave a single positioning line besides Amy Porterfield's.
+- Marie Forleo (marieforleo.com): homepage has no line saying who she helps; only a podcast blurb,
+  not used.
+- LinkedIn "Write with AI" label: seen only on a mirror site; LinkedIn's own page says "Show me
+  options", so the post names neither label beyond "Profile Writing Assistance".
+- Shopify's one-line descriptions of the 4 Cs were tool summaries, so the post gives only the names.
