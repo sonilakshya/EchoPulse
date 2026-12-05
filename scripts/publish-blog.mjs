@@ -1549,7 +1549,7 @@ async function publishOne(post, { client, dryRun, force, refresh, newCover, now 
   // 0a2. one live post per question: a near-duplicate is a refresh, never a new post
   if (!refresh && !force && !post.legacy) {
     let rows = null;
-    try { rows = await reader.fetch(`*[_type == "blog" && defined(slug.current)]{ "slug": slug.current, title, targetQuery }`); } catch { /* reported below */ }
+    try { rows = await reader.fetch(`*[_type == "blog" && defined(slug.current) && !(_id in path("drafts.**"))]{ "slug": slug.current, title, targetQuery }`); } catch { /* reported below */ }
     if (!rows) {
       if (!dryRun) throw new Error('Could not read the live post list to check for duplicate topics. Nothing was published; retry once.');
       console.log('  topic:     duplicates NOT checked (no network in this dry run)');

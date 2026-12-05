@@ -11,3 +11,4 @@ Appended automatically by scripts/publish-blog.mjs. Do not edit by hand.
 | 2026-12-03T10:22:46.308Z | meta-andromeda-explained-2026 | blog-meta-andromeda-explained-2026 | https://echopulse.media/blog/meta-andromeda-explained-2026 |
 | 2026-12-03T15:10:18.295Z | ad-creative-fatigue-meta-ads-2026 (refresh) | mDk5f7opNV671LGAduuWAe | https://echopulse.media/blog/ad-creative-fatigue-meta-ads-2026 |
 | 2026-12-03T15:10:27.813Z | ad-creative-fatigue-meta-ads-2026 (refresh) | mDk5f7opNV671LGAduuWAe | https://echopulse.media/blog/ad-creative-fatigue-meta-ads-2026 |
+| 2026-12-05T17:30:13.988Z | personal-brand-positioning-statement | blog-personal-brand-positioning-statement | https://echopulse.media/blog/personal-brand-positioning-statement |
