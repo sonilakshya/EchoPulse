@@ -45,7 +45,26 @@ export interface OfferSection {
   table?: { caption: string; head: string[]; rows: string[][]; note?: string };
 }
 
+/** Line icons drawn in components/videoOffer/Icons.tsx. */
+export type OfferIcon =
+  | 'coach' | 'consult' | 'founder' | 'home' | 'youtube' | 'folder' | 'cut' | 'review' | 'upload'
+  | 'phone' | 'call' | 'map' | 'gift' | 'captions' | 'workbook' | 'shorts' | 'thumb' | 'chat' | 'film';
+
+/** A second clause shown in orange after a heading (the house headline move). */
+type Accent = { accent?: string };
+
+export interface CompareColumn {
+  name: string;
+  price: string;
+  best: string;
+  ours?: boolean;
+  /** One value per CompareData.rows label, in the same order. */
+  values: string[];
+}
+
 export interface VideoOfferPage {
+  /** Which hero visual and real-work player the page gets. */
+  kind: 'youtube' | 'course';
   path: string;
   track: string;
   metaTitle: string;
@@ -54,18 +73,30 @@ export interface VideoOfferPage {
   serviceType: string;
   audience: string;
   breadcrumb: { name: string; href: string }[];
-  hero: { line1: string; accent: string; sub: string; facts: { value: string; label: string }[] };
+  hero: {
+    line1: string;
+    accent: string;
+    sub: string;
+    facts: { value: string; label: string }[];
+    /** Short ticked lines under the asks. */
+    chips: string[];
+    secondary: { label: string; href: string };
+  };
   answer: { q: string; a: string[] };
-  gets: { heading: string; intro: string; items: { title: string; body: string }[]; notIncluded: string[] };
-  steps: { heading: string; items: { title: string; body: string }[] };
-  plans: { heading: string; intro: string; cards: OfferCard[]; mainPlan: OfferPlan };
+  whoFor: { heading: string; intro: string; items: { icon: OfferIcon; title: string; body: string }[] } & Accent;
+  problem: { heading: string; items: string[]; turn: string } & Accent;
+  work: { heading: string; intro: string; note: string } & Accent;
+  gets: { heading: string; intro: string; items: { title: string; body: string; icon: OfferIcon }[]; notIncluded: string[]; notHeading: string } & Accent;
+  steps: { heading: string; intro?: string; items: { title: string; body: string; icon: OfferIcon; when?: string }[] } & Accent;
+  plans: { heading: string; intro: string; cards: OfferCard[]; mainPlan: OfferPlan; door?: { title: string; body: string } } & Accent;
+  compare: { heading: string; intro: string; rows: string[]; cols: CompareColumn[] } & Accent;
   sections: OfferSection[];
   founder: { heading: string; paras: string[] };
   proof: { heading: string; paras: string[]; video?: { id: string; title: string; label: string } };
   fit: { yes: string[]; no: string[] };
   faq: { q: string; a: string }[];
   links: { heading: string; items: { href: string; label: string; body: string }[] };
-  close: { heading: string; body: string; secondary: { label: string; href: string } };
+  close: { heading: string; body: string; secondary: { label: string; href: string } } & Accent;
 }
 
 const READ = '6 December 2026';
@@ -75,6 +106,7 @@ const READ = '6 December 2026';
 /* ------------------------------------------------------------------------ */
 
 export const YOUTUBE_PAGE: VideoOfferPage = {
+  kind: 'youtube',
   path: '/youtube-video-editing',
   track: 'youtube_editing',
   metaTitle: 'YouTube Video Editing Service for Coaches and Consultants',
@@ -97,6 +129,8 @@ export const YOUTUBE_PAGE: VideoOfferPage = {
       { value: CHANNEL.priceLabel, label: 'a month, month-to-month' },
       { value: '2 free', label: 'edits before you pay anything' },
     ],
+    chips: ['5 long-form edits a month', '20 Shorts cut from them', 'A thumbnail for every video', 'Month-to-month'],
+    secondary: { label: 'See the price', href: '#plans' },
   },
   answer: {
     q: "What does EchoPulse's YouTube editing service include?",
@@ -104,16 +138,46 @@ export const YOUTUBE_PAGE: VideoOfferPage = {
       `EchoPulse Media edits YouTube videos for coaches, consultants and business owners. The ${CHANNEL.name} plan is ${CHANNEL.priceLabel} a month, month-to-month: 5 long-form edits, 20 Shorts cut from them, a thumbnail for every long video and a weekly check-in. You can start with 2 free short edits from footage you already have.`,
     ],
   },
-  gets: {
-    heading: `What ${CHANNEL.priceLabel} a month buys`,
-    intro: 'One plan, one price, and every line below is something you can count at the end of the month.',
+  whoFor: {
+    heading: 'Built for people who teach, sell or advise',
+    accent: 'on camera',
+    intro: 'If your videos exist to bring in clients, not to chase views for their own sake, this plan was made for you.',
     items: [
-      { title: '5 long-form edits', body: 'Workshops, talks, interviews or talking-head videos cut for watch time: retakes and dead air out, pacing tightened, captions, music, lower thirds, colour and sound levelled.' },
-      { title: '20 Shorts from those videos', body: 'The strongest moments cut vertical, captioned and opened with a hook, ready for YouTube Shorts, Reels, TikTok and LinkedIn.' },
-      { title: 'A thumbnail per video', body: 'Designed to YouTube’s spec (JPG or PNG, at least 640 pixels wide) and tested at phone size, where most people decide.' },
-      { title: 'Titles, chapters and captions', body: 'Suggested titles and chapter markers for each upload, plus a caption file checked by a person, not left to auto-captions.' },
-      { title: 'A weekly check-in', body: 'A short call on what to film next, what to cut from the last one and which videos could become a course or a lead magnet.' },
-      { title: 'Re-done until it is right', body: `${PROMISES.revisions}. No revision count to ration. ${PROMISES.ownership}.` },
+      { icon: 'coach', title: 'Business coaches', body: 'Workshop replays, group Q and A calls and talking-head lessons, cut into videos that show a prospect how you think before they book.' },
+      { icon: 'consult', title: 'Consultants', body: 'Frameworks, opinions and client stories (with written permission) that let a buyer judge your expertise before the first call.' },
+      { icon: 'founder', title: 'Founders and business owners', body: 'Explainers, behind-the-build updates and founder stories, edited so the point arrives early and the viewer stays for it.' },
+      { icon: 'home', title: 'Real estate agents', body: 'Market updates, neighbourhood guides and buyer explainers that keep you the agent people already feel they know.' },
+    ],
+  },
+  problem: {
+    heading: 'You already recorded it.',
+    accent: 'It is still sitting in a folder.',
+    items: [
+      'Editing one long video takes the evening you meant to spend on clients.',
+      'The Shorts never get cut, so the best minute of every video reaches nobody.',
+      'One freelancer edits, another makes thumbnails, and you manage both of them.',
+      'Uploads stop the week you get busy, and the channel goes quiet for a month.',
+    ],
+    turn: 'The Channel plan takes the editing, the Shorts and the thumbnails off your list for one monthly price. You record and approve. That is the whole job.',
+  },
+  work: {
+    heading: 'Real edits,',
+    accent: 'not mockups',
+    intro: 'Long-form YouTube edits and Shorts EchoPulse cut for clients. Press play on the long video, or hover over or tap a Short to watch it.',
+    note: 'Every clip here is client work from [our work page](/work). Shorts play muted.',
+  },
+  gets: {
+    heading: `What ${CHANNEL.priceLabel} a month buys,`,
+    accent: 'line by line',
+    intro: 'One plan, one price, and every line below is something you can count at the end of the month.',
+    notHeading: 'Not included',
+    items: [
+      { icon: 'film', title: '5 long-form edits', body: 'Workshops, talks, interviews or talking-head videos cut for watch time: retakes and dead air out, pacing tightened, captions, music, lower thirds, colour and sound levelled.' },
+      { icon: 'shorts', title: '20 Shorts from those videos', body: 'The strongest moments cut vertical, captioned and opened with a hook, ready for YouTube Shorts, Reels, TikTok and LinkedIn.' },
+      { icon: 'thumb', title: 'A thumbnail per video', body: 'Designed to YouTube’s spec (JPG or PNG, at least 640 pixels wide) and tested at phone size, where most people decide.' },
+      { icon: 'captions', title: 'Titles, chapters and captions', body: 'Suggested titles and chapter markers for each upload, plus a caption file checked by a person, not left to auto-captions.' },
+      { icon: 'call', title: 'A weekly check-in', body: 'A short call on what to film next, what to cut from the last one and which videos could become a course or a lead magnet.' },
+      { icon: 'review', title: 'Re-done until it is right', body: `${PROMISES.revisions}. No revision count to ration. ${PROMISES.ownership}.` },
     ],
     notIncluded: [
       'Filming. You record; we edit. If you are not recording yet, start with the free edits from any footage you have.',
@@ -122,16 +186,19 @@ export const YOUTUBE_PAGE: VideoOfferPage = {
     ],
   },
   steps: {
-    heading: 'From raw recording to upload',
+    heading: 'From raw recording to upload,',
+    accent: 'in four steps',
+    intro: 'The same loop every week. You spend your time in front of the camera and on the approval, nowhere else.',
     items: [
-      { title: 'Send the recording', body: 'Drop the files in a shared folder: Zoom, a camera card, your phone or a webinar replay. One line on who the video is for is enough.' },
-      { title: 'We cut the long video', body: 'Story first: the point you are making stays, the throat clearing goes. Captions, music, graphics and sound follow.' },
-      { title: 'We cut the Shorts', body: 'Four Shorts from each long video on average, each one able to stand alone without the full episode.' },
-      { title: 'You approve, then upload', body: 'Comments on the timestamp, changes made, files handed over with the thumbnail, title ideas and chapters.' },
+      { icon: 'folder', title: 'Send the recording', body: 'Drop the files in a shared folder: Zoom, a camera card, your phone or a webinar replay. One line on who the video is for is enough.' },
+      { icon: 'cut', title: 'We cut the long video', body: 'Story first: the point you are making stays, the throat clearing goes. Captions, music, graphics and sound follow.' },
+      { icon: 'shorts', title: 'We cut the Shorts', body: 'Four Shorts from each long video on average, each one able to stand alone without the full episode.' },
+      { icon: 'upload', title: 'You approve, then upload', body: 'Comments on the timestamp, changes made, files handed over with the thumbnail, title ideas and chapters.' },
     ],
   },
   plans: {
-    heading: 'One plan for the channel, two ways to start',
+    heading: 'One plan for the channel,',
+    accent: 'two ways to start',
     intro: 'Try the editing for free, then keep the channel edited every month. If the videos would also make a course, that is a fixed price, quoted in writing.',
     mainPlan: CHANNEL,
     cards: [
@@ -164,6 +231,51 @@ export const YOUTUBE_PAGE: VideoOfferPage = {
         forLine: 'Your best YouTube videos, cut into a mini course that sells or books calls.',
         lines: ['4 to 6 lessons plus a welcome lesson', 'Workbook, captions and thumbnails', 'Uploaded into your course platform'],
         cta: { label: 'See the Course Sprint', href: '/coaches/course-video-editing' },
+      },
+    ],
+  },
+  compare: {
+    heading: 'EchoPulse, a freelancer,',
+    accent: 'or doing it yourself',
+    intro: 'Three honest ways to keep a channel edited. Each one suits someone, so pick the one that fits your week.',
+    rows: ['Who edits', 'What you get', 'Your time', 'Commitment', 'Beyond the edit'],
+    cols: [
+      {
+        name: `EchoPulse ${CHANNEL.name}`,
+        price: `${CHANNEL.priceLabel} a month`,
+        best: 'Best if you want the whole channel off your plate.',
+        ours: true,
+        values: [
+          'A small team led by Lakshya, so there is cover when one person is away',
+          '5 long-form edits, 20 Shorts, a thumbnail per video, titles and chapters',
+          'Record, then approve. One short check-in a week',
+          'Month-to-month',
+          'The same team can build the course, the site and the search around the channel',
+        ],
+      },
+      {
+        name: 'A freelancer',
+        price: 'Set per video or per month',
+        best: 'Best if you enjoy managing people and want the lowest price per video.',
+        values: [
+          'One person. When they are busy or gone, the uploads stop',
+          'Usually the edit only. Shorts and thumbnails cost extra or need another person',
+          'You write the briefs, chase the deadlines and check the work',
+          'Per job or per month, on the freelancer’s terms',
+          'Editing only',
+        ],
+      },
+      {
+        name: 'Doing it yourself',
+        price: 'Software plus your evenings',
+        best: 'Best if you are just starting and you enjoy editing.',
+        values: [
+          'You',
+          'Whatever you finish this week',
+          'Every cut, caption, thumbnail and upload',
+          'Nothing to cancel',
+          'Everything else stays on your list',
+        ],
       },
     ],
   },
@@ -277,7 +389,8 @@ export const YOUTUBE_PAGE: VideoOfferPage = {
     ],
   },
   close: {
-    heading: 'Send one recording. See what comes back.',
+    heading: 'Send one recording.',
+    accent: 'See what comes back.',
     body: 'Book a 15-minute call to talk about the channel, or start with 2 free edits from footage you already have.',
     secondary: { label: 'Or get 2 free edits first', href: '/free-edits' },
   },
@@ -288,6 +401,7 @@ export const YOUTUBE_PAGE: VideoOfferPage = {
 /* ------------------------------------------------------------------------ */
 
 export const COURSE_PAGE: VideoOfferPage = {
+  kind: 'course',
   path: '/coaches/course-video-editing',
   track: 'course_editing',
   metaTitle: 'Course Video Editing for Coaches, Plus YouTube to Course',
@@ -310,6 +424,8 @@ export const COURSE_PAGE: VideoOfferPage = {
       { value: '~3 weeks', label: 'with the date agreed in writing' },
       { value: '1 free', label: 'lesson edited after a call' },
     ],
+    chips: ['One fixed price, date in writing', 'Kajabi, Skool, Thinkific or Teachable', 'First lesson edited free after a call'],
+    secondary: { label: 'See the price', href: '#plans' },
   },
   answer: {
     q: 'Who can edit my course videos or turn my YouTube videos into a course?',
@@ -317,16 +433,46 @@ export const COURSE_PAGE: VideoOfferPage = {
       `EchoPulse Media edits course videos for coaches, consultants and course creators, and turns their own YouTube videos or workshop recordings into a short course, free as a lead magnet or paid. The ${COURSE_SPRINT.name} is ${COURSE_SPRINT.priceLabel}, fixed: 4 to 6 lessons plus a welcome lesson, a workbook, captions and thumbnails, uploaded into Kajabi, Skool, Thinkific or Teachable in about 3 weeks.`,
     ],
   },
-  gets: {
-    heading: 'What the Course Sprint includes',
-    intro: 'Everything between "I have recordings" and "the course is live", for one price agreed before we start.',
+  whoFor: {
+    heading: 'For coaches and consultants',
+    accent: 'with a course stuck in their recordings',
+    intro: 'You have taught the material a hundred times. It just never left Zoom, your hard drive or your YouTube channel.',
     items: [
-      { title: 'We pick the lessons', body: 'We watch your recordings or YouTube library, pick what teaches best and send you a module map to approve before any editing starts.' },
-      { title: '4 to 6 lessons, edited', body: 'Up to 40 finished minutes from up to 6 hours of raw footage. Retakes, tangents and dead air cut, so each lesson does one job.' },
-      { title: 'A welcome lesson', body: 'The short video that tells a new student what they will get and how to use the course, the one most courses skip.' },
-      { title: 'Captions, chapters, thumbnails', body: 'Captions checked by a person, a chapter title for every section and a thumbnail for every lesson.' },
-      { title: 'A workbook', body: 'One document that walks students through the course, with the exercises from each lesson.' },
-      { title: 'Uploaded for you', body: 'Lessons uploaded into Kajabi, Skool, Thinkific, Teachable or your platform, in order, titled and ready to publish. Project files on request.' },
+      { icon: 'coach', title: 'Business coaches', body: 'Your workshop replays already teach the method. We turn them into a course clients can buy, or finish before their first call with you.' },
+      { icon: 'consult', title: 'Consultants', body: 'Package the framework you explain on every sales call into a short course that does the explaining for you.' },
+      { icon: 'youtube', title: 'Coaches with a YouTube channel', body: 'Twenty videos answering the same questions is most of a course. We put them in order and cut the lesson out of each one.' },
+      { icon: 'founder', title: 'Founders and business owners', body: 'Onboarding, training and product walkthroughs, edited into a course your customers or your team can follow on their own.' },
+    ],
+  },
+  problem: {
+    heading: 'The course is recorded.',
+    accent: 'Finishing it is the part that stalls.',
+    items: [
+      'Hours of Zoom replays full of retakes, tangents and dead air that nobody wants to scrub through.',
+      'No module map, so the videos never get put in an order that actually teaches.',
+      'Captions, thumbnails, a workbook and the upload: a list of small jobs that each eat an afternoon.',
+      'Editors quote per finished minute, so the price moves every time the course grows.',
+    ],
+    turn: 'The Course Sprint is one fixed price for all of it, with the delivery date agreed in writing before you pay, and your first lesson edited free after a call.',
+  },
+  work: {
+    heading: 'A real long-form edit,',
+    accent: 'in a lesson player',
+    intro: 'This is how a finished lesson plays for a student: one idea per video, clean sound, captions and graphics where they help. Pick an edit from the list.',
+    note: 'EchoPulse has no course client case study yet, so these are long-form edits made for clients, shown in a course-style player. More on [our work page](/work).',
+  },
+  gets: {
+    heading: 'What the Course Sprint includes,',
+    accent: 'from recordings to a live course',
+    intro: 'Everything between "I have recordings" and "the course is live", for one price agreed before we start.',
+    notHeading: 'What the Sprint does not cover',
+    items: [
+      { icon: 'map', title: 'We pick the lessons', body: 'We watch your recordings or YouTube library, pick what teaches best and send you a module map to approve before any editing starts.' },
+      { icon: 'cut', title: '4 to 6 lessons, edited', body: 'Up to 40 finished minutes from up to 6 hours of raw footage. Retakes, tangents and dead air cut, so each lesson does one job.' },
+      { icon: 'film', title: 'A welcome lesson', body: 'The short video that tells a new student what they will get and how to use the course, the one most courses skip.' },
+      { icon: 'captions', title: 'Captions, chapters, thumbnails', body: 'Captions checked by a person, a chapter title for every section and a thumbnail for every lesson.' },
+      { icon: 'workbook', title: 'A workbook', body: 'One document that walks students through the course, with the exercises from each lesson.' },
+      { icon: 'upload', title: 'Uploaded for you', body: 'Lessons uploaded into Kajabi, Skool, Thinkific, Teachable or your platform, in order, titled and ready to publish. Project files on request.' },
     ],
     notIncluded: [
       'Building the course platform, payments or the sales page (the [website and funnel](/coaches/websites-funnels) service does that).',
@@ -335,16 +481,23 @@ export const COURSE_PAGE: VideoOfferPage = {
     ],
   },
   steps: {
-    heading: 'How a course project works',
+    heading: 'How a course project works,',
+    accent: 'in about 3 weeks',
+    intro: 'Four steps, one date agreed in writing before you pay, and nothing edited until you approve the plan.',
     items: [
-      { title: 'A 15-minute call', body: 'Tell us who the course is for and send links to the recordings. We confirm the scope and the delivery date in writing.' },
-      { title: 'Your free lesson', body: 'We edit one lesson free, up to 6 finished minutes, so you see the work before you pay.' },
-      { title: 'The module map', body: 'You approve the lesson list, order and titles. Nothing is edited until you do.' },
-      { title: 'Edit, review, upload', body: 'Lessons arrive for comments, get changed until they are right, then go into your platform with the workbook.' },
+      { icon: 'call', when: 'Start', title: 'A 15-minute call', body: 'Tell us who the course is for and send links to the recordings. We confirm the scope and the delivery date in writing.' },
+      { icon: 'gift', when: 'Before you pay', title: 'Your free lesson', body: 'We edit one lesson free, up to 6 finished minutes, so you see the work before you pay.' },
+      { icon: 'map', when: 'Week 1', title: 'The module map', body: 'You approve the lesson list, order and titles. Nothing is edited until you do.' },
+      { icon: 'upload', when: 'Weeks 2 to 3', title: 'Edit, review, upload', body: 'Lessons arrive for comments, get changed until they are right, then go into your platform with the workbook.' },
     ],
   },
   plans: {
-    heading: 'One fixed price. One free lesson first.',
+    heading: 'One fixed price.',
+    accent: 'One free lesson first.',
+    door: {
+      title: 'Your first lesson is on us',
+      body: `${COURSE_FREE_LESSON}. Send the raw recording after the call and see a finished, captioned lesson from your own footage before you decide anything.`,
+    },
     intro: 'The price does not creep: scope, price and the delivery date are agreed in writing before you pay. If you keep publishing on YouTube afterwards, the channel plan keeps it edited every month.',
     mainPlan: COURSE_SPRINT,
     cards: [
@@ -377,6 +530,48 @@ export const COURSE_PAGE: VideoOfferPage = {
         forLine: 'After the course: keep the channel edited every month.',
         lines: ['5 long-form YouTube edits a month', '20 Shorts cut from them', 'Month-to-month'],
         cta: { label: 'See the channel plan', href: '/youtube-video-editing' },
+      },
+    ],
+  },
+  compare: {
+    heading: 'EchoPulse, a freelancer,',
+    accent: 'or doing it yourself',
+    intro: 'Three ways to get a course out of your recordings. The difference is who plans it, who finishes it and how the price is set.',
+    rows: ['How it is priced', 'What you get', 'Your time', 'When it is done'],
+    cols: [
+      {
+        name: `EchoPulse ${COURSE_SPRINT.name}`,
+        price: `${COURSE_SPRINT.priceLabel} fixed`,
+        best: 'Best if you want a finished course on a date you can plan a launch around.',
+        ours: true,
+        values: [
+          'One fixed price, agreed in writing before you pay',
+          'Module map, 4 to 6 lessons plus a welcome lesson, captions, thumbnails, a workbook and the upload',
+          'One call, approve the map, comment on the lessons',
+          'About 3 weeks, with the date in writing',
+        ],
+      },
+      {
+        name: 'A freelancer',
+        price: 'Per finished minute or per hour',
+        best: 'Best if the course is already planned and you only need the cutting.',
+        values: [
+          'Per finished minute or per hour, so the quote moves as the course grows',
+          'Usually the editing only. The plan, workbook and upload stay with you',
+          'You plan the modules, brief the editor and manage the files',
+          'Fitted around the freelancer’s other clients',
+        ],
+      },
+      {
+        name: 'Doing it yourself',
+        price: 'Software plus your weekends',
+        best: 'Best if you enjoy editing and have weeks free.',
+        values: [
+          'Software plus your time',
+          'Whatever you finish',
+          'Every step: planning, cutting, captions, workbook and upload',
+          'Whenever the weeks free up',
+        ],
       },
     ],
   },
@@ -425,7 +620,7 @@ export const COURSE_PAGE: VideoOfferPage = {
       id: 'cost',
       heading: 'What does course video editing cost?',
       paras: [
-        `Most editors price course work per finished minute or per hour of raw footage, which is how a quote creeps. The ${COURSE_SPRINT.name} is one number: ${COURSE_SPRINT.priceLabel} for up to 40 finished minutes from up to 6 raw hours, including the lesson plan, workbook, captions, thumbnails and the upload. The first ${COURSE_SPRINT_FOUNDING.spots} projects pay ${COURSE_SPRINT_FOUNDING.priceLabel} ${COURSE_SPRINT_FOUNDING.condition}.`,
+        `Most editors price course work per finished minute or per hour of raw footage, which is how a quote creeps. The ${COURSE_SPRINT.name} is one number: ${COURSE_SPRINT.priceLabel} for up to 40 finished minutes from up to 6 raw hours, including the lesson plan, workbook, captions, thumbnails and the upload. Founding price: ${COURSE_SPRINT_FOUNDING.priceLabel} ${COURSE_SPRINT_FOUNDING.condition}.`,
       ],
     },
   ],
@@ -484,7 +679,8 @@ export const COURSE_PAGE: VideoOfferPage = {
     ],
   },
   close: {
-    heading: 'Your course is already recorded. Let us finish it.',
+    heading: 'Your course is already recorded.',
+    accent: 'Let us finish it.',
     body: 'Book a 15-minute call. We agree the scope and the date in writing, and edit your first lesson free.',
     secondary: { label: 'Or see the channel plan', href: '/youtube-video-editing' },
   },
