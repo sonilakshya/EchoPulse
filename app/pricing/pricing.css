@@ -261,6 +261,8 @@
 .ppg-btn-line:hover svg { transform: translateX(3px); }
 .ppg-btn-line:focus-visible { outline: 2px solid var(--ppg-ink); outline-offset: 3px; }
 
+.ppg-audit { margin: 20px 0 0; font-size: 16px; line-height: 1.5; }
+.ppg-audit a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ppg-ink, #0C0C0B); font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
 .ppg-services { margin-top: 24px !important; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ppg-services-label { font-size: 14px; line-height: 20px; color: var(--ppg-muted); margin-right: 4px; }
 .ppg-chip {
@@ -495,7 +497,7 @@
   .ppg-card-featured { order: -1; }
   .ppg-card-cta { margin-top: 4px; }
   .ppg-more { align-self: stretch; }
-  .ppg-only, .ppg-free, .ppg-services { max-width: 560px; margin-left: auto; margin-right: auto; }
+  .ppg-only, .ppg-free, .ppg-audit, .ppg-services { max-width: 560px; margin-left: auto; margin-right: auto; }
   .ppg-glance ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ppg-band { grid-template-columns: 1fr; gap: 24px; }
 }

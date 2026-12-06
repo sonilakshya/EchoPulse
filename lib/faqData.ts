@@ -94,6 +94,11 @@ export const FAQ_GROUPS: FaqGroup[] = [
         link: { href: '/free-edits', label: 'Get 2 free edits' },
       },
       {
+        q: 'Do you offer a free audit?',
+        a: 'Yes. The free AI visibility audit shows what ChatGPT, Perplexity, Gemini and Google AI Overviews say when buyers ask for what you do, and who gets named instead, plus a review of your website and social profiles. Lakshya Soni, the founder, walks you through it on a 15-minute call, then sends a written report within 2 business days of the call.',
+        link: { href: '/free-audit', label: 'Get a free AI visibility audit' },
+      },
+      {
         q: 'Do I need to be on a call to get the free sample?',
         a: 'No. You send footage you already have through the free sample form and 2 edited short videos come back within 48 hours. There is no card and no call required, and you keep the files whether or not you hire us. A call is there if you would rather talk first, and it is optional.',
         link: { href: '/free-edits', label: 'Get 2 free edits' },

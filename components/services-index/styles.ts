@@ -12,6 +12,7 @@ export const SERVICES_INDEX_CSS = `
 .sx-hero { padding: 184px 0 96px !important; }
 .sx-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px 72px; align-items: center; }
 .sx-h1 { margin: 0; max-width: 13ch; }
+.sx-inline { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
 .sx-lede { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #3E3D3A; max-width: 52ch; text-wrap: pretty; }
 .sx-asks { margin-top: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .sx-reassure { margin: 0; font-size: 15px; line-height: 1.5; color: #6E6B63; }

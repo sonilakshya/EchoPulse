@@ -12,6 +12,12 @@ Sent to GA4 and Microsoft Clarity by `track()` in `lib/analytics.ts`. In develop
 |---|---|---|
 | `free_edits_click` | A "Get 2 free edits" button or any link to `/free-edits` is clicked | `location`, `page` |
 | `free_edits_submit` | The free-edits form is sent | `source`, `page`, `ft_*` |
+| `free_audit_click` | Any link to `/free-audit` is clicked | `location`, `page` |
+| `free_audit_form_start` | First tap or keystroke in the `/free-audit` picker | `from`, `page` |
+| `free_audit_step_view` | A picker step is shown (step 1 counts from the first tap) | `step`, `index`, `from`, `page` |
+| `free_audit_step` | A picker step is completed; `answer` holds only fixed option labels, never typed text | `step`, `index`, `answer`, `from`, `page` |
+| `free_audit_submit` | The audit answers are sent to `/api/lead`; the calendar follows | `saved`, `from`, `page`, `ft_*` |
+| `free_audit_booked` | The audit calendar reports a booking (`booking_confirmed` fires too) | `from`, `page` |
 | `book_call_click` | Any booking button or any link to Cal.com is clicked | `location`, `page` |
 | `book_call_calendar_loaded` | The calendar appears in the booking modal | `seconds` |
 | `book_call_modal_close` | The booking modal is closed | `calendar_loaded` |

@@ -1234,6 +1234,11 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
                   <span aria-hidden="true"> &rarr;</span>
                 </Link>
               )}
+              {study.slug === 'magicbnb-seo-aeo' && (
+                <Link href="/free-audit?from=case_study_magicbnb">
+                  Get the same checks on your business, free<span aria-hidden="true"> &rarr;</span>
+                </Link>
+              )}
               <Link href="/case-studies">
                 All case studies<span aria-hidden="true"> &rarr;</span>
               </Link>

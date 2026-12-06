@@ -69,6 +69,9 @@ export default function BookPage() {
             <p className="bk-lead">
               A quick, practical call with Lakshya Soni, founder of EchoPulse Media. Pick a time below. You get a calendar invite and a video link straight away.
             </p>
+            <p className="bk-audit">
+              <Link href="/free-audit?from=book">Want your AI search and website checked first? Use the free audit</Link>
+            </p>
           </header>
 
           <ol className="bk-steps" aria-label="What happens on the call">
@@ -89,7 +92,7 @@ export default function BookPage() {
             <div className="bk-who">
               <h2 id="bk-who-h">Who you will talk to</h2>
               <p>
-                <Link href="/about/lakshya-soni">Lakshya Soni</Link>, the founder. He runs every first call himself and reviews every piece of work before a client sees it. EchoPulse Media is a growth partner for founders and businesses: content, websites, custom software, AI and automation, and search.
+                <Link href="/about/lakshya-soni">Lakshya Soni</Link>, the founder. Lakshya runs every first call and reviews every piece of work before a client sees it. EchoPulse Media is a growth partner for founders and businesses: content, websites, custom software, AI and automation, and search.
               </p>
               <p className="bk-links">
                 <Link href="/case-studies">See the case studies</Link>
@@ -132,6 +135,8 @@ export default function BookPage() {
         .bk-more h2 { margin: 0 0 16px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
         .bk-who p { margin: 0 0 16px; font-size: 16px; line-height: 1.65; color: #3E3D3A; }
         .bk-more a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
+        .bk-audit { margin: 12px 0 0; font-size: 16px; line-height: 1.5; }
+        .bk-audit a { display: inline-flex; align-items: center; min-height: 44px; color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
         .bk-links { display: flex; flex-wrap: wrap; gap: 24px; }
         .bk-faq dl { margin: 0; }
         .bk-faq dl > div { padding: 20px 0; border-bottom: 1px solid rgba(12,12,11,0.1); }

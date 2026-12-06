@@ -615,6 +615,7 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
                 <Link href="/services" data-track-location="hero_explore_services">Services</Link>
                 <Link href="/work" data-track-location="hero_explore_work">Our Work</Link>
                 <Link href="/pricing" data-track-location="hero_explore_pricing">Pricing</Link>
+                <Link href="/free-audit?from=home_hero" data-track-location="hero_explore_free_audit">See what ChatGPT says about your business: free audit</Link>
               </nav>
             )}
 

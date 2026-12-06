@@ -7,6 +7,12 @@
  * EVENT NAMES (the full table with parameters is in docs/tracking.md)
  *   free_edits_click      a "Get 2 free edits" button or link        {location, page}
  *   free_edits_submit     the free-edits form was sent                {source, ft_*}
+ *   free_audit_click      a link to /free-audit                       {location, page}
+ *   free_audit_form_start first tap in the /free-audit picker         {from, page}
+ *   free_audit_step_view  a picker step was shown                     {step, index, from, page}
+ *   free_audit_step       a picker step was completed                 {step, index, answer, from, page}
+ *   free_audit_submit     the audit answers were sent                 {saved, from, page, ft_*}
+ *   free_audit_booked     the audit calendar reported a booking       {from, page}
  *   book_call_click       any booking button or Cal.com link          {location, page}
  *   plan_select           a plan was chosen                           {plan, location, page}
  *   plan_intake_submit    the plan questions were submitted           {plan, saved, ft_*}
@@ -117,6 +123,21 @@ export const trackFreeAuditClick = (location: string) =>
 /** First interaction with the /free-audit form. Fired once per page view. */
 export const trackFreeAuditFormStart = (from: string) =>
   track('free_audit_form_start', { from, page: pagePath() });
+
+/** A step of the /free-audit picker was shown (step key and 1-based number), so drop-off per step is visible. */
+export const trackFreeAuditStepView = (step: string, index: number, from: string) =>
+  track('free_audit_step_view', { step, index, from, page: pagePath() });
+
+/**
+ * A step of the /free-audit picker was completed (step key, 1-based number and
+ * the answer). Only fixed option labels go in `answer`, never typed text.
+ */
+export const trackFreeAuditStep = (step: string, index: number, answer: string, from: string) =>
+  track('free_audit_step', { step, index, answer: answer.slice(0, 100), from, page: pagePath() });
+
+/** Cal.com reported a booking from the /free-audit calendar. booking_confirmed fires site-wide as well. */
+export const trackFreeAuditBooked = (from: string) =>
+  track('free_audit_booked', { from, page: pagePath() });
 
 /** The /free-audit answers were sent. `saved` = /api/lead confirmed it. The calendar follows. */
 export function trackFreeAuditSubmit(saved: boolean, from: string) {

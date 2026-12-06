@@ -154,6 +154,12 @@ export default function ComparePage({ data }: { data: ComparePageData }) {
             <p className="cp-note">
               Read by <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of EchoPulse Media, on {READ_DATE}. Figures are as each provider writes them; where a page used a dash between two numbers we wrote &quot;to&quot;.
             </p>
+            {data.slug === 'ai-search-services' && (
+              <p className="cp-audit">
+                Before you pick a provider, see where you stand: a{' '}
+                <Link href="/free-audit?from=compare_ai_search">free AI search audit with Lakshya Soni</Link>.
+              </p>
+            )}
           </div>
         </section>
 
@@ -300,6 +306,8 @@ const CSS = `
 .cp-h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; margin: 0; }
 .cp-intro { margin: -24px 0 32px; font-size: 17px; line-height: 1.6; color: #3E3D3A; max-width: 64ch; }
 .cp-p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: #3E3D3A; max-width: 60ch; }
+.cp-audit { margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #3E3D3A; }
+.cp-audit a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; padding: 12px 0; margin: -12px 0; }
 .cp-note { margin: 20px 0 0; font-size: 14px; line-height: 1.6; color: #6E6B63; max-width: 80ch; }
 .cp-page .cp-note a { font-weight: 500; color: #4A4740; }
 

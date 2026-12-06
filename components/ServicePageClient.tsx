@@ -387,6 +387,13 @@ export type ServiceSlots = {
   faq?: ReactNode;
 };
 
+/** The free AI visibility audit, offered near the top of the pages it fits. Anchors from the /free-audit copy spec. */
+const AUDIT_ASK: Partial<Record<string, { before: string; text: string; after: string }>> = {
+  'seo-aeo': { before: 'Want to know first? Get a ', text: 'free AI visibility audit', after: ' from Lakshya.' },
+  'websites-funnels': { before: 'Not sure what your site needs? Start with a ', text: 'free website audit', after: '.' },
+  automations: { before: 'Not sure what to automate? Get a ', text: 'free audit, including what you could automate', after: '.' },
+};
+
 export default function ServicePageClient({
   service,
   guides = [],
@@ -482,6 +489,13 @@ export default function ServicePageClient({
                 <Icon d={ARROW_PATH} size={15} />
               </button>
             </div>
+            {AUDIT_ASK[service.slug] && (
+              <p className="fn-alt-ask">
+                {AUDIT_ASK[service.slug]!.before}
+                <Link href={`/free-audit?from=service_${service.slug.replace(/-/g, '_')}`}>{AUDIT_ASK[service.slug]!.text}</Link>
+                {AUDIT_ASK[service.slug]!.after}
+              </p>
+            )}
           </div>
           {slots.heroVisual ? <div className="svc-hero-visual">{slots.heroVisual}</div> : null}
         </div>
@@ -516,6 +530,11 @@ export default function ServicePageClient({
                 <div>
                   <h3 className="fn-h3">{d.title}</h3>
                   <p>{d.desc}</p>
+                  {d.href ? (
+                    <Link href={d.href} className="fn-textlink" data-track-location={`service_${service.slug.replace(/-/g, '_')}_deliverable`} style={{ fontWeight: 700, textDecorationColor: accent }}>
+                      {d.linkLabel ?? 'See the details'}
+                    </Link>
+                  ) : null}
                 </div>
               </Reveal>
             ))}

@@ -603,6 +603,10 @@ export default function PricingPage() {
               </Link>
             </Rise>
 
+            <p className="ppg-audit">
+              <Link href="/free-audit?from=pricing" data-track-location="pricing_page_free_audit">Not sure which plan? Start with a free audit</Link>
+            </p>
+
             <p className="ppg-services">
               <span className="ppg-services-label">How each part works:</span>
               {SERVICE_LINKS.map((s) => (
