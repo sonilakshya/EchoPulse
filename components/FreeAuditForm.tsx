@@ -595,7 +595,7 @@ export default function FreeAuditForm() {
       {stepKey === 'who' && (
         <div className="fa-head">
           <p className="fa-title">Get your free audit</p>
-          <p className="fa-title-sub">Six quick taps. Then pick a time with Lakshya.</p>
+          <p className="fa-title-sub">Six quick taps tell Lakshya where to look. Then book your 15 minutes.</p>
         </div>
       )}
       <div className="fa-progress">

@@ -42,10 +42,10 @@ export function FaceCrop({ size, className = '', alt = '' }: { size: number; cla
 /* ------------------------------------------------------------------ */
 
 export const HERO_PARTS: Array<{ icon: AuditIconName; t: string; d: string }> = [
-  { icon: 'ai', t: 'AI search', d: 'What ChatGPT and Google say' },
-  { icon: 'site', t: 'Website', d: 'How it reads on a phone' },
-  { icon: 'social', t: 'Social', d: 'The profiles buyers check first' },
-  { icon: 'auto', t: 'Automation', d: 'Repeat work that could run itself' },
+  { icon: 'ai', t: 'AI search', d: 'Who ChatGPT and Google name for you' },
+  { icon: 'site', t: 'Website', d: 'Titles, speed and the first screen' },
+  { icon: 'social', t: 'Social', d: 'Bio, link in bio and recent posts' },
+  { icon: 'auto', t: 'Automation', d: 'Repeat tasks that could run alone' },
 ];
 
 export function HeroParts() {
@@ -64,7 +64,7 @@ export function HeroParts() {
   );
 }
 
-/** The founder card under the hero headline. One verified credential, from /about/lakshya-soni. */
+/** The founder card under the hero headline. Experience as Lakshya stated it; the MagicBNB figure from /about/lakshya-soni. */
 export function HeroFounder() {
   return (
     <div className="fv-hf">
@@ -72,6 +72,7 @@ export function HeroFounder() {
       <div className="fv-hf-copy">
         <p className="fv-hf-name">
           <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of EchoPulse Media
+          <span className="fv-hf-yrs">6 years in marketing, 5 in SEO</span>
         </p>
         <p className="fv-hf-cred">
           <span className="fv-hf-tick" aria-hidden="true">
@@ -276,24 +277,24 @@ export function FounderBlock() {
         <h2 id="fa-founder" className="fn-h2">Who runs the audit</h2>
         <p className="fv-founder-name">Lakshya Soni, founder of EchoPulse Media</p>
         <p className="fn-lead">
-          Lakshya runs every free audit. Lakshya is an engineer and developer who also edits video and writes, so the person checking your AI answers is the same person who builds the websites, writes the articles and cuts the videos that fix them.
+          Lakshya runs every free audit, start to finish, with 6 years in marketing and 5 in SEO behind it. Lakshya is also an engineer who builds websites, writes articles and edits video, so every fix in your report is one a builder would actually ship.
         </p>
         <dl className="fv-facts">
           <div>
+            <dt>6 years</dt>
+            <dd>In marketing, starting with video for 200+ real estate agents</dd>
+          </div>
+          <div>
+            <dt>5 years</dt>
+            <dd>In SEO, now including the MagicBNB blog Lakshya writes</dd>
+          </div>
+          <div>
             <dt>5.8 to 4,803</dt>
-            <dd>Daily Google impressions for MagicBNB, whose blog Lakshya writes</dd>
-          </div>
-          <div>
-            <dt>200+</dt>
-            <dd>Canadian real estate agents Lakshya edited for at a media company, before EchoPulse</dd>
-          </div>
-          <div>
-            <dt>2025</dt>
-            <dd>The year Lakshya founded EchoPulse Media</dd>
+            <dd>MagicBNB&apos;s daily Google impressions, April to November 2026</dd>
           </div>
         </dl>
         <p className="fv-founder-p">
-          Lakshya writes the blog for MagicBNB, a short-term rental analytics product, as part of the marketing EchoPulse runs for it. Before founding EchoPulse in 2025, Lakshya edited listing tours, agent brand videos and ads for more than 200 Canadian real estate agents at a Canadian real estate media company. Those agents were that company&apos;s clients.
+          Before founding EchoPulse in 2025, Lakshya edited listing tours, agent brand videos and ads for more than 200 Canadian real estate agents at a Canadian real estate media company. Those agents were that company&apos;s clients. Today Lakshya writes the blog for MagicBNB, a short-term rental analytics product, as part of the marketing EchoPulse runs for it.
         </p>
         <div className="fv-founder-links">
           <a href={LINKEDIN} target="_blank" rel="me noopener noreferrer" className="fv-li">
@@ -331,6 +332,7 @@ export const VISUALS_CSS = `
   .fv-hf-face { width: 56px !important; height: 56px !important; border-radius: 12px; }
   .fv-hf-copy { min-width: 0; }
   .fv-hf-name { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: #0C0C0B; }
+  .fv-hf-yrs { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; letter-spacing: 0; color: #C9440F; }
   .fv-hf-name a { color: inherit; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .fv-hf-cred { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: #3E3D3A; text-wrap: pretty; }
   .fv-hf-tick { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: #E8541A; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
@@ -469,6 +471,7 @@ export const VISUALS_CSS = `
     .fv-hf-copy { display: contents; }
     .fv-hf-face { grid-column: 1; grid-row: 1; }
     .fv-hf-name { grid-column: 2; grid-row: 1; }
+    .fv-hf-yrs { font-size: 12.5px; white-space: nowrap; }
     .fv-hf-li { grid-column: 3; grid-row: 1; }
     .fv-hf-cred { grid-column: 1 / -1; grid-row: 2; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(12,12,11,0.08); font-size: 14.5px; }
     .fv-ai-body { padding: 16px; }

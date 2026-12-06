@@ -42,11 +42,12 @@ import { FUNNEL_CSS, CHECK_PATH } from '@/components/icp/funnelStyles';
 const canonical = 'https://echopulse.media/free-audit';
 const PERSON_ID = 'https://echopulse.media/about/lakshya-soni#person';
 const ORG_ID = 'https://echopulse.media/#organization';
-/** Set as title.absolute so the layout does not append the brand (50 characters). */
-const TITLE = 'Free Digital Presence Audit: AI Search, Website, Social';
+/** Set as title.absolute so the layout does not append the brand (58 characters). */
+const TITLE = 'Free Digital Presence Audit and AI Search Audit by Lakshya';
+/** 152 characters. */
 const DESCRIPTION =
-  'Lakshya Soni audits your business online: what ChatGPT and Google say about you, your website, your social and what to automate. Free, with a written report.';
-const OG_TITLE = 'Free digital presence audit by Lakshya Soni | EchoPulse Media';
+  'Lakshya Soni, 6 years in marketing and 5 in SEO, checks what ChatGPT and Google say about you, your site and social. Free, with a ranked written report.';
+const OG_TITLE = 'Free AI visibility audit by Lakshya Soni, 5 years in SEO | EchoPulse Media';
 const UPDATED_ISO = '2026-12-06';
 const UPDATED_LABEL = '6 December 2026';
 
@@ -70,22 +71,22 @@ export const metadata: Metadata = {
   },
 };
 
-/** 56 words, quotable on its own. Also the Service description. */
+/** About 80 words, quotable on its own. Also the Service description. */
 const ANSWER =
-  'The EchoPulse Media free digital presence audit is a full check of how a business shows up online, done by founder Lakshya Soni for founders, business owners, coaches and real estate agents. It covers what ChatGPT, Perplexity, Gemini and Google AI Overviews say when buyers ask for what they do (an AI visibility audit), the website, the social profiles and the manual work that could be automated. Lakshya walks through the findings live, then sends a written report.';
+  'The EchoPulse Media free digital presence audit is a hands-on review of how a business shows up online, run by founder Lakshya Soni, who has 6 years in marketing and 5 in SEO. Lakshya runs real buyer questions in ChatGPT, Perplexity, Gemini and Google AI Overviews (a free AI visibility audit), then checks the website, schema, Google Business Profile, social profiles and the repeat tasks worth automating. It ends with a 15-minute live walkthrough and a written report within 2 business days.';
 
 const PARTS: Array<{ n: string; t: string; icon: AuditIconName; d: string; checks: string[]; link?: { href: string; text: string } }> = [
   {
     n: '01',
     t: 'AI search: does ChatGPT recommend your business?',
     icon: 'ai',
-    d: 'We ask the AI tools the questions your buyers ask, the way they ask them, more than once, because the answers change.',
+    d: 'Lakshya writes the questions your buyers actually type, then runs each one in four AI tools, more than once, because the answers shift from run to run.',
     checks: [
-      'Who ChatGPT, Perplexity, Gemini and Google AI Overviews name when someone asks for what you do, where you do it',
-      'What they say when someone asks about you by name, and what they get wrong (old prices, wrong area, a service you stopped)',
-      'Which websites, directories and review sites they pull those answers from',
-      'What the businesses they name have that you do not: reviews, a clear service page, mentions on lists',
-      'The first things to publish or fix so you have a fair chance of being named next time',
+      'Who ChatGPT, Perplexity, Gemini and Google AI Overviews name when a buyer asks for what you do, in your area',
+      'What they say when asked about you by name, and what is wrong: old prices, the wrong area, a service you dropped',
+      'The sources behind each answer: review sites, directories, lists and the competitor pages being quoted',
+      'Your entity signals: whether your name, services, area and links match everywhere the AI tools look',
+      'The schema on your key pages, and whether it states who you are, what you sell and where',
     ],
     link: { href: '/services/seo-aeo', text: 'How we do SEO and AI search' },
   },
@@ -93,38 +94,38 @@ const PARTS: Array<{ n: string; t: string; icon: AuditIconName; d: string; check
     n: '02',
     t: 'Your website, read like a buyer and like Google',
     icon: 'site',
-    d: 'Checked on a phone first, because that is where your buyers are.',
+    d: 'Checked on a phone first. That is where most buyers meet you.',
     checks: [
       'Whether the first screen says who you help, where, and what to do next',
-      'How fast it loads and whether anything jumps or breaks on a phone',
-      'The page titles and descriptions Google shows in search results',
-      'Whether AI tools can read it: crawler access, structured data, a plain page for each service',
-      'The path from landing to booking, calling or buying, and where people drop',
+      'Page titles and descriptions that get cut off in phone search results',
+      'Load speed, layout jumps and buttons too small to tap',
+      'Crawler access, structured data and one clear page per service, so AI tools can read you',
+      'The path from landing to a call, booking or sale, and the step where people drop',
     ],
     link: { href: '/services/websites-funnels', text: 'How we build websites' },
   },
   {
     n: '03',
-    t: 'Your social, the profiles buyers check before they reply',
+    t: 'Your social, the profiles buyers check before they call',
     icon: 'social',
-    d: 'LinkedIn, Instagram, Facebook, YouTube or TikTok, whichever you use most.',
+    d: 'LinkedIn, Instagram, Facebook, YouTube or TikTok, whichever brings you buyers.',
     checks: [
-      'Whether your name, headline and bio say who you help and what you sell',
-      'Whether your business details match across social, your site and your Google Business Profile',
-      'What your recent posts say, and which ones got saves, comments and replies',
-      'The link on each profile, and whether it goes somewhere a buyer can act',
+      'Whether your name, headline and bio say who you help and what you sell, in one read',
+      'Your link in bio, and whether it lands on a page a buyer can act on',
+      'Name, phone, hours and services matching across social, your site and your Google Business Profile',
+      'Which recent posts earned saves, comments and DMs, and what they have in common',
     ],
   },
   {
     n: '04',
     t: 'What to automate (optional)',
     icon: 'auto',
-    d: 'Tell us what eats your week. Lakshya looks for the hours.',
+    d: 'Tell Lakshya what eats your week. Lakshya matches the repeat tasks to the tools you already pay for.',
     checks: [
-      'Enquiries, follow ups, booking reminders and review requests',
-      'One to three jobs that could run on their own',
-      'Which tools you already pay for that could do them',
-      'What it would take to set up, in plain words',
+      'Enquiry replies, lead follow ups, booking reminders and review requests',
+      'The one to three repeat tasks worth automating first',
+      'Which of your current tools (CRM, calendar, email, forms) can already do them',
+      'What the setup takes, in plain words, before anyone builds anything',
     ],
     link: { href: '/services/automations', text: 'How we set up automations' },
   },
@@ -134,10 +135,10 @@ const PARTS: Array<{ n: string; t: string; icon: AuditIconName; d: string; check
 const [AI_PART, ...OTHER_PARTS] = PARTS;
 
 const STEPS = [
-  { t: 'Pick what you want checked.', d: 'Six quick taps: who you are, what to check, your biggest headache, where your buyers are, your links, and where to send the report. About two minutes.' },
-  { t: 'Choose a time with Lakshya.', d: 'The calendar opens right after. Lakshya runs your searches and reads your site and profiles before the call.' },
-  { t: 'See it live.', d: '15 minutes on a video call: the AI answers first, then the website and social, then what to fix first.' },
-  { t: 'Get the written report.', d: 'A downloadable report within 2 business days of the call. Make the fixes yourself, or ask us to.' },
+  { t: 'Pick what you want checked.', d: 'Six quick taps: who you are, what to check, your biggest headache, where your buyers are, your links and your email. About two minutes.' },
+  { t: 'Choose a time with Lakshya.', d: 'The calendar opens right after. Before the call, Lakshya runs your buyer questions in the AI tools and reads your site and profiles on a phone.' },
+  { t: 'See it live.', d: '15 minutes on a video call. The AI answers first, then your website and social, then the fixes that matter most.' },
+  { t: 'Get the written report.', d: 'Within 2 business days of the call, with dated screenshots and fixes ranked by impact. Make them yourself, or ask EchoPulse to.' },
 ];
 
 const STEP_ICONS: AuditIconName[] = ['names', 'calendar', 'eye', 'doc'];
@@ -155,7 +156,7 @@ const WHO: Array<{ href: string; t: string; icon: AuditIconName; q: string; d?: 
     t: 'Business coaches and consultants',
     icon: 'coach',
     q: 'Does ChatGPT recommend me when someone asks for a coach like me?',
-    d: 'A free marketing audit for coaches, with ideas for the admin that eats your week.',
+    d: 'A free marketing audit for coaches: your bio, your booking page and the admin that eats your week.',
     more: 'How we work with coaches',
   },
   {
@@ -163,7 +164,7 @@ const WHO: Array<{ href: string; t: string; icon: AuditIconName; q: string; d?: 
     t: 'Real estate agents',
     icon: 'home',
     q: 'Which agent does ChatGPT recommend in my city, and why is it not me?',
-    d: 'Includes your Google Business Profile and reviews, even if your site is a brokerage template.',
+    d: 'Your Google Business Profile, reviews and listing pages, even if your site is a brokerage template.',
     more: 'How we work with agents',
   },
   {
@@ -171,7 +172,7 @@ const WHO: Array<{ href: string; t: string; icon: AuditIconName; q: string; d?: 
     t: 'Business owners',
     icon: 'store',
     q: 'Who does ChatGPT send customers to in my town?',
-    d: 'A free website and marketing audit for small businesses, plus the jobs your office could stop doing by hand.',
+    d: 'A free website and marketing audit for small businesses, plus the office jobs that could stop being done by hand.',
     more: 'How we work with business owners',
   },
 ];
@@ -182,21 +183,21 @@ const GROWTH_LINES = [GROWTH.scope[2], GROWTH.scope[3], GROWTH.scope[6], GROWTH.
 const FAQ: Array<{ q: string; a: string; link?: { href: string; text: string; before: string; after: string } }> = [
   {
     q: 'Does ChatGPT recommend my business?',
-    a: 'Only checking tells you. The answer depends on the question, the city and the day, so Lakshya asks ChatGPT, Perplexity, Gemini and Google AI Overviews the questions your buyers ask, more than once, and saves each answer as a dated screenshot. You see who gets named, including you or not.',
+    a: 'Only a check tells you, because the answer changes with the wording, the city and the day. In the EchoPulse free audit, Lakshya Soni runs the questions your buyers actually ask in ChatGPT, Perplexity, Gemini and Google AI Overviews, repeats them, and saves each answer as a dated screenshot. You see who gets named, and whether you do.',
   },
   {
     q: 'Is the audit really free?',
-    a: 'Yes. There is nothing to pay and nothing to sign. You get the live walkthrough and the written report, and both are yours to keep whether or not you work with us.',
+    a: 'Yes. The EchoPulse free digital presence audit costs nothing and there is nothing to sign. You get the 15-minute live walkthrough and the written report, and both are yours to keep whether or not you hire EchoPulse.',
   },
   {
     q: 'What exactly do I get?',
-    a: 'A 15-minute video call with Lakshya Soni, the founder, where you see the findings on screen. Then a downloadable written report within 2 business days of the call, with dated screenshots of the AI answers, every finding ranked by impact, and the fixes in order.',
+    a: 'Two things. A 15-minute video call where Lakshya Soni shares the findings on screen, then a downloadable written report within 2 business days of the call. The report has dated screenshots of each AI answer, every finding ranked by impact, and the fixes in the order to make them.',
   },
   {
     q: 'How do I get recommended by ChatGPT?',
-    a: 'AI tools name businesses they can find and trust: a clear page for each service and area, accurate listings, reviews, and mentions on sites they already cite. Your report lists which of those you are missing, in order. The full method is in our guide, how to get cited by ChatGPT and Google AI.',
+    a: 'AI tools name businesses they can identify and trust. That means one clear page per service and area, schema that states who you are, the same details on your site, Google Business Profile and directories, recent reviews, and mentions on sites the tools already cite. The audit report lists which of these you are missing, in order. The full method is in our guide, how to get cited by ChatGPT and Google AI.',
     link: {
-      before: 'AI tools name businesses they can find and trust: a clear page for each service and area, accurate listings, reviews, and mentions on sites they already cite. Your report lists which of those you are missing, in order. The full method is in our guide, ',
+      before: 'AI tools name businesses they can identify and trust. That means one clear page per service and area, schema that states who you are, the same details on your site, Google Business Profile and directories, recent reviews, and mentions on sites the tools already cite. The audit report lists which of these you are missing, in order. The full method is in our guide, ',
       href: '/blog/how-to-get-cited-by-chatgpt',
       text: 'how to get cited by ChatGPT and Google AI',
       after: '.',
@@ -204,33 +205,33 @@ const FAQ: Array<{ q: string; a: string; link?: { href: string; text: string; be
   },
   {
     q: 'Is this a GEO or AEO audit?',
-    a: 'Yes, in part. GEO (generative engine optimization) and AEO (answer engine optimization) both mean getting named in AI answers. The audit covers that, and also your website, your social profiles and, if you want, what you could automate.',
+    a: 'Yes, in part. GEO (generative engine optimization) and AEO (answer engine optimization) both mean getting named and quoted in AI answers. The EchoPulse audit covers that, plus the SEO basics underneath it, your website, your social profiles and, if you want, the tasks you could automate.',
   },
   {
     q: 'If I rank on Google, will ChatGPT recommend me?',
-    a: 'Not always. Google rankings help, but AI tools also lean on reviews, directories and lists that mention you. The audit shows both: where you appear on Google and who the AI tools name.',
+    a: 'Not always. Google rankings help, but AI tools also weigh reviews, directories, lists and how consistently your business is described across the web. The audit shows both sides: how you appear in Google results and who the AI tools name instead.',
   },
   {
     q: 'What do you need from me?',
-    a: 'Your website, what you sell, where your buyers are, and your main social profile. If you want automation ideas, tell us what takes most of your week. We never ask for logins or passwords.',
+    a: 'Your website, what you sell, where your buyers are, and your main social profile. For automation ideas, add what takes most of your week. Lakshya never asks for logins or passwords, because the audit checks only what a buyer can see.',
   },
   {
     q: 'I do not have a website, or mine is a brokerage template. Can I still get one?',
-    a: 'Yes. Give us your Google Business Profile or main social link instead. The audit covers those, what AI tools say about you, and what a first page of your own should do.',
+    a: 'Yes. Share your Google Business Profile or main social profile instead. Lakshya audits those, checks what AI tools say about you, and outlines what a first page of your own should cover.',
   },
   {
     q: 'Which AI tools do you check?',
-    a: 'ChatGPT, Perplexity, Gemini and Google AI Overviews. Each answer is saved as a dated screenshot, because the answers change between people and days.',
+    a: 'ChatGPT, Perplexity, Gemini and Google AI Overviews. Each question is run more than once and every answer is saved as a dated screenshot, because AI answers change with the person, the wording and the day.',
   },
   {
     q: 'Can I make the fixes myself?',
-    a: 'Yes. The report is written for you or anyone on your team. Many fixes are a change to a page title, a profile line, a listing or a review request.',
+    a: 'Yes. The audit report is written for you or anyone on your team, and each fix says what to change and where. Many of the top fixes are small: a page title, a bio line, a listing detail, a schema block or a review request.',
   },
   {
     q: 'Who runs the audit?',
-    a: 'Lakshya Soni, the founder of EchoPulse Media. Lakshya runs the searches, reviews your site and profiles before the call, takes the call and writes the report. More about Lakshya.',
+    a: 'Lakshya Soni, founder of EchoPulse Media, with 6 years in marketing and 5 in SEO. Lakshya runs the AI searches, reviews your site and profiles before the call, takes the call and writes the report. More about Lakshya.',
     link: {
-      before: 'Lakshya Soni, the founder of EchoPulse Media. Lakshya runs the searches, reviews your site and profiles before the call, takes the call and writes the report. ',
+      before: 'Lakshya Soni, founder of EchoPulse Media, with 6 years in marketing and 5 in SEO. Lakshya runs the AI searches, reviews your site and profiles before the call, takes the call and writes the report. ',
       href: '/about/lakshya-soni',
       text: 'More about Lakshya',
       after: '.',
@@ -238,9 +239,9 @@ const FAQ: Array<{ q: string; a: string; link?: { href: string; text: string; be
   },
   {
     q: 'What happens after the audit?',
-    a: `Nothing, unless you ask. If you want EchoPulse to make the fixes, there is a ${PILOT.priceLabel} Pilot (14 days, one-off), Presence Engine at ${PRESENCE.priceLabel} a month, and Growth at ${GROWTH.priceLabel} a month for everything handled. All prices are on the pricing page.`,
+    a: `Nothing, unless you ask. If you want EchoPulse to make the fixes, there is a ${PILOT.priceLabel} Pilot (14 days, one-off), Presence Engine at ${PRESENCE.priceLabel} a month, and Growth at ${GROWTH.priceLabel} a month with content, website and search handled. Every plan is on the pricing page.`,
     link: {
-      before: `Nothing, unless you ask. If you want EchoPulse to make the fixes, there is a ${PILOT.priceLabel} Pilot (14 days, one-off), Presence Engine at ${PRESENCE.priceLabel} a month, and Growth at ${GROWTH.priceLabel} a month for everything handled. All prices are on the `,
+      before: `Nothing, unless you ask. If you want EchoPulse to make the fixes, there is a ${PILOT.priceLabel} Pilot (14 days, one-off), Presence Engine at ${PRESENCE.priceLabel} a month, and Growth at ${GROWTH.priceLabel} a month with content, website and search handled. Every plan is on the `,
       href: '/pricing',
       text: 'pricing page',
       after: '.',
@@ -274,6 +275,21 @@ export default function FreeAuditPage() {
         '@id': PERSON_ID,
         name: 'Lakshya Soni',
         jobTitle: 'Founder',
+        description:
+          'Founder of EchoPulse Media with 6 years in marketing and 5 years in SEO. Lakshya Soni runs every EchoPulse free digital presence audit and writes the MagicBNB blog.',
+        knowsAbout: [
+          'Search engine optimization',
+          'Answer engine optimization',
+          'Generative engine optimization',
+          'AI search visibility',
+          'Schema markup',
+          'Google Business Profile',
+          'Content marketing',
+          'Social media marketing',
+          'Video editing',
+          'Website development',
+          'Marketing automation',
+        ],
         url: 'https://echopulse.media/about/lakshya-soni',
         image: 'https://echopulse.media/lakshya-soni-founder-echopulse-media.jpg',
         sameAs: [LINKEDIN],
@@ -334,7 +350,7 @@ export default function FreeAuditPage() {
               Free digital presence audit for your business, <span className="fa-o">done by Lakshya, not a tool.</span>
             </h1>
             <p className="fn-lead fah-lead">
-              Lakshya checks what buyers see before they contact you, walks you through it live, then sends a written report.
+              6 years in marketing, 5 in SEO. Lakshya checks what buyers and AI tools see, then shows you the fixes live and in writing.
             </p>
             <HeroParts />
           </header>
@@ -369,7 +385,7 @@ export default function FreeAuditPage() {
           <div className="fn-container">
             <div className="fn-head">
               <h2 id="fa-covers" className="fn-h2">What the free audit checks</h2>
-              <p className="fn-lead">Four parts. Lakshya does the checking before the call, so the 15 minutes go on what was found and what to fix first.</p>
+              <p className="fn-lead">Four parts, checked by hand before the call. The 15 minutes go on what Lakshya found and what to fix first.</p>
             </div>
             <article className="fa-feat">
               <div className="fa-feat-l">
@@ -418,7 +434,7 @@ export default function FreeAuditPage() {
           <div className="fn-container">
             <div className="fn-head">
               <h2 id="fa-get" className="fn-h2">What you get, <span className="fa-o">and keep.</span></h2>
-              <p className="fn-lead">A live walkthrough first, then the written report. Both are yours whether or not you work with us.</p>
+              <p className="fn-lead">A live walkthrough first, then the written report. Both are yours to keep, whether or not you work with us.</p>
             </div>
             <div className="fa-get">
               <div className="fa-get-col">
@@ -426,7 +442,7 @@ export default function FreeAuditPage() {
                   <span className="fa-get-n" aria-hidden="true">1</span>
                   <div>
                     <h3 className="fn-h3">A 15-minute live walkthrough with Lakshya</h3>
-                    <p>A video call with the founder. You see the AI answers on screen, with the names of who got recommended, then the website and social findings, then the first fixes. Ask anything.</p>
+                    <p>Lakshya shares a screen on a video call. First the AI answers and who got named, then the website and social findings, then the first three fixes. Ask anything.</p>
                   </div>
                 </div>
                 <CallMock />
@@ -436,7 +452,7 @@ export default function FreeAuditPage() {
                   <span className="fa-get-n is-o" aria-hidden="true">2</span>
                   <div>
                     <h3 className="fn-h3">A written report within 2 business days</h3>
-                    <p>Sent after the call as a download. Dated screenshots of every AI answer, every finding ranked by how much it matters, and the fixes in order, written so you or anyone on your team can make them. Yours to keep, whether or not you work with us.</p>
+                    <p>A download you keep. Dated screenshots of every AI answer, each finding ranked by impact, and the fixes in order, with what to change and where, so you or anyone on your team can make them.</p>
                   </div>
                 </div>
                 <ReportPreview />
@@ -478,7 +494,7 @@ export default function FreeAuditPage() {
         <section className="fn-section fn-paper" aria-labelledby="fa-who">
           <div className="fn-container">
             <div className="fn-head">
-              <h2 id="fa-who" className="fn-h2">Who it is for, <span className="fa-o">and the question we start with</span></h2>
+              <h2 id="fa-who" className="fn-h2">Who it is for, <span className="fa-o">and the question Lakshya runs first</span></h2>
             </div>
             <ul className="fa-who-list">
               {WHO.map((w) => (
@@ -498,7 +514,7 @@ export default function FreeAuditPage() {
                 </li>
               ))}
             </ul>
-            <p className="fa-market">Based in the US, UK or Canada? Lakshya runs the searches from your market.</p>
+            <p className="fa-market">Based in the US, UK or Canada? Lakshya runs the searches the way a buyer in your market would.</p>
           </div>
         </section>
 
@@ -506,7 +522,7 @@ export default function FreeAuditPage() {
         <section className="fn-section fn-cream" aria-labelledby="fa-proof">
           <div className="fn-container">
             <div className="fn-head">
-              <h2 id="fa-proof" className="fn-h2">What fixing it has done, <span className="fa-o">for two clients</span></h2>
+              <h2 id="fa-proof" className="fn-h2">What this work has done, <span className="fa-o">for two clients</span></h2>
             </div>
             <div className="fa-proof">
               <Link href="/case-studies/magicbnb-seo-aeo" className="fn-card fa-proofcard">
@@ -515,7 +531,7 @@ export default function FreeAuditPage() {
                   <div><span className="fa-bar-l">April 2026</span><span className="fa-bar"><i style={{ width: `${(5.8 / 4803) * 100}%` }} /></span><b>5.8</b></div>
                   <div><span className="fa-bar-l">1 to 16 Nov 2026</span><span className="fa-bar"><i className="is-o" style={{ width: '100%' }} /></span><b>4,803</b></div>
                 </div>
-                <p>MagicBNB&apos;s average daily Google impressions, from April 2026 to 1 to 16 November 2026 (Google Search Console), after EchoPulse rebuilt the site and built the article library. One client, not a typical result.</p>
+                <p>MagicBNB&apos;s average daily Google impressions, April 2026 against 1 to 16 November 2026 (Google Search Console). Lakshya writes the blog, and EchoPulse rebuilt the site and built the article library. One client, not a typical result.</p>
                 <span className="fa-more">Read the MagicBNB case study <span aria-hidden="true">&rarr;</span></span>
               </Link>
               <Link href="/case-studies/whites-and-brights-operating-system" className="fn-card fa-proofcard fa-proof-dark">
@@ -533,7 +549,7 @@ export default function FreeAuditPage() {
           <div className="fn-container">
             <div className="fn-head">
               <h2 id="fa-after" className="fn-h2">After the audit</h2>
-              <p className="fn-lead">Make the fixes yourself with the report, or ask EchoPulse to make them. If you want help, these are the options. Lakshya will tell you on the call which one fits, or that none does yet.</p>
+              <p className="fn-lead">The report is written so you can make every fix yourself. If you would rather hand it over, these are the options. Lakshya will say on the call which one fits, or that none does yet.</p>
             </div>
             <div className="fa-plans">
               <article className="fa-plan fa-plan-featured">
@@ -618,7 +634,7 @@ export default function FreeAuditPage() {
           <div className="fn-container">
             <FaceCrop size={72} className="fa-final-face" alt="Lakshya Soni" />
             <h2 id="fa-final" className="fn-h2">Find out who AI recommends <span className="fa-o">instead of you.</span></h2>
-            <p className="fn-lead">Six quick taps, 15 minutes with Lakshya, and a written report you keep.</p>
+            <p className="fn-lead">Six quick taps, 15 minutes with Lakshya, and a written report with your fixes ranked by impact.</p>
             <ul className="fa-final-parts" aria-label="What the audit covers">
               {HERO_PARTS.map((p) => (
                 <li key={p.t}><AuditIcon name={p.icon} size={16} />{p.t}</li>
@@ -628,7 +644,7 @@ export default function FreeAuditPage() {
               <a href="#audit-form" className="fn-btn">Get my free audit</a>
             </div>
             <p className="fn-byline">
-              Run by <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of <Link href="/">EchoPulse Media</Link>.
+              Run by <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of <Link href="/">EchoPulse Media</Link>. 6 years in marketing, 5 in SEO.
             </p>
           </div>
         </section>
