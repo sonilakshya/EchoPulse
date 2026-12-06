@@ -199,7 +199,7 @@ export default async function ServicesPage() {
             <div>
               <h1 className="fn-h1 sx-h1">{H1}</h1>
               <p className="sx-lede">
-                For founders, business owners, coaches and real estate agents. We make your videos, posts and blogs, run your website and search, and build the automations and software behind them. You work directly with Lakshya, the founder. Not sure where to start? Get a <Link href="/free-audit?from=services" className="sx-inline">free AI visibility audit</Link>.
+                For founders, business owners, coaches and real estate agents. We make your videos, posts and blogs, run your website and search, and build the automations and software behind them. You work directly with Lakshya, the founder. Not sure where to start? Get a <Link href="/free-audit?from=services" className="sx-inline">free audit of your online presence</Link>.
               </p>
               <div className="sx-asks">
                 <ICPBookButton label={BOOK_CALL_LABEL} location="services_hero_book" accent="#E8541A" className="fn-btn" />

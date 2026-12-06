@@ -33,10 +33,10 @@ const canonical = 'https://echopulse.media/free-audit';
 const PERSON_ID = 'https://echopulse.media/about/lakshya-soni#person';
 const ORG_ID = 'https://echopulse.media/#organization';
 /** Set as title.absolute so the layout does not append the brand (50 characters). */
-const TITLE = 'Free AI Visibility Audit: ChatGPT, Website, Social';
+const TITLE = 'Free Digital Presence Audit: AI Search, Website, Social';
 const DESCRIPTION =
-  'See what ChatGPT, Perplexity and Google AI say when buyers ask for what you do, plus your website and social. Free, run live by Lakshya Soni.';
-const OG_TITLE = 'Free AI visibility audit, run by Lakshya Soni | EchoPulse Media';
+  'Lakshya Soni audits your business online: what ChatGPT and Google say about you, your website, your social and what to automate. Free, with a written report.';
+const OG_TITLE = 'Free digital presence audit by Lakshya Soni | EchoPulse Media';
 const UPDATED_ISO = '2026-12-06';
 const UPDATED_LABEL = '6 December 2026';
 
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 
 /** 56 words, quotable on its own. Also the Service description. */
 const ANSWER =
-  'The EchoPulse Media free AI visibility audit shows founders, business owners, coaches and real estate agents what ChatGPT, Perplexity, Gemini and Google AI Overviews say when buyers ask for what they do, and who gets named instead. Lakshya Soni also reviews the website and social profiles, walks through the findings live, then sends a written report.';
+  'The EchoPulse Media free digital presence audit is a full check of how a business shows up online, done by founder Lakshya Soni for founders, business owners, coaches and real estate agents. It covers what ChatGPT, Perplexity, Gemini and Google AI Overviews say when buyers ask for what they do (an AI visibility audit), the website, the social profiles and the manual work that could be automated. Lakshya walks through the findings live, then sends a written report.';
 
 const PARTS: Array<{ n: string; t: string; icon: AuditIconName; d: string; checks: string[]; link?: { href: string; text: string } }> = [
   {
@@ -267,7 +267,7 @@ export default function FreeAuditPage() {
       {
         '@type': 'Service',
         '@id': `${canonical}#service`,
-        name: 'Free AI visibility audit',
+        name: 'Free digital presence audit',
         alternateName: ['Free AI search audit', 'Free GEO audit', 'Free AEO audit', 'Free website and social media audit'],
         serviceType: 'AI search visibility, website and social media audit',
         description: ANSWER,
@@ -300,7 +300,7 @@ export default function FreeAuditPage() {
         '@id': `${canonical}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://echopulse.media' },
-          { '@type': 'ListItem', position: 2, name: 'Free AI visibility audit', item: canonical },
+          { '@type': 'ListItem', position: 2, name: 'Free digital presence audit', item: canonical },
         ],
       },
     ],
@@ -315,17 +315,18 @@ export default function FreeAuditPage() {
         <div className="fn-container fa-hero">
           <header className="fa-head">
             <h1 className="fn-h1">
-              Free AI visibility audit: <span className="fa-o">who does ChatGPT name instead of you?</span>
+              Free digital presence audit for your business, <span className="fa-o">done by Lakshya, not a tool.</span>
             </h1>
             <p className="fn-lead">
-              Lakshya Soni, founder of EchoPulse Media, asks ChatGPT, Perplexity, Gemini and Google the questions your buyers ask. Then checks your website and social, and, if you want, the work you could automate. You see it live, then get a written report to keep.
+              Lakshya Soni, founder of EchoPulse Media, goes through everything a buyer sees before they contact you: what ChatGPT and Google say when someone asks for what you do, your website, your social, and the manual work you could automate. You walk through it together live, then get a written report of what to fix first.
             </p>
             <ul className="fn-proof" aria-label="What is included">
-              <li><Check />AI search checked by a person, not a score</li>
-              <li><Check />Website and social reviewed on a phone</li>
+              <li><Check />AI search: who ChatGPT and Google name for you</li>
+              <li><Check />Website and social, as buyers see them on a phone</li>
+              <li><Check />Automation: the repeat tasks that eat your week</li>
               <li><Check />Written report within 2 business days</li>
             </ul>
-            <a href="#audit-form" className="fn-btn fa-jump">Check what AI says about me</a>
+            <a href="#audit-form" className="fn-btn fa-jump">Get my free audit</a>
             <div className="fa-by">
               <Image src="/lakshya-soni-founder-echopulse-media.jpg" alt="" width={96} height={96} className="fa-by-img" />
               <p>
@@ -344,7 +345,7 @@ export default function FreeAuditPage() {
         <section className="fn-section fn-paper" aria-labelledby="fa-what">
           <div className="fn-container fa-split">
             <div>
-              <h2 id="fa-what" className="fn-h2">What is the EchoPulse free AI visibility audit?</h2>
+              <h2 id="fa-what" className="fn-h2">What is the EchoPulse free digital presence audit?</h2>
               <p className="fa-answer">{ANSWER}</p>
             </div>
             <AiAnswerMock />
@@ -355,7 +356,7 @@ export default function FreeAuditPage() {
         <section className="fn-section fn-cream" aria-labelledby="fa-covers">
           <div className="fn-container">
             <div className="fn-head">
-              <h2 id="fa-covers" className="fn-h2">What the free AI search audit checks</h2>
+              <h2 id="fa-covers" className="fn-h2">What the free audit checks</h2>
               <p className="fn-lead">Four parts. Lakshya does the checking before the call, so the 15 minutes go on what was found and what to fix first.</p>
             </div>
             <div className="fn-grid fn-grid-2">
@@ -522,7 +523,7 @@ export default function FreeAuditPage() {
         <section className="fn-section fn-cream" aria-labelledby="fa-faq">
           <div className="fn-container fn-narrow">
             <div className="fn-head">
-              <h2 id="fa-faq" className="fn-h2">Questions about the free AI visibility audit</h2>
+              <h2 id="fa-faq" className="fn-h2">Questions about the free digital presence audit</h2>
             </div>
             <div className="fn-faq">
               {FAQ.map((f) => (
@@ -554,7 +555,7 @@ export default function FreeAuditPage() {
             <h2 id="fa-final" className="fn-h2">Find out who AI recommends <span className="fa-o">instead of you.</span></h2>
             <p className="fn-lead">Six quick taps, 15 minutes with Lakshya, and a written report you keep.</p>
             <div className="fn-actions">
-              <a href="#audit-form" className="fn-btn">Check what AI says about me</a>
+              <a href="#audit-form" className="fn-btn">Get my free audit</a>
             </div>
             <p className="fn-byline">
               Run by <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of <Link href="/">EchoPulse Media</Link>.

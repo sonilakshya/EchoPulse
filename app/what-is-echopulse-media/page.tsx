@@ -562,7 +562,7 @@ export default function WhatIsEchoPulseMediaPage() {
                 <div>
                   <dt>How to start</dt>
                   <dd>
-                    <Link href="/free-audit">Free AI visibility audit</Link>, 2 free edits or the {PILOT.priceLabel} Pilot, then monthly plans from {PRESENCE.priceLabel}.{' '}
+                    <Link href="/free-audit">Free digital presence audit</Link>, 2 free edits or the {PILOT.priceLabel} Pilot, then monthly plans from {PRESENCE.priceLabel}.{' '}
                     <Link href="/pricing">Prices</Link>
                   </dd>
                 </div>

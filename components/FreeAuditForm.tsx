@@ -590,7 +590,7 @@ export default function FreeAuditForm() {
     <div className="fa-card" ref={cardRef}>
       {stepKey === 'who' && (
         <div className="fa-head">
-          <p className="fa-title">Check what AI says about you</p>
+          <p className="fa-title">Get your free audit</p>
           <p className="fa-title-sub">Six quick taps. Then pick a time with Lakshya.</p>
         </div>
       )}
