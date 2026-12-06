@@ -120,9 +120,9 @@ export const YOUTUBE_PAGE: VideoOfferPage = {
     { name: 'YouTube video editing', href: '/youtube-video-editing' },
   ],
   hero: {
-    line1: 'YouTube video editing for coaches,',
-    accent: 'consultants and business owners',
-    sub: 'Send the raw recording. Get the long video cut for watch time and the Shorts cut from it, every month, from one team that also builds the course, the site and the search around it.',
+    line1: 'YouTube video editing',
+    accent: 'that keeps people watching',
+    sub: 'For coaches, consultants and business owners. Send the raw recording. Get back the long video cut for watch time, a thumbnail built to be clicked and the Shorts cut from it, every month, from one team that also builds the course, the site and the search around it.',
     facts: [
       { value: '5', label: 'long-form YouTube edits a month' },
       { value: '20', label: 'Shorts cut from those videos' },
@@ -416,8 +416,8 @@ export const COURSE_PAGE: VideoOfferPage = {
   ],
   hero: {
     line1: 'Course video editing',
-    accent: 'for coaches and consultants',
-    sub: 'Turn recordings you never finished, or the YouTube videos you already made, into a course people complete. Fixed price, a delivery date in writing, uploaded into your platform.',
+    accent: 'that turns your recordings into a finished course',
+    sub: 'For coaches and consultants. Send the recordings you never finished, or the YouTube videos you already made, and get back a course people complete. Fixed price, a delivery date in writing, uploaded into your platform.',
     facts: [
       { value: COURSE_SPRINT.priceLabel, label: 'fixed, for the whole course' },
       { value: '4 to 6', label: 'lessons plus a welcome lesson' },

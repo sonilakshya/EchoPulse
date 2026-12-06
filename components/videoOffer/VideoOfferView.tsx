@@ -12,7 +12,7 @@ import { offerPlanSchema } from '@/lib/pricing';
 import { ogImages } from '@/lib/ogImages';
 import type { OfferCard, VideoOfferPage } from '@/lib/videoOfferPages';
 import { COURSE_LONG, SHORTS, YOUTUBE_LONG } from '@/lib/videoOfferMedia';
-import { CourseFlow, MonthBoard } from './HeroVisuals';
+import { CourseFlow, HeroFounder, MonthBoard } from './HeroVisuals';
 import { LongPlayer, ShortsRow } from './Players';
 import { Icon } from './Icons';
 import { VO_CSS } from './styles';
@@ -113,15 +113,6 @@ function Hero({ page }: { page: VideoOfferPage }) {
     <section className="vo-hero" aria-labelledby="vo-h1">
       <div className={`fn-container vo-wide vo-hero-grid vo-hero-${page.kind}`}>
         <div className="vo-hero-copy">
-          <nav aria-label="Breadcrumb" className="vo-crumbs">
-            <ol>
-              {page.breadcrumb.map((b, i) => (
-                <li key={b.href}>
-                  {i < page.breadcrumb.length - 1 ? <Link href={b.href}>{b.name}</Link> : <span aria-current="page">{b.name}</span>}
-                </li>
-              ))}
-            </ol>
-          </nav>
           <h1 id="vo-h1" className="fn-h1 vo-h1">
             {page.hero.line1} <span className="vo-o">{page.hero.accent}</span>
           </h1>
@@ -133,13 +124,7 @@ function Hero({ page }: { page: VideoOfferPage }) {
           <ul className="vo-chips" aria-label="The offer in brief">
             {page.hero.chips.map((c) => <li key={c}><Check size={14} />{c}</li>)}
           </ul>
-          <div className="vo-by">
-            <Image src="/lakshya-soni-founder-echopulse-media.jpg" alt="" width={88} height={88} className="vo-by-img" />
-            <p>
-              Led by <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of EchoPulse Media.{' '}
-              <a href={LINKEDIN} target="_blank" rel="me noopener noreferrer">Lakshya on LinkedIn</a>
-            </p>
-          </div>
+          <HeroFounder />
         </div>
         <div className="vo-hero-visual">
           {page.kind === 'youtube' ? <MonthBoard /> : <CourseFlow />}
