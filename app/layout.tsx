@@ -205,18 +205,30 @@ const structuredData = {
       "@id": "https://echopulse.media/about/lakshya-soni#person",
       name: "Lakshya Soni",
       jobTitle: "Founder",
+      // The one Person node for Lakshya on the site. Pages reference it by
+      // @id only and never repeat it. Verified facts only: founder of
+      // EchoPulse Media (2025, Bhopal, India), 6 years in marketing and 5 in
+      // SEO, and the 200+ agents were the media company's clients.
       description:
-        "Engineer, developer, video editor and writer from Bhopal, India, running EchoPulse Media. Writes the MagicBNB blog, whose Google search impressions grew from 5.8 a day in April 2026 to 4,803 a day in 1 to 16 November 2026. Years editing video across formats at a Canadian production studio, freelance motion design, marketing lead at a Canadian SaaS, and frontend engineer shipping production code. Built EchoPulse Media to be the one team founders, coaches, business owners, and real estate agents can hire instead of managing five vendors.",
+        "Lakshya Soni founded EchoPulse Media in 2025 in Bhopal, India. Lakshya has 6 years in marketing and 5 in SEO, and before EchoPulse edited videos for more than 200 Canadian real estate agents at a Canadian real estate media company; those agents were that company's clients.",
       knowsAbout: [
+        "Search engine optimization",
+        "Answer engine optimization",
+        "Generative engine optimization",
+        "AI search visibility",
+        "Structured data",
+        "Schema markup",
+        "Google Business Profile",
         "Video editing",
-        "Content production",
-        "Creative direction",
-        "Motion design",
+        "YouTube video editing",
+        "Course video editing",
         "Content marketing",
-        "SaaS marketing",
+        "Content strategy",
+        "Social media marketing",
         "Ad creative",
         "Real estate marketing",
-        "Content strategy",
+        "Website development",
+        "Marketing automation",
       ],
       worksFor: { "@id": "https://echopulse.media/#organization" },
       // Point the Person entity at the dedicated founder page, not the homepage.
@@ -326,7 +338,7 @@ export default function RootLayout({
         {/* Structured data for search engines + AI agents (Organization + Person + WebSite). */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
         />
         {/* GeoProvider wraps the whole tree so every component that calls
             useGeoPrice gets the server-detected region on the FIRST render

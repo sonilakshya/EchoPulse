@@ -18,7 +18,7 @@ One owner-operated studio. Video, content, ads, sites, and code — replied to i
 
 Background that the studio is built on:
 
-- Editing video professionally since age 18 — across formats, at a Canadian production studio
+- Editing video professionally since age 18, across formats, at a Canadian real estate media company
 - Marketing lead at a Canadian SaaS company
 - Frontend engineer shipping production code
 - Multi-discipline operator: video, motion design, content strategy, ad creative, web, code

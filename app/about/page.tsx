@@ -71,7 +71,7 @@ const TIMELINE: { period: string; title: string; body: string }[] = [
   {
     period: 'Before EchoPulse',
     title: 'Editing, motion, marketing, code',
-    body: 'Years cutting video across formats at a Canadian production studio. Freelance motion design on the side. Then marketing lead at a Canadian SaaS company, where the job was not making content look good but making it produce pipeline. Somewhere in there, enough frontend engineering to ship production code, which is why this site and every client funnel gets built in-house rather than farmed out.',
+    body: 'Years cutting video across formats at a Canadian real estate media company. Freelance motion design on the side. Then marketing lead at a Canadian SaaS company, where the job was not making content look good but making it produce pipeline. Somewhere in there, enough frontend engineering to ship production code, which is why this site and every client funnel gets built in-house rather than farmed out.',
   },
   {
     period: 'The problem worth solving',

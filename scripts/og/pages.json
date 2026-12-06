@@ -115,5 +115,23 @@
     "name": "service-seo-aeo",
     "path": "/services/seo-aeo",
     "alt": "The EchoPulse Media SEO and AI search service page: \"Be the page Google shows and the answer AI tools read out.\", beside a search result ranked first."
+  },
+  {
+    "name": "free-audit",
+    "path": "/free-audit",
+    "alt": "The EchoPulse Media free audit page: \"Free digital presence audit for your business, done by Lakshya, not a tool.\", beside the six-step picker that books the 15-minute walkthrough.",
+    "reducedMotion": true
+  },
+  {
+    "name": "youtube-video-editing",
+    "path": "/youtube-video-editing",
+    "alt": "The EchoPulse Media YouTube editing page: \"YouTube video editing for coaches and consultants that keeps people watching\", beside one month on the $997 YouTube Channel plan: a long-form edit, Shorts and the tally of 5 edits, 20 Shorts and 5 thumbnails.",
+    "reducedMotion": true
+  },
+  {
+    "name": "course-video-editing",
+    "path": "/coaches/course-video-editing",
+    "alt": "The EchoPulse Media course editing page: \"Course video editing that turns your recordings into a finished course\", beside raw recordings becoming an example course uploaded to the client's platform, $1,997 fixed.",
+    "reducedMotion": true
   }
 ]

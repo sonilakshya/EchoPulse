@@ -41,7 +41,7 @@ mkdirSync(OUT, { recursive: true });
 const HIDE = `
   nextjs-portal, [data-nextjs-toast], [data-next-badge-root],
   .ep-cur-d, .ep-cur-r, .ww-cursor, .ww-cta, .ww-hint,
-  .consent, .svc-sticky-cta, .blog-bar, .scroll-hint,
+  .consent, .svc-sticky-cta, .blog-bar, .scroll-hint, .fa-sticky,
   .ep-bottom-blur-2, div:has(> .ep-bottom-blur-2), .skip-to-content
   { display: none !important; }
   html { scroll-behavior: auto !important; }

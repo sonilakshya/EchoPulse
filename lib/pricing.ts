@@ -211,7 +211,6 @@ export function pricingOffers() {
             unitCode: 'MON',
             unitText: 'month',
             referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
-            billingDuration: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
           }
         : { '@type': 'PriceSpecification', price, priceCurrency: 'USD' },
       ...(p.key === 'pilot' ? { eligibleDuration: { '@type': 'QuantitativeValue', value: 14, unitCode: 'DAY' } } : {}),
@@ -294,7 +293,7 @@ export const CHANNEL: OfferPlan = {
 };
 
 /** schema.org Offer node for one of the offer-page plans. */
-export function offerPlanSchema(p: OfferPlan, pageUrl: string) {
+export function offerPlanSchema(p: OfferPlan, pageUrl: string, serviceId?: string) {
   const price = String(p.priceUsd);
   const monthly = p.key === 'channel';
   return {
@@ -313,15 +312,42 @@ export function offerPlanSchema(p: OfferPlan, pageUrl: string) {
           unitCode: 'MON',
           unitText: 'month',
           referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
-          billingDuration: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
         }
       : { '@type': 'PriceSpecification', price, priceCurrency: 'USD' },
-    itemOffered: {
-      '@type': 'Service',
-      name: p.name,
-      description: `${p.tagline} ${p.scope.join('; ')}.`,
-      provider: { '@id': ORG_ID },
-    },
+    description: `${p.tagline} ${p.scope.join('; ')}.`,
+    // On the plan's own page, point at that page's Service node instead of
+    // describing a second Service.
+    itemOffered: serviceId
+      ? { '@id': serviceId }
+      : {
+          '@type': 'Service',
+          name: p.name,
+          description: `${p.tagline} ${p.scope.join('; ')}.`,
+          provider: { '@id': ORG_ID },
+        },
+    offeredBy: { '@id': ORG_ID },
+  };
+}
+
+/**
+ * The Course Sprint founding price as a schema.org Offer, built from
+ * COURSE_SPRINT_FOUNDING so it cannot drift from the visible price. Remove
+ * the call (and the visible founding lines) the day the last founding spot
+ * is taken: a stale LimitedAvailability offer misstates the price.
+ */
+export function foundingOfferSchema(pageUrl: string, serviceId: string) {
+  const price = String(COURSE_SPRINT_FOUNDING.priceUsd);
+  return {
+    '@type': 'Offer',
+    '@id': `${pageUrl}#offer-course-sprint-founding`,
+    name: `${COURSE_SPRINT.name}, founding price`,
+    url: pageUrl,
+    price,
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/LimitedAvailability',
+    priceSpecification: { '@type': 'PriceSpecification', price, priceCurrency: 'USD' },
+    description: `The founding price ${COURSE_SPRINT_FOUNDING.condition}.`,
+    itemOffered: { '@id': serviceId },
     offeredBy: { '@id': ORG_ID },
   };
 }
