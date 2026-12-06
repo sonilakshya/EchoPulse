@@ -421,8 +421,7 @@ export default function FreeAuditPage() {
               <p className="fn-lead">A live walkthrough first, then the written report. Both are yours whether or not you work with us.</p>
             </div>
             <div className="fa-get">
-              <ReportPreview />
-              <div className="fa-get-side">
+              <div className="fa-get-col">
                 <div className="fa-get-item">
                   <span className="fa-get-n" aria-hidden="true">1</span>
                   <div>
@@ -431,6 +430,8 @@ export default function FreeAuditPage() {
                   </div>
                 </div>
                 <CallMock />
+              </div>
+              <div className="fa-get-col">
                 <div className="fa-get-item">
                   <span className="fa-get-n is-o" aria-hidden="true">2</span>
                   <div>
@@ -438,6 +439,7 @@ export default function FreeAuditPage() {
                     <p>Sent after the call as a download. Dated screenshots of every AI answer, every finding ranked by how much it matters, and the fixes in order, written so you or anyone on your team can make them. Yours to keep, whether or not you work with us.</p>
                   </div>
                 </div>
+                <ReportPreview />
               </div>
             </div>
           </div>
@@ -645,13 +647,17 @@ const PAGE_CSS = `
   .fa-o { color: #E8541A; }
   .fn-paper .fa-o, .fn-cream .fa-o, .fah .fa-o { color: #C9440F; }
 
-  /* Hero */
-  .fa-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; grid-template-areas: "head form" "by form"; column-gap: 64px; row-gap: 0; align-items: start; padding-top: 124px; padding-bottom: 112px; }
-  .fah { grid-area: head; }
-  .fah-by { grid-area: by; align-self: start; }
-  .fa-form-wrap { grid-area: form; min-width: 0; scroll-margin-top: 96px; }
-  .fah .fn-h1 { font-size: clamp(38px, 3.5vw, 50px); margin-bottom: 20px; }
-  .fah-lead { font-size: 18px; line-height: 1.55; max-width: none; text-wrap: pretty; }
+  /* Hero: two equal columns on one grid. The H1 and the picker card share a
+     top edge; the founder card is pinned to the bottom of the left column so
+     it ends on the same line as the picker card. */
+  .fa-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "head form" "by form"; column-gap: 64px; row-gap: 16px; align-items: stretch; padding-top: 136px; padding-bottom: 112px; }
+  .fah { grid-area: head; min-width: 0; }
+  .fah-by { grid-area: by; align-self: end; min-width: 0; }
+  .fa-form-wrap { grid-area: form; min-width: 0; display: flex; flex-direction: column; scroll-margin-top: 96px; }
+  .fa-form-wrap > .fa-card { flex: 1 0 auto; }
+  .fah .fn-h1 { font-size: clamp(40px, 3.6vw, 46px); line-height: 1.02; letter-spacing: -0.04em; margin: 0 0 24px; text-wrap: balance; }
+  .fah .fn-h1 .fa-o { display: block; }
+  .fah-lead { font-size: 18px; line-height: 1.55; max-width: 44ch; text-wrap: pretty; }
 
   /* Answer box */
   .fa-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
@@ -696,9 +702,11 @@ const PAGE_CSS = `
   .fa-col .fa-checks li { font-size: 15px; color: #3E3D3A; }
 
   /* What you get */
-  .fa-get { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
-  .fa-get-side { display: flex; flex-direction: column; gap: 28px; }
-  .fa-get-item { display: flex; gap: 16px; align-items: flex-start; }
+  /* Two equal columns on a shared subgrid: the two headings share a row and
+     the two mocks start and end on the same lines. */
+  .fa-get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 56px; row-gap: 32px; }
+  .fa-get-col { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; }
+  .fa-get-item { display: flex; gap: 16px; align-items: flex-start; max-width: 52ch; }
   .fa-get-item .fn-h3 { margin: 0 0 8px; }
   .fa-get-item p { margin: 0; font-size: 16px; line-height: 1.6; color: #5A574F; }
   .fa-get-n { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: #0C0C0B; color: #F2EEE7; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: -3px; }
@@ -792,7 +800,7 @@ const PAGE_CSS = `
   a.fa-who:focus-visible, a.fa-proofcard:focus-visible, a.fa-custom:focus-visible, .fn-faq a:focus-visible, .fa-ask-link:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
 
   @media (max-width: 1100px) {
-    .fa-get { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    .fa-get { column-gap: 32px; }
   }
   @media (max-width: 1024px) {
     .fa-hero { column-gap: 40px; }
@@ -812,7 +820,9 @@ const PAGE_CSS = `
   @media (max-width: 900px) {
     .fa-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "form" "by"; padding-top: 108px; padding-bottom: 72px; row-gap: 28px; }
     .fah .fn-h1 { font-size: 38px; }
-    .fa-split, .fa-feat, .fa-get, .fa-proof, .fa-faq-wrap { grid-template-columns: minmax(0, 1fr); }
+    .fa-split, .fa-feat, .fa-proof, .fa-faq-wrap { grid-template-columns: minmax(0, 1fr); }
+    .fa-get { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 64px; }
+    .fa-get-col { grid-row: auto; grid-template-rows: none; row-gap: 28px; }
     .fa-cols { grid-template-columns: minmax(0, 1fr); border-top: 0; margin-top: 16px; }
     .fa-col, .fa-col:first-child, .fa-col:last-child { padding: 32px 0; }
     .fa-col + .fa-col { border-left: 0; border-top: 1px solid rgba(12,12,11,0.14); }
@@ -833,11 +843,22 @@ const PAGE_CSS = `
     .fa-steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; padding: 20px 0; border-top: 1px solid rgba(242,238,231,0.12); }
     .fa-steps li:first-child { border-top: 0; padding-top: 0; }
     .fa-step-n { grid-row: 1 / span 2; width: 48px; height: 48px; margin: 0; }
-    .fa-who { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 12px 14px; padding: 22px 0; }
-    .fa-who .fa-part-ico { width: 44px; height: 44px; border-radius: 12px; }
-    .fa-who-q { grid-column: 1 / -1; grid-row: 2; font-size: 17px; }
+    /* Who it is for: icon, title and arrow on one line; the note and the question full width below. */
+    .fa-who { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0 14px; padding: 28px 0; }
+    .fa-who-main { display: contents; }
+    .fa-who .fa-part-ico { grid-column: 1; grid-row: 1; width: 44px; height: 44px; border-radius: 12px; }
+    .fa-who .fn-h3 { grid-column: 2; grid-row: 1; align-self: center; font-size: 19px; }
+    .fa-who-d { grid-column: 1 / -1; grid-row: 2; margin-top: 14px; font-size: 15px; }
+    .fa-who-q { grid-column: 1 / -1; grid-row: 3; margin-top: 12px; font-size: 18px; }
     .fa-who-go { grid-column: 3; grid-row: 1; }
-    .fa-bars > div { grid-template-columns: 92px minmax(0, 1fr) 44px; gap: 8px; font-size: 12px; }
+    .fa-bars > div { grid-template-columns: 112px minmax(0, 1fr) 48px; gap: 10px; font-size: 12.5px; }
+    .fa-proofcard { padding: 24px 20px; }
+    .fa-custom { flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; position: relative; padding-right: 56px; }
+    .fa-custom span { min-width: 0; flex: none; }
+    .fa-custom .fa-custom-arrow { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }
+    .fa-get-item { gap: 14px; }
+    .fa-get-item p { font-size: 15.5px; }
+    .fa-final-parts li { font-size: 14px; }
     .fa-plans { grid-template-columns: minmax(0, 1fr); }
     .fa-plan { padding: 22px; }
   }

@@ -68,7 +68,7 @@ export function HeroParts() {
 export function HeroFounder() {
   return (
     <div className="fv-hf">
-      <FaceCrop size={84} className="fv-hf-face" alt="Lakshya Soni" />
+      <FaceCrop size={56} className="fv-hf-face" alt="Lakshya Soni" />
       <div className="fv-hf-copy">
         <p className="fv-hf-name">
           <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of EchoPulse Media
@@ -79,11 +79,10 @@ export function HeroFounder() {
           </span>
           <span>Writes MagicBNB&apos;s blog, where daily Google impressions grew from 5.8 to 4,803.</span>
         </p>
-        <a href={LINKEDIN} target="_blank" rel="me noopener noreferrer" className="fv-hf-li">
-          <LinkedInMark size={16} />
-          <span>Lakshya on LinkedIn</span>
-        </a>
       </div>
+      <a href={LINKEDIN} target="_blank" rel="me noopener noreferrer" className="fv-hf-li" aria-label="Lakshya on LinkedIn" title="Lakshya on LinkedIn">
+        <LinkedInMark size={18} />
+      </a>
     </div>
   );
 }
@@ -148,45 +147,17 @@ const SHOTS = [
   { tool: 'Gemini', named: 'Competitor A' },
 ];
 
-const FIXES: Array<{ t: string; items: Array<{ t: string; w: 'High' | 'Medium' | 'Low' }> }> = [
-  {
-    t: 'Website fixes',
-    items: [
-      { t: 'First screen does not say who you help', w: 'High' },
-      { t: 'No page for each service and area', w: 'High' },
-      { t: 'Google title cut off on a phone', w: 'Medium' },
-    ],
-  },
-  {
-    t: 'Social fixes',
-    items: [
-      { t: 'Bio does not name what you sell', w: 'High' },
-      { t: 'Profile link goes to the home page', w: 'Medium' },
-    ],
-  },
-  {
-    t: 'Automation ideas',
-    items: [
-      { t: 'Send a first reply to every enquiry', w: 'Medium' },
-      { t: 'Ask for a review after each job', w: 'Low' },
-    ],
-  },
+/** The findings, already ranked. Three, so the page reads at a glance. */
+const FINDINGS: Array<{ t: string; area: string; w: 'High' | 'Medium' }> = [
+  { t: 'Add a page for each service and area', area: 'Website', w: 'High' },
+  { t: 'Rewrite the first screen', area: 'Website', w: 'High' },
+  { t: 'Name what you sell in your bio', area: 'Social', w: 'Medium' },
 ];
-
-const RANKED = ['Add a page for each service and area', 'Rewrite the first screen', 'Ask the last ten clients for a review'];
-
-function Lines({ n }: { n: number }) {
-  return (
-    <span className="fv-lines" aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => <span key={i} />)}
-    </span>
-  );
-}
 
 /** The written report, drawn as a page. An example layout, never a real client's report. */
 export function ReportPreview() {
   return (
-    <figure className="fv-doc" aria-label="Example layout of the written audit report: AI answers with dated screenshots, website fixes, social fixes, automation ideas and a ranked fix list">
+    <figure className="fv-doc" aria-label="Example layout of the written audit report: dated screenshots of what AI tools say, then every fix ranked by how much it matters">
       <div className="fv-doc-stack">
         <div className="fv-doc-back" aria-hidden="true" />
         <div className="fv-page">
@@ -197,49 +168,37 @@ export function ReportPreview() {
             </span>
             <span className="fv-tag fv-tag-o">Example layout</span>
           </div>
-          <p className="fv-page-kind">Digital presence audit</p>
-          <p className="fv-page-title">Your business</p>
-          <p className="fv-page-meta">Prepared by Lakshya Soni, after your 15-minute call</p>
-
-          <div className="fv-page-sec">
-            <p className="fv-sec-h"><span className="fv-sec-n">1</span>What AI tools say about you</p>
-            <div className="fv-shots">
-              {SHOTS.map((s) => (
-                <div key={s.tool} className="fv-shot">
-                  <span className="fv-shot-top">
-                    <b>{s.tool}</b>
-                    <span>Dated</span>
-                  </span>
-                  <Lines n={3} />
-                  <span className="fv-shot-named">Names {s.named}</span>
-                </div>
-              ))}
-            </div>
+          <div className="fv-page-head">
+            <p className="fv-page-kind">Digital presence audit</p>
+            <p className="fv-page-title">Your business</p>
+            <p className="fv-page-meta">Prepared by Lakshya Soni, after your 15-minute call</p>
           </div>
 
-          <div className="fv-page-cols">
-            {FIXES.map((f, i) => (
-              <div key={f.t} className="fv-page-sec">
-                <p className="fv-sec-h"><span className="fv-sec-n">{i + 2}</span>{f.t}</p>
-                <ul className="fv-find">
-                  {f.items.map((it) => (
-                    <li key={it.t}>
-                      <span>{it.t}</span>
-                      <em className={`fv-w fv-w-${it.w.toLowerCase()}`}>{it.w}</em>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="fv-page-sec">
+            <p className="fv-sec-h"><span className="fv-sec-n">1</span>What AI tools say about you<span className="fv-sec-note">Dated screenshots</span></p>
+            <ul className="fv-shots">
+              {SHOTS.map((s) => (
+                <li key={s.tool} className="fv-shot">
+                  <b className="fv-shot-tool">{s.tool}</b>
+                  <span className="fv-shot-named">Names {s.named}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="fv-page-sec fv-rank">
-            <p className="fv-sec-h"><span className="fv-sec-n is-o">5</span>Fixes, ranked first to last</p>
+            <p className="fv-sec-h"><span className="fv-sec-n is-o">2</span>Fixes, ranked first to last</p>
             <ol>
-              {RANKED.map((r, i) => (
-                <li key={r}><span className="fv-rank-n">{i + 1}</span>{r}</li>
+              {FINDINGS.map((f, i) => (
+                <li key={f.t}>
+                  <span className="fv-rank-n">{i + 1}</span>
+                  <span className="fv-rank-t">
+                    {f.t}
+                    <span>{f.area}</span>
+                  </span>
+                  <em className={`fv-w fv-w-${f.w.toLowerCase()}`}>{f.w}</em>
+                </li>
               ))}
-              <li className="fv-rank-more" aria-hidden="true"><span className="fv-rank-n">4</span><Lines n={1} /></li>
             </ol>
           </div>
         </div>
@@ -266,14 +225,23 @@ export function CallMock() {
         </div>
         <div className="fv-call-stage">
           <div className="fv-call-screen" aria-hidden="true">
-            <span className="fv-call-screen-h">Who AI tools name for your search</span>
+            <span className="fv-call-screen-h">Who AI tools name for your search<span>Shared screen</span></span>
             <span className="fv-call-row"><b>1</b>Competitor A<em>ChatGPT, Gemini</em></span>
             <span className="fv-call-row"><b>2</b>Competitor B<em>Perplexity</em></span>
+            <span className="fv-call-row"><b>3</b>Competitor C<em>AI Overviews</em></span>
             <span className="fv-call-row is-you"><b>?</b>Your business<em>not named yet</em></span>
           </div>
+          <div className="fv-call-note" aria-hidden="true">
+            <span>First fix</span>
+            <b>Add a page for each service and area</b>
+          </div>
           <div className="fv-call-pip">
-            <FaceCrop size={64} className="fv-call-face" />
-            <span>Lakshya</span>
+            <FaceCrop size={56} className="fv-call-face" />
+            <span className="fv-call-pip-t">
+              <b>Lakshya</b>
+              <span>Walking you through it</span>
+            </span>
+            <span className="fv-call-mic" aria-hidden="true"><i /><i /><i /></span>
           </div>
         </div>
         <ol className="fv-call-agenda">
@@ -349,23 +317,24 @@ export const VISUALS_CSS = `
   .fv-face { position: relative; display: block; flex-shrink: 0; overflow: hidden; border-radius: 18px; background: #C7B9A6; }
   .fv-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 44% 50%; transform: scale(2.6); transform-origin: 44% 50%; }
 
-  /* Hero: four parts */
-  .fv-parts { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .fv-parts li { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 12px 14px 12px 12px; border-radius: 16px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.1); }
-  .fv-parts-ico { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: #0C0C0B; color: #F2EEE7; display: inline-flex; align-items: center; justify-content: center; }
+  /* Hero: four parts and the founder card share one card style: 16px radius,
+     16px padding, the same frosted fill and border, 40px icons. */
+  .fv-parts { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
+  .fv-parts li { display: flex; align-items: flex-start; gap: 14px; min-width: 0; padding: 18px 16px; border-radius: 16px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.1); }
+  .fv-parts-ico { flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #0C0C0B; color: #F2EEE7; display: inline-flex; align-items: center; justify-content: center; }
   .fv-parts li.is-first .fv-parts-ico { background: #E8541A; color: #fff; }
-  .fv-parts-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .fv-parts-txt strong { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; color: #0C0C0B; }
-  .fv-parts-txt span { font-size: 14px; line-height: 1.35; color: #5A574F; }
+  .fv-parts-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 1px; }
+  .fv-parts-txt strong { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; color: #0C0C0B; white-space: nowrap; }
+  .fv-parts-txt span { font-size: 14px; line-height: 1.4; color: #5A574F; text-wrap: balance; }
 
-  /* Hero: founder card */
-  .fv-hf { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 18px; margin-top: 12px; padding: 16px; border-radius: 20px; background: #fff; border: 1px solid rgba(12,12,11,0.1); box-shadow: 0 10px 30px rgba(12,12,11,0.06); }
+  .fv-hf { display: grid; grid-template-columns: 56px minmax(0, 1fr) 44px; align-items: center; gap: 14px; padding: 18px 16px; border-radius: 16px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.1); }
+  .fv-hf-face { width: 56px !important; height: 56px !important; border-radius: 12px; }
   .fv-hf-copy { min-width: 0; }
-  .fv-hf-name { margin: 0; font-size: 15.5px; text-wrap: balance; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: #0C0C0B; }
+  .fv-hf-name { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: #0C0C0B; }
   .fv-hf-name a { color: inherit; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  .fv-hf-cred { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #3E3D3A; }
-  .fv-hf-tick { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: #E8541A; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
-  .fv-hf-li { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #0C0C0B; color: #F2EEE7; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .15s; }
+  .fv-hf-cred { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: #3E3D3A; text-wrap: pretty; }
+  .fv-hf-tick { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: #E8541A; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+  .fv-hf-li { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #0C0C0B; color: #F2EEE7; text-decoration: none; transition: background .15s; }
   .fv-hf-li:hover { background: #2A2926; }
   .fv-hf-name a:focus-visible, .fv-hf-li:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
 
@@ -394,71 +363,73 @@ export const VISUALS_CSS = `
   .fv-ai-foot { display: flex; align-items: center; gap: 8px; padding: 12px 22px; border-top: 1px solid rgba(12,12,11,0.08); font-size: 12.5px; font-weight: 600; color: #6E6B63; }
   .fv-ai-foot svg { color: #C9440F; }
 
-  /* Report page mock */
-  .fv-doc { margin: 0; min-width: 0; }
-  .fv-doc-stack { position: relative; padding: 0 14px 14px 0; }
-  .fv-doc-back { position: absolute; inset: 14px 0 0 14px; border-radius: 18px; background: #E9E3D8; border: 1px solid rgba(12,12,11,0.08); }
-  .fv-page { position: relative; padding: 32px 34px 30px; border-radius: 18px; background: #fff; border: 1px solid rgba(12,12,11,0.1); box-shadow: 0 30px 70px rgba(12,12,11,0.12); color: #0C0C0B; }
-  .fv-page-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(12,12,11,0.08); }
-  .fv-page-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+  /* Report page mock: two sections, large type, room inside the page */
+  .fv-doc { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+  .fv-doc-stack { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; padding: 0 14px 14px 0; }
+  .fv-doc-back { position: absolute; inset: 14px 0 0 14px; border-radius: 20px; background: #E9E3D8; border: 1px solid rgba(12,12,11,0.08); }
+  .fv-page { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; gap: 26px; padding: 32px; border-radius: 20px; background: #fff; border: 1px solid rgba(12,12,11,0.1); box-shadow: 0 30px 70px rgba(12,12,11,0.12); color: #0C0C0B; }
+  .fv-page-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid rgba(12,12,11,0.08); }
+  .fv-page-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
   .fv-page-brand b { color: #E8541A; font-weight: 800; }
-  .fv-page-mark { display: inline-flex; align-items: flex-end; gap: 2px; width: 22px; height: 22px; padding: 4px; border-radius: 6px; background: #0C0C0B; }
+  .fv-page-mark { display: inline-flex; align-items: flex-end; gap: 2px; width: 24px; height: 24px; padding: 5px; border-radius: 7px; background: #0C0C0B; }
   .fv-page-mark i { display: block; width: 3px; border-radius: 1px; background: #E8541A; }
   .fv-page-mark i:nth-child(1) { height: 7px; } .fv-page-mark i:nth-child(2) { height: 14px; } .fv-page-mark i:nth-child(3) { height: 10px; }
-  .fv-page-kind { margin: 22px 0 0; font-size: 13px; font-weight: 700; color: #6E6B63; }
-  .fv-page-title { margin: 4px 0 0; font-size: 30px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
-  .fv-page-meta { margin: 8px 0 0; font-size: 13px; color: #6E6B63; }
-  .fv-page-sec { margin-top: 24px; min-width: 0; }
-  .fv-sec-h { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
-  .fv-sec-n { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: #0C0C0B; color: #F2EEE7; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .fv-page-kind { margin: 0; font-size: 14px; font-weight: 700; color: #6E6B63; }
+  .fv-page-title { margin: 6px 0 0; font-size: 32px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
+  .fv-page-meta { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #6E6B63; }
+  .fv-page-sec { min-width: 0; }
+  .fv-sec-h { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .fv-sec-n { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: #0C0C0B; color: #F2EEE7; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
   .fv-sec-n.is-o { background: #E8541A; color: #fff; }
-  .fv-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .fv-shot { display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 10px; background: #F8F5EF; border: 1px solid rgba(12,12,11,0.08); min-width: 0; }
-  .fv-shot-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
-  .fv-shot-top b { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .fv-shot-top span { display: inline-flex; align-items: center; font-weight: 700; color: #C9440F; }
-  .fv-shot-named { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: #0C0C0B; padding: 5px 7px; border-radius: 6px; background: #fff; border: 1px solid rgba(12,12,11,0.08); }
-  .fv-lines { display: flex; flex-direction: column; gap: 5px; }
-  .fv-lines span { display: block; height: 5px; border-radius: 3px; background: rgba(12,12,11,0.1); }
-  .fv-lines span:nth-child(2) { width: 82%; } .fv-lines span:nth-child(3) { width: 58%; }
-  .fv-page-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
-  .fv-find { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .fv-find li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 9px 10px; border-radius: 9px; border: 1px solid rgba(12,12,11,0.08); font-size: 12.5px; font-weight: 600; line-height: 1.35; color: #3E3D3A; }
-  .fv-w { font-style: normal; font-size: 10.5px; font-weight: 800; line-height: 1; padding: 4px 7px; border-radius: 99px; }
+  .fv-sec-note { margin-left: auto; font-size: 12.5px; font-weight: 700; color: #C9440F; letter-spacing: 0; }
+  .fv-shots { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(12,12,11,0.08); }
+  .fv-shot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(12,12,11,0.08); min-width: 0; }
+  .fv-shot-tool { min-width: 0; font-size: 15px; font-weight: 800; }
+  .fv-shot-named { flex-shrink: 0; font-size: 13px; font-weight: 700; line-height: 1.2; color: #0C0C0B; padding: 7px 11px; border-radius: 99px; background: #F2EEE7; }
+  .fv-w { flex-shrink: 0; font-style: normal; font-size: 12px; font-weight: 800; line-height: 1; padding: 6px 10px; border-radius: 99px; }
   .fv-w-high { background: #E8541A; color: #fff; }
-  .fv-w-medium { background: #0C0C0B; color: #F2EEE7; }
-  .fv-w-low { background: #EDE8DF; color: #5A574F; }
-  .fv-rank { padding: 18px; border-radius: 14px; background: #0C0C0B; color: #F2EEE7; }
+  .fv-w-medium { background: rgba(242,238,231,0.14); color: #F2EEE7; }
+  .fv-rank { margin-top: auto; padding: 22px; border-radius: 16px; background: #0C0C0B; color: #F2EEE7; }
   .fv-rank .fv-sec-n { background: #E8541A; }
-  .fv-rank ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .fv-rank li { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; line-height: 1.35; }
-  .fv-rank-n { flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(242,238,231,0.2); display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; color: #F2EEE7; }
+  .fv-rank ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .fv-rank li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(242,238,231,0.12); }
+  .fv-rank li:last-child { padding-bottom: 0; }
+  .fv-rank-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 15px; font-weight: 700; line-height: 1.35; }
+  .fv-rank-t span { font-size: 12.5px; font-weight: 600; color: rgba(242,238,231,0.6); }
+  .fv-rank-n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(242,238,231,0.22); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #F2EEE7; }
   .fv-rank li:first-child .fv-rank-n { background: #E8541A; border-color: #E8541A; color: #fff; }
-  .fv-rank-more { opacity: .55; }
-  .fv-rank-more .fv-lines { flex: 1; max-width: 220px; }
-  .fv-rank-more .fv-lines span { background: rgba(242,238,231,0.3); }
 
   /* Call mock */
-  .fv-call { margin: 0; min-width: 0; }
-  .fv-call-win { border-radius: 20px; background: #0C0C0B; color: #F2EEE7; padding: 12px; box-shadow: 0 30px 70px rgba(12,12,11,0.18); }
-  .fv-call-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 6px 12px; }
-  .fv-call-live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+  .fv-call { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+  .fv-call-win { flex: 1 0 auto; display: flex; flex-direction: column; border-radius: 20px; background: #0C0C0B; color: #F2EEE7; padding: 14px; box-shadow: 0 30px 70px rgba(12,12,11,0.18); }
+  .fv-call-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 6px 14px; }
+  .fv-call-live { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   .fv-call-live i { width: 8px; height: 8px; border-radius: 50%; background: #E8541A; box-shadow: 0 0 0 4px rgba(232,84,26,0.22); }
-  .fv-call-time { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: rgba(242,238,231,0.1); font-variant-numeric: tabular-nums; }
-  .fv-call-stage { position: relative; border-radius: 12px; background: #F2EEE7; padding: 18px 18px 86px; color: #0C0C0B; }
-  .fv-call-screen { display: flex; flex-direction: column; gap: 6px; }
-  .fv-call-screen-h { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; }
-  .fv-call-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; background: #fff; font-size: 13px; font-weight: 700; border: 1px solid rgba(12,12,11,0.06); }
-  .fv-call-row b { flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; background: #0C0C0B; color: #F2EEE7; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
-  .fv-call-row em { margin-left: auto; font-style: normal; font-weight: 600; font-size: 11.5px; color: #6E6B63; white-space: nowrap; }
+  .fv-call-time { font-size: 12.5px; font-weight: 800; padding: 6px 11px; border-radius: 99px; background: rgba(242,238,231,0.1); font-variant-numeric: tabular-nums; }
+  .fv-call-stage { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; gap: 24px; border-radius: 14px; background: #F2EEE7; padding: 24px; color: #0C0C0B; }
+  .fv-call-screen { display: flex; flex-direction: column; gap: 10px; }
+  .fv-call-note { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: #fff; border-left: 3px solid #E8541A; }
+  .fv-call-note span { font-size: 12.5px; font-weight: 700; color: #C9440F; }
+  .fv-call-note b { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .fv-call-screen-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .fv-call-screen-h span { flex-shrink: 0; font-size: 12px; font-weight: 700; letter-spacing: 0; color: #6E6B63; padding: 5px 10px; border-radius: 99px; background: #fff; border: 1px solid rgba(12,12,11,0.08); }
+  .fv-call-row { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: #fff; font-size: 14.5px; font-weight: 700; border: 1px solid rgba(12,12,11,0.06); }
+  .fv-call-row b { flex-shrink: 0; width: 24px; height: 24px; border-radius: 7px; background: #0C0C0B; color: #F2EEE7; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; }
+  .fv-call-row em { margin-left: auto; font-style: normal; font-weight: 600; font-size: 12.5px; color: #6E6B63; white-space: nowrap; }
   .fv-call-row.is-you { border: 1.5px dashed #E8541A; background: rgba(232,84,26,0.06); }
   .fv-call-row.is-you b { background: #E8541A; color: #fff; }
   .fv-call-row.is-you em { color: #C9440F; }
-  .fv-call-pip { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 14px; background: #0C0C0B; color: #F2EEE7; font-size: 12.5px; font-weight: 700; box-shadow: 0 8px 20px rgba(12,12,11,0.2); }
+  .fv-call-pip { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 16px; background: #0C0C0B; color: #F2EEE7; box-shadow: 0 8px 20px rgba(12,12,11,0.2); }
   .fv-call-face { border-radius: 10px; }
-  .fv-call-agenda { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .fv-call-agenda li { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 10px; background: rgba(242,238,231,0.06); font-size: 12.5px; font-weight: 700; line-height: 1.25; color: rgba(242,238,231,0.78); min-width: 0; }
-  .fv-call-agenda li span { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(242,238,231,0.25); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
+  .fv-call-pip-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .fv-call-pip-t b { font-size: 14.5px; font-weight: 800; }
+  .fv-call-pip-t span { font-size: 12.5px; font-weight: 600; color: rgba(242,238,231,0.62); }
+  .fv-call-mic { display: inline-flex; align-items: center; gap: 3px; height: 18px; }
+  .fv-call-mic i { display: block; width: 3px; border-radius: 2px; background: #E8541A; }
+  .fv-call-mic i:nth-child(1) { height: 8px; } .fv-call-mic i:nth-child(2) { height: 16px; } .fv-call-mic i:nth-child(3) { height: 11px; }
+  .fv-call-agenda { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .fv-call-agenda li { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 12px; background: rgba(242,238,231,0.06); font-size: 13px; font-weight: 700; line-height: 1.25; color: rgba(242,238,231,0.78); min-width: 0; }
+  .fv-call-agenda li span { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(242,238,231,0.25); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
   .fv-call-agenda li.is-on { background: rgba(232,84,26,0.16); color: #F2EEE7; }
   .fv-call-agenda li.is-on span { background: #E8541A; border-color: #E8541A; color: #fff; }
 
@@ -481,42 +452,49 @@ export const VISUALS_CSS = `
   .fv-more { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; font-size: 15px; font-weight: 700; color: #0C0C0B; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
   .fv-li:focus-visible, .fv-more:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
 
-  @media (max-width: 1100px) {
-    .fv-page-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .fv-find { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
   @media (max-width: 900px) {
     .fv-founder { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .fv-founder-photo { max-width: 360px; }
   }
   @media (max-width: 640px) {
-    .fv-parts { margin-top: 20px; gap: 8px; }
-    .fv-parts li { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 6px 10px; padding: 10px 12px 12px 10px; border-radius: 14px; }
+    .fv-parts { margin-top: 24px; gap: 10px; }
+    .fv-parts li { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 8px 10px; padding: 14px; border-radius: 16px; }
     .fv-parts-txt { display: contents; }
-    .fv-parts-ico { width: 30px; height: 30px; border-radius: 9px; }
-    .fv-parts-ico svg { width: 17px; height: 17px; }
-    .fv-parts-txt strong { font-size: 14.5px; }
-    .fv-parts-txt span { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.35; }
-    .fv-hf { gap: 14px; padding: 14px; }
-    .fv-hf-face { width: 64px !important; height: 64px !important; }
-    .fv-hf-name { font-size: 15px; }
+    .fv-parts-ico { width: 32px; height: 32px; border-radius: 10px; }
+    .fv-parts-ico svg { width: 18px; height: 18px; }
+    .fv-parts-txt strong { font-size: 15px; }
+    .fv-parts-txt span { grid-column: 1 / -1; font-size: 13px; line-height: 1.4; text-wrap: pretty; }
+    /* Founder card: face, name and LinkedIn on one row, the credential full width below. */
+    .fv-hf { grid-template-columns: 56px minmax(0, 1fr) 44px; gap: 0 12px; padding: 16px; }
+    .fv-hf-copy { display: contents; }
+    .fv-hf-face { grid-column: 1; grid-row: 1; }
+    .fv-hf-name { grid-column: 2; grid-row: 1; }
+    .fv-hf-li { grid-column: 3; grid-row: 1; }
+    .fv-hf-cred { grid-column: 1 / -1; grid-row: 2; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(12,12,11,0.08); font-size: 14.5px; }
     .fv-ai-body { padding: 16px; }
     .fv-ai-q { max-width: 100%; }
     .fv-ai-tabs span:nth-child(n+3) { display: none; }
     .fv-ai-src { margin-left: 0; width: 100%; }
     .fv-ai-foot { padding: 12px 16px; }
     .fv-doc-stack { padding: 0 8px 8px 0; }
-    .fv-doc-back { inset: 8px 0 0 8px; }
-    .fv-page { padding: 20px 16px; }
-    .fv-page-title { font-size: 26px; }
-    .fv-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .fv-shot:nth-child(3) { display: none; }
-    .fv-find { grid-template-columns: minmax(0, 1fr); }
-    .fv-find li { flex-direction: row; align-items: center; justify-content: space-between; }
-    .fv-rank { padding: 14px; }
-    .fv-rank li { font-size: 13.5px; }
-    .fv-call-stage { padding: 14px 14px 84px; }
-    .fv-call-agenda { grid-template-columns: minmax(0, 1fr); }
+    .fv-doc-back { inset: 8px 0 0 8px; border-radius: 18px; }
+    .fv-page { padding: 24px 20px; gap: 24px; border-radius: 18px; }
+    .fv-page-top { padding-bottom: 16px; }
+    .fv-page-title { font-size: 28px; }
+    .fv-shot-named { font-size: 12.5px; padding: 6px 10px; }
+    .fv-rank { margin: 0 -6px; padding: 20px 18px; }
+    .fv-sec-h { flex-wrap: wrap; row-gap: 4px; }
+    .fv-sec-note { flex-basis: 100%; margin-left: 34px; }
+    .fv-rank li { align-items: flex-start; gap: 12px; }
+    .fv-rank-t { font-size: 14.5px; padding-top: 3px; }
+    .fv-rank li .fv-w { margin-top: 4px; }
+    .fv-call-win { padding: 12px; }
+    .fv-call-stage { padding: 18px 16px 16px; gap: 20px; }
+    .fv-call-screen-h { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .fv-call-row { padding: 11px 12px; font-size: 14px; }
+    .fv-call-row em { font-size: 12px; }
+    .fv-call-agenda { gap: 6px; }
+    .fv-call-agenda li { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px; font-size: 12.5px; }
     .fv-facts { grid-template-columns: minmax(0, 1fr); }
     .fv-facts > div { padding: 16px 0; }
     .fv-facts > div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(12,12,11,0.12); }

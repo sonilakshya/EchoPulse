@@ -522,8 +522,12 @@ export default function FreeAuditForm() {
     return (
       <div className="fa-card" ref={cardRef}>
         <div className="fa-progress">
-          <span className="fa-count">Last step: pick a time</span>
-          <span className="fa-bar" aria-hidden="true"><span style={{ width: '100%' }} /></span>
+          <div className="fa-progress-row">
+            <span className="fa-count">Last step: pick a time</span>
+          </div>
+          <span className="fa-bar" aria-hidden="true">
+            {STEPS.map((k) => <span key={k} className="is-on" />)}
+          </span>
         </div>
         <div className="fa-step2">
           <h2 className="fa-h" ref={headRef} tabIndex={-1}>Pick a time with Lakshya</h2>
@@ -595,15 +599,17 @@ export default function FreeAuditForm() {
         </div>
       )}
       <div className="fa-progress">
-        {index > 0 && (
-          <button type="button" className="fa-backlink" onClick={back}>
-            {backIcon}
-            Back
-          </button>
-        )}
-        <span className="fa-count">Step {index + 1} of {total}</span>
+        <div className="fa-progress-row">
+          <span className="fa-count">Step {index + 1} of {total}</span>
+          {index > 0 && (
+            <button type="button" className="fa-backlink" onClick={back}>
+              {backIcon}
+              Back
+            </button>
+          )}
+        </div>
         <span className="fa-bar" aria-hidden="true">
-          <span style={{ width: `${((index + 1) / total) * 100}%` }} />
+          {STEPS.map((k, i) => <span key={k} className={i <= index ? 'is-on' : undefined} />)}
         </span>
       </div>
 
@@ -817,28 +823,33 @@ function Field({
 }
 
 const styles = `
-  .fa-card { background: #0C0C0B; color: #F2EEE7; border-radius: 20px; padding: 28px; box-shadow: 0 24px 64px rgba(12,12,11,0.16); font-family: Inter, sans-serif; min-width: 0; scroll-margin-top: 96px; }
-  .fa-head { margin-bottom: 18px; }
-  .fa-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; color: #F2EEE7; }
-  .fa-title-sub { margin: 4px 0 0; font-size: 14.5px; line-height: 1.5; color: rgba(242,238,231,0.66); }
-  .fa-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; min-height: 44px; }
-  .fa-backlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -8px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; color: #F2EEE7; font: 700 14px Inter, sans-serif; cursor: pointer; }
+  .fa-card { display: flex; flex-direction: column; background: #0C0C0B; color: #F2EEE7; border-radius: 24px; padding: 30px 32px; box-shadow: 0 30px 70px rgba(12,12,11,0.18); font-family: Inter, sans-serif; min-width: 0; scroll-margin-top: 96px; }
+  .fa-head { margin-bottom: 20px; }
+  .fa-title { margin: 0; font-size: 30px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; color: #F2EEE7; }
+  .fa-title-sub { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: rgba(242,238,231,0.7); }
+  .fa-progress { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .fa-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 24px; }
+  .fa-backlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -10px -10px -10px 0; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: #F2EEE7; font: 700 14px Inter, sans-serif; cursor: pointer; }
   .fa-backlink:hover { background: rgba(242,238,231,0.08); }
-  .fa-count { flex-shrink: 0; font-size: 13px; font-weight: 700; color: rgba(242,238,231,0.6); font-variant-numeric: tabular-nums; }
-  .fa-bar { position: relative; flex: 1; height: 4px; border-radius: 99px; background: rgba(242,238,231,0.14); overflow: hidden; }
-  .fa-bar > span { position: absolute; inset: 0 auto 0 0; background: #E8541A; border-radius: 99px; transition: width .35s ease; }
-  .fa-step { display: flex; flex-direction: column; gap: 16px; min-width: 0; animation: fa-in .32s ease both; }
+  .fa-count { flex-shrink: 0; font-size: 14px; font-weight: 700; color: rgba(242,238,231,0.72); font-variant-numeric: tabular-nums; }
+  .fa-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .fa-bar > span { display: block; height: 6px; border-radius: 99px; background: rgba(242,238,231,0.14); transition: background-color .35s ease; }
+  .fa-bar > span.is-on { background: #E8541A; }
+  .fa-step { flex: 1 0 auto; display: flex; flex-direction: column; gap: 14px; min-width: 0; animation: fa-in .32s ease both; }
   @keyframes fa-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .fa-h { margin: 0; font-size: 25px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.15; color: #F2EEE7; outline: none; }
-  .fa-sub { margin: -8px 0 2px; font-size: 15px; line-height: 1.5; color: rgba(242,238,231,0.7); }
+  .fa-h { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #F2EEE7; outline: none; }
+  .fa-sub { margin: -8px 0 0; font-size: 15px; line-height: 1.5; color: rgba(242,238,231,0.7); }
   .fa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .fa-opt { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 64px; padding: 14px; border-radius: 16px; border: 1.5px solid rgba(242,238,231,0.16); background: rgba(255,255,255,0.04); cursor: pointer; user-select: none; touch-action: manipulation; transition: border-color .15s, background .15s; }
+  .fa-opt { position: relative; display: flex; flex-direction: row; align-items: flex-start; gap: 14px; min-height: 64px; padding: 16px; border-radius: 16px; border: 1.5px solid rgba(242,238,231,0.16); background: rgba(255,255,255,0.04); cursor: pointer; user-select: none; touch-action: manipulation; transition: border-color .15s, background .15s; }
   .fa-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-  .fa-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F2EEE7; color: #0C0C0B; transition: background .15s, color .15s; }
+  .fa-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F2EEE7; color: #0C0C0B; transition: background .15s, color .15s; }
   .fa-ico-lg { width: 52px; height: 52px; border-radius: 14px; }
   .fa-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .fa-opt-t { font-size: 15px; font-weight: 800; line-height: 1.25; color: #F2EEE7; }
-  .fa-opt-s { font-size: 13px; line-height: 1.4; color: rgba(242,238,231,0.62); }
+  .fa-opt-t { font-size: 15.5px; font-weight: 800; line-height: 1.25; color: #F2EEE7; }
+  .fa-opt-s { font-size: 13.5px; line-height: 1.4; color: rgba(242,238,231,0.64); text-wrap: pretty; }
+  /* An odd last option (step 1 and step 3 have five) becomes one slim full-width row, so the grid reads 2 + 2 + 1 with no hole. */
+  .fa-grid > .fa-opt:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+  .fa-grid > .fa-opt:last-child:nth-child(odd) .fa-txt { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
   .fa-multi { padding-right: 44px; }
   .fa-opt.is-on { border-color: #E8541A; background: rgba(232,84,26,0.12); }
   .fa-opt.is-on .fa-ico { background: #E8541A; color: #fff; }
@@ -872,7 +883,7 @@ const styles = `
   .fa-hint { margin: 0; font-size: 13px; line-height: 1.45; color: rgba(242,238,231,0.6); }
   .fa-err { margin: 0; font-size: 13px; line-height: 1.45; color: #FF9F7A; font-weight: 600; }
   .fa-summary { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(242,238,231,0.06); border-left: 3px solid #E8541A; font-size: 14.5px; line-height: 1.5; color: rgba(242,238,231,0.88); overflow-wrap: anywhere; }
-  .fa-nav { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 4px; }
+  .fa-nav { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: auto; padding-top: 8px; }
   .fa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #E8541A; color: #fff; font: 700 16px/1 Inter, sans-serif; cursor: pointer; touch-action: manipulation; transition: background .15s, opacity .15s; }
   .fa-btn:hover { background: #D14812; }
   .fa-btn:disabled { opacity: .55; cursor: not-allowed; }
@@ -896,13 +907,19 @@ const styles = `
   .fa-list li::marker { color: #E8541A; }
   .fa-links { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 640px) {
-    .fa-card { padding: 20px 16px; border-radius: 18px; }
-    .fa-h { font-size: 22px; }
+    .fa-card { padding: 24px 18px; border-radius: 20px; }
+    .fa-head { margin-bottom: 20px; }
+    .fa-title { font-size: 24px; }
+    .fa-title-sub { font-size: 15px; margin-top: 6px; }
+    .fa-progress { margin-bottom: 20px; }
+    .fa-h { font-size: 21px; }
     .fa-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .fa-opt { flex-direction: row; align-items: center; gap: 14px; padding: 12px 14px; }
+    .fa-opt { flex-direction: row; align-items: center; gap: 14px; padding: 14px; }
+    .fa-grid > .fa-opt:last-child:nth-child(odd) { padding: 14px; }
+    .fa-grid > .fa-opt:last-child:nth-child(odd) .fa-txt { flex-direction: column; }
     .fa-multi { padding-right: 46px; }
     .fa-multi .fa-tick { top: 50%; transform: translateY(-50%); }
-    .fa-opt-s { font-size: 12.5px; }
+    .fa-opt-s { font-size: 13px; }
     .fa-btn { padding: 0 20px; }
     .fa-cal { margin: 0 -6px; }
   }
