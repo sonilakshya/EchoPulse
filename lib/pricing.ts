@@ -225,3 +225,103 @@ export function pricingOffers() {
     };
   });
 }
+
+/* ------------------------------------------------------------------------ *
+ * Offer-page plans. Same shape as Plan, but kept out of PlanKey, ALL_PLANS
+ * and PRICING_CARDS on purpose: those feed /pricing, PlanButton and the
+ * intake modal, which are built for the social ladder above. These two are
+ * sold on their own pages (/coaches/course-video-editing and
+ * /youtube-video-editing) and booked through a plain call link.
+ * ------------------------------------------------------------------------ */
+
+export type OfferPlanKey = 'course-sprint' | 'channel';
+export type OfferPlan = Omit<Plan, 'key'> & { key: OfferPlanKey };
+
+/** Fixed-price course build. The first 3 projects get the founding price. */
+export const COURSE_SPRINT: OfferPlan = {
+  key: 'course-sprint',
+  name: 'Course Sprint',
+  priceUsd: 1997,
+  priceLabel: '$1,997',
+  per: 'fixed price, about 3 weeks',
+  tagline: 'Your recordings or YouTube videos, turned into a finished mini course.',
+  badge: 'Fixed price',
+  scope: [
+    'We pick which recordings become lessons and map the modules',
+    '4 to 6 lessons plus a welcome lesson, up to 40 finished minutes',
+    'From up to 6 hours of raw footage or existing YouTube videos',
+    'Edited for clarity: dead air, retakes and tangents cut',
+    'Captions, chapter titles and a thumbnail for every lesson',
+    'A workbook for the course',
+    'Uploaded into Kajabi, Skool, Thinkific, Teachable or your platform',
+    'Delivery date agreed in writing before we start',
+  ],
+  terms: 'One payment. Bigger courses are extra Sprints or quoted on a call.',
+  cta: 'Book a course call',
+};
+
+/** Founding price for the first 3 Course Sprints, in return for permission to show the work. */
+export const COURSE_SPRINT_FOUNDING = {
+  priceUsd: 1497,
+  priceLabel: '$1,497',
+  spots: 3,
+  condition: 'for the first 3 projects, in return for written permission to show the work',
+} as const;
+
+/** Free lesson edit for course buyers, offered after a call. */
+export const COURSE_FREE_LESSON = 'One course lesson edited free, up to 6 finished minutes, after a call';
+
+/** Monthly YouTube editor. */
+export const CHANNEL: OfferPlan = {
+  key: 'channel',
+  name: 'YouTube Channel',
+  priceUsd: 997,
+  priceLabel: '$997',
+  per: '/month',
+  tagline: 'A monthly editor for your channel: long videos plus the Shorts cut from them.',
+  badge: 'Monthly',
+  featured: true,
+  scope: [
+    '5 long-form YouTube video edits a month',
+    '20 Shorts cut from those videos',
+    'A thumbnail for every long-form video',
+    'Chapters, captions and titles suggested for each upload',
+    'A weekly check-in on what to film next',
+    'Re-done until you would ship it under your own name',
+  ],
+  terms: 'Month-to-month. No contract.',
+  cta: 'Book a channel call',
+};
+
+/** schema.org Offer node for one of the offer-page plans. */
+export function offerPlanSchema(p: OfferPlan, pageUrl: string) {
+  const price = String(p.priceUsd);
+  const monthly = p.key === 'channel';
+  return {
+    '@type': 'Offer',
+    '@id': `${pageUrl}#offer-${p.key}`,
+    name: p.name,
+    url: pageUrl,
+    price,
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    priceSpecification: monthly
+      ? {
+          '@type': 'UnitPriceSpecification',
+          price,
+          priceCurrency: 'USD',
+          unitCode: 'MON',
+          unitText: 'month',
+          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+          billingDuration: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+        }
+      : { '@type': 'PriceSpecification', price, priceCurrency: 'USD' },
+    itemOffered: {
+      '@type': 'Service',
+      name: p.name,
+      description: `${p.tagline} ${p.scope.join('; ')}.`,
+      provider: { '@id': ORG_ID },
+    },
+    offeredBy: { '@id': ORG_ID },
+  };
+}

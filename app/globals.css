@@ -948,3 +948,4 @@ img, video {
 .ppg-fit-link:active, .sx-link:active, .sp-plan-link:active,
 .icpp-cta .plan-btn:active, .icpp-band-cta .plan-btn:active, .lp-plan-cta .plan-btn:active,
 .bsc-btn:active, .bsc-link:active { transform: none; }
+.vo-plan-cta .vo-plan-btn:active, .vo-plan .vo-plan-btn:active { transform: none; }

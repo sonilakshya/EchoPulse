@@ -93,12 +93,28 @@ const COPY: Record<ServiceKey, Copy> = {
   },
 };
 
-type Entry = { service: ServiceKey; fallback?: ServiceKey; compare?: { href: string; anchor: string } };
+type Entry = {
+  service: ServiceKey;
+  fallback?: ServiceKey;
+  compare?: { href: string; anchor: string };
+  /** A more specific page than /services/<service>, with its own sentence. */
+  page?: { href: string; copy: Copy };
+};
+
+/** Course posts point at the course offer page, not the general video page. */
+const COURSE_PAGE = {
+  href: '/coaches/course-video-editing',
+  copy: {
+    lead: 'If you would rather hand the editing off, see our ',
+    anchor: 'course video editing service',
+    tail: ' for coaches: your recordings or YouTube videos turned into a finished course, for a fixed price.',
+  },
+};
 
 /** Slug to service. Ordered by Search Console impressions, 3 months to 18 Nov 2026. */
 const MAP: Record<string, Entry> = {
   'best-personal-branding-agencies': { service: 'personal-branding', fallback: 'linkedin-ghostwriting' },
-  'online-course-completion-rates-real-data': { service: 'video-editing' },
+  'online-course-completion-rates-real-data': { service: 'video-editing', page: COURSE_PAGE },
   'video-editing-turnaround-time': { service: 'video-editing' },
   'local-seo-ranking-factors-evidence': { service: 'seo-aeo', compare: COMPARE_AI },
   'ugc-ad-hook-scripts-by-product-category': { service: 'ad-creatives', compare: COMPARE_ADS },
@@ -111,12 +127,12 @@ const MAP: Record<string, Entry> = {
   'short-form-video-editing-cost-per-video': { service: 'video-editing' },
   'meta-ad-specs-2026-sources-disagree': { service: 'ad-creatives', compare: COMPARE_ADS },
   'real-estate-social-media-marketing-cost': { service: 'video-editing' },
-  'how-long-should-an-online-course-be': { service: 'video-editing' },
+  'how-long-should-an-online-course-be': { service: 'video-editing', page: COURSE_PAGE },
   'marketing-automation-cost-for-founders': { service: 'automations' },
   'static-vs-video-ads-how-to-decide': { service: 'ad-creatives', compare: COMPARE_ADS },
   'lead-magnet-formats-for-coaches-ranked': { service: 'websites-funnels' },
   'how-to-choose-a-personal-branding-agency': { service: 'personal-branding', fallback: 'linkedin-ghostwriting' },
-  'course-platform-video-specs-2026': { service: 'video-editing' },
+  'course-platform-video-specs-2026': { service: 'video-editing', page: COURSE_PAGE },
   'every-sales-funnel-explained-2026-coaching-edition': { service: 'websites-funnels' },
   'b-roll-shot-list-talking-head-video': { service: 'video-editing' },
   'done-for-you-content-agency-explained': { service: 'blog-production' },
@@ -153,7 +169,10 @@ export default function BlogServiceLink({ slug }: { slug: string }) {
   const service = blogServiceFor(slug);
   if (!service) return null;
   const entry = MAP[slug];
-  const copy = COPY[service];
+  // The specific page only stands in for the service it belongs to.
+  const page = entry.page && service === entry.service ? entry.page : null;
+  const copy = page?.copy ?? COPY[service];
+  const href = page?.href ?? `/services/${service}`;
   const afterOffer = hasBlogOffer(slug);
   const track = `blog_service_${service}`;
 
@@ -165,7 +184,7 @@ export default function BlogServiceLink({ slug }: { slug: string }) {
     <>
     <p className={afterOffer ? 'blog-svc blog-svc-after' : 'blog-svc'}>
       {afterOffer ? 'Or, to see the whole service first: ' : copy.lead}
-      <Link href={`/services/${service}`} data-track-location={track}>
+      <Link href={href} data-track-location={track}>
         {afterOffer ? `our ${copy.anchor}` : copy.anchor}
       </Link>
       {afterOffer ? '.' : open ? copy.tail : null}

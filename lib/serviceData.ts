@@ -1,4 +1,4 @@
-import { PILOT, PRESENCE, GROWTH } from './pricing';
+import { PILOT, PRESENCE, GROWTH, COURSE_SPRINT, CHANNEL } from './pricing';
 
 const PILOT_P = PILOT.priceLabel;
 const PRESENCE_P = PRESENCE.priceLabel;
@@ -43,7 +43,8 @@ export interface ServiceData {
    * `steps`, `faq` and `deliverables` before changing it.
    */
   methodTimeline: string;
-  deliverables: { icon: string; title: string; desc: string }[];
+  /** `href` adds a text link under the card (`linkLabel`, default "See the details"). */
+  deliverables: { icon: string; title: string; desc: string; href?: string; linkLabel?: string }[];
   result: { client: string; role: string; stat: string; statLabel: string; body: string };
   testimonial: { quote: string; name: string; role: string };
   faq: { q: string; a: string }[];
@@ -136,9 +137,9 @@ export const services: ServiceData[] = [
     ],
     deliverables: [
       { icon: '🎬', title: 'Short-form edits', desc: 'Reels, TikToks and Shorts with hooks, captions, pacing and music, exported for each platform. 8 to 9 a month on Presence Engine, 10 a month on Growth.' },
-      { icon: '📺', title: 'YouTube long-form', desc: 'Vlogs, educational videos and video essays, cut for the platform. Growth includes 2 long-form edits a month; more are quoted on Custom.' },
+      { icon: '📺', title: 'YouTube long-form', desc: `Educational videos, workshops and talks, cut for watch time. The YouTube Channel plan is ${CHANNEL.priceLabel} a month for 5 long-form edits and 20 Shorts.`, href: '/youtube-video-editing', linkLabel: 'YouTube video editing for coaches and business owners' },
       { icon: '🎙️', title: 'Podcast edits and highlights', desc: 'Full episode edits count toward the 2 long-form edits a month on Growth, or are quoted on Custom, with highlight clips counted in your monthly clip total.' },
-      { icon: '🎓', title: 'Course module editing', desc: 'Lecture cuts, lower thirds, chapter markers and branded intros for Kajabi, Teachable, Thinkific or Skool. Quoted on Custom.' },
+      { icon: '🎓', title: 'Course module editing', desc: `Lessons, workbook and upload for Kajabi, Teachable, Thinkific or Skool, or your YouTube videos turned into a course. The Course Sprint is ${COURSE_SPRINT.priceLabel}, fixed.`, href: '/coaches/course-video-editing', linkLabel: 'Course video editing for coaches' },
       { icon: '🏠', title: 'Listing tours and brand films', desc: 'Lakshya edited listing tours for more than 200 agents at a Canadian real estate media company before EchoPulse. Short listing reels count as short-form edits; longer films are quoted on Custom.' },
       { icon: '✨', title: 'Motion and sound design', desc: 'Animated logos, kinetic text, sound effects and audio mastering beyond a standard edit. Quoted on Custom.' },
     ],

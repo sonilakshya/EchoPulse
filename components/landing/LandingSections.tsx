@@ -558,3 +558,6 @@ const CSS = `
   .lp-facts strong { font-size: 22px; }
 }
 `;
+
+/** Shared with the video offer pages (components/videoOffer), which reuse these classes. */
+export { CSS as LANDING_CSS };

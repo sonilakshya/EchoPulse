@@ -81,7 +81,8 @@ export interface NichePage {
   capsule: string;
   /** Heading for the deliverables section. */
   getHeading: string;
-  deliverables: { title: string; body: string }[];
+  /** `links` renders as text links under the body (used to point at the offer pages). */
+  deliverables: { title: string; body: string; links?: { href: string; label: string }[] }[];
   steps: NicheStep[];
   ladder: NicheLadder;
   /** Optional plain sentence under the price table. */
@@ -445,9 +446,9 @@ const RAW_PAGES: NichePageRaw[] = [
     service: 'video-editing',
     buyer: 'coaches',
     serviceName: 'Video editing',
-    metaTitle: 'Video Editing for Coaches and Course Creators',
-    metaDescription: `Clips from your sessions, podcast episodes with highlights and course modules for Kajabi, Teachable and Skool in 48 hours. 2 free edits, then ${PRES_P} a month.`,
-    capsule: `Coaches and course creators send EchoPulse a recorded session, workshop, podcast episode or course module and get captioned clips or a finished edit back within ${T48}. The first 2 edits are free. After that, Presence Engine is ${PRES_P} a month for 8 to 9 short-form videos, and the ${PILOT_P} Pilot is a 14-day trial first.`,
+    metaTitle: 'Video Editing for Coaches: Clips, Reels and Podcasts',
+    metaDescription: `Clips and Reels from your sessions and workshops, and podcast episodes with highlight clips, in 48 hours. 2 free edits, then ${PRES_P} a month.`,
+    capsule: `Coaches and course creators send EchoPulse a recorded session, workshop or podcast episode and get captioned clips or a finished edit back within ${T48}. The first 2 edits are free. After that, Presence Engine is ${PRES_P} a month for 8 to 9 short-form videos, and the ${PILOT_P} Pilot is a 14-day trial first.`,
     getHeading: 'What a coach gets back',
     deliverables: [
       {
@@ -459,8 +460,12 @@ const RAW_PAGES: NichePageRaw[] = [
         body: 'A full episode polished, with cuts, levels and music, plus 8 to 12 short highlight clips per episode.',
       },
       {
-        title: 'Course modules',
-        body: 'Lecture cuts, lower thirds, chapter markers and branded intros for Kajabi, Teachable, Thinkific and Skool.',
+        title: 'Course and YouTube',
+        body: 'Editing a course, or want your YouTube videos made into one? That is the fixed-price Course Sprint. Want the channel edited every month? That is the YouTube Channel plan.',
+        links: [
+          { href: '/coaches/course-video-editing', label: 'Edit your course or turn your YouTube videos into one' },
+          { href: '/youtube-video-editing', label: 'Your YouTube channel, edited every month' },
+        ],
       },
       {
         title: 'Webinar replays and promos',
@@ -478,7 +483,7 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         title: `Go monthly at ${PRES_P}`,
-        body: 'A weekly call, 8 to 9 short-form videos a month and up to 5 extra clips cut free from talks and episodes you already have. Course modules at volume are scoped on a call.',
+        body: 'A weekly call, 8 to 9 short-form videos a month and up to 5 extra clips cut free from talks and episodes you already have. Course builds are the fixed-price Course Sprint.',
       },
       {
         title: 'Leave when you want',
@@ -490,7 +495,7 @@ const RAW_PAGES: NichePageRaw[] = [
       pilot: '6 short-form edits from your talks, sessions or episodes, 2 posts, 1 blog, a content audit and a 30-day plan.',
       presence: '8 to 9 short-form videos a month from your talks, episodes and sessions, plus up to 5 extra clips cut free. Weekly call and shot list.',
       growth: '10 short-form edits, 10 clips and 2 long-form pieces (program promo, webinar and session cuts), plus 20 posts, 12 blogs, a rebuilt funnel, a call and an audit every week, and ad creatives if you run ads.',
-      custom: 'Course module libraries, webinar replays and masterclass cuts at volume, with a written scope and fixed price before you pay.',
+      custom: 'Webinar replays and masterclass cuts at volume, with a written scope and fixed price before you pay. Courses are the fixed-price Course Sprint on the course video editing page.',
     },
     proof: {
       heading: 'What the free sample is for',
@@ -505,13 +510,9 @@ const RAW_PAGES: NichePageRaw[] = [
     notFit: [
       'You do not record anything yet. Every plan starts from footage. Record one session, even on a phone, and come back.',
       'You need a funnel or lead magnet built. That is a separate service, covered on the websites and funnels page for coaches.',
-      'You have hundreds of hours of course content to edit at once. That is Custom, scoped on a call with a date and a fixed price in writing.',
+      'You want a course edited, or your YouTube videos turned into one. That is the Course Sprint, on the course video editing page for coaches.',
     ],
     faq: [
-      {
-        q: 'Can you edit course modules as well as marketing clips?',
-        a: 'Yes. Module editing covers lecture cuts, lower thirds, chapter markers and branded intros, for Kajabi, Teachable, Thinkific and Skool.',
-      },
       {
         q: 'How many clips come from one podcast episode?',
         a: 'A full episode edit includes 8 to 12 short highlight clips. On Presence Engine you also get up to 5 extra clips a month cut free from footage you already have.',
@@ -524,13 +525,8 @@ const RAW_PAGES: NichePageRaw[] = [
         q: 'I run a rolling-enrolment program, not launches. Does this fit?',
         a: 'Yes. Clips and episode edits do not depend on a cart-open date, so the same plan works for a program that enrols all year.',
       },
-      {
-        q: 'How fast is a course module?',
-        a: `Short clips come back within ${T48}. Full modules take longer, depending on their length. If a launch date depends on a batch of modules, say so on the call and we will tell you what we can hit.`,
-      },
     ],
     posts: [
-      { slug: 'course-video-editing-cost-2026', title: 'Course Video Editing Cost in 2026: Per Video and Monthly' },
       { slug: 'turn-podcast-episode-into-clips', title: 'Turn One Podcast Episode Into 12 Clips: 2026 Workflow' },
       { slug: 'course-editor-handoff-brief-template', title: 'Course Editor Handoff Brief: A Fill-In Template' },
       { slug: 'how-to-film-an-online-course-at-home', title: 'How to Film an Online Course at Home Without a Studio' },
@@ -654,6 +650,7 @@ const RAW_PAGES: NichePageRaw[] = [
       {
         title: 'A lead magnet funnel',
         body: 'The magnet, the opt-in page and the booking or sales page, built as one path. People who watch your clips end up on an email list you own.',
+        links: [{ href: '/coaches/course-video-editing', label: 'Turn your videos into a mini course lead magnet' }],
       },
       {
         title: 'Pages for your offer',
@@ -980,7 +977,8 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         title: 'YouTube long-form',
-        body: 'Talks and educational videos cut for watch time. Growth includes 2 long-form edits a month.',
+        body: 'Talks and educational videos cut for watch time. Growth includes 2 long-form edits a month; a weekly channel is the YouTube Channel plan.',
+        links: [{ href: '/youtube-video-editing', label: 'Monthly YouTube editing' }],
       },
     ],
     steps: [
@@ -1277,6 +1275,7 @@ const RAW_PAGES: NichePageRaw[] = [
       {
         title: 'You explaining it on camera',
         body: 'You, on your phone, answering what customers ask before they book an estimate. Cut tight, captioned and sized for a feed.',
+        links: [{ href: '/youtube-video-editing', label: 'Long-form YouTube editing' }],
       },
       {
         title: 'A brand film for the site',

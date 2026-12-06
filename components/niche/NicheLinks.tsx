@@ -15,7 +15,18 @@ export default function NicheLinks({
   mode: 'icp' | 'service';
   value: string;
 }) {
-  const entries = mode === 'icp' ? nicheEntriesForIcp(value) : nicheEntriesForService(value);
+  const entries: { href: string; label: string }[] = (mode === 'icp' ? nicheEntriesForIcp(value) : nicheEntriesForService(value)).map((e) => ({
+    href: `/${e.icp}/${e.service}`,
+    label: e.h1,
+  }));
+  // The two video offer pages sit outside the /[icp]/video-editing pattern,
+  // so the video editing service page lists them by hand.
+  if (mode === 'service' && value === 'video-editing') {
+    entries.push(
+      { href: '/youtube-video-editing', label: 'YouTube video editing' },
+      { href: '/coaches/course-video-editing', label: 'Course video editing for coaches' },
+    );
+  }
   if (!entries.length) return null;
 
   const lead =
@@ -31,9 +42,9 @@ export default function NicheLinks({
         </div>
         <ul className="nl-list">
           {entries.map((e) => (
-            <li key={`${e.icp}/${e.service}`}>
-              <Link href={`/${e.icp}/${e.service}`} className="nl-link">
-                <span>{e.h1}</span>
+            <li key={e.href}>
+              <Link href={e.href} className="nl-link">
+                <span>{e.label}</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
               </Link>
             </li>

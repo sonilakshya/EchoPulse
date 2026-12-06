@@ -12,7 +12,8 @@ export type NicheServiceSlug =
   | 'linkedin-ghostwriting'
   | 'websites-funnels'
   | 'ad-creatives'
-  | 'personal-branding';
+  | 'personal-branding'
+  | 'course-video-editing';
 
 export interface NicheIndexEntry {
   icp: IcpKey;
@@ -25,7 +26,9 @@ export const NICHE_INDEX: NicheIndexEntry[] = [
   { icp: 'real-estate', service: 'video-editing', h1: 'Video editing for real estate agents' },
   { icp: 'real-estate', service: 'websites-funnels', h1: 'Websites and lead pages for real estate agents' },
   { icp: 'real-estate', service: 'ad-creatives', h1: 'Ad creatives for real estate agents' },
-  { icp: 'coaches', service: 'video-editing', h1: 'Video editing for coaches and course creators' },
+  { icp: 'coaches', service: 'video-editing', h1: 'Video editing for coaches' },
+  // A static route (app/coaches/course-video-editing), not a NICHE_PAGES entry.
+  { icp: 'coaches', service: 'course-video-editing', h1: 'Course video editing for coaches and consultants' },
   { icp: 'coaches', service: 'linkedin-ghostwriting', h1: 'LinkedIn ghostwriting for coaches' },
   { icp: 'coaches', service: 'websites-funnels', h1: 'Websites and funnels for coaches' },
   { icp: 'founders', service: 'linkedin-ghostwriting', h1: 'LinkedIn ghostwriting for founders' },

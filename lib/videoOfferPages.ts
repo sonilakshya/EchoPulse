@@ -1,0 +1,491 @@
+import {
+  CHANNEL,
+  COURSE_FREE_LESSON,
+  COURSE_SPRINT,
+  COURSE_SPRINT_FOUNDING,
+  FREE_SAMPLE,
+  PROMISES,
+  type OfferPlan,
+} from './pricing';
+
+/**
+ * Copy for the two video offer pages:
+ *   /youtube-video-editing          the monthly YouTube Channel plan
+ *   /coaches/course-video-editing   the fixed-price Course Sprint
+ *
+ * Research and the page specs: content/blog-data/_course-page/ (personas.md,
+ * offer.md, seo.md). Prices come from lib/pricing.ts only. Every outside fact
+ * carries its source and the day it was read (6 December 2026).
+ *
+ * Inline links in any paragraph use [text](/href). External links open in a
+ * new tab with rel="noopener nofollow".
+ *
+ * House rules: no em or en dashes, no invented clients, results or reviews,
+ * no reply-time promises, no notice periods, "Lakshya" not "he".
+ */
+
+export interface OfferCard {
+  key: string;
+  badge?: string;
+  name: string;
+  price: string;
+  per: string;
+  forLine: string;
+  note?: string;
+  lines: string[];
+  cta: { label: string; href: string; booking?: boolean };
+  featured?: boolean;
+}
+
+export interface OfferSection {
+  id: string;
+  heading: string;
+  paras: string[];
+  list?: string[];
+  table?: { caption: string; head: string[]; rows: string[][]; note?: string };
+}
+
+export interface VideoOfferPage {
+  path: string;
+  track: string;
+  metaTitle: string;
+  metaDescription: string;
+  serviceName: string;
+  serviceType: string;
+  audience: string;
+  breadcrumb: { name: string; href: string }[];
+  hero: { line1: string; accent: string; sub: string; facts: { value: string; label: string }[] };
+  answer: { q: string; a: string[] };
+  gets: { heading: string; intro: string; items: { title: string; body: string }[]; notIncluded: string[] };
+  steps: { heading: string; items: { title: string; body: string }[] };
+  plans: { heading: string; intro: string; cards: OfferCard[]; mainPlan: OfferPlan };
+  sections: OfferSection[];
+  founder: { heading: string; paras: string[] };
+  proof: { heading: string; paras: string[]; video?: { id: string; title: string; label: string } };
+  fit: { yes: string[]; no: string[] };
+  faq: { q: string; a: string }[];
+  links: { heading: string; items: { href: string; label: string; body: string }[] };
+  close: { heading: string; body: string; secondary: { label: string; href: string } };
+}
+
+const READ = '6 December 2026';
+
+/* ------------------------------------------------------------------------ */
+/* /youtube-video-editing                                                    */
+/* ------------------------------------------------------------------------ */
+
+export const YOUTUBE_PAGE: VideoOfferPage = {
+  path: '/youtube-video-editing',
+  track: 'youtube_editing',
+  metaTitle: 'YouTube Video Editing Service for Coaches and Consultants',
+  metaDescription: `A monthly YouTube editor for coaches, consultants and business owners: 5 long-form edits and 20 Shorts for ${CHANNEL.priceLabel} a month. Try 2 free edits first.`,
+  serviceName: 'YouTube video editing for coaches, consultants and business owners',
+  serviceType: 'YouTube video editing',
+  audience: 'Coaches, consultants, course creators, founders and business owners',
+  breadcrumb: [
+    { name: 'Home', href: '/' },
+    { name: 'Video editing', href: '/services/video-editing' },
+    { name: 'YouTube video editing', href: '/youtube-video-editing' },
+  ],
+  hero: {
+    line1: 'YouTube video editing for coaches,',
+    accent: 'consultants and business owners',
+    sub: 'Send the raw recording. Get the long video cut for watch time and the Shorts cut from it, every month, from one team that also builds the course, the site and the search around it.',
+    facts: [
+      { value: '5', label: 'long-form YouTube edits a month' },
+      { value: '20', label: 'Shorts cut from those videos' },
+      { value: CHANNEL.priceLabel, label: 'a month, month-to-month' },
+      { value: '2 free', label: 'edits before you pay anything' },
+    ],
+  },
+  answer: {
+    q: "What does EchoPulse's YouTube editing service include?",
+    a: [
+      `EchoPulse Media edits YouTube videos for coaches, consultants and business owners. The ${CHANNEL.name} plan is ${CHANNEL.priceLabel} a month, month-to-month: 5 long-form edits, 20 Shorts cut from them, a thumbnail for every long video and a weekly check-in. You can start with 2 free short edits from footage you already have.`,
+    ],
+  },
+  gets: {
+    heading: `What ${CHANNEL.priceLabel} a month buys`,
+    intro: 'One plan, one price, and every line below is something you can count at the end of the month.',
+    items: [
+      { title: '5 long-form edits', body: 'Workshops, talks, interviews or talking-head videos cut for watch time: retakes and dead air out, pacing tightened, captions, music, lower thirds, colour and sound levelled.' },
+      { title: '20 Shorts from those videos', body: 'The strongest moments cut vertical, captioned and opened with a hook, ready for YouTube Shorts, Reels, TikTok and LinkedIn.' },
+      { title: 'A thumbnail per video', body: 'Designed to YouTube’s spec (JPG or PNG, at least 640 pixels wide) and tested at phone size, where most people decide.' },
+      { title: 'Titles, chapters and captions', body: 'Suggested titles and chapter markers for each upload, plus a caption file checked by a person, not left to auto-captions.' },
+      { title: 'A weekly check-in', body: 'A short call on what to film next, what to cut from the last one and which videos could become a course or a lead magnet.' },
+      { title: 'Re-done until it is right', body: `${PROMISES.revisions}. No revision count to ration. ${PROMISES.ownership}.` },
+    ],
+    notIncluded: [
+      'Filming. You record; we edit. If you are not recording yet, start with the free edits from any footage you have.',
+      'Guaranteed views or subscribers. Nobody can promise those honestly.',
+      'Reaction, gaming or vlog channels. The team edits people who teach, sell or advise.',
+    ],
+  },
+  steps: {
+    heading: 'From raw recording to upload',
+    items: [
+      { title: 'Send the recording', body: 'Drop the files in a shared folder: Zoom, a camera card, your phone or a webinar replay. One line on who the video is for is enough.' },
+      { title: 'We cut the long video', body: 'Story first: the point you are making stays, the throat clearing goes. Captions, music, graphics and sound follow.' },
+      { title: 'We cut the Shorts', body: 'Four Shorts from each long video on average, each one able to stand alone without the full episode.' },
+      { title: 'You approve, then upload', body: 'Comments on the timestamp, changes made, files handed over with the thumbnail, title ideas and chapters.' },
+    ],
+  },
+  plans: {
+    heading: 'One plan for the channel, two ways to start',
+    intro: 'Try the editing for free, then keep the channel edited every month. If the videos would also make a course, that is a fixed price, quoted in writing.',
+    mainPlan: CHANNEL,
+    cards: [
+      {
+        key: 'free',
+        name: 'Free edits',
+        price: FREE_SAMPLE.priceLabel,
+        per: 'before you pay anything',
+        forLine: 'See the editing on your own footage first.',
+        lines: ['2 edited short videos from footage you already have', PROMISES.turnaround, 'You keep the files either way'],
+        cta: { label: 'Get 2 free edits', href: '/free-edits' },
+      },
+      {
+        key: CHANNEL.key,
+        badge: 'Monthly',
+        name: CHANNEL.name,
+        price: CHANNEL.priceLabel,
+        per: CHANNEL.per,
+        forLine: CHANNEL.tagline,
+        note: 'An editor on Fiverr or Upwork, a thumbnail designer and a Shorts clipper, in one plan.',
+        lines: CHANNEL.scope,
+        cta: { label: CHANNEL.cta, href: 'book', booking: true },
+        featured: true,
+      },
+      {
+        key: COURSE_SPRINT.key,
+        name: COURSE_SPRINT.name,
+        price: COURSE_SPRINT.priceLabel,
+        per: COURSE_SPRINT.per,
+        forLine: 'Your best YouTube videos, cut into a mini course that sells or books calls.',
+        lines: ['4 to 6 lessons plus a welcome lesson', 'Workbook, captions and thumbnails', 'Uploaded into your course platform'],
+        cta: { label: 'See the Course Sprint', href: '/coaches/course-video-editing' },
+      },
+    ],
+  },
+  sections: [
+    {
+      id: 'cost',
+      heading: 'How much does YouTube editing cost per month?',
+      paras: [
+        `Published prices for done-for-you YouTube editing, read on each company’s own site on ${READ}. Prices change, so check the live page before you compare. We put ourselves last, not first.`,
+      ],
+      table: {
+        caption: 'Published YouTube editing prices',
+        head: ['Service', 'Published price', 'What the price covers'],
+        rows: [
+          ['Tasty Edits', '$327 per video, or $278 each in an 8-pack', 'One long-form edit per video bought'],
+          ['Vidchops', '$495 a month', '4 long-form videos, or 16 short-form videos'],
+          ['Vidpros', 'From $1,000 a month', '5 to 10 long-form videos, depending on the plan'],
+          [`EchoPulse ${CHANNEL.name}`, `${CHANNEL.priceLabel} a month`, '5 long-form edits, 20 Shorts cut from them, a thumbnail per video and a weekly check-in'],
+        ],
+        note: 'Freelancers on Fiverr and Upwork can cost less per video. You then manage the briefs, the deadlines and the cover when they go quiet.',
+      },
+    },
+    {
+      id: 'shorts',
+      heading: 'Can you cut YouTube Shorts from my long videos?',
+      paras: [
+        'Yes, and that is most of the point. YouTube’s own help page says "You can now create YouTube Shorts up to three minutes in length" ([YouTube Help](https://support.google.com/youtube/answer/15424877), read ' + READ + '), so a good moment from a 40-minute workshop can now run long enough to make its case.',
+        'We pick moments that stand alone: one question answered, one mistake named, one story told. Each Short gets a hook in the first second, burned-in captions and a frame that keeps your face clear of the on-screen buttons.',
+      ],
+    },
+    {
+      id: 'videos',
+      heading: 'What videos do coaches and consultants send?',
+      paras: ['Anything where you are teaching, selling or answering questions. The usual list:'],
+      list: [
+        'Workshop and webinar replays from Zoom',
+        'Talks and keynotes filmed from the back of the room',
+        'Podcast episodes, audio-only or multi-camera',
+        'Talking-head videos recorded on a phone or webcam',
+        'Client calls, only with the client’s written permission',
+        'Q and A sessions from your community or group programme',
+      ],
+    },
+    {
+      id: 'hire',
+      heading: 'Should I hire a freelancer, a YouTube editing company or an agency?',
+      paras: [
+        'A freelancer is the cheapest per video and fine if you enjoy managing people. The risk is one person: when they are sick, busy or gone, your channel stops. Editing-only companies fix the backup problem but stop at the edit.',
+        'EchoPulse is the third option: a small team led by Lakshya Soni that edits the channel and can also build what the channel feeds, a [course from your videos](/coaches/course-video-editing), a [website and opt-in](/coaches/websites-funnels) and the [search work that gets you found on Google and AI answers](/services/seo-aeo). One point of contact for all of it.',
+      ],
+    },
+    {
+      id: 'course',
+      heading: 'Can you turn my YouTube videos into a course too?',
+      paras: [
+        `Yes. If you already have 20 videos answering your clients’ questions, you have most of a course. The ${COURSE_SPRINT.name} is ${COURSE_SPRINT.priceLabel}, fixed: we pick the videos, map the modules, edit 4 to 6 lessons, write the workbook and upload it into your platform. Read how we [turn your YouTube videos into a course](/coaches/course-video-editing).`,
+      ],
+    },
+  ],
+  founder: {
+    heading: 'Who edits your videos',
+    paras: [
+      'EchoPulse is run by Lakshya Soni, its founder, from Bhopal, India, for clients in the US, the UK and Canada. Before EchoPulse, Lakshya edited videos for more than 200 Canadian real estate agents at a Canadian real estate media company. Those agents were that company’s clients, not EchoPulse’s, and we say so.',
+      'Lakshya leads every channel personally and works with a small delivery team, so there is always someone to edit when one person is away. You can see Lakshya’s background on [LinkedIn](https://www.linkedin.com/in/lakshyasoni/) and on [the founder page](/about/lakshya-soni).',
+    ],
+  },
+  proof: {
+    heading: 'Long-form work you can watch',
+    paras: [
+      'A full multi-camera podcast episode, edited end to end by Lakshya Soni. EchoPulse has no coach YouTube case study yet. When one exists it goes here, with numbers the client agreed to share.',
+    ],
+    video: { id: 'OrmfrIxWhes', title: 'Market Pulse real estate podcast, full multi-camera episode', label: 'Watch the episode on YouTube' },
+  },
+  fit: {
+    yes: [
+      'You record at least one long video a week, or want to',
+      'You teach, coach, consult or sell a service and want the channel to bring in clients',
+      'You want long videos and Shorts from one team, not three freelancers',
+      'You would rather approve than edit',
+    ],
+    no: [
+      'You do not record yet and are not ready to start',
+      'You run a gaming, reaction or vlog channel',
+      'You want someone else’s videos reused',
+      'You want guaranteed views or subscribers',
+    ],
+  },
+  faq: [
+    { q: 'How much does a YouTube video editing service cost?', a: `Published prices read on ${READ}: Tasty Edits charges $327 per video, or $278 each in an 8-pack. Vidchops charges $495 a month for 4 long-form videos or 16 short-form videos. Vidpros starts at $1,000 a month for 5 to 10 long-form videos. EchoPulse’s ${CHANNEL.name} plan is ${CHANNEL.priceLabel} a month for 5 long-form edits, 20 Shorts cut from them, a thumbnail for every long video and a weekly check-in.` },
+    { q: 'What do I get each month?', a: `${CHANNEL.scope.join('. ')}. ${PROMISES.noContract}` },
+    { q: 'Can you make YouTube Shorts from my long videos?', a: `Yes. The plan includes 20 Shorts a month cut from your long videos. YouTube Shorts can now run up to three minutes, according to YouTube Help (read ${READ}). Each Short is vertical, captioned and opens with a hook.` },
+    { q: 'How fast do you deliver?', a: 'Short edits come back within 48 hours. A long-form video depends on its length and the raw footage; the delivery day for each one is agreed when you send it, and the weekly check-in keeps the calendar honest.' },
+    { q: 'Can I try one video before paying monthly?', a: 'Yes. Send footage you already have and get 2 edited short videos back within 48 hours, free. You keep the files either way. A single long-form test edit can be arranged on a call.' },
+    { q: 'What kinds of videos do you edit for coaches and consultants?', a: 'Workshops and webinar replays, talks, podcast episodes, talking-head lessons, community Q and A sessions and client calls you have written permission to use.' },
+    { q: 'Do you design thumbnails and write titles?', a: 'Yes. Every long-form video gets a thumbnail and suggested titles. YouTube asks for thumbnails at least 640 pixels wide, in JPG or PNG, under 50 MB, and your account must be verified to upload a custom one (YouTube Help, read ' + READ + ').' },
+    { q: 'Will you upload to my channel?', a: 'We hand over the finished video, thumbnail, title ideas, description and chapters, ready to upload. Uploading and scheduling for you can be added; ask on the call.' },
+    { q: 'Who will edit my videos?', a: 'A small team led by Lakshya Soni, EchoPulse’s founder, who edited videos for more than 200 Canadian real estate agents at a Canadian real estate media company before starting EchoPulse. The team is based in Bhopal, India, and works with clients in the US, the UK and Canada.' },
+    { q: 'How many revisions do I get?', a: `There is no revision count. ${PROMISES.revisions}.` },
+    { q: 'Who owns the files?', a: `You do. ${PROMISES.ownership}.` },
+    { q: 'Can you reuse the music from my old videos?', a: 'Only if the licence allows it. YouTube’s Creator Music licences "are not transferable to other platforms or other YouTube channels" (YouTube Help, read ' + READ + '), so we check each track and use properly licensed music in every edit.' },
+    { q: 'Is there a contract?', a: `No. ${PROMISES.noContract}` },
+    { q: 'Can you turn my YouTube videos into a course?', a: `Yes, if the videos are yours. The ${COURSE_SPRINT.name} is ${COURSE_SPRINT.priceLabel}, fixed, for 4 to 6 lessons plus a welcome lesson, with a workbook, and it is uploaded into your platform. See course video editing for coaches.` },
+  ],
+  links: {
+    heading: 'Related',
+    items: [
+      { href: '/coaches/course-video-editing', label: 'Turn your YouTube videos into a course', body: `The ${COURSE_SPRINT.name}: a mini course from videos you already made, fixed at ${COURSE_SPRINT.priceLabel}.` },
+      { href: '/services/video-editing', label: 'Video editing services', body: 'Short-form, podcast and long-form editing for every kind of business.' },
+      { href: '/coaches/video-editing', label: 'Video editing for coaches', body: 'Clips, Reels and podcast clips for coaches who post every week.' },
+      { href: '/pricing', label: 'All plans and prices', body: 'The full price list, from 2 free edits to the Growth plan.' },
+    ],
+  },
+  close: {
+    heading: 'Send one recording. See what comes back.',
+    body: 'Book a 15-minute call to talk about the channel, or start with 2 free edits from footage you already have.',
+    secondary: { label: 'Or get 2 free edits first', href: '/free-edits' },
+  },
+};
+
+/* ------------------------------------------------------------------------ */
+/* /coaches/course-video-editing                                             */
+/* ------------------------------------------------------------------------ */
+
+export const COURSE_PAGE: VideoOfferPage = {
+  path: '/coaches/course-video-editing',
+  track: 'course_editing',
+  metaTitle: 'Course Video Editing for Coaches, Plus YouTube to Course',
+  metaDescription: `We edit course lessons for Kajabi, Skool, Thinkific and Teachable, or turn your YouTube videos into a mini course. ${COURSE_SPRINT.priceLabel} fixed, in about 3 weeks.`,
+  serviceName: 'Course video editing for coaches and consultants',
+  serviceType: 'Course video editing',
+  audience: 'Coaches, consultants and course creators',
+  breadcrumb: [
+    { name: 'Home', href: '/' },
+    { name: 'Coaches & Course Creators', href: '/coaches' },
+    { name: 'Course video editing', href: '/coaches/course-video-editing' },
+  ],
+  hero: {
+    line1: 'Course video editing',
+    accent: 'for coaches and consultants',
+    sub: 'Turn recordings you never finished, or the YouTube videos you already made, into a course people complete. Fixed price, a delivery date in writing, uploaded into your platform.',
+    facts: [
+      { value: COURSE_SPRINT.priceLabel, label: 'fixed, for the whole course' },
+      { value: '4 to 6', label: 'lessons plus a welcome lesson' },
+      { value: '~3 weeks', label: 'with the date agreed in writing' },
+      { value: '1 free', label: 'lesson edited after a call' },
+    ],
+  },
+  answer: {
+    q: 'Who can edit my course videos or turn my YouTube videos into a course?',
+    a: [
+      `EchoPulse Media edits course videos for coaches, consultants and course creators, and turns their own YouTube videos or workshop recordings into a short course, free as a lead magnet or paid. The ${COURSE_SPRINT.name} is ${COURSE_SPRINT.priceLabel}, fixed: 4 to 6 lessons plus a welcome lesson, a workbook, captions and thumbnails, uploaded into Kajabi, Skool, Thinkific or Teachable in about 3 weeks.`,
+    ],
+  },
+  gets: {
+    heading: 'What the Course Sprint includes',
+    intro: 'Everything between "I have recordings" and "the course is live", for one price agreed before we start.',
+    items: [
+      { title: 'We pick the lessons', body: 'We watch your recordings or YouTube library, pick what teaches best and send you a module map to approve before any editing starts.' },
+      { title: '4 to 6 lessons, edited', body: 'Up to 40 finished minutes from up to 6 hours of raw footage. Retakes, tangents and dead air cut, so each lesson does one job.' },
+      { title: 'A welcome lesson', body: 'The short video that tells a new student what they will get and how to use the course, the one most courses skip.' },
+      { title: 'Captions, chapters, thumbnails', body: 'Captions checked by a person, a chapter title for every section and a thumbnail for every lesson.' },
+      { title: 'A workbook', body: 'One document that walks students through the course, with the exercises from each lesson.' },
+      { title: 'Uploaded for you', body: 'Lessons uploaded into Kajabi, Skool, Thinkific, Teachable or your platform, in order, titled and ready to publish. Project files on request.' },
+    ],
+    notIncluded: [
+      'Building the course platform, payments or the sales page (the [website and funnel](/coaches/websites-funnels) service does that).',
+      'Re-filming. If a lesson is missing, we script a short bridge video for you to record.',
+      'Courses longer than 40 finished minutes in one Sprint. Bigger courses are more Sprints, or quoted on a call.',
+    ],
+  },
+  steps: {
+    heading: 'How a course project works',
+    items: [
+      { title: 'A 15-minute call', body: 'Tell us who the course is for and send links to the recordings. We confirm the scope and the delivery date in writing.' },
+      { title: 'Your free lesson', body: 'We edit one lesson free, up to 6 finished minutes, so you see the work before you pay.' },
+      { title: 'The module map', body: 'You approve the lesson list, order and titles. Nothing is edited until you do.' },
+      { title: 'Edit, review, upload', body: 'Lessons arrive for comments, get changed until they are right, then go into your platform with the workbook.' },
+    ],
+  },
+  plans: {
+    heading: 'One fixed price. One free lesson first.',
+    intro: 'The price does not creep: scope, price and the delivery date are agreed in writing before you pay. If you keep publishing on YouTube afterwards, the channel plan keeps it edited every month.',
+    mainPlan: COURSE_SPRINT,
+    cards: [
+      {
+        key: 'free-lesson',
+        name: 'Free lesson',
+        price: FREE_SAMPLE.priceLabel,
+        per: 'after a 15-minute call',
+        forLine: 'See a real lesson from your own footage before you commit.',
+        lines: [COURSE_FREE_LESSON, 'Captioned and ready to upload', 'You keep it either way'],
+        cta: { label: 'Book the call', href: 'book', booking: true },
+      },
+      {
+        key: COURSE_SPRINT.key,
+        badge: `${COURSE_SPRINT_FOUNDING.priceLabel} for the first ${COURSE_SPRINT_FOUNDING.spots} projects`,
+        name: COURSE_SPRINT.name,
+        price: COURSE_SPRINT.priceLabel,
+        per: COURSE_SPRINT.per,
+        forLine: COURSE_SPRINT.tagline,
+        note: `The first ${COURSE_SPRINT_FOUNDING.spots} projects pay ${COURSE_SPRINT_FOUNDING.priceLabel}, in return for written permission to show the work.`,
+        lines: COURSE_SPRINT.scope,
+        cta: { label: COURSE_SPRINT.cta, href: 'book', booking: true },
+        featured: true,
+      },
+      {
+        key: CHANNEL.key,
+        name: CHANNEL.name,
+        price: CHANNEL.priceLabel,
+        per: CHANNEL.per,
+        forLine: 'After the course: keep the channel edited every month.',
+        lines: ['5 long-form YouTube edits a month', '20 Shorts cut from them', 'Month-to-month'],
+        cta: { label: 'See the channel plan', href: '/youtube-video-editing' },
+      },
+    ],
+  },
+  sections: [
+    {
+      id: 'youtube-to-course',
+      heading: 'Can you turn my YouTube videos into a course?',
+      paras: [
+        'Yes. Most coaches with a channel already have a course hiding in it: the same ten questions answered on camera, in no particular order. We audit the library, pick the videos that teach in sequence, cut each one down to the lesson inside it and add a welcome lesson so it feels like a course, not a playlist.',
+        'Where a step is missing, we script a short bridge video for you to record on your phone. YouTube’s own Courses feature asks for at least 3 videos ("Courses must contain at least 3 videos", YouTube Help, read ' + READ + '). We aim for 4 to 6 lessons because that is enough to teach one result and short enough that people finish.',
+      ],
+    },
+    {
+      id: 'lead-magnet',
+      heading: 'Should the course be a free lead magnet or a paid product?',
+      paras: [
+        'Both work, for different jobs. A free mini course earns email addresses and booked calls: MailerLite reported in March 2026 that learning resources used as lead magnets "have an overall conversion rate of 27.4%" (MailerLite, read ' + READ + '). A paid course earns money directly but needs a sales page and more lessons.',
+        'Pair the videos with something people can print. A 2018 CXL test found "PDFs are 34% more probable to convert than video", with its own warning that the figure is a probability, not an expected conversion rate. That is why the Sprint includes a workbook.',
+      ],
+    },
+    {
+      id: 'own-videos',
+      heading: 'Can I sell a course made from my own YouTube videos?',
+      paras: [
+        'YouTube’s Terms of Service say "You retain ownership rights in your Content" ([YouTube Terms](https://www.youtube.com/t/terms), read ' + READ + '), so videos you made are yours to reuse. Music is the catch: YouTube Creator Music licences "are not transferable to other platforms or other YouTube channels". We check every track and replace any that cannot move behind a paywall. This is not legal advice; for anything unusual, ask a lawyer.',
+      ],
+    },
+    {
+      id: 'specs',
+      heading: 'What do Kajabi, Teachable, Skool and Thinkific need?',
+      paras: [`We export to each platform’s own limits, read on ${READ}:`],
+      table: {
+        caption: 'Course platform video limits',
+        head: ['Platform', 'What its help centre says'],
+        rows: [
+          ['Kajabi', '"The maximum file size for video uploads on any page is 4GB."'],
+          ['Teachable', 'Max file size 2GB, recommended 1080p (1920 x 1080px)'],
+          ['Skool', '"Closed captions (in English) are automatically generated for videos with sound."'],
+          ['Thinkific', 'Captions uploaded as SRT files'],
+          ['YouTube Courses', '"Courses must contain at least 3 videos."'],
+        ],
+        note: 'Platforms change these limits. We check the live help page before every export.',
+      },
+    },
+    {
+      id: 'cost',
+      heading: 'What does course video editing cost?',
+      paras: [
+        `Most editors price course work per finished minute or per hour of raw footage, which is how a quote creeps. The ${COURSE_SPRINT.name} is one number: ${COURSE_SPRINT.priceLabel} for up to 40 finished minutes from up to 6 raw hours, including the lesson plan, workbook, captions, thumbnails and the upload. The first ${COURSE_SPRINT_FOUNDING.spots} projects pay ${COURSE_SPRINT_FOUNDING.priceLabel} ${COURSE_SPRINT_FOUNDING.condition}.`,
+      ],
+    },
+  ],
+  founder: {
+    heading: 'Who edits your course',
+    paras: [
+      'EchoPulse is run by Lakshya Soni, its founder, from Bhopal, India, for coaches and consultants in the US, the UK and Canada. Before EchoPulse, Lakshya edited videos for more than 200 Canadian real estate agents at a Canadian real estate media company. Those agents were that company’s clients, not EchoPulse’s.',
+      'Lakshya reviews every module map personally, and a small delivery team does the editing, so a sick day never moves your launch. See Lakshya on [LinkedIn](https://www.linkedin.com/in/lakshyasoni/) or read [the founder page](/about/lakshya-soni).',
+    ],
+  },
+  proof: {
+    heading: 'Work you can check',
+    paras: [
+      `EchoPulse has no course client case study yet, which is why the first ${COURSE_SPRINT_FOUNDING.spots} projects get the founding price in return for permission to show the work. Until then, the free lesson is the proof: you see a finished lesson from your own footage before paying anything. The long-form edit below and the videos on [our work page](/work) show the standard.`,
+    ],
+    video: { id: 'OrmfrIxWhes', title: 'Market Pulse real estate podcast, full multi-camera episode', label: 'Watch a long-form edit on YouTube' },
+  },
+  fit: {
+    yes: [
+      'You have recordings, workshops or YouTube videos you never turned into a course',
+      'You sell coaching or consulting and want a course that books calls or sells on its own',
+      'You want a fixed price and a date, not an hourly meter',
+      'You use Kajabi, Skool, Thinkific, Teachable or similar',
+    ],
+    no: [
+      'You have no footage yet and are not ready to record',
+      'You want other people’s videos turned into a course',
+      'You need the course platform, payments or billing set up from scratch',
+      'You want hundreds of hours edited at once without a call first',
+    ],
+  },
+  faq: [
+    { q: 'Who can edit my online course videos for Kajabi, Skool, Thinkific or Teachable?', a: `EchoPulse Media edits course lessons and uploads them into your platform. Each export follows that platform’s limits: Kajabi accepts video files up to 4GB and Teachable recommends 1080p files up to 2GB (help centres read ${READ}). The ${COURSE_SPRINT.name} is ${COURSE_SPRINT.priceLabel}, fixed.` },
+    { q: 'Can someone turn my YouTube videos into a course for me?', a: 'Yes. We audit your library, send a module map for you to approve, edit 4 to 6 lessons plus a welcome lesson, add captions, thumbnails and a workbook, and upload it all. We only use videos you own.' },
+    { q: 'Can I sell a course made from my own YouTube videos?', a: 'Usually yes. YouTube’s Terms say "You retain ownership rights in your Content." Music licensed only for YouTube may not move to a paid course, so we check every track and replace what cannot. This is not legal advice.' },
+    { q: 'Can I use the same music behind a paywall?', a: 'Not always. YouTube Creator Music licences "are not transferable to other platforms or other YouTube channels" (YouTube Help, read ' + READ + '). We swap any track that cannot move for properly licensed music.' },
+    { q: 'How many YouTube videos do I need for a mini course?', a: 'YouTube’s own Courses feature needs at least 3 videos. The Course Sprint makes 4 to 6 lessons plus a welcome lesson, from up to 6 hours of raw footage, which most channels with 10 or more teaching videos already have.' },
+    { q: 'Do I need to re-record anything?', a: 'Usually not. If a step is missing, we script a short bridge video for you to record on a phone, and edit it in.' },
+    { q: 'Should a mini course be a lead magnet or a paid product?', a: 'A free mini course builds your email list and books calls; MailerLite reported learning resources convert at 27.4% as lead magnets (March 2026). A paid course earns directly but needs a sales page. Either way, a workbook helps: a 2018 CXL test found PDFs 34% more probable to convert than video.' },
+    { q: 'What does course video editing cost?', a: `The ${COURSE_SPRINT.name} is ${COURSE_SPRINT.priceLabel} for up to 40 finished minutes from up to 6 raw hours, with lesson planning, captions, thumbnails, a workbook and the upload included. The first ${COURSE_SPRINT_FOUNDING.spots} projects pay ${COURSE_SPRINT_FOUNDING.priceLabel} in return for written permission to show the work. Bigger courses are more Sprints or quoted on a call.` },
+    { q: 'How long does a course edit take?', a: 'About 3 weeks for a Course Sprint. The delivery date is agreed in writing before we start, so you can plan a launch around it.' },
+    { q: 'Do you add captions, and in SRT or VTT?', a: 'Yes. Captions are checked by a person and delivered in the format your platform takes, SRT or VTT. Skool generates English captions automatically for videos with sound; we still check them.' },
+    { q: 'Can you edit client onboarding and welcome videos?', a: 'Yes. Every Course Sprint includes a welcome lesson, and onboarding videos for your coaching programme can be part of the same project.' },
+    { q: 'Can you turn Zoom calls or webinar replays into lessons?', a: 'Yes. Workshop and webinar replays are some of the best raw material. Client calls are only used with the client’s written permission.' },
+    { q: 'Will you upload the lessons to my platform?', a: 'Yes. Lessons go into Kajabi, Skool, Thinkific, Teachable or your platform, in order and titled. Project files are handed over on request.' },
+    { q: 'Can you build the opt-in page and emails too?', a: 'Yes, as a separate project. The website and funnel service builds the opt-in page and the automations service sets up the email sequence.' },
+    { q: 'Who owns the files?', a: `You do. ${PROMISES.ownership}.` },
+  ],
+  links: {
+    heading: 'Related',
+    items: [
+      { href: '/youtube-video-editing', label: 'Keep the channel edited every month', body: `The ${CHANNEL.name} plan: 5 long-form edits and 20 Shorts for ${CHANNEL.priceLabel} a month.` },
+      { href: '/coaches/websites-funnels', label: 'Websites and funnels for coaches', body: 'The opt-in page or sales page the course sits behind.' },
+      { href: '/coaches/video-editing', label: 'Video editing for coaches', body: 'Clips, Reels and podcast clips for coaches who post every week.' },
+      { href: '/coaches', label: 'Everything we do for coaches', body: 'Video, LinkedIn, websites and search for coaches and consultants.' },
+    ],
+  },
+  close: {
+    heading: 'Your course is already recorded. Let us finish it.',
+    body: 'Book a 15-minute call. We agree the scope and the date in writing, and edit your first lesson free.',
+    secondary: { label: 'Or see the channel plan', href: '/youtube-video-editing' },
+  },
+};

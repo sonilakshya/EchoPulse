@@ -1,5 +1,5 @@
 import type { IcpKey } from './videos';
-import { PILOT, PRESENCE, GROWTH } from './pricing';
+import { PILOT, PRESENCE, GROWTH, COURSE_SPRINT, CHANNEL } from './pricing';
 import type { IcpPlanCards } from '@/components/icp/ICPPricing';
 import type { PipelineConfig } from '@/components/icp/ICPPipelineAnimation';
 
@@ -630,6 +630,7 @@ export const icps: IcpData[] = [
       },
     },
     faq: [
+      { q: 'Can you edit my course or my YouTube channel too?', a: `Yes. The Course Sprint is ${COURSE_SPRINT.priceLabel}, fixed: we turn your recordings or YouTube videos into 4 to 6 lessons plus a welcome lesson, with a workbook, uploaded into Kajabi, Skool, Thinkific or Teachable (see course video editing for coaches). The YouTube Channel plan is ${CHANNEL.priceLabel} a month for 5 long-form edits and 20 Shorts (see YouTube video editing).` },
       { q: 'I already have a course or coaching platform. Do you replace it?', a: 'No, we build the funnel that feeds it. Lead magnet, opt-in, nurture sequence, and booking or sales page that pour warm leads into whatever you already run on, whether that is a cohort platform, an ongoing coaching program, or a membership (Kajabi, Teachable, Thinkific, Skool, and the rest).' },
       { q: 'Can you edit my course modules too, not just marketing content?', a: 'Yes. Module editing, including lecture cuts, lower thirds, chapter markers, and branded intros, is part of our video service, alongside the evergreen short-form that fills your funnel.' },
       { q: 'How does the nurture actually sell without me?', a: 'We map an email and DM sequence that warms a lead from the lead magnet to the offer over a series of touches. A lead who has had a few useful emails from you is an easier sale than a stranger on a sales page, and the sequence keeps running while you teach. You approve every message first.' },

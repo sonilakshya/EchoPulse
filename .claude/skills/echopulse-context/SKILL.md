@@ -85,6 +85,30 @@ Target audience for plan copy: founders, business owners, business coaches and r
 - Value line: "12 SEO blogs a month, plus your content, website and AI search handled. Ad creatives included when you run ads." Never show a "N pieces a month, about $X each" line for Growth (owner decision, 4 December 2026), and never count ad creatives in any total.
 - Do not promise posting for you or 3-hour replies on Growth unless Lakshya confirms it; those are Presence Engine promises.
 
+### Offer-page plans (sold on their own pages, not on /pricing)
+These two live in `lib/pricing.ts` as `CHANNEL` and `COURSE_SPRINT`, outside the main ladder. Quote them only for YouTube or course buyers, and link their pages.
+
+**YouTube Channel: $997 a month, month-to-month.** https://echopulse.media/youtube-video-editing
+- 5 long-form YouTube video edits a month
+- 20 Shorts cut from those videos
+- A thumbnail for every long-form video
+- Chapters, captions and titles suggested for each upload
+- A weekly check-in
+- Re-done until the client would ship it under their own name
+- Upload and scheduling are not promised; offer them only if Lakshya confirms on the call.
+
+**Course Sprint: $1,997 fixed, about 3 weeks.** https://echopulse.media/coaches/course-video-editing
+- Turns recordings or the client's own YouTube videos into a finished mini course (free lead magnet or paid product)
+- We pick the lessons and map the modules; the client approves the map first
+- 4 to 6 lessons plus a welcome lesson, up to 40 finished minutes, from up to 6 hours of raw footage
+- Captions, chapter titles and a thumbnail per lesson; a workbook
+- Uploaded into Kajabi, Skool, Thinkific, Teachable or the client's platform; project files on request
+- Delivery date agreed in writing per project
+- Founding price: the first 3 projects pay $1,497, in return for written permission to show the work
+- Free door: one course lesson edited free (up to 6 finished minutes), offered after a call. The site-wide 2 free edits stay as they are.
+- Bigger courses are extra Sprints or quoted on a call.
+- No course or YouTube client case study exists yet. Say so; never invent one.
+
 ### Custom: quoted on a call
 Bigger scopes (podcast or YouTube at volume, launches, software builds) are scoped in writing on a call. No published price. Link https://echopulse.media/book.
 
@@ -98,6 +122,8 @@ Bigger scopes (podcast or YouTube at volume, launches, software builds) are scop
 | Service | What it is | Link |
 |---|---|---|
 | Video editing | Short-form (Reels, TikTok, Shorts), long-form YouTube, podcast episodes and clips, listing tours, course modules | https://echopulse.media/services/video-editing |
+| YouTube video editing | The monthly YouTube Channel plan: long-form edits plus Shorts | https://echopulse.media/youtube-video-editing |
+| Course video editing | The Course Sprint: course lessons edited, or YouTube videos turned into a mini course | https://echopulse.media/coaches/course-video-editing |
 | LinkedIn ghostwriting | Posts and carousels in the client's own voice | https://echopulse.media/services/linkedin-ghostwriting |
 | Blog production | Researched, sourced long-form articles written to rank on Google and be cited by AI tools | https://echopulse.media/services/blog-production |
 | Ad creatives | Static and video ads for Meta, TikTok, YouTube and Google | https://echopulse.media/services/ad-creatives |

@@ -126,12 +126,29 @@ export function audienceFor(
  * that pair is one of the 12 that exist (lib/nicheIndex.ts, the same list
  * NICHE_PAGES is built from), otherwise the audience page.
  */
-export function nichePageFor(icp: string, service: string): string {
+export function nichePageFor(icp: string, service: string, slug?: string): string {
+  const offer = offerPageFor(service, slug);
+  if (offer) return offer.href;
   return NICHE_INDEX.some((e) => e.icp === icp && e.service === service) ? `/${icp}/${service}` : `/${icp}`;
 }
 
+/**
+ * Video posts about courses or YouTube go to the matching offer page
+ * (/coaches/course-video-editing, /youtube-video-editing) rather than the
+ * general niche page. Course wins when a slug names both: "course" anchors
+ * never point at the YouTube page, and YouTube anchors never at the course page.
+ */
+export function offerPageFor(service: string, slug?: string): { href: string; label: string } | null {
+  if (service !== 'video-editing' || !slug) return null;
+  if (slug.includes('course')) return { href: '/coaches/course-video-editing', label: 'course video editing for coaches' };
+  if (slug.includes('youtube')) return { href: '/youtube-video-editing', label: 'YouTube video editing for coaches and business owners' };
+  return null;
+}
+
 /** Link text to go with nichePageFor: the niche page's own H1, or the audience. */
-export function nicheLinkLabel(icp: IcpKey, service: string): string {
+export function nicheLinkLabel(icp: IcpKey, service: string, slug?: string): string {
+  const offer = offerPageFor(service, slug);
+  if (offer) return offer.label;
   const hit = NICHE_INDEX.find((e) => e.icp === icp && e.service === service);
   if (!hit) return `how we work with ${ICP_LABEL[icp]}`;
   // Sentence-internal: lower the first letter unless the H1 opens with a name.

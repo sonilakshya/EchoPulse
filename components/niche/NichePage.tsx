@@ -162,6 +162,13 @@ export default function NichePage({ page }: { page: NichePageData }) {
                   <div>
                     <h3 className="fn-h3">{d.title}</h3>
                     <p>{d.body}</p>
+                    {d.links ? (
+                      <ul className="np-del-links">
+                        {d.links.map((l) => (
+                          <li key={l.href}><Link href={l.href} className="fn-textlink" data-track-location={`niche_${page.icp}_${page.service}_deliverable`}>{l.label}</Link></li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
                 </Reveal>
               ))}
@@ -401,6 +408,8 @@ export default function NichePage({ page }: { page: NichePageData }) {
         @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .np-clip:hover img { transform: translateY(-4px); } }
 
         .np-capsule-rest { margin: 24px 0 0; font-size: 16px; color: #6E6B63; max-width: 40ch; }
+        .np-del-links { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+        .np-del-links .fn-textlink { text-decoration-color: var(--fn-accent, #E8541A); font-weight: 700; }
         .np-step-n { display: block; font-size: 48px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: ${ACCENT}; margin-bottom: 24px; }
         .np-steps { list-style: none; margin: 0; padding: 0; }
 

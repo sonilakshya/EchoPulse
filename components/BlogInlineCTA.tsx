@@ -102,8 +102,8 @@ export default function BlogInlineCTA({
       {!compact ? (
         <p className="blog-inline-cta-more" style={{ margin: '10px 0 0', fontSize: 12.5, color: 'rgba(242,238,231,0.62)', lineHeight: 1.5 }}>
           More on{' '}
-          <Link href={nichePageFor(icp, service)} style={quiet}>
-            {nicheLinkLabel(icp, service)}
+          <Link href={nichePageFor(icp, service, slug)} style={quiet}>
+            {nicheLinkLabel(icp, service, slug)}
           </Link>
           .
         </p>

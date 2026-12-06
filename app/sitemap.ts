@@ -7,7 +7,7 @@ import { BLOG_REDIRECTS, DEAD_SLUGS, SLUG_ALIASES } from '@/lib/redirects';
 import { BRAND_LOGO, FOUNDER_PHOTO, withVanityName } from '@/lib/imageSeo';
 import { caseStudies, heroImageFor } from '@/lib/caseStudyData';
 import { NICHE_PAGES } from '@/lib/nicheServiceData';
-import { NICHE_PAGES_UPDATED_ISO } from '@/lib/siteMeta';
+import { NICHE_PAGES_UPDATED_ISO, VIDEO_OFFER_PAGES_UPDATED_ISO } from '@/lib/siteMeta';
 import { READ_DATE_ISO as COMPARE_READ_ISO } from '@/lib/compareData';
 import { getIndexPosts, pageCount, pageHref, pageRange } from '@/components/blog/blogIndex';
 
@@ -377,6 +377,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
+  // Video offer pages (lib/videoOfferPages.ts): the YouTube Channel plan and the
+  // Course Sprint. Dated by VIDEO_OFFER_PAGES_UPDATED_ISO, bumped with the copy.
+  const videoOfferPages: MetadataRoute.Sitemap = ['youtube-video-editing', 'coaches/course-video-editing'].map((path) => ({
+    url: `${SITE_URL}/${path}`,
+    lastModified: new Date(VIDEO_OFFER_PAGES_UPDATED_ISO),
+    changeFrequency: 'monthly' as const,
+    priority: 0.85,
+  }));
+
   // Comparison pages (app/compare/*). Fixed date: the day every provider row
   // was read (READ_DATE_ISO in lib/compareData.ts). Bump both together when
   // the rows are re-read, never on a deploy.
@@ -402,6 +411,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     about,
     servicesIndex,
     ...landingPages,
+    ...videoOfferPages,
     ...comparePages,
     workPage,
     caseStudyIndex,
