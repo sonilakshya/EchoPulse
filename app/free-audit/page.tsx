@@ -1,12 +1,22 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ogImages } from '@/lib/ogImages';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import FreeAuditForm from '@/components/FreeAuditForm';
 import { AuditIcon, type AuditIconName } from '@/components/freeAudit/AuditIcons';
-import { AiAnswerMock, FounderBlock, LINKEDIN, ReportPreview, VISUALS_CSS } from '@/components/freeAudit/Visuals';
+import {
+  AiAnswerMock,
+  CallMock,
+  FaceCrop,
+  FounderBlock,
+  HERO_PARTS,
+  HeroFounder,
+  HeroParts,
+  LINKEDIN,
+  ReportPreview,
+  VISUALS_CSS,
+} from '@/components/freeAudit/Visuals';
 import { FULL_SYSTEM, GROWTH, PILOT, PRESENCE } from '@/lib/pricing';
 import PlanButton from '@/components/PlanButton';
 import { FUNNEL_CSS, CHECK_PATH } from '@/components/icp/funnelStyles';
@@ -120,12 +130,17 @@ const PARTS: Array<{ n: string; t: string; icon: AuditIconName; d: string; check
   },
 ];
 
+/** AI search is the part most people start with, so it gets the featured card. */
+const [AI_PART, ...OTHER_PARTS] = PARTS;
+
 const STEPS = [
   { t: 'Pick what you want checked.', d: 'Six quick taps: who you are, what to check, your biggest headache, where your buyers are, your links, and where to send the report. About two minutes.' },
   { t: 'Choose a time with Lakshya.', d: 'The calendar opens right after. Lakshya runs your searches and reads your site and profiles before the call.' },
   { t: 'See it live.', d: '15 minutes on a video call: the AI answers first, then the website and social, then what to fix first.' },
   { t: 'Get the written report.', d: 'A downloadable report within 2 business days of the call. Make the fixes yourself, or ask us to.' },
 ];
+
+const STEP_ICONS: AuditIconName[] = ['names', 'calendar', 'eye', 'doc'];
 
 const WHO: Array<{ href: string; t: string; icon: AuditIconName; q: string; d?: string; more: string }> = [
   {
@@ -306,38 +321,30 @@ export default function FreeAuditPage() {
     ],
   };
 
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Nav />
       <main id="main" className="fn fa-main">
-        {/* Hero and the picker. Phones: headline, then straight into step one. */}
+        {/* Hero and the picker. Phones: headline and the four parts, then straight into step one; the founder card follows the picker. */}
         <div className="fn-container fa-hero">
-          <header className="fa-head">
+          <header className="fah">
             <h1 className="fn-h1">
               Free digital presence audit for your business, <span className="fa-o">done by Lakshya, not a tool.</span>
             </h1>
-            <p className="fn-lead">
-              Lakshya Soni, founder of EchoPulse Media, goes through everything a buyer sees before they contact you: what ChatGPT and Google say when someone asks for what you do, your website, your social, and the manual work you could automate. You walk through it together live, then get a written report of what to fix first.
+            <p className="fn-lead fah-lead">
+              Lakshya checks what buyers see before they contact you, walks you through it live, then sends a written report.
             </p>
-            <ul className="fn-proof" aria-label="What is included">
-              <li><Check />AI search: who ChatGPT and Google name for you</li>
-              <li><Check />Website and social, as buyers see them on a phone</li>
-              <li><Check />Automation: the repeat tasks that eat your week</li>
-              <li><Check />Written report within 2 business days</li>
-            </ul>
-            <a href="#audit-form" className="fn-btn fa-jump">Get my free audit</a>
-            <div className="fa-by">
-              <Image src="/lakshya-soni-founder-echopulse-media.jpg" alt="" width={96} height={96} className="fa-by-img" />
-              <p>
-                Run by <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of EchoPulse Media.{' '}
-                <a href={LINKEDIN} target="_blank" rel="me noopener noreferrer">Lakshya on LinkedIn</a>
-              </p>
-            </div>
+            <HeroParts />
           </header>
 
           <div className="fa-form-wrap" id="audit-form">
             <FreeAuditForm />
+          </div>
+
+          <div className="fah-by">
+            <HeroFounder />
           </div>
         </div>
 
@@ -347,27 +354,51 @@ export default function FreeAuditPage() {
             <div>
               <h2 id="fa-what" className="fn-h2">What is the EchoPulse free digital presence audit?</h2>
               <p className="fa-answer">{ANSWER}</p>
+              <ul className="fa-tools" aria-label="AI tools checked">
+                {['ChatGPT', 'Perplexity', 'Gemini', 'Google AI Overviews'].map((t) => (
+                  <li key={t}><Check />{t}</li>
+                ))}
+              </ul>
             </div>
             <AiAnswerMock />
           </div>
         </section>
 
-        {/* What it checks */}
+        {/* What it checks: AI search as the dark featured card, the other three as ruled columns */}
         <section className="fn-section fn-cream" aria-labelledby="fa-covers">
           <div className="fn-container">
             <div className="fn-head">
               <h2 id="fa-covers" className="fn-h2">What the free audit checks</h2>
               <p className="fn-lead">Four parts. Lakshya does the checking before the call, so the 15 minutes go on what was found and what to fix first.</p>
             </div>
-            <div className="fn-grid fn-grid-2">
-              {PARTS.map((p) => (
-                <article key={p.t} className="fn-card fa-part">
+            <article className="fa-feat">
+              <div className="fa-feat-l">
+                <span className="fa-pill">Where most people start</span>
+                <div className="fa-part-top">
+                  <span className="fa-part-ico is-o"><AuditIcon name={AI_PART.icon} size={26} /></span>
+                  <span className="fa-part-n" aria-hidden="true">{AI_PART.n}</span>
+                </div>
+                <h3 className="fa-feat-h">{AI_PART.t}</h3>
+                <p>{AI_PART.d}</p>
+                {AI_PART.link && (
+                  <Link href={AI_PART.link.href} className="fa-more">{AI_PART.link.text} <span aria-hidden="true">&rarr;</span></Link>
+                )}
+              </div>
+              <ul className="fa-checks fa-feat-checks">
+                {AI_PART.checks.map((c) => (
+                  <li key={c}><Check />{c}</li>
+                ))}
+              </ul>
+            </article>
+            <div className="fa-cols">
+              {OTHER_PARTS.map((p) => (
+                <article key={p.t} className="fa-col">
                   <div className="fa-part-top">
                     <span className="fa-part-ico"><AuditIcon name={p.icon} size={24} /></span>
                     <span className="fa-part-n" aria-hidden="true">{p.n}</span>
                   </div>
                   <h3 className="fn-h3">{p.t}</h3>
-                  <p>{p.d}</p>
+                  <p className="fa-col-d">{p.d}</p>
                   <ul className="fa-checks">
                     {p.checks.map((c) => (
                       <li key={c}><Check />{c}</li>
@@ -382,72 +413,89 @@ export default function FreeAuditPage() {
           </div>
         </section>
 
-        {/* What you get */}
-        <section className="fn-section fn-ink" aria-labelledby="fa-get">
-          <div className="fn-container fa-split">
-            <div>
+        {/* What you get: the report page and the live call */}
+        <section className="fn-section fn-paper" aria-labelledby="fa-get">
+          <div className="fn-container">
+            <div className="fn-head">
               <h2 id="fa-get" className="fn-h2">What you get, <span className="fa-o">and keep.</span></h2>
-              <div className="fa-get">
-                <div>
-                  <span className="fa-get-ico"><AuditIcon name="calendar" size={22} /></span>
-                  <h3 className="fn-h3">A 15-minute live walkthrough with Lakshya</h3>
-                  <p>A video call with the founder. You see the AI answers on screen, with the names of who got recommended, then the website and social findings, then the first fixes. Ask anything.</p>
+              <p className="fn-lead">A live walkthrough first, then the written report. Both are yours whether or not you work with us.</p>
+            </div>
+            <div className="fa-get">
+              <ReportPreview />
+              <div className="fa-get-side">
+                <div className="fa-get-item">
+                  <span className="fa-get-n" aria-hidden="true">1</span>
+                  <div>
+                    <h3 className="fn-h3">A 15-minute live walkthrough with Lakshya</h3>
+                    <p>A video call with the founder. You see the AI answers on screen, with the names of who got recommended, then the website and social findings, then the first fixes. Ask anything.</p>
+                  </div>
                 </div>
-                <div>
-                  <span className="fa-get-ico"><AuditIcon name="doc" size={22} /></span>
-                  <h3 className="fn-h3">A written report within 2 business days</h3>
-                  <p>Sent after the call as a download. Dated screenshots of every AI answer, every finding ranked by how much it matters, and the fixes in order, written so you or anyone on your team can make them. Yours to keep, whether or not you work with us.</p>
+                <CallMock />
+                <div className="fa-get-item">
+                  <span className="fa-get-n is-o" aria-hidden="true">2</span>
+                  <div>
+                    <h3 className="fn-h3">A written report within 2 business days</h3>
+                    <p>Sent after the call as a download. Dated screenshots of every AI answer, every finding ranked by how much it matters, and the fixes in order, written so you or anyone on your team can make them. Yours to keep, whether or not you work with us.</p>
+                  </div>
                 </div>
               </div>
             </div>
-            <ReportPreview />
           </div>
         </section>
 
-        {/* Who runs it */}
-        <section className="fn-section fn-paper" aria-labelledby="fa-founder">
+        {/* How it works: the dark band */}
+        <section className="fn-section fn-ink" aria-labelledby="fa-how">
           <div className="fn-container">
-            <FounderBlock />
-          </div>
-        </section>
-
-        {/* How it works */}
-        <section className="fn-section fn-cream" aria-labelledby="fa-how">
-          <div className="fn-container">
-            <div className="fn-head">
+            <div className="fa-how-head">
               <h2 id="fa-how" className="fn-h2">How it works</h2>
+              <a href="#audit-form" className="fn-btn">Get my free audit</a>
             </div>
-            <ol className="fn-rows fn-rows-2">
+            <ol className="fa-steps">
               {STEPS.map((s, i) => (
                 <li key={s.t}>
-                  <span className="fn-num">0{i + 1}</span>
-                  <div>
-                    <h3 className="fn-h3">{s.t}</h3>
-                    <p>{s.d}</p>
-                  </div>
+                  <span className="fa-step-n">
+                    <span>{i + 1}</span>
+                    <AuditIcon name={STEP_ICONS[i]} size={20} />
+                  </span>
+                  <h3 className="fn-h3">{s.t}</h3>
+                  <p>{s.d}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* Who it is for */}
+        {/* Who runs it */}
+        <section className="fn-section fn-cream" aria-labelledby="fa-founder">
+          <div className="fn-container">
+            <FounderBlock />
+          </div>
+        </section>
+
+        {/* Who it is for: one row per audience, the question first */}
         <section className="fn-section fn-paper" aria-labelledby="fa-who">
           <div className="fn-container">
             <div className="fn-head">
               <h2 id="fa-who" className="fn-h2">Who it is for, <span className="fa-o">and the question we start with</span></h2>
             </div>
-            <div className="fn-grid fn-grid-4">
+            <ul className="fa-who-list">
               {WHO.map((w) => (
-                <Link key={w.href} href={w.href} className="fn-card fa-who">
-                  <span className="fa-part-ico"><AuditIcon name={w.icon} size={22} /></span>
-                  <h3 className="fn-h3">{w.t}</h3>
-                  <p className="fa-who-q">&ldquo;{w.q}&rdquo;</p>
-                  {w.d && <p>{w.d}</p>}
-                  <span className="fa-more">{w.more} <span aria-hidden="true">&rarr;</span></span>
-                </Link>
+                <li key={w.href}>
+                  <Link href={w.href} className="fa-who">
+                    <span className="fa-part-ico"><AuditIcon name={w.icon} size={22} /></span>
+                    <div className="fa-who-main">
+                      <h3 className="fn-h3">{w.t}</h3>
+                      {w.d && <span className="fa-who-d">{w.d}</span>}
+                    </div>
+                    <span className="fa-who-q">&ldquo;{w.q}&rdquo;</span>
+                    <span className="fa-who-go">
+                      <span className="fa-who-more">{w.more}</span>
+                      <span className="fa-who-arrow" aria-hidden="true">&rarr;</span>
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
             <p className="fa-market">Based in the US, UK or Canada? Lakshya runs the searches from your market.</p>
           </div>
         </section>
@@ -458,13 +506,18 @@ export default function FreeAuditPage() {
             <div className="fn-head">
               <h2 id="fa-proof" className="fn-h2">What fixing it has done, <span className="fa-o">for two clients</span></h2>
             </div>
-            <div className="fn-grid fn-grid-2">
+            <div className="fa-proof">
               <Link href="/case-studies/magicbnb-seo-aeo" className="fn-card fa-proofcard">
                 <span className="fa-big">5.8 <span>to</span> 4,803</span>
+                <div className="fa-bars" aria-hidden="true">
+                  <div><span className="fa-bar-l">April 2026</span><span className="fa-bar"><i style={{ width: `${(5.8 / 4803) * 100}%` }} /></span><b>5.8</b></div>
+                  <div><span className="fa-bar-l">1 to 16 Nov 2026</span><span className="fa-bar"><i className="is-o" style={{ width: '100%' }} /></span><b>4,803</b></div>
+                </div>
                 <p>MagicBNB&apos;s average daily Google impressions, from April 2026 to 1 to 16 November 2026 (Google Search Console), after EchoPulse rebuilt the site and built the article library. One client, not a typical result.</p>
                 <span className="fa-more">Read the MagicBNB case study <span aria-hidden="true">&rarr;</span></span>
               </Link>
-              <Link href="/case-studies/whites-and-brights-operating-system" className="fn-card fa-proofcard">
+              <Link href="/case-studies/whites-and-brights-operating-system" className="fn-card fa-proofcard fa-proof-dark">
+                <span className="fa-part-ico is-o"><AuditIcon name="auto" size={24} /></span>
                 <span className="fa-big">Over $3,400 <span>saved</span></span>
                 <p>For Whites and Brights, a laundry and dry-cleaning chain, after EchoPulse built one operating system for every outlet. By EchoPulse&apos;s estimate with the client.</p>
                 <span className="fa-more">Read the Whites and Brights case study <span aria-hidden="true">&rarr;</span></span>
@@ -519,41 +572,56 @@ export default function FreeAuditPage() {
           </div>
         </section>
 
-        {/* FAQ */}
+        {/* FAQ: heading and a note from Lakshya beside, questions on the right */}
         <section className="fn-section fn-cream" aria-labelledby="fa-faq">
-          <div className="fn-container fn-narrow">
-            <div className="fn-head">
+          <div className="fn-container fa-faq-wrap">
+            <div className="fa-faq-side">
               <h2 id="fa-faq" className="fn-h2">Questions about the free digital presence audit</h2>
+              <div className="fa-ask">
+                <FaceCrop size={56} />
+                <div>
+                  <p className="fa-ask-t">Anything else? Ask Lakshya on the call.</p>
+                  <a href="#audit-form" className="fa-ask-link">Get my free audit <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
             </div>
-            <div className="fn-faq">
-              {FAQ.map((f) => (
-                <details key={f.q}>
-                  <summary>{f.q}</summary>
-                  <div>
-                    <p>
-                      {f.link ? (
-                        <>
-                          {f.link.before}
-                          <Link href={f.link.href}>{f.link.text}</Link>
-                          {f.link.after}
-                        </>
-                      ) : (
-                        f.a
-                      )}
-                    </p>
-                  </div>
-                </details>
-              ))}
+            <div>
+              <div className="fn-faq">
+                {FAQ.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <div>
+                      <p>
+                        {f.link ? (
+                          <>
+                            {f.link.before}
+                            <Link href={f.link.href}>{f.link.text}</Link>
+                            {f.link.after}
+                          </>
+                        ) : (
+                          f.a
+                        )}
+                      </p>
+                    </div>
+                  </details>
+                ))}
+              </div>
+              <p className="fa-updated">Last updated <time dateTime={UPDATED_ISO}>{UPDATED_LABEL}</time>.</p>
             </div>
-            <p className="fa-updated">Last updated <time dateTime={UPDATED_ISO}>{UPDATED_LABEL}</time>.</p>
           </div>
         </section>
 
         {/* Final ask */}
         <section className="fn-section fn-ink fn-final" aria-labelledby="fa-final">
           <div className="fn-container">
+            <FaceCrop size={72} className="fa-final-face" alt="Lakshya Soni" />
             <h2 id="fa-final" className="fn-h2">Find out who AI recommends <span className="fa-o">instead of you.</span></h2>
             <p className="fn-lead">Six quick taps, 15 minutes with Lakshya, and a written report you keep.</p>
+            <ul className="fa-final-parts" aria-label="What the audit covers">
+              {HERO_PARTS.map((p) => (
+                <li key={p.t}><AuditIcon name={p.icon} size={16} />{p.t}</li>
+              ))}
+            </ul>
             <div className="fn-actions">
               <a href="#audit-form" className="fn-btn">Get my free audit</a>
             </div>
@@ -567,99 +635,213 @@ export default function FreeAuditPage() {
 
       <style>{FUNNEL_CSS}</style>
       <style>{VISUALS_CSS}</style>
-      <style>{`
-        .fa-main { background: #F2EEE7; }
-        .fa-o { color: #E8541A; }
-        .fn-paper .fa-o, .fn-cream .fa-o, .fa-head .fa-o { color: #C9440F; }
-        .fa-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 64px; row-gap: 32px; align-items: start; padding-top: 136px; padding-bottom: 112px; }
-        .fa-head { position: sticky; top: 120px; }
-        .fa-head .fn-h1 { font-size: clamp(38px, 4.2vw, 56px); }
-        .fa-by { display: flex; align-items: center; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(12,12,11,0.12); }
-        .fa-by-img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-        .fa-by p { margin: 0; font-size: 15px; line-height: 1.5; color: #3E3D3A; }
-        .fa-by a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 3px; }
-        .fa-form-wrap { min-width: 0; scroll-margin-top: 96px; }
-        .fa-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-        .fa-answer { margin: 24px 0 0; font-size: 20px; line-height: 1.6; color: #3E3D3A; max-width: 62ch; }
-        .fa-part-ico, .fa-get-ico { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: #0C0C0B; color: #F2EEE7; margin-bottom: 4px; }
-        .fa-get-ico { background: #E8541A; color: #fff; margin-bottom: 12px; }
-        .fa-get { display: grid; gap: 32px; margin-top: 32px; }
-        .fa-get .fn-h3 { margin: 0 0 8px; }
-        .fa-get p { margin: 0; color: rgba(242,238,231,0.72); font-size: 16.5px; line-height: 1.6; }
-        .fa-checks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
-        .fa-checks li { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; line-height: 1.5; color: #0C0C0B; }
-        .fa-checks svg { flex-shrink: 0; margin-top: 3px; color: #E8541A; }
-        .fa-checks-lg li { font-size: 17px; line-height: 1.6; color: #3E3D3A; }
-        .fa-checks-lg strong { color: #0C0C0B; }
-        .fa-plans-note { margin: 16px 0 0; font-size: 16px; color: #3E3D3A; }
-        .fa-plans-note a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
-        .fa-who, .fa-proofcard { gap: 12px; }
-        .fa-who .fn-h3, .fa-who p { margin: 0; }
-        .fa-more { margin-top: auto; padding-top: 8px; font-size: 14.5px; font-weight: 700; color: #0C0C0B; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
-        .fa-big { font-size: clamp(40px, 5vw, 64px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: #0C0C0B; }
-        .fa-big span { font-size: 0.5em; color: #6E6B63; letter-spacing: -0.02em; }
-        .fn-byline a { color: inherit; }
-        .fa-jump { display: none; margin-top: 24px; }
-        .fa-part-top { display: flex; align-items: center; justify-content: space-between; }
-        .fa-part-n { font-size: 15px; font-weight: 800; color: #C9440F; font-variant-numeric: tabular-nums; }
-        .fa-who-q { font-weight: 700; color: #0C0C0B; }
-        .fa-market { margin: 24px 0 0; font-size: 16px; color: #3E3D3A; }
-        .fa-plans { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; align-items: stretch; }
-        .fa-plan { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 20px; background: #fff; border: 1px solid rgba(12,12,11,0.1); min-width: 0; }
-        .fa-plan-featured { background: #0C0C0B; color: #F2EEE7; border-color: #0C0C0B; }
-        .fa-pill { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #E8541A; color: #fff; font-size: 13px; font-weight: 700; }
-        .fa-plan-name { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
-        .fa-plan-price { margin: 0; font-size: 34px; font-weight: 900; letter-spacing: -0.03em; }
-        .fa-plan-price span { font-size: 15px; font-weight: 600; letter-spacing: 0; color: #6E6B63; }
-        .fa-plan-featured .fa-plan-price span { color: rgba(242,238,231,0.6); }
-        .fa-plan-for { margin: 0; font-size: 15px; line-height: 1.5; color: #5A574F; }
-        .fa-plan-tag { margin: 0; font-size: 15.5px; line-height: 1.55; color: #0C0C0B; font-weight: 600; }
-        .fa-plan-featured .fa-plan-for { color: rgba(242,238,231,0.66); }
-        .fa-plan-featured .fa-plan-tag, .fa-plan-featured .fa-checks li { color: #F2EEE7; }
-        .fa-plan .fa-checks { margin-top: 6px; }
-        .fa-plan .fa-more { margin-top: 0; padding-top: 0; }
-        .fa-plan-btn { margin-top: auto; padding-top: 12px; }
-        .fa-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 16px; padding: 18px 22px; border-radius: 16px; border: 1.5px dashed rgba(12,12,11,0.28); color: #0C0C0B; text-decoration: none; font-size: 15.5px; line-height: 1.5; }
-        .fa-custom strong { font-size: 17px; }
-        .fa-custom span { color: #3E3D3A; flex: 1; min-width: 200px; }
-        .fa-custom .fa-custom-arrow { flex: 0; min-width: 0; font-weight: 800; color: #0C0C0B; }
-        .fa-updated { margin: 24px 0 0; font-size: 14px; color: #6E6B63; }
-        .fn-faq a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 3px; }
-        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-          a.fa-who:hover, a.fa-proofcard:hover, a.fa-custom:hover { border-color: #E8541A; }
-        }
-        a.fa-who:focus-visible, a.fa-proofcard:focus-visible, a.fa-custom:focus-visible, .fn-faq a:focus-visible, .fa-by a:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
-        @media (max-width: 1024px) {
-          .fa-hero { column-gap: 40px; }
-          .fa-split { gap: 40px; }
-          .fa-plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-          .fa-plan-featured { grid-column: 1 / -1; }
-        }
-        @media (max-width: 900px) {
-          .fa-hero { grid-template-columns: minmax(0, 1fr); padding-top: 108px; padding-bottom: 72px; row-gap: 28px; }
-          .fa-head { position: static; }
-          .fa-head .fn-h1 { font-size: 36px; }
-          .fa-by { margin-top: 20px; padding-top: 16px; }
-          .fa-split { grid-template-columns: minmax(0, 1fr); }
-          .fa-answer { font-size: 18px; }
-          .fa-jump { display: inline-flex; }
-        }
-        @media (max-width: 640px) {
-          .fa-plans { grid-template-columns: minmax(0, 1fr); }
-          .fa-plan { padding: 22px; }
-          /* Phones: headline, one line of copy, then step one of the picker on the first screen. */
-          .fa-head .fn-proof, .fa-jump { display: none; }
-          .fa-hero { padding-top: 96px; row-gap: 20px; }
-          .fa-head .fn-h1 { font-size: 32px; }
-          .fa-head .fn-lead { font-size: 16.5px; line-height: 1.55; margin-top: 14px; }
-          .fa-by { margin-top: 14px; padding-top: 12px; }
-          .fa-by-img { width: 40px; height: 40px; }
-          .fa-by p { font-size: 14px; }
-        }
-      `}</style>
+      <style>{PAGE_CSS}</style>
     </>
   );
 }
+
+const PAGE_CSS = `
+  .fa-main { background: #F2EEE7; overflow-x: clip; }
+  .fa-o { color: #E8541A; }
+  .fn-paper .fa-o, .fn-cream .fa-o, .fah .fa-o { color: #C9440F; }
+
+  /* Hero */
+  .fa-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; grid-template-areas: "head form" "by form"; column-gap: 64px; row-gap: 0; align-items: start; padding-top: 124px; padding-bottom: 112px; }
+  .fah { grid-area: head; }
+  .fah-by { grid-area: by; align-self: start; }
+  .fa-form-wrap { grid-area: form; min-width: 0; scroll-margin-top: 96px; }
+  .fah .fn-h1 { font-size: clamp(38px, 3.5vw, 50px); margin-bottom: 20px; }
+  .fah-lead { font-size: 18px; line-height: 1.55; max-width: none; text-wrap: pretty; }
+
+  /* Answer box */
+  .fa-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .fa-answer { margin: 28px 0 0; padding-left: 22px; border-left: 3px solid #E8541A; font-size: 19px; line-height: 1.65; color: #3E3D3A; max-width: 60ch; }
+  .fa-tools { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .fa-tools li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(12,12,11,0.1); font-size: 14px; font-weight: 700; color: #0C0C0B; }
+  .fa-tools svg { color: #E8541A; }
+
+  /* Shared bits */
+  .fa-checks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+  .fa-checks li { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; line-height: 1.5; color: #0C0C0B; }
+  .fa-checks svg { flex-shrink: 0; margin-top: 3px; color: #E8541A; }
+  .fa-part-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fa-part-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: #0C0C0B; color: #F2EEE7; }
+  .fa-part-ico.is-o { background: #E8541A; color: #fff; }
+  .fa-part-n { font-size: 15px; font-weight: 800; color: #C9440F; font-variant-numeric: tabular-nums; }
+  .fa-pill { align-self: flex-start; padding: 7px 14px; border-radius: 999px; background: #E8541A; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.2; }
+  .fa-more { margin-top: auto; padding-top: 8px; font-size: 14.5px; font-weight: 700; color: #0C0C0B; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .fa-more:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
+
+  /* What it checks */
+  .fa-feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; padding: 44px; border-radius: 24px; background: #0C0C0B; color: #F2EEE7; box-shadow: 0 30px 70px rgba(232,84,26,0.12); }
+  .fa-feat-l { display: flex; flex-direction: column; gap: 16px; }
+  .fa-feat-l .fa-part-top { justify-content: flex-start; gap: 14px; }
+  .fa-feat .fa-part-n { color: #E8541A; }
+  .fa-feat-h { margin: 0; font-size: clamp(24px, 2.4vw, 32px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; }
+  .fa-feat-l p { margin: 0; font-size: 17px; line-height: 1.6; color: rgba(242,238,231,0.72); max-width: 46ch; }
+  .fa-feat .fa-more { color: #F2EEE7; }
+  .fa-feat-checks { margin: 0; align-self: center; gap: 0; }
+  .fa-feat-checks li { color: #F2EEE7; font-size: 16px; padding: 14px 0; border-bottom: 1px solid rgba(242,238,231,0.12); }
+  .fa-feat-checks li:first-child { padding-top: 0; }
+  .fa-feat-checks li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .fa-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid rgba(12,12,11,0.14); }
+  .fa-col { display: flex; flex-direction: column; gap: 12px; padding: 36px 32px 0; min-width: 0; }
+  .fa-col:first-child { padding-left: 0; }
+  .fa-col:last-child { padding-right: 0; }
+  .fa-col + .fa-col { border-left: 1px solid rgba(12,12,11,0.14); }
+  .fa-col .fa-part-top { margin-bottom: 8px; }
+  .fa-col .fn-h3 { margin: 0; }
+  .fa-col-d { margin: 0; font-size: 16px; line-height: 1.55; color: #5A574F; }
+  .fa-col .fa-checks { margin-top: 8px; }
+  .fa-col .fa-checks li { font-size: 15px; color: #3E3D3A; }
+
+  /* What you get */
+  .fa-get { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+  .fa-get-side { display: flex; flex-direction: column; gap: 28px; }
+  .fa-get-item { display: flex; gap: 16px; align-items: flex-start; }
+  .fa-get-item .fn-h3 { margin: 0 0 8px; }
+  .fa-get-item p { margin: 0; font-size: 16px; line-height: 1.6; color: #5A574F; }
+  .fa-get-n { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: #0C0C0B; color: #F2EEE7; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: -3px; }
+  .fa-get-n.is-o { background: #E8541A; color: #fff; }
+
+  /* How it works */
+  .fa-how-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 64px; }
+  .fa-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; position: relative; }
+  .fa-steps::before { content: ''; position: absolute; left: 28px; right: 28px; top: 28px; height: 1px; background: rgba(242,238,231,0.18); }
+  .fa-steps li { position: relative; min-width: 0; }
+  .fa-step-n { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-bottom: 24px; border-radius: 50%; background: #1C1B19; border: 1px solid rgba(242,238,231,0.18); color: #F2EEE7; }
+  .fa-step-n > span { position: absolute; top: -4px; right: -6px; width: 24px; height: 24px; border-radius: 50%; background: #F2EEE7; color: #0C0C0B; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .fa-steps li:first-child .fa-step-n { background: #E8541A; border-color: #E8541A; color: #fff; }
+  .fa-steps .fn-h3 { margin: 0 0 8px; }
+  .fa-steps p { margin: 0; font-size: 15.5px; line-height: 1.6; color: rgba(242,238,231,0.66); }
+
+  /* Who it is for */
+  .fa-who-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(12,12,11,0.12); }
+  .fa-who-list > li { border-bottom: 1px solid rgba(12,12,11,0.12); }
+  .fa-who { display: grid; grid-template-columns: 52px minmax(0, 4fr) minmax(0, 5fr) 272px; align-items: center; gap: 16px 32px; padding: 28px 8px; color: #0C0C0B; text-decoration: none; border-radius: 16px; transition: background .2s; }
+  .fa-who-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .fa-who .fn-h3 { margin: 0; }
+  .fa-who-d { font-size: 14.5px; line-height: 1.5; color: #6E6B63; }
+  .fa-who-q { font-size: clamp(18px, 1.7vw, 22px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #0C0C0B; text-wrap: balance; }
+  .fa-who-go { display: inline-flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 44px; font-size: 14.5px; font-weight: 700; }
+  .fa-who-more { text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .fa-who-arrow { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(12,12,11,0.16); font-size: 18px; transition: background .2s, color .2s, border-color .2s; }
+  .fa-market { margin: 24px 0 0; font-size: 16px; color: #3E3D3A; }
+
+  /* Proof */
+  .fa-proof { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
+  .fa-proofcard { gap: 16px; }
+  .fa-big { font-size: clamp(40px, 5vw, 64px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: #0C0C0B; }
+  .fa-big span { font-size: 0.5em; color: #6E6B63; letter-spacing: -0.02em; }
+  .fa-bars { display: grid; gap: 10px; margin: 4px 0; }
+  .fa-bars > div { display: grid; grid-template-columns: 120px minmax(0, 1fr) 56px; align-items: center; gap: 12px; font-size: 13px; }
+  .fa-bar-l { color: #6E6B63; font-weight: 600; }
+  .fa-bars b { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .fa-bar { height: 12px; border-radius: 99px; background: rgba(12,12,11,0.06); overflow: hidden; }
+  .fa-bar i { display: block; height: 100%; min-width: 3px; border-radius: 99px; background: #0C0C0B; }
+  .fa-bar i.is-o { background: #E8541A; }
+  .fn-cream .fa-proof-dark, .fa-proof-dark { background: #0C0C0B; border-color: #0C0C0B; color: #F2EEE7; }
+  .fa-proof-dark .fa-big { color: #F2EEE7; font-size: clamp(36px, 3.8vw, 52px); }
+  .fa-proof-dark .fa-big span { color: rgba(242,238,231,0.6); }
+  .fa-proof-dark p { color: rgba(242,238,231,0.7); }
+  .fa-proof-dark .fa-more { color: #F2EEE7; }
+
+  /* Plans */
+  .fa-plans-note { margin: 16px 0 0; font-size: 16px; color: #3E3D3A; }
+  .fa-plans-note a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
+  .fa-plans { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; align-items: stretch; }
+  .fa-plan { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 20px; background: #fff; border: 1px solid rgba(12,12,11,0.1); min-width: 0; }
+  .fa-plan-featured { background: #0C0C0B; color: #F2EEE7; border-color: #0C0C0B; box-shadow: 0 30px 70px rgba(232,84,26,0.12); }
+  .fa-plan-name { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+  .fa-plan-price { margin: 0; font-size: 34px; font-weight: 900; letter-spacing: -0.03em; }
+  .fa-plan-price span { font-size: 15px; font-weight: 600; letter-spacing: 0; color: #6E6B63; }
+  .fa-plan-featured .fa-plan-price span { color: rgba(242,238,231,0.6); }
+  .fa-plan-for { margin: 0; font-size: 15px; line-height: 1.5; color: #5A574F; }
+  .fa-plan-tag { margin: 0; font-size: 15.5px; line-height: 1.55; color: #0C0C0B; font-weight: 600; }
+  .fa-plan-featured .fa-plan-for { color: rgba(242,238,231,0.66); }
+  .fa-plan-featured .fa-plan-tag, .fa-plan-featured .fa-checks li { color: #F2EEE7; }
+  .fa-plan .fa-checks { margin-top: 6px; }
+  .fa-plan .fa-more { margin-top: 0; padding-top: 0; }
+  .fa-plan-btn { margin-top: auto; padding-top: 12px; }
+  .fa-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 16px; padding: 18px 22px; border-radius: 16px; border: 1.5px dashed rgba(12,12,11,0.28); color: #0C0C0B; text-decoration: none; font-size: 15.5px; line-height: 1.5; }
+  .fa-custom strong { font-size: 17px; }
+  .fa-custom span { color: #3E3D3A; flex: 1; min-width: 200px; }
+  .fa-custom .fa-custom-arrow { flex: 0; min-width: 0; font-weight: 800; color: #0C0C0B; }
+
+  /* FAQ */
+  .fa-faq-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 80px; align-items: start; }
+  .fa-faq-side { position: sticky; top: 112px; }
+  .fa-ask { display: flex; align-items: center; gap: 14px; margin-top: 32px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.1); }
+  .fa-ask-t { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.35; color: #0C0C0B; }
+  .fa-ask-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14.5px; font-weight: 700; color: #0C0C0B; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .fa-updated { margin: 24px 0 0; font-size: 14px; color: #6E6B63; }
+  .fn-faq a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 3px; }
+
+  /* Final */
+  .fa-final-face { margin: 0 auto 28px; border-radius: 50%; box-shadow: 0 0 0 4px #0C0C0B, 0 0 0 6px #E8541A; }
+  .fa-final-parts { list-style: none; margin: 28px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .fa-final-parts li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(242,238,231,0.18); font-size: 14px; font-weight: 700; color: #F2EEE7; }
+  .fa-final-parts svg { color: #E8541A; }
+  .fn-byline a { color: inherit; }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    a.fa-who:hover { background: rgba(12,12,11,0.03); }
+    a.fa-who:hover .fa-who-arrow { background: #E8541A; border-color: #E8541A; color: #fff; }
+    a.fa-proofcard:hover, a.fa-custom:hover { border-color: #E8541A; }
+  }
+  a.fa-who:focus-visible, a.fa-proofcard:focus-visible, a.fa-custom:focus-visible, .fn-faq a:focus-visible, .fa-ask-link:focus-visible { outline: 3px solid #E8541A; outline-offset: 3px; }
+
+  @media (max-width: 1100px) {
+    .fa-get { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+  }
+  @media (max-width: 1024px) {
+    .fa-hero { column-gap: 40px; }
+    .fa-split { gap: 48px; }
+    .fa-feat { padding: 36px; gap: 32px 40px; }
+    .fa-col { padding: 32px 24px 0; }
+    .fa-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+    .fa-steps::before { display: none; }
+    .fa-who { grid-template-columns: 52px minmax(0, 1fr) 44px; }
+    .fa-who-q { grid-column: 2 / 3; }
+    .fa-who-go { grid-column: 3; grid-row: 1 / span 2; width: auto; }
+    .fa-who-more { display: none; }
+    .fa-plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .fa-plan-featured { grid-column: 1 / -1; }
+    .fa-faq-wrap { gap: 32px 48px; }
+  }
+  @media (max-width: 900px) {
+    .fa-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "form" "by"; padding-top: 108px; padding-bottom: 72px; row-gap: 28px; }
+    .fah .fn-h1 { font-size: 38px; }
+    .fa-split, .fa-feat, .fa-get, .fa-proof, .fa-faq-wrap { grid-template-columns: minmax(0, 1fr); }
+    .fa-cols { grid-template-columns: minmax(0, 1fr); border-top: 0; margin-top: 16px; }
+    .fa-col, .fa-col:first-child, .fa-col:last-child { padding: 32px 0; }
+    .fa-col + .fa-col { border-left: 0; border-top: 1px solid rgba(12,12,11,0.14); }
+    .fa-col:last-child { padding-bottom: 0; }
+    .fa-faq-side { position: static; }
+  }
+  @media (max-width: 640px) {
+    /* Phones: headline, one line of copy and the four parts, then step one of the picker. */
+    .fa-hero { padding-top: 92px; row-gap: 20px; }
+    .fah .fn-h1 { font-size: 31px; line-height: 1.04; margin-bottom: 12px; }
+    .fah-lead { font-size: 15.5px; line-height: 1.5; max-width: none; }
+    .fa-answer { font-size: 17px; padding-left: 16px; }
+    .fa-feat { padding: 24px 20px; border-radius: 20px; }
+    .fa-feat-checks li { font-size: 15px; }
+    .fa-how-head { margin-bottom: 40px; }
+    .fa-how-head .fn-btn { width: 100%; }
+    .fa-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .fa-steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; padding: 20px 0; border-top: 1px solid rgba(242,238,231,0.12); }
+    .fa-steps li:first-child { border-top: 0; padding-top: 0; }
+    .fa-step-n { grid-row: 1 / span 2; width: 48px; height: 48px; margin: 0; }
+    .fa-who { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 12px 14px; padding: 22px 0; }
+    .fa-who .fa-part-ico { width: 44px; height: 44px; border-radius: 12px; }
+    .fa-who-q { grid-column: 1 / -1; grid-row: 2; font-size: 17px; }
+    .fa-who-go { grid-column: 3; grid-row: 1; }
+    .fa-bars > div { grid-template-columns: 92px minmax(0, 1fr) 44px; gap: 8px; font-size: 12px; }
+    .fa-plans { grid-template-columns: minmax(0, 1fr); }
+    .fa-plan { padding: 22px; }
+  }
+`;
 
 function Check() {
   return (
