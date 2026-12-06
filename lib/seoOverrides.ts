@@ -11,17 +11,22 @@
  * descriptions under about 155.
  *
  * Re-check CTR in Search Console 4 weeks after deploy; keep what wins.
+ *
+ * 6 Dec 2026 pass: every number in a title or description below is in the
+ * post body with its source (the old startup-agency line quoted $5,000 to
+ * $40,000 and 8 agencies, which the post no longer says). No dashes, and
+ * none leads on our own price.
  */
 export const BLOG_SEO: Record<string, { title: string; description: string }> = {
   'best-personal-branding-agencies': {
-    title: '10 Best Personal Branding Agencies 2026 (With Real Prices)',
+    title: 'Best Personal Branding Agencies 2026: Real Prices Compared',
     description:
-      'Most personal branding agencies hide their prices. We found them: $1,000 one-off to $50,000 a month. Compare all 10 on price, scope and who each fits.',
+      'Compare 10 personal branding agencies. Published prices run from $1,000 one-off to $50,000 a month, and we name the ones that hide theirs.',
   },
   'online-course-completion-rates-real-data': {
-    title: 'Online Course Completion Rates: Why the 3% Stat Is Wrong',
+    title: 'Online Course Completion Rates: Real Data, Not 3 Percent',
     description:
-      'The famous 3% completion rate traces to a LinkedIn post, not a study. 4 real studies show 12.6% for MOOCs and 46% for paid learners. See the data.',
+      'The 3 percent completion stat is wrong. See real studies: median 12.6 percent, and how deadlines and course length change completion.',
   },
   'video-editing-turnaround-time': {
     title: 'Video Editing Turnaround Time: How Long 9 Services Take',
@@ -34,14 +39,14 @@ export const BLOG_SEO: Record<string, { title: string; description: string }> = 
       'Google confirms just 3 local ranking factors: relevance, distance and prominence. What is proven, what is guesswork, and which famous stats are myths.',
   },
   'ugc-ad-hook-scripts-by-product-category': {
-    title: '20 UGC Ad Hooks That Stop the Scroll (Copy-Paste Scripts)',
+    title: 'UGC Ad Hook Scripts by Product Category: Ready to Use',
     description:
-      'Copy-paste UGC hooks with the first shot, the spoken line and the on-screen text. Ready for skincare, supplements, apparel, home, tech, food and pets.',
+      '20 UGC hook scripts with the first shot, the spoken line and the on-screen text, for skincare, supplements, apparel, home, tech, food and pets.',
   },
   'best-content-agency-for-startups-2026': {
-    title: 'Best Content Agencies for Startups 2026: 8 Compared + Prices',
+    title: 'Best Content Agency for Startups 2026: What to Look For',
     description:
-      'Startup content agencies charge $5,000 to $40,000 a month. Compare 8 agencies on price and fit, and see when a startup should not hire one yet.',
+      'We checked 9 content agencies and writing services. Published prices run from $49 a month plus $0.05 a word to $10,000 a month. Compare them here.',
   },
   'ugc-creator-rates-vs-agency-cost': {
     title: 'UGC Creator Rates 2026: What Creators vs Agencies Charge',
@@ -49,7 +54,7 @@ export const BLOG_SEO: Record<string, { title: string; description: string }> = 
       'UGC creators charge $100 to $300 a video; agencies start near $2,000 a month. See the real math, and why the rates you find online disagree.',
   },
   'course-platform-pricing-compared-2026': {
-    title: 'Kajabi vs Teachable vs Thinkific vs Podia: True Cost 2026',
+    title: 'Online Course Platform Pricing Compared 2026: Real Costs',
     description:
       'Teachable starts at $39, Thinkific $40, Podia $42 and Kajabi $179 a month, but transaction fees change what you really pay. All 12 plans side by side.',
   },
@@ -62,5 +67,15 @@ export const BLOG_SEO: Record<string, { title: string; description: string }> = 
     title: 'Short Form Video Editing Cost 2026: $30 to $200 per Video',
     description:
       'Reels, Shorts and TikTok editing costs $30 to $200 a clip, or $200 to $500 with a senior editor. See real rate cards and what cheap quotes leave out.',
+  },
+  'how-long-should-an-online-course-be': {
+    title: 'How Long Should an Online Course Be? Data-Backed Answer',
+    description:
+      'For most coaching courses: 2 to 4 hours of finished video, in lessons under 6 minutes. See the research, the Udemy data and two stats with no source.',
+  },
+  'static-vs-video-ads-how-to-decide': {
+    title: 'Static vs Video Ads: How to Decide for Your Product',
+    description:
+      'Meta and TikTok publish no verdict on static vs video ads. Use static when one frame carries the product, video when something must change on screen.',
   },
 };
