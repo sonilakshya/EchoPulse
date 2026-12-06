@@ -60,7 +60,6 @@ export function MonthBoard() {
           {SHORTS.slice(0, 3).map((c, i) => (
             <ShortTile key={c.id} clip={c} className={`vo-fan-${i}`} sizes="150px" />
           ))}
-          <span className="vo-fan-tag" aria-hidden="true"><Icon name="shorts" size={14} />Shorts</span>
         </div>
       </div>
 
@@ -80,7 +79,6 @@ export function MonthBoard() {
                 width={640}
                 height={360}
               />
-              <span className="vo-thumb-t">{t.title}</span>
             </li>
           ))}
         </ul>
@@ -92,7 +90,8 @@ export function MonthBoard() {
             <strong>{t.n}</strong>
             <span className="vo-tally-l">{t.label}</span>
             <span className={`vo-cells vo-cells-${t.cells}`} aria-hidden="true">
-              {Array.from({ length: t.cells }, (_, k) => <i key={k} />)}
+              {/* Each cell draws in from the left on load, 25ms apart, the 20-cell row capped at 400ms. */}
+              {Array.from({ length: t.cells }, (_, k) => <i key={k} style={{ ['--d' as string]: `${Math.round(k * Math.min(25, 400 / t.cells))}ms` }} />)}
             </span>
           </li>
         ))}
@@ -137,7 +136,8 @@ export function CourseFlow() {
               {WAVE.map((v, i) => <rect key={i} x={i * 2} y={8 - v * 7} width="1.2" height={Math.max(1, v * 14)} fill="currentColor" />)}
             </svg>
           </div>
-          <span className="vo-tl-head" />
+          {/* The playhead moves with transform (container units), never left. */}
+          <span className="vo-tl-play"><span className="vo-tl-head" /></span>
         </div>
       </div>
 
@@ -161,12 +161,16 @@ function LinkedInMark({ size = 16 }: { size?: number }) {
   );
 }
 
+/** The video pages' credential: video work, with whose clients the agents were. */
+export const VIDEO_CREDENTIAL =
+  'Edited for 200+ Canadian real estate agents at a Canadian real estate media company, whose clients they were, before founding EchoPulse in 2025.';
+
 /**
  * The founder card under the hero headline, matching the one on /free-audit:
  * a face crop of the founder photo, name and role, one verified credential
- * and a LinkedIn button. Facts only from /about/lakshya-soni.
+ * (per page) and a LinkedIn button. Facts only from /about/lakshya-soni.
  */
-export function HeroFounder() {
+export function HeroFounder({ credential = VIDEO_CREDENTIAL }: { credential?: string }) {
   return (
     <div className="vo-hf">
       <span className="vo-hf-face">
@@ -179,7 +183,7 @@ export function HeroFounder() {
         </p>
         <p className="vo-hf-cred">
           <span className="vo-hf-tick" aria-hidden="true">{TICK}</span>
-          <span>Writes MagicBNB&apos;s blog, where daily Google impressions grew from 5.8 to 4,803.</span>
+          <span>{credential}</span>
         </p>
         <a href={LINKEDIN} target="_blank" rel="me noopener noreferrer" className="vo-hf-li">
           <LinkedInMark />

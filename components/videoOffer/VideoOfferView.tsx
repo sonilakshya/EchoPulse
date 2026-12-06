@@ -8,7 +8,9 @@ import { LANDING_CSS } from '@/components/landing/LandingSections';
 import ICPBookButton from '@/components/icp/ICPBookButton';
 import { CHECK_PATH, FUNNEL_CSS } from '@/components/icp/funnelStyles';
 import { BOOK_CALL_LABEL, staticBookingUrl } from '@/lib/links';
-import { offerPlanSchema } from '@/lib/pricing';
+import { foundingOfferSchema, offerPlanSchema } from '@/lib/pricing';
+import Lit from '@/components/motion/Lit';
+import CountUp from '@/components/motion/CountUp';
 import { ogImages } from '@/lib/ogImages';
 import type { OfferCard, VideoOfferPage } from '@/lib/videoOfferPages';
 import { COURSE_LONG, SHORTS, YOUTUBE_LONG } from '@/lib/videoOfferMedia';
@@ -21,9 +23,16 @@ import { VO_CSS } from './styles';
  * The two video offer pages (/youtube-video-editing and
  * /coaches/course-video-editing), as full landing pages: a two-column hero
  * with a designed visual (MonthBoard or CourseFlow), the answer box, real
- * client edits that play, who it is for, the problem, the deliverables, how
- * it works, the plans, proof, the comparison, the long-form detail sections,
- * the founder, the podcast proof, fit, FAQ, related links and the close.
+ * client edits that play with the podcast episode beside them (one ink band),
+ * who it is for, the problem, the deliverables, how it works (ink band), the
+ * plans and the comparison together, proof (ink band), the long-form detail
+ * sections, the founder, fit, FAQ, related links and the close.
+ *
+ * Motion (CSS and IntersectionObserver only, all with reduced-motion
+ * fallbacks): a load entrance on the hero copy and visual frame (never the H1
+ * or the poster image), staggered reveals via components/motion/Lit, a
+ * scroll-linked line on the steps, count-ups on the two published results
+ * only (components/motion/CountUp) and the Shorts fan parallax on desktop.
  *
  * Copy: lib/videoOfferPages.ts. Clips: lib/videoOfferMedia.ts. Styles:
  * ./styles.ts on top of the shared funnel layer (fn-*).
@@ -47,14 +56,17 @@ const AREA = [
   { '@type': 'Country', name: 'Canada' },
 ];
 
+/** Each page has its own link preview (scripts/og/pages.json). */
+const ogName = (page: VideoOfferPage) => (page.kind === 'youtube' ? 'youtube-video-editing' : 'course-video-editing');
+
 export function videoOfferMetadata(page: VideoOfferPage): Metadata {
   const url = `${SITE_URL}${page.path}`;
   return {
     title: { absolute: page.metaTitle },
     description: page.metaDescription,
     alternates: { canonical: url },
-    openGraph: { title: page.metaTitle, description: page.metaDescription, url, siteName: 'EchoPulse Media', type: 'website', images: ogImages() },
-    twitter: { card: 'summary_large_image', title: page.metaTitle, description: page.metaDescription, images: ogImages() },
+    openGraph: { title: page.metaTitle, description: page.metaDescription, url, siteName: 'EchoPulse Media', type: 'website', images: ogImages(ogName(page)) },
+    twitter: { card: 'summary_large_image', title: page.metaTitle, description: page.metaDescription, images: ogImages(ogName(page)) },
   };
 }
 
@@ -127,6 +139,7 @@ function Hero({ page }: { page: VideoOfferPage }) {
               <span className="vo-text-link-t">{page.hero.secondary.label}</span><span className="vo-arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
+          {page.hero.micro ? <p className="vo-micro">{page.hero.micro}</p> : null}
           <HeroFounder />
         </div>
         <div className="vo-hero-visual">
@@ -163,21 +176,29 @@ function Work({ page }: { page: VideoOfferPage }) {
   return (
     <section className="vo-sec fn-ink vo-work" id="work" aria-labelledby="vo-work-h">
       <div className="fn-container">
-        <div className="vo-head">
+        <Lit className="vo-head vo-stagger">
           <h2 id="vo-work-h" className="fn-h2"><H text={page.work.heading} accent={page.work.accent} /></h2>
           <p className="fn-lead">{page.work.intro}</p>
-        </div>
+        </Lit>
         {yt ? (
           <>
             <LongPlayer clips={YOUTUBE_LONG} variant="tube" />
-            <div className="vo-shorts-head">
-              <h3 className="fn-h3">Shorts cut from long videos</h3>
-              <p>Vertical, captioned, opened with a hook. Hover or tap to play.</p>
+            <div className="vo-work-split">
+              <div className="vo-work-shorts">
+                <div className="vo-shorts-head">
+                  <h3 className="fn-h3">Shorts cut from long videos</h3>
+                  <p>Vertical, captioned, opened with a hook. Hover or tap to play.</p>
+                </div>
+                <ShortsRow clips={SHORTS} />
+              </div>
+              <PodcastProof page={page} />
             </div>
-            <ShortsRow clips={SHORTS} />
           </>
         ) : (
-          <LongPlayer clips={COURSE_LONG} variant="lesson" />
+          <div className="vo-work-split vo-work-split-course">
+            <LongPlayer clips={COURSE_LONG} variant="tube" />
+            <PodcastProof page={page} />
+          </div>
         )}
         <p className="vo-work-note">{rich(page.work.note, page.track)}</p>
       </div>
@@ -193,7 +214,7 @@ function WhoFor({ page }: { page: VideoOfferPage }) {
           <h2 id="vo-who-h" className="fn-h2"><H text={page.whoFor.heading} accent={page.whoFor.accent} /></h2>
           <p className="fn-lead">{page.whoFor.intro}</p>
         </div>
-        <ul className="vo-who">
+        <Lit as="ul" className="vo-who vo-stagger">
           {page.whoFor.items.map((w) => (
             <li key={w.title}>
               <span className="vo-ico"><Icon name={w.icon} size={22} /></span>
@@ -201,7 +222,7 @@ function WhoFor({ page }: { page: VideoOfferPage }) {
               <p>{w.body}</p>
             </li>
           ))}
-        </ul>
+        </Lit>
       </div>
     </section>
   );
@@ -239,17 +260,20 @@ function Gets({ page }: { page: VideoOfferPage }) {
             <span>{p.per.replace(/^\//, 'a ')}</span>
           </div>
         </div>
-        <ol className="vo-gets-list">
-          {page.gets.items.map((g) => (
+        {/* Ruled rows, not cards. The course items are a sequence, so they are numbered. */}
+        <Lit as="ol" className={`vo-gets-list vo-stagger${page.kind === 'course' ? ' vo-gets-num' : ''}`}>
+          {page.gets.items.map((g, i) => (
             <li key={g.title}>
-              <span className="vo-ico"><Icon name={g.icon} size={22} /></span>
+              <span className="vo-gets-ico" aria-hidden="true">
+                {page.kind === 'course' ? <span className="vo-gets-n">{i + 1}</span> : <Icon name={g.icon} size={20} />}
+              </span>
               <div>
                 <h3 className="fn-h3">{g.title}</h3>
                 <p>{rich(g.body, page.track)}</p>
               </div>
             </li>
           ))}
-        </ol>
+        </Lit>
       </div>
       <div className="fn-container">
         <div className="vo-not">
@@ -266,15 +290,17 @@ function Gets({ page }: { page: VideoOfferPage }) {
 function Steps({ page }: { page: VideoOfferPage }) {
   const timeline = page.steps.items.some((s) => s.when);
   return (
-    <section className="vo-sec fn-paper" aria-labelledby="vo-steps-h">
+    <section className="vo-sec fn-ink vo-steps-sec" aria-labelledby="vo-steps-h">
       <div className="fn-container">
         <div className="vo-head">
           <h2 id="vo-steps-h" className="fn-h2"><H text={page.steps.heading} accent={page.steps.accent} /></h2>
           {page.steps.intro ? <p className="fn-lead">{page.steps.intro}</p> : null}
         </div>
-        <ol className={timeline ? 'vo-steps vo-steps-time' : 'vo-steps'}>
+        {/* The line fills as the steps scroll through the screen (scroll timeline,
+            IntersectionObserver fallback via Lit); each node turns orange as it passes. */}
+        <Lit as="ol" className={timeline ? 'vo-steps vo-steps-time' : 'vo-steps'} inset="20%">
           {page.steps.items.map((s, i) => (
-            <li key={s.title}>
+            <li key={s.title} style={{ ['--i' as string]: i }}>
               {s.when ? <span className="vo-when">{s.when}</span> : null}
               <span className="vo-node" aria-hidden="true">
                 <Icon name={s.icon} size={22} />
@@ -284,7 +310,7 @@ function Steps({ page }: { page: VideoOfferPage }) {
               <p>{s.body}</p>
             </li>
           ))}
-        </ol>
+        </Lit>
         {timeline ? (
           <p className="vo-steps-end"><Check size={16} />Course live in your platform, on the date agreed in writing.</p>
         ) : (
@@ -336,9 +362,9 @@ function Plans({ page }: { page: VideoOfferPage }) {
             </div>
           </div>
         ) : null}
-        <div className="vo-plans">
+        <Lit className="vo-plans vo-stagger">
           {page.plans.cards.map((c) => <PlanCard key={c.key} card={c} track={page.track} />)}
-        </div>
+        </Lit>
         {page.plans.mainPlan.terms ? <p className="vo-small">{page.plans.mainPlan.terms}</p> : null}
       </div>
     </section>
@@ -346,22 +372,21 @@ function Plans({ page }: { page: VideoOfferPage }) {
 }
 
 function ProofStrip({ page }: { page: VideoOfferPage }) {
-  const what = page.kind === 'youtube' ? 'YouTube' : 'course';
   return (
     <section className="vo-sec vo-proofstrip fn-ink" aria-labelledby="vo-results-h">
       <div className="fn-container">
         <div className="vo-head">
-          <h2 id="vo-results-h" className="fn-h2">No {what} case study yet. <span className="vo-o">Here is what we can show.</span></h2>
-          <p className="fn-lead">Two published results from the rest of EchoPulse&apos;s work, and every edit on one wall.</p>
+          <h2 id="vo-results-h" className="fn-h2">Real edits, <span className="vo-o">and two published results.</span></h2>
+          <p className="fn-lead">{page.proofLead}</p>
         </div>
-        <div className="vo-results">
+        <Lit className="vo-results vo-stagger" inset="15%">
           <Link href="/case-studies/magicbnb-seo-aeo" className="vo-result" data-track-location={`${page.track}_proof_magicbnb`}>
-            <span className="vo-big">5.8 <em>to</em> 4,803</span>
+            <span className="vo-big">5.8 <em>to</em> <CountUp to={4803} from={5.8} className="vo-big-n" /></span>
             <p>MagicBNB&apos;s average daily Google impressions, from April 2026 to 1 to 16 November 2026 (Google Search Console), after EchoPulse rebuilt the site, wrote the article library and ran the founder videos. One client, not a typical result.</p>
             <span className="vo-more">Read the MagicBNB case study <Arrow /></span>
           </Link>
           <Link href="/case-studies/whites-and-brights-operating-system" className="vo-result" data-track-location={`${page.track}_proof_wnb`}>
-            <span className="vo-big">Over $3,400 <em>saved</em></span>
+            <span className="vo-big">Over <CountUp to={3400} prefix="$" delay={150} className="vo-big-n vo-big-n-4" /> <em>saved</em></span>
             <p>For Whites and Brights, a laundry and dry-cleaning chain, after EchoPulse built one operating system for every outlet. By EchoPulse&apos;s estimate with the client.</p>
             <span className="vo-more">Read the Whites and Brights case study <Arrow /></span>
           </Link>
@@ -375,7 +400,7 @@ function ProofStrip({ page }: { page: VideoOfferPage }) {
             <p>Listing reels, founder videos, podcast clips and long-form edits, all on one page.</p>
             <span className="vo-more">See every edit <Arrow /></span>
           </Link>
-        </div>
+        </Lit>
       </div>
     </section>
   );
@@ -413,6 +438,44 @@ function Compare({ page }: { page: VideoOfferPage }) {
             </article>
           ))}
         </div>
+        {/* Phones: ours in full, the other options folded behind their name and price.
+            Same text as the grid above, which is hidden at this width. */}
+        <div className="vo-cmp-m">
+          {c.cols.map((col) =>
+            col.ours ? (
+              <div key={col.name} className="vo-cmp-col is-ours">
+                <div className="vo-cmp-top">
+                  <span className="vo-pill">Our offer</span>
+                  <h3>{col.name}</h3>
+                  <p>{col.price}</p>
+                </div>
+                {col.values.map((v, i) => (
+                  <div key={c.rows[i]} className="vo-cmp-cell">
+                    <span className="vo-cmp-l">{c.rows[i]}</span>
+                    <span className="vo-cmp-v"><Check size={14} />{v}</span>
+                  </div>
+                ))}
+                <p className="vo-cmp-best">{col.best}</p>
+              </div>
+            ) : (
+              <details key={col.name} className="vo-cmp-col vo-cmp-fold">
+                <summary>
+                  <h3>{col.name}</h3>
+                  <p>{col.price}</p>
+                </summary>
+                <div>
+                  {col.values.map((v, i) => (
+                    <div key={c.rows[i]} className="vo-cmp-cell">
+                      <span className="vo-cmp-l">{c.rows[i]}</span>
+                      <span className="vo-cmp-v">{v}</span>
+                    </div>
+                  ))}
+                  <p className="vo-cmp-best">{col.best}</p>
+                </div>
+              </details>
+            ),
+          )}
+        </div>
       </div>
     </section>
   );
@@ -433,6 +496,7 @@ function Sections({ page }: { page: VideoOfferPage }) {
               {s.list ? <ul className="vo-list">{s.list.map((l) => <li key={l}><Check />{l}</li>)}</ul> : null}
               {s.table ? (
                 <>
+                  {s.table.dated ? <p className="vo-dated">{s.table.dated}</p> : null}
                   <div className="lp-table-wrap vo-table-wrap" role="region" aria-label={s.table.caption} tabIndex={0}>
                     <table className="lp-table vo-table">
                       <caption className="sr-only">{s.table.caption}</caption>
@@ -484,39 +548,40 @@ function Founder({ page }: { page: VideoOfferPage }) {
   );
 }
 
-/** The podcast proof, kept at the same weight and wording as before. */
+/**
+ * The podcast episode, inside the Work ink band beside the other real edits.
+ * It keeps its own H2. The play control sits bottom left, off the
+ * thumbnail's words.
+ */
 function PodcastProof({ page }: { page: VideoOfferPage }) {
   return (
-    <section className="vo-sec fn-cream" aria-labelledby="vo-proof-h">
-      <div className="fn-container">
-        <h2 id="vo-proof-h" className="fn-h2 vo-proof-h">{page.proof.heading}</h2>
-        <div className="vo-proof">
-          {page.proof.video ? (
-            <a
-              className="vo-video"
-              href={`https://www.youtube.com/watch?v=${page.proof.video.id}`}
-              target="_blank"
-              rel="noopener"
-              data-track-location={`${page.track}_proof_video`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`https://i.ytimg.com/vi/${page.proof.video.id}/sddefault.jpg`} alt={page.proof.video.title} width={640} height={480} loading="lazy" />
-              <span className="vo-play" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-              </span>
-              <span className="vo-video-label">{page.proof.video.label}</span>
-            </a>
-          ) : null}
-          <div className="vo-prose">{page.proof.paras.map((p) => <p key={p}>{rich(p, page.track)}</p>)}</div>
-        </div>
-      </div>
+    <section className="vo-pod" aria-labelledby="vo-proof-h">
+      <h2 id="vo-proof-h" className="vo-pod-h">{page.proof.heading}</h2>
+      {page.proof.video ? (
+        <a
+          className="vo-video"
+          href={`https://www.youtube.com/watch?v=${page.proof.video.id}`}
+          target="_blank"
+          rel="noopener"
+          data-track-location={`${page.track}_proof_video`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`https://i.ytimg.com/vi/${page.proof.video.id}/sddefault.jpg`} alt={page.proof.video.title} width={640} height={480} loading="lazy" decoding="async" />
+          <span className="vo-stage-scrim" aria-hidden="true" />
+          <span className="vo-play" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+          <span className="vo-video-label">{page.proof.video.label}</span>
+        </a>
+      ) : null}
+      <div className="vo-pod-copy">{page.proof.paras.map((p) => <p key={p}>{rich(p, page.track)}</p>)}</div>
     </section>
   );
 }
 
 function Fit({ page }: { page: VideoOfferPage }) {
   return (
-    <section className="vo-sec fn-paper" aria-labelledby="vo-fit-h">
+    <section className="vo-sec fn-cream" aria-labelledby="vo-fit-h">
       <div className="fn-container">
         <div className="vo-head">
           <h2 id="vo-fit-h" className="fn-h2">Is it a fit?</h2>
@@ -538,10 +603,10 @@ function Fit({ page }: { page: VideoOfferPage }) {
 
 function Faq({ page }: { page: VideoOfferPage }) {
   return (
-    <section className="vo-sec fn-cream" aria-labelledby="vo-faq-h">
+    <section className="vo-sec fn-paper" aria-labelledby="vo-faq-h">
       <div className="fn-container vo-faq-grid">
         <div className="vo-faq-side">
-          <h2 id="vo-faq-h" className="fn-h2">Questions</h2>
+          <h2 id="vo-faq-h" className="fn-h2">{page.faqHeading}</h2>
           <p className="fn-lead">Anything else, ask Lakshya on the call.</p>
           <ICPBookButton label={BOOK_CALL_LABEL} location={`${page.track}_faq_book`} accent={ACCENT} className="fn-btn" />
         </div>
@@ -549,7 +614,7 @@ function Faq({ page }: { page: VideoOfferPage }) {
           {page.faq.map((f) => (
             <details key={f.q}>
               <summary><h3 className="lp-faq-q">{f.q}</h3></summary>
-              <div><p>{f.a}</p></div>
+              <div><p>{rich(f.a, page.track)}</p></div>
             </details>
           ))}
         </div>
@@ -560,7 +625,7 @@ function Faq({ page }: { page: VideoOfferPage }) {
 
 function Related({ page }: { page: VideoOfferPage }) {
   return (
-    <section className="vo-sec vo-sec-tight fn-paper" aria-labelledby="vo-links-h">
+    <section className="vo-sec vo-sec-tight fn-cream" aria-labelledby="vo-links-h">
       <div className="fn-container">
         <h2 id="vo-links-h" className="vo-detail-h">{page.links.heading}</h2>
         <ul className="vo-links">
@@ -611,6 +676,7 @@ function schema(page: VideoOfferPage, dateModified: string) {
         description: page.metaDescription,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${url}#service` },
+        mainEntity: { '@id': `${url}#service` },
         author: { '@id': PERSON_ID },
         reviewedBy: { '@id': PERSON_ID },
         dateModified,
@@ -624,25 +690,32 @@ function schema(page: VideoOfferPage, dateModified: string) {
         category: 'Video editing',
         description: plain(page.answer.a.join(' ')),
         url,
-        provider: { '@id': `${SITE_URL}/#organization` },
+        provider: [{ '@id': `${SITE_URL}/#organization` }, { '@id': PERSON_ID }],
         areaServed: AREA,
         audience: { '@type': 'BusinessAudience', audienceType: page.audience },
         offers: [
           {
             '@type': 'Offer',
+            '@id': `${url}#${page.kind === 'youtube' ? 'offer-free' : 'offer-free-lesson'}`,
             name: page.plans.cards[0].name,
             price: '0',
             priceCurrency: 'USD',
+            priceSpecification: { '@type': 'PriceSpecification', price: '0', priceCurrency: 'USD' },
+            availability: 'https://schema.org/InStock',
             description: page.plans.cards[0].lines.join('; '),
             url: page.plans.cards[0].cta.href.startsWith('/') ? `${SITE_URL}${page.plans.cards[0].cta.href}` : url,
+            itemOffered: { '@id': `${url}#service` },
+            offeredBy: { '@id': `${SITE_URL}/#organization` },
           },
-          offerPlanSchema(page.plans.mainPlan, url),
+          offerPlanSchema(page.plans.mainPlan, url, `${url}#service`),
+          // The founding price stays only while its 3 spots are open: remove it the day they go.
+          ...(page.kind === 'course' ? [foundingOfferSchema(url, `${url}#service`)] : []),
         ],
       },
       {
         '@type': 'FAQPage',
         '@id': `${url}#faq`,
-        mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
       },
       {
         '@type': 'BreadcrumbList',
@@ -686,11 +759,10 @@ export function VideoOfferView({ page, dateModified }: { page: VideoOfferPage; d
         <Gets page={page} />
         <Steps page={page} />
         <Plans page={page} />
-        <ProofStrip page={page} />
         <Compare page={page} />
+        <ProofStrip page={page} />
         <Sections page={page} />
         <Founder page={page} />
-        <PodcastProof page={page} />
         <Fit page={page} />
         <Faq page={page} />
         <Related page={page} />

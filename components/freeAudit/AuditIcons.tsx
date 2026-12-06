@@ -31,11 +31,13 @@ export type AuditIconName =
 
 const PATHS: Record<AuditIconName, React.ReactNode> = {
   // An upward arrow leaving a base line: a launch.
+  // A briefcase: the old upward arrow read as "upload a file".
   founder: (
     <>
-      <path d="M4 20h16" />
-      <path d="M12 16V4" />
-      <path d="M7 9l5-5 5 5" />
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+      <path d="M3 13h18" />
+      <path d="M11 13v2h2v-2" />
     </>
   ),
   // Two speech bubbles, one larger.

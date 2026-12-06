@@ -180,6 +180,8 @@ export default function FreeAuditForm() {
   const [stepKey, setStepKey] = useState<StepKey>('who');
   const [addedAuto, setAddedAuto] = useState(false);
   const [phase, setPhase] = useState<'steps' | 'calendar' | 'booked'>('steps');
+  /** Presentation only: which way the step transition slides. */
+  const [dir, setDir] = useState<'fwd' | 'back'>('fwd');
   const [sending, setSending] = useState(false);
   const [saved, setSaved] = useState<boolean | null>(null);
   const [calUrl, setCalUrl] = useState('');
@@ -295,11 +297,13 @@ export default function FreeAuditForm() {
     }
     setA(next);
     const nk = STEPS[STEPS.indexOf(k) + 1];
+    setDir('fwd');
     if (nk) go(nk);
   };
 
   const back = () => {
     const k = STEPS[index - 1];
+    setDir('back');
     if (k) go(k);
   };
 
@@ -486,10 +490,10 @@ export default function FreeAuditForm() {
   if (phase === 'booked') {
     const checks = a.check;
     return (
-      <div className="fa-card" ref={cardRef}>
+      <div className="fa-card" ref={cardRef} data-phase="booked">
         <div className="fa-step2 fa-booked">
           <span className="fa-ico fa-ico-lg"><AuditIcon name="booked" size={26} /></span>
-          <h2 className="fa-h" ref={headRef} tabIndex={-1}>You are booked{firstName ? `, ${firstName}` : ''}.</h2>
+          <h3 className="fa-h" ref={headRef} tabIndex={-1}>You are booked{firstName ? `, ${firstName}` : ''}.</h3>
           <p className="fa-body">
             {bookedAt ? <>Your call with Lakshya is on {bookedAt}. </> : <>Your call with Lakshya is booked. </>}
             The invite is in {a.email.trim() || 'your inbox'}.
@@ -520,7 +524,7 @@ export default function FreeAuditForm() {
 
   if (phase === 'calendar') {
     return (
-      <div className="fa-card" ref={cardRef}>
+      <div className="fa-card" ref={cardRef} data-phase="calendar">
         <div className="fa-progress">
           <div className="fa-progress-row">
             <span className="fa-count">Last step: pick a time</span>
@@ -530,7 +534,7 @@ export default function FreeAuditForm() {
           </span>
         </div>
         <div className="fa-step2">
-          <h2 className="fa-h" ref={headRef} tabIndex={-1}>Pick a time with Lakshya</h2>
+          <h3 className="fa-h" ref={headRef} tabIndex={-1}>Pick a time with Lakshya</h3>
           <div className="fa-status" role="status">
             <span>
               {saved
@@ -591,11 +595,11 @@ export default function FreeAuditForm() {
   const q = QUESTIONS[stepKey];
 
   return (
-    <div className="fa-card" ref={cardRef}>
+    <div className="fa-card" ref={cardRef} data-phase="steps">
       {stepKey === 'who' && (
         <div className="fa-head">
           <p className="fa-title">Get your free audit</p>
-          <p className="fa-title-sub">Six quick taps tell Lakshya where to look. Then book your 15 minutes.</p>
+          <p className="fa-title-sub">Six short steps tell Lakshya where to look. Then book your 15 minutes.</p>
         </div>
       )}
       <div className="fa-progress">
@@ -613,8 +617,8 @@ export default function FreeAuditForm() {
         </span>
       </div>
 
-      <form key={stepKey} className="fa-step" onSubmit={onStepSubmit} noValidate>
-        <h2 className="fa-h" id={id('h')} ref={headRef} tabIndex={-1}>{q.h}</h2>
+      <form key={stepKey} className="fa-step" data-dir={dir} onSubmit={onStepSubmit} noValidate>
+        <h3 className="fa-h" id={id('h')} ref={headRef} tabIndex={-1}>{q.h}</h3>
         {q.sub && <p className="fa-sub">{q.sub}</p>}
 
         {stepKey === 'who' && (
@@ -711,6 +715,7 @@ export default function FreeAuditForm() {
             </button>
           )}
         </div>
+        {stepKey === 'who' && <p className="fa-fine">Lakshya runs the searches before the call. You keep the report either way.</p>}
         {stepKey === 'links' && <p className="fa-fine">We never ask for logins or passwords.</p>}
         {stepKey === 'contact' && (
           <p className="fa-fine">Free. The live walkthrough and the written report are yours to keep, whether or not you work with us.</p>
@@ -833,10 +838,27 @@ const styles = `
   .fa-backlink:hover { background: rgba(242,238,231,0.08); }
   .fa-count { flex-shrink: 0; font-size: 14px; font-weight: 700; color: rgba(242,238,231,0.72); font-variant-numeric: tabular-nums; }
   .fa-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-  .fa-bar > span { display: block; height: 6px; border-radius: 99px; background: rgba(242,238,231,0.14); transition: background-color .35s ease; }
-  .fa-bar > span.is-on { background: #E8541A; }
-  .fa-step { flex: 1 0 auto; display: flex; flex-direction: column; gap: 14px; min-width: 0; animation: fa-in .32s ease both; }
-  @keyframes fa-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* Progress: each segment is a track with an orange layer that scales in
+     from the left (transform only), so the fill reads as progress. */
+  .fa-bar > span { position: relative; display: block; height: 6px; border-radius: 99px; background: rgba(242,238,231,0.14); overflow: hidden; }
+  .fa-bar > span::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #E8541A; transform: scaleX(0); transform-origin: left center; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  .fa-bar > span.is-on::after { transform: scaleX(1); }
+  /* A step slides in from the side it came from: forward from the right, Back from the left. */
+  .fa-step { flex: 1 0 auto; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fa-step .fa-h, .fa-step .fa-sub, .fa-step .fa-opt { animation: fa-in-f .24s cubic-bezier(.2,.8,.2,1) both; }
+    .fa-step[data-dir="back"] .fa-h, .fa-step[data-dir="back"] .fa-sub, .fa-step[data-dir="back"] .fa-opt { animation-name: fa-in-b; }
+    .fa-step .fa-opt:nth-child(1) { animation-delay: 30ms; }
+    .fa-step .fa-opt:nth-child(2) { animation-delay: 60ms; }
+    .fa-step .fa-opt:nth-child(3) { animation-delay: 90ms; }
+    .fa-step .fa-opt:nth-child(4) { animation-delay: 120ms; }
+    .fa-step .fa-opt:nth-child(n+5) { animation-delay: 150ms; }
+    /* Tap feedback: a quick press, filling the short pause before a tap moves on. */
+    .fa-opt { transition: border-color .15s, background .15s, transform .18s cubic-bezier(.16,1,.3,1); }
+    .fa-opt:active { transform: scale(.98); transition-duration: .12s; }
+  }
+  @keyframes fa-in-f { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+  @keyframes fa-in-b { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
   .fa-h { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #F2EEE7; outline: none; }
   .fa-sub { margin: -8px 0 0; font-size: 15px; line-height: 1.5; color: rgba(242,238,231,0.7); }
   .fa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -846,7 +868,7 @@ const styles = `
   .fa-ico-lg { width: 52px; height: 52px; border-radius: 14px; }
   .fa-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .fa-opt-t { font-size: 15.5px; font-weight: 800; line-height: 1.25; color: #F2EEE7; }
-  .fa-opt-s { font-size: 13.5px; line-height: 1.4; color: rgba(242,238,231,0.64); text-wrap: pretty; }
+  .fa-opt-s { font-size: 14px; line-height: 1.4; color: rgba(242,238,231,0.72); text-wrap: pretty; }
   /* An odd last option (step 1 and step 3 have five) becomes one slim full-width row, so the grid reads 2 + 2 + 1 with no hole. */
   .fa-grid > .fa-opt:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; padding-top: 12px; padding-bottom: 12px; }
   .fa-grid > .fa-opt:last-child:nth-child(odd) .fa-txt { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
@@ -886,8 +908,14 @@ const styles = `
   .fa-nav { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: auto; padding-top: 8px; }
   .fa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #E8541A; color: #fff; font: 700 16px/1 Inter, sans-serif; cursor: pointer; touch-action: manipulation; transition: background .15s, opacity .15s; }
   .fa-btn:hover { background: #D14812; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .fa-btn { transition: background .15s, opacity .15s, transform .2s cubic-bezier(.16,1,.3,1); }
+    .fa-btn:not(:disabled):hover { transform: translateY(-2px); }
+    .fa-btn svg { transition: transform .2s cubic-bezier(.16,1,.3,1); }
+    .fa-btn:not(:disabled):hover svg { transform: translateX(3px); }
+  }
   .fa-btn:disabled { opacity: .55; cursor: not-allowed; }
-  .fa-btn-quiet { background: transparent; color: #F2EEE7; border: 1px solid rgba(242,238,231,0.28); min-height: 48px; font-size: 15px; }
+  .fa-btn-quiet { background: transparent; color: #F2EEE7; border: 1px solid rgba(242,238,231,0.2); min-height: 44px; padding: 0 16px; font-size: 15px; }
   .fa-btn-quiet:hover { background: rgba(242,238,231,0.08); }
   .fa-btn-wide { width: 100%; }
   .fa-back { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 999px; background: transparent; color: #F2EEE7; border: 1px solid rgba(242,238,231,0.28); font: 700 14px Inter, sans-serif; cursor: pointer; text-decoration: none; }
@@ -907,11 +935,11 @@ const styles = `
   .fa-list li::marker { color: #E8541A; }
   .fa-links { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 640px) {
-    .fa-card { padding: 24px 18px; border-radius: 20px; }
-    .fa-head { margin-bottom: 20px; }
+    .fa-card { padding: 22px 18px; border-radius: 20px; }
+    .fa-head { margin-bottom: 14px; }
     .fa-title { font-size: 24px; }
     .fa-title-sub { font-size: 15px; margin-top: 6px; }
-    .fa-progress { margin-bottom: 20px; }
+    .fa-progress { margin-bottom: 14px; }
     .fa-h { font-size: 21px; }
     .fa-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .fa-opt { flex-direction: row; align-items: center; gap: 14px; padding: 14px; }
@@ -919,12 +947,12 @@ const styles = `
     .fa-grid > .fa-opt:last-child:nth-child(odd) .fa-txt { flex-direction: column; }
     .fa-multi { padding-right: 46px; }
     .fa-multi .fa-tick { top: 50%; transform: translateY(-50%); }
-    .fa-opt-s { font-size: 13px; }
+    .fa-opt-s { font-size: 14px; }
     .fa-btn { padding: 0 20px; }
     .fa-cal { margin: 0 -6px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .fa-step { animation: none; }
-    .fa-bar > span, .fa-opt, .fa-cal iframe { transition: none; }
+    .fa-step, .fa-step * { animation: none; }
+    .fa-bar > span::after, .fa-opt, .fa-cal iframe { transition: none; }
   }
 `;

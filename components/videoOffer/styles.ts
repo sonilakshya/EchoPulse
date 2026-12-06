@@ -9,7 +9,6 @@ const O = '#E8541A';
 const O_TEXT = '#C9440F';
 const INK = '#0C0C0B';
 const CREAM = '#F2EEE7';
-const PAPER = '#F8F5EF';
 const TEXT = '#3E3D3A';
 const MUTED = '#6E6B63';
 const LINE = 'rgba(12,12,11,0.12)';
@@ -50,7 +49,12 @@ export const VO_CSS = `
 .vo-hero { background: ${CREAM}; padding: 116px 0 96px; }
 .vo-hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; }
 .vo-h1 { font-size: clamp(40px, 3.9vw, 58px); line-height: 0.98; letter-spacing: -0.045em; margin: 0; text-wrap: balance; }
-.vo-hero-course .vo-h1 { font-size: clamp(38px, 3.4vw, 50px); }
+.vo-hero-course .vo-h1 { font-size: clamp(36px, 3.2vw, 48px); max-width: 15ch; }
+/* The YouTube H1 names its audience: a wider copy column keeps it to 3 lines. */
+.vo-hero-youtube { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; }
+.vo-hero-youtube .vo-h1 { font-size: clamp(38px, 3.15vw, 46px); line-height: 1.02; }
+.vo-hero-course .vo-h1 .vo-o { display: block; }
+.vo-micro { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: ${MUTED}; max-width: 50ch; }
 .vo-lede { margin: 24px 0 0; font-size: 18.5px; line-height: 1.6; color: ${TEXT}; max-width: 52ch; }
 .vo-price { margin: 22px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 15.5px; line-height: 1.45; color: ${TEXT}; max-width: 52ch; }
 .vo-price strong { font-size: 22px; font-weight: 900; letter-spacing: -0.025em; color: ${INK}; }
@@ -77,7 +81,7 @@ export const VO_CSS = `
 .vo-hf-name span { font-size: 14px; font-weight: 600; color: ${MUTED}; }
 .vo-hf-cred { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; color: ${TEXT}; }
 .vo-hf-tick { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: ${O}; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
-.vo-hf-li { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: ${INK}; color: ${CREAM}; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .15s; touch-action: manipulation; }
+.vo-hf-li { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: ${INK}; color: ${CREAM}; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .15s; touch-action: manipulation; }
 .vo-hf-name a:focus-visible, .vo-hf-li:focus-visible { outline: 3px solid ${O}; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .vo-hf-li:hover { background: #2A2926; } }
 
@@ -103,11 +107,18 @@ export const VO_CSS = `
 .vo-stage-btn, .vo-stage-media { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; display: block; background: #000; }
 .vo-stage-btn { cursor: pointer; }
 .vo-stage-btn img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .2s; }
-.vo-stage-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; background: ${O}; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(0,0,0,0.35); transition: transform .2s; }
-.vo-stage-play svg { margin-left: 4px; }
+/* The play control sits bottom left with the clip length, over a thin ink
+   strip, so it never covers the words on a published thumbnail. */
+.vo-stage-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: rgba(12,12,11,0.28); pointer-events: none; }
+.vo-stage-play { position: absolute; left: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; background: ${O}; color: #fff; display: flex; align-items: center; justify-content: center; transition: transform .2s cubic-bezier(.16,1,.3,1); }
+.vo-stage-play svg { margin-left: 3px; }
+.vo-stage-len { position: absolute; left: 86px; bottom: 34px; padding: 4px 9px; border-radius: 999px; background: rgba(12,12,11,0.82); color: #fff; font-size: 13px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; pointer-events: none; }
 .vo-stage-btn:focus-visible { outline: 3px solid ${O}; outline-offset: -3px; }
-@media (hover: hover) and (pointer: fine) { .vo-stage-btn:hover .vo-stage-play { transform: translate(-50%, -50%) scale(1.06); } }
-.vo-yt-screen .vo-stage-play { width: 60px; height: 60px; }
+@media (hover: hover) and (pointer: fine) { .vo-stage-btn:hover .vo-stage-play { transform: scale(1.06); } }
+/* In the hero board the control bar carries play and time instead. */
+.vo-yt-screen .vo-stage-play, .vo-yt-screen .vo-stage-scrim, .vo-yt-screen .vo-stage-len { display: none; }
+.vo-yt-play { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: ${O}; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.vo-yt-play svg { margin-left: 2px; }
 .vo-real-tag { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 5px 10px; border-radius: 999px; background: rgba(12,12,11,0.78); color: #fff; font-size: 12px; font-weight: 800; line-height: 1.2; pointer-events: none; }
 .vo-real-tag::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: ${O}; vertical-align: 1px; }
 
@@ -129,7 +140,6 @@ export const VO_CSS = `
 .vo-fan-0 { left: 2px; top: 26px; transform: rotate(-6deg); z-index: 1; }
 .vo-fan-1 { left: 33px; top: 2px; z-index: 3; }
 .vo-fan-2 { left: 64px; top: 40px; transform: rotate(6deg); z-index: 2; }
-.vo-fan-tag { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: ${INK}; color: ${CREAM}; font-size: 12px; font-weight: 800; white-space: nowrap; box-shadow: 0 8px 20px -8px rgba(12,12,11,0.6); }
 
 .vo-thumbs-wrap { margin-top: 18px; }
 .vo-thumbs-h { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 13.5px; font-weight: 800; color: ${INK}; }
@@ -137,14 +147,13 @@ export const VO_CSS = `
 .vo-thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .vo-thumb { min-width: 0; }
 .vo-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #fff; box-shadow: 0 10px 22px -12px rgba(12,12,11,0.55), 0 0 0 1px ${LINE}; transition: transform .22s ease, box-shadow .22s ease; }
-.vo-thumb-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 7px; font-size: 12.5px; font-weight: 700; line-height: 1.3; color: ${TEXT}; }
 
-.vo-tally { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.vo-tally li { padding: 14px 14px 12px; border-radius: 14px; background: #fff; border: 1px solid ${LINE}; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 8px; }
+.vo-tally { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.vo-tally li { padding: 12px 0 0; border-top: 2px solid ${INK}; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 8px; }
 .vo-tally strong { font-size: 34px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: ${INK}; }
 .vo-tally-l { font-size: 13px; font-weight: 700; color: ${MUTED}; }
 .vo-cells { grid-column: 1 / -1; display: grid; gap: 3px; margin-top: 10px; }
-.vo-cells i { height: 6px; border-radius: 2px; background: ${O}; }
+.vo-cells i { height: 6px; border-radius: 2px; background: ${O}; transform-origin: left center; }
 .vo-cells-5 { grid-template-columns: repeat(5, 1fr); }
 .vo-cells-20 { grid-template-columns: repeat(10, 1fr); }
 
@@ -169,58 +178,79 @@ export const VO_CSS = `
 .vo-tl-v img { display: block; width: 100%; height: auto; }
 .vo-tl-a { height: 22px; background: #2E3A2F; display: flex; align-items: center; padding: 0 4px; }
 .vo-wave { display: block; width: 100%; height: 16px; color: #7FCB8A; }
-.vo-tl-head { position: absolute; top: 2px; bottom: 2px; left: 38%; transition: left .25s ease; width: 2px; background: ${O}; border-radius: 2px; }
+.vo-tl { container-type: inline-size; }
+.vo-tl-play { position: absolute; inset: 2px 8px; pointer-events: none; }
+.vo-tl-head { position: absolute; top: 0; bottom: 0; left: 38%; width: 2px; background: ${O}; border-radius: 2px; transform: translateX(0); transition: transform .6s cubic-bezier(.4,0,.2,1); }
 .vo-tl-head::before { content: ''; position: absolute; top: -2px; left: -5px; width: 12px; height: 8px; border-radius: 2px; background: ${O}; }
 
 .vo-pipe { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 0; }
-.vo-pipe::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: 2px dashed rgba(232,84,26,0.5); z-index: 0; }
-.vo-pipe-ico { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; background: ${O}; color: #fff; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px -8px rgba(232,84,26,0.7); flex-shrink: 0; }
+.vo-pipe::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: 2px dashed rgba(232,84,26,0.5); z-index: 0; transform-origin: center top; transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.vo-pipe:has(.vo-pipe-steps[data-armed]:not(.is-lit))::before { transform: scaleY(0); }
+.vo-pipe-ico { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; background: ${O}; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .vo-pipe-steps { position: relative; z-index: 1; list-style: none; margin: 0; padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; border-radius: 999px; background: #fff; border: 1px solid ${LINE}; box-shadow: 0 8px 20px -12px rgba(12,12,11,0.35); }
-.vo-pipe-steps li { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: rgba(12,12,11,0.06); color: ${MUTED}; font-size: 12.5px; font-weight: 800; transition: background .22s ease, color .22s ease; }
-.vo-pipe-steps li svg { opacity: 0.35; transition: opacity .22s ease; }
+.vo-pipe-steps li { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: rgba(12,12,11,0.06); color: ${MUTED}; font-size: 12.5px; font-weight: 800; transition: background .22s ease, color .22s ease; transition-delay: calc(400ms + var(--i, 0) * 180ms); }
+.vo-pipe-steps li svg { opacity: 0.35; transition: opacity .22s ease; transition-delay: inherit; }
 .vo-pipe-steps.is-lit li { background: rgba(232,84,26,0.12); color: ${O_TEXT}; }
 .vo-pipe-steps.is-lit li svg { opacity: 1; }
 
-.vo-course { border-radius: 24px; background: ${INK}; color: ${CREAM}; padding: 16px; box-shadow: 0 30px 60px -24px rgba(232,84,26,0.45); }
+.vo-course { border-radius: 24px; background: ${INK}; color: ${CREAM}; padding: 16px; }
 .vo-course-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .vo-course-bar .vo-dots i { background: rgba(242,238,231,0.22); }
 .vo-course-name { font-size: 14px; font-weight: 800; }
 .vo-course-ex { padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: rgba(242,238,231,0.7); border: 1px solid rgba(242,238,231,0.2); }
 .vo-course-live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(232,84,26,0.18); color: #FFB08F; font-size: 12px; font-weight: 800; }
-.vo-course-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.vo-course-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .vo-course-player { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
-.vo-course-player img { width: 100%; height: 100%; object-fit: cover; display: block; animation: vo-fade .2s ease; }
+.vo-course-player img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Two stacked layers: the new lesson is decoded in the hidden one, then faded in. */
+.vo-course-stage .vo-cw-layer { position: absolute; inset: 0; opacity: 0; transition: opacity .18s cubic-bezier(.4,0,.2,1); }
+.vo-course-stage .vo-cw-layer[data-top] { opacity: 1; z-index: 1; }
+.vo-course-stage > span { z-index: 2; }
 .vo-course-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vo-course-stage { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: #000; cursor: pointer; touch-action: manipulation; }
 .vo-course-stage:focus-visible { outline: 3px solid ${O}; outline-offset: -3px; }
-@keyframes vo-fade { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes vo-now { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .vo-course-play { position: absolute; right: 12px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%; background: ${O}; border: 2px solid #fff; color: #fff; display: flex; align-items: center; justify-content: center; transition: transform .2s ease; }
 .vo-course-play svg { margin-left: 3px; }
 .vo-course-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 0; background: rgba(255,255,255,0.3); }
 .vo-course-prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 24%; border-radius: 4px; background: ${O}; }
-.vo-course-now { margin: 10px 0 0; font-size: 14px; font-weight: 800; line-height: 1.3; }
+.vo-course-now { margin: 10px 0 0; font-size: 14px; font-weight: 800; line-height: 1.3; animation: vo-now .16s cubic-bezier(.4,0,.2,1) 40ms both; }
 .vo-course-now b { display: block; font-size: 11.5px; font-weight: 800; color: #FFB08F; margin-bottom: 2px; }
-.vo-plats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.vo-plats button { padding: 5px 10px; min-height: 30px; border-radius: 999px; font: 700 12px/1.2 Inter, sans-serif; color: rgba(242,238,231,0.6); background: transparent; border: 1px solid rgba(242,238,231,0.16); cursor: pointer; touch-action: manipulation; transition: background .18s, color .18s, border-color .18s; }
+.vo-plats { display: flex; flex-wrap: wrap; gap: 6px; }
+/* 36px to the eye, 44px to the finger (the ::before widens the hit area). */
+.vo-plats button { position: relative; padding: 0 12px; min-height: 36px; border-radius: 999px; font: 700 12px/1.2 Inter, sans-serif; color: rgba(242,238,231,0.6); background: transparent; border: 1px solid rgba(242,238,231,0.16); cursor: pointer; touch-action: manipulation; transition: background .18s, color .18s, border-color .18s; }
+.vo-plats button::before { content: ''; position: absolute; inset: -4px 0; }
 .vo-plats button.is-on { background: ${CREAM}; color: ${INK}; border-color: ${CREAM}; }
 .vo-plats button:focus-visible { outline: 2px solid ${O}; outline-offset: 2px; }
-.vo-mods { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vo-mods { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.vo-mod-all { display: none; }
+.vo-mods > li.vo-mod-all > button { display: block; padding: 0 16px; text-align: center; width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid rgba(242,238,231,0.22); background: transparent; color: ${CREAM}; font: 700 14px/1.2 Inter, sans-serif; cursor: pointer; touch-action: manipulation; }
+.vo-mod-all button:focus-visible { outline: 2px solid ${O}; outline-offset: 2px; }
 .vo-mods > li > button, .vo-mod-book { width: 100%; display: grid; grid-template-columns: 88px minmax(0, 1fr) 20px; align-items: center; gap: 9px; padding: 4px 7px 4px 4px; border-radius: 12px; background: rgba(242,238,231,0.05); border: 1.5px solid transparent; color: inherit; font: inherit; text-align: left; }
-.vo-mods > li > button { cursor: pointer; touch-action: manipulation; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease; }
-.vo-mods > li > button.is-on { border-color: ${O}; background: rgba(232,84,26,0.12); transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(0,0,0,0.8); }
+.vo-mods > li > button { cursor: pointer; touch-action: manipulation; transition: border-color .2s ease, background .2s ease; }
+.vo-mods > li > button.is-on { border-color: ${O}; background: rgba(232,84,26,0.12); }
 .vo-mods > li > button:focus-visible { outline: 2px solid ${O}; outline-offset: 2px; }
 .vo-mod-img { display: block; width: 88px; height: 50px; border-radius: 7px; overflow: hidden; background: #fff; }
-.vo-mod-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .22s ease; }
-.vo-mods > li > button.is-on .vo-mod-img img { transform: scale(1.08); }
+.vo-mod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vo-mod-t { min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 12.5px; font-weight: 700; line-height: 1.25; }
 .vo-mod-t b { font-size: 11.5px; font-weight: 800; color: #FFB08F; }
+/* Compact 44px rows with one-line titles, so the player column sets the
+   height on desktop and the window stays short on phones. */
+@media all {
+  .vo-mods > li > button, .vo-mod-book { grid-template-columns: 64px minmax(0, 1fr) 20px; padding: 3px 7px 3px 3px; }
+  .vo-mod-img, .vo-mod-pdf { width: 64px; height: 36px; border-radius: 6px; }
+  .vo-mod-pdf b { display: none; }
+  .vo-mod-t { display: block; white-space: nowrap; }
+  .vo-mod-t b { display: block; }
+  .vo-mod-t, .vo-mod-t b { overflow: hidden; text-overflow: ellipsis; }
+}
 .vo-mod-ok { width: 20px; height: 20px; border-radius: 50%; background: ${O}; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
 .vo-mod-pdf { width: 88px; height: 50px; border-radius: 7px; background: ${CREAM}; color: ${INK}; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .vo-mod-pdf b { font-size: 12px; font-weight: 900; color: ${O_TEXT}; }
 @media (hover: hover) and (pointer: fine) {
   .vo-takes:hover .vo-take { box-shadow: 0 20px 36px -14px rgba(12,12,11,0.65), 0 0 0 1px rgba(12,12,11,0.2); }
   .vo-take:hover { transform: rotate(0deg) translateY(-6px) scale(1.04); z-index: 5; }
-  .vo-raw:hover .vo-tl-head { left: 86%; }
+  .vo-raw:hover .vo-tl-head { transform: translateX(46cqw); }
   .vo-thumb:hover img { transform: translateY(-4px) scale(1.03); box-shadow: 0 18px 30px -14px rgba(12,12,11,0.6), 0 0 0 1px ${LINE}; }
   .vo-plats button:not(.is-on):hover { color: ${CREAM}; border-color: rgba(242,238,231,0.5); background: rgba(242,238,231,0.08); }
   .vo-mods > li > button:not(.is-on):hover { background: rgba(242,238,231,0.09); }
@@ -228,11 +258,13 @@ export const VO_CSS = `
   .vo-text-link:hover { color: ${O_TEXT}; }
   .vo-text-link:hover .vo-arrow { transform: translateX(3px); }
   .vo-hero .fn-btn:hover { transform: translateY(-2px); }
-  .vo-plan { transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .vo-plan { transition: border-color .2s, transform .2s cubic-bezier(.16,1,.3,1); }
   .vo-plan:hover { transform: translateY(-3px); }
-  .vo-plan-featured:hover { box-shadow: 0 36px 70px -24px rgba(232,84,26,0.7); }
+  .vo .fn-btn:not(.vo-plan-btn), .vo .vo-btn-ghost:not(.vo-plan-btn) { transition: transform .2s cubic-bezier(.16,1,.3,1), background .15s, color .15s; }
+  .vo .fn-btn:not(.vo-plan-btn):hover, .vo .vo-btn-ghost:not(.vo-plan-btn):hover { transform: translateY(-2px); }
 }
-.vo-course-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(242,238,231,0.12); font-size: 13px; font-weight: 700; color: rgba(242,238,231,0.7); }
+.vo-course-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(242,238,231,0.12); font-size: 13px; font-weight: 700; color: rgba(242,238,231,0.7); }
+.vo-course-foot .vo-pill { margin-left: auto; }
 
 /* ---------------- Answer ---------------- */
 .vo-answer-sec { padding: 88px 0; }
@@ -240,16 +272,23 @@ export const VO_CSS = `
 .vo-answer { padding: 36px 40px; border-radius: 20px; background: #fff; border: 1px solid ${LINE}; border-left: 4px solid ${O}; }
 .vo .vo-answer-q { margin: 0 0 14px; font-size: 24px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.25; color: ${INK}; }
 .vo-answer p { margin: 0; font-size: 18px; line-height: 1.65; color: ${TEXT}; }
-.vo-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
-.vo-facts li { border-top: 2px solid ${INK}; padding-top: 14px; }
-.vo-facts strong { display: block; white-space: nowrap; font-size: clamp(30px, 2.9vw, 44px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; color: ${INK}; }
-.vo-facts li:first-child strong { color: ${O}; }
-.vo-facts span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.45; color: ${MUTED}; }
+.vo-facts { list-style: none; margin: 0; padding: 0; border-top: 2px solid ${INK}; }
+.vo-facts li { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid ${LINE}; }
+.vo-facts strong { white-space: nowrap; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: ${INK}; }
+.vo-facts span { font-size: 15px; line-height: 1.45; color: ${MUTED}; }
 
 /* ---------------- Real work ---------------- */
 .vo-work .fn-lead { color: rgba(242,238,231,0.72); }
 .vo-tube { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.vo-tube .vo-stage { border-radius: 20px; box-shadow: 0 30px 80px -30px rgba(232,84,26,0.45); }
+.vo-tube .vo-stage { border-radius: 20px; }
+/* Asymmetric media: Shorts (or the course edit) 8 / 12, the podcast 4 / 12. */
+.vo-work-split { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px; align-items: start; margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(242,238,231,0.14); }
+.vo-work-split-course { margin-top: 0; padding-top: 0; border-top: 0; }
+.vo-work-split .vo-shorts-head { margin: 0 0 20px; padding: 0; border: 0; }
+.vo-work-split .vo-shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vo-pod { min-width: 0; }
+.vo .vo-pod-h { margin: 0 0 16px; font-size: 20px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; color: ${CREAM}; }
+.vo-pod-copy p { margin: 16px 0 0; font-size: 15px; line-height: 1.6; color: rgba(242,238,231,0.7); }
 .vo-tube-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
 .vo-lesson-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; color: ${CREAM}; }
 .vo-lesson-kind { margin: 4px 0 0; font-size: 14px; color: rgba(242,238,231,0.6); }
@@ -264,7 +303,7 @@ export const VO_CSS = `
 .vo-work-note { margin: 28px 0 0; font-size: 14px; line-height: 1.55; color: rgba(242,238,231,0.55); }
 .vo-work-note .lp-inline, .fn-ink .lp-inline { color: ${CREAM}; }
 
-.vo-lesson { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0; border-radius: 22px; overflow: hidden; background: #1A1917; border: 1px solid rgba(242,238,231,0.12); box-shadow: 0 30px 80px -30px rgba(232,84,26,0.4); }
+.vo-lesson { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0; border-radius: 22px; overflow: hidden; background: #1A1917; border: 1px solid rgba(242,238,231,0.12); }
 .vo-lesson-main { min-width: 0; }
 .vo-lesson-bar { display: flex; align-items: center; gap: 14px; padding: 12px 18px; font-size: 13px; font-weight: 700; color: rgba(242,238,231,0.7); }
 .vo-lesson-bar .vo-dots i { background: rgba(242,238,231,0.22); }
@@ -296,7 +335,7 @@ export const VO_CSS = `
 .vo-problem-h { font-size: clamp(34px, 3.8vw, 54px); position: sticky; top: 112px; }
 .vo-pains { list-style: none; margin: 0; padding: 0; border-top: 1px solid ${LINE}; }
 .vo-pains li { display: flex; gap: 14px; padding: 22px 0; border-bottom: 1px solid ${LINE}; font-size: 18px; line-height: 1.55; color: ${TEXT}; }
-.vo-turn { display: flex; gap: 14px; margin-top: 32px; padding: 28px 30px; border-radius: 20px; background: ${INK}; color: ${CREAM}; box-shadow: 0 20px 40px -20px rgba(232,84,26,0.5); }
+.vo-turn { display: flex; gap: 14px; margin-top: 32px; padding: 28px 30px; border-radius: 20px; background: ${INK}; color: ${CREAM}; }
 .vo-turn p { margin: 0; font-size: 18px; line-height: 1.6; font-weight: 600; }
 
 /* ---------------- What you get ---------------- */
@@ -306,9 +345,16 @@ export const VO_CSS = `
 .vo-gets-price { margin-top: 32px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-top: 20px; border-top: 2px solid ${INK}; }
 .vo-gets-price strong { font-size: 64px; font-weight: 900; letter-spacing: -0.05em; line-height: 1; color: ${INK}; }
 .vo-gets-price span { font-size: 16px; font-weight: 600; color: ${MUTED}; }
-.vo-gets-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.vo-gets-list li { display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.62); border: 1px solid ${LINE}; }
-.vo-gets-list .fn-h3 { margin-bottom: 8px; }
+.vo-gets-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.vo-gets-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 24px 0; border-top: 1px solid ${LINE}; }
+.vo-gets-list li:nth-child(-n+2) { border-top: 2px solid ${INK}; }
+.vo-gets-ico { width: 40px; height: 40px; border-radius: 10px; background: ${INK}; color: ${CREAM}; display: inline-flex; align-items: center; justify-content: center; }
+.vo-gets-list li:first-child .vo-gets-ico { background: ${O}; color: #fff; }
+.vo-gets-n { font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.vo-gets-list .fn-h3 { margin: 6px 0 8px; }
+/* The course list is a sequence: one numbered column. */
+.vo-gets-num { grid-template-columns: minmax(0, 1fr); }
+.vo-gets-num li:nth-child(2) { border-top-width: 1px; border-top-color: ${LINE}; }
 .vo-gets-list p { margin: 0; font-size: 15.5px; line-height: 1.6; color: ${MUTED}; }
 .vo-not { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 80px; padding: 32px 0 0; border-top: 1px dashed rgba(12,12,11,0.25); }
 .vo-not .fn-h3 { margin: 0; }
@@ -317,16 +363,40 @@ export const VO_CSS = `
 
 /* ---------------- Steps / timeline ---------------- */
 .vo-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; position: relative; }
-.vo-steps::before { content: ''; position: absolute; left: 32px; right: 12%; top: 32px; height: 0; border-top: 2px dashed ${O}; }
-.vo-steps-time::before { top: 64px; }
-.vo-steps li { position: relative; }
-.vo-node { position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; background: ${INK}; color: ${CREAM}; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 24px; box-shadow: 0 0 0 8px ${PAPER}; }
-.vo-steps li:first-child .vo-node { background: ${O}; color: #fff; }
-.vo-node-n { position: absolute; right: -4px; top: -4px; width: 24px; height: 24px; border-radius: 50%; background: ${CREAM}; color: ${INK}; border: 1.5px solid ${INK}; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-.vo-when { display: inline-flex; align-items: center; height: 32px; margin-bottom: 0; font-size: 14px; font-weight: 800; color: ${O_TEXT}; }
+.vo-steps-sec .fn-lead { color: rgba(242,238,231,0.72); }
+/* Track and fill end at the last node (left of the 4th column + node centre). */
+.vo-steps::before, .vo-steps::after { content: ''; position: absolute; left: 32px; right: calc(25% - 24px); top: 31px; height: 2px; border-radius: 2px; background: rgba(242,238,231,0.18); }
+.vo-steps::after { background: ${O}; transform-origin: left center; }
+.vo-steps-time::before, .vo-steps-time::after { top: 63px; }
+.vo-steps li { position: relative; min-width: 0; }
+.vo-node { position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; background: #1C1B19; border: 1px solid rgba(242,238,231,0.18); color: ${CREAM}; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+.vo-node::before { content: ''; position: absolute; inset: -1px; border-radius: 50%; background: ${O}; }
+.vo-node svg { position: relative; }
+.vo-node-n { position: absolute; z-index: 1; right: -4px; top: -4px; width: 24px; height: 24px; border-radius: 50%; background: ${CREAM}; color: ${INK}; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.vo-when { display: inline-flex; align-items: center; height: 32px; margin-bottom: 0; font-size: 14px; font-weight: 800; color: ${O}; }
 .vo-steps-time .vo-when { display: flex; }
-.vo-steps p { margin: 0; font-size: 16px; line-height: 1.6; color: ${MUTED}; }
-.vo-steps-end { display: flex; gap: 10px; align-items: center; margin: 48px 0 0; padding: 18px 22px; border-radius: 16px; background: #fff; border: 1px solid ${LINE}; font-size: 16px; font-weight: 700; color: ${INK}; max-width: max-content; }
+.vo-steps .fn-h3 { color: ${CREAM}; }
+.vo-steps p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(242,238,231,0.66); }
+.vo-steps-end { display: flex; gap: 10px; align-items: center; margin: 48px 0 0; font-size: 16px; font-weight: 700; color: ${CREAM}; max-width: max-content; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .vo-steps { view-timeline-name: --vo-steps; }
+    .vo-steps::after { animation: vo-fill-x linear both; animation-timeline: --vo-steps; animation-range: cover 20% cover 55%; }
+    .vo-node::before { animation: vo-on linear both; animation-timeline: --vo-steps; animation-range: cover calc(19% + var(--i) * 11.6%) cover calc(22% + var(--i) * 11.6%); }
+    .vo-steps-time .vo-when { animation: vo-when linear both; animation-timeline: --vo-steps; animation-range: cover calc(19% + var(--i) * 11.6%) cover calc(22% + var(--i) * 11.6%); }
+  }
+  @supports not (animation-timeline: view()) {
+    .vo-steps[data-armed]::after { transform: scaleX(0); transition: transform .7s cubic-bezier(.16,1,.3,1); }
+    .vo-steps[data-armed][data-lit]::after { transform: scaleX(1); }
+    .vo-steps[data-armed] .vo-node::before, .vo-steps-time[data-armed] .vo-when { opacity: 0; transition: opacity .3s ease; transition-delay: calc(var(--i) * 120ms + 120ms); }
+    .vo-steps-time[data-armed] .vo-when { opacity: .5; }
+    .vo-steps[data-armed][data-lit] .vo-node::before, .vo-steps-time[data-armed][data-lit] .vo-when { opacity: 1; }
+  }
+}
+@keyframes vo-fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes vo-fill-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes vo-on { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vo-when { from { opacity: .5; } to { opacity: 1; } }
 .vo-steps-end .vo-tick { margin-top: 0; }
 
 /* ---------------- Plans ---------------- */
@@ -334,8 +404,8 @@ export const VO_CSS = `
 .vo-door .fn-h3 { margin: 0 0 4px; }
 .vo-door p { margin: 0; font-size: 16px; line-height: 1.6; color: ${TEXT}; }
 .vo-plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
-.vo-plan { position: relative; display: flex; flex-direction: column; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.62); border: 1px solid ${LINE}; transition: border-color .2s, box-shadow .2s; }
-.vo-plan-featured { background: ${INK}; color: ${CREAM}; border-color: ${INK}; box-shadow: 0 30px 60px -24px rgba(232,84,26,0.55); padding-top: 40px; }
+.vo-plan { position: relative; display: flex; flex-direction: column; padding: 32px; border-radius: 22px; background: rgba(255,255,255,0.62); border: 1px solid ${LINE}; transition: border-color .2s; }
+.vo-plan-featured { background: ${INK}; color: ${CREAM}; border-color: ${INK}; box-shadow: 0 24px 48px -28px rgba(12,12,11,0.35); padding-top: 40px; }
 .vo-plan-pill { position: absolute; top: -14px; left: 32px; }
 .vo-plan-name { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.015em; }
 .vo-plan-price { margin: 14px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
@@ -361,16 +431,19 @@ export const VO_CSS = `
 .vo-plan .vo-plan-cta .vo-plan-btn::after { content: ''; position: absolute; inset: 0; border-radius: 22px; }
 .vo-plan:has(.vo-plan-btn:focus-visible) { outline: 3px solid ${O}; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  .vo-plan:not(.vo-plan-featured):hover { border-color: ${O}; box-shadow: 0 16px 40px rgba(12,12,11,0.08); }
+  .vo-plan:not(.vo-plan-featured):hover { border-color: ${O}; }
   .vo-plan:not(.vo-plan-featured):hover .vo-btn-ghost { background: ${INK}; color: ${CREAM}; }
 }
 
 /* ---------------- Proof strip ---------------- */
-.vo-results { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.85fr); gap: 16px; }
+.vo-results { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.85fr); gap: 16px; }
 .vo-result { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(242,238,231,0.14); color: ${CREAM}; text-decoration: none; transition: border-color .2s; }
 .vo-result p { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(242,238,231,0.66); }
-.vo-result .vo-more { margin-top: auto; }
-.vo-big { font-size: clamp(38px, 3.6vw, 52px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; color: ${CREAM}; }
+.vo-result .vo-more { margin-top: auto; justify-content: flex-start; }
+.vo-big { font-size: clamp(36px, 3.2vw, 48px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; color: ${CREAM}; }
+/* Count-ups keep their final width, so nothing beside them moves. */
+.vo-big-n { display: inline-block; min-width: 4.1ch; text-align: left; }
+.vo-big-n-4 { min-width: 3.6ch; }
 .vo-big em { font-style: normal; color: ${O}; }
 .vo-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .vo-wall img { width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 8px; display: block; }
@@ -382,7 +455,8 @@ export const VO_CSS = `
 .vo-cmp-labels > span { display: flex; align-items: center; padding: 16px 0; font-size: 14px; font-weight: 800; color: ${INK}; border-top: 1px solid ${LINE}; }
 .vo-cmp-labels > span:first-child, .vo-cmp-labels > span:last-child { border-top: 0; }
 .vo-cmp-col { border-radius: 20px; background: #fff; border: 1px solid ${LINE}; padding: 0 22px; }
-.vo-cmp-col.is-ours { background: ${INK}; color: ${CREAM}; border-color: ${INK}; box-shadow: 0 30px 60px -24px rgba(232,84,26,0.5); }
+.vo-cmp-col.is-ours { background: ${INK}; color: ${CREAM}; border-color: ${INK}; }
+.vo-cmp-m { display: none; }
 .vo-cmp-top { padding: 24px 0 18px; align-self: end; }
 .vo-cmp-top .vo-pill { margin-bottom: 12px; }
 .vo-cmp-top h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
@@ -401,6 +475,9 @@ export const VO_CSS = `
 .vo-details { padding-top: 96px; padding-bottom: 96px; }
 .vo-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px 80px; padding: 48px 0; border-top: 1px solid ${LINE}; scroll-margin-top: 96px; }
 .vo-detail:first-child { border-top: 2px solid ${INK}; }
+.vo-detail > .vo-detail-h { position: sticky; top: 112px; align-self: start; }
+.vo-dated { margin: 24px 0 0; font-size: 14px; font-weight: 700; color: ${INK}; }
+.vo-dated + .vo-table-wrap { margin-top: 10px; }
 .vo-detail-h { margin: 0; font-size: clamp(24px, 2.2vw, 30px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; color: ${INK}; text-wrap: balance; }
 .vo-detail-body { min-width: 0; }
 .vo-prose { max-width: 68ch; }
@@ -420,15 +497,14 @@ export const VO_CSS = `
 .vo-li { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: ${INK}; color: ${CREAM}; font-size: 15px; font-weight: 700; text-decoration: none; transition: background .15s; }
 .vo-li:hover { background: #2A2926; }
 
-/* ---------------- Podcast proof (unchanged weight) ---------------- */
-.vo-proof-h { margin-bottom: 32px; }
-.vo-proof { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+/* ---------------- Podcast episode (inside the Work band) ---------------- */
 .vo-video { position: relative; display: block; border-radius: 18px; overflow: hidden; background: ${INK}; aspect-ratio: 16 / 9; }
 .vo-video img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; transition: opacity .2s; }
 .vo-video:hover img { opacity: 1; }
 .vo-video:focus-visible { outline: 3px solid ${O}; outline-offset: 3px; }
-.vo-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: ${O}; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-.vo-video-label { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(12,12,11,0.82); color: #fff; font-size: 14px; font-weight: 700; }
+.vo-play { position: absolute; left: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; background: ${O}; color: #fff; display: flex; align-items: center; justify-content: center; }
+.vo-play svg { margin-left: 2px; }
+.vo-video-label { position: absolute; left: 70px; bottom: 22px; padding: 6px 12px; border-radius: 999px; background: rgba(12,12,11,0.82); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
 
 /* ---------------- Fit ---------------- */
 .vo-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -467,6 +543,10 @@ export const VO_CSS = `
   .vo-fan { transform: scale(0.92); transform-origin: top right; }
   .vo-shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vo-results { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .vo-work-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .vo-work-split-course { grid-template-columns: minmax(0, 1fr); }
+  .vo-work-split-course .vo-pod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 32px; align-items: start; }
+  .vo-work-split-course .vo-pod-h { grid-column: 1 / -1; }
   .vo-result-wall { grid-column: 1 / -1; }
   .vo-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vo-cmp { grid-template-columns: 130px repeat(3, minmax(0, 1fr)); }
@@ -476,17 +556,20 @@ export const VO_CSS = `
   .vo-hero { padding: 112px 0 72px; }
   .vo-hero-grid, .vo-hero-course { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .vo-hero-copy { display: contents; }
-  .vo-asks { order: 1; }
-  .vo-hero-visual { max-width: 720px; margin-top: 36px; order: 2; }
-  .vo-price { order: 3; margin-top: 32px; }
-  .vo-chips { order: 4; }
-  .vo-hf { order: 5; }
+  /* Phones and tablets: the price before the visual. */
+  .vo-price { order: 1; margin-top: 16px; }
+  .vo-asks { order: 2; }
+  .vo-micro { order: 3; }
+  .vo-hero-visual { max-width: 720px; margin-top: 32px; order: 4; }
+  .vo-chips { order: 5; margin-top: 28px; }
+  .vo-hf { order: 6; }
+  .vo-detail > .vo-detail-h { position: static; }
   .vo-answer-grid, .vo-problem, .vo-gets, .vo-not, .vo-founder, .vo-faq-grid, .vo-detail { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .vo-problem-h, .vo-gets-side, .vo-faq-side { position: static; }
   .vo-who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vo-who li:nth-child(3) { padding-left: 0; border-left: 0; }
   .vo-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
-  .vo-steps::before { display: none; }
+  .vo-steps::before, .vo-steps::after { display: none; }
   .vo-plans { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   .vo-plan-featured { order: -1; }
   .vo-lesson { grid-template-columns: minmax(0, 1fr); }
@@ -502,8 +585,9 @@ export const VO_CSS = `
   .vo-cmp-top { padding-top: 24px; }
 }
 @media (max-width: 768px) {
-  .vo-sec { padding: 72px 0; }
+  .vo-sec { padding: 64px 0; }
   .vo-sec-tight { padding: 56px 0; }
+  .vo-micro { font-size: 14px; text-align: center; margin-top: 6px; }
   .vo-head { margin-bottom: 36px; }
   /* globals.css gives every section 56px with !important on phones; the hero needs room for the fixed nav */
   .vo .vo-hero { padding-top: 124px !important; }
@@ -533,24 +617,23 @@ export const VO_CSS = `
   .vo-board-stage { padding-right: 0; }
   .vo-fan { position: relative; right: auto; top: auto; width: auto; height: auto; transform: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
   .vo-fan .vo-short { position: relative; left: auto; top: auto; width: 100%; transform: none; box-shadow: none; border-radius: 12px; }
-  .vo-fan-tag { display: none; }
-  .vo-thumbs-wrap { margin: 16px -14px 0; }
-  .vo-thumbs-h { padding: 0 14px; }
-  .vo-thumbs { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 14px 6px; scroll-padding: 0 14px; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .vo-thumbs::-webkit-scrollbar { display: none; }
-  .vo-thumb { flex: 0 0 78%; scroll-snap-align: start; }
-  .vo-thumb-t { font-size: 12.5px; }
+  /* The same thumbnails show in Work, so the hero drops the scroller. */
+  .vo-thumbs-wrap { display: none; }
   .vo-yt-info { padding: 12px; }
   .vo-yt-info span span { display: none; }
   .vo-yt-info strong { font-size: 14px; }
-  .vo-tally { gap: 8px; margin-top: 12px; }
-  .vo-tally li { padding: 10px 10px 10px; grid-template-columns: minmax(0, 1fr); }
-  .vo-tally strong { font-size: 26px; }
-  .vo-tally-l { font-size: 12px; margin-top: 2px; }
-  .vo-cells { margin-top: 8px; gap: 2px; }
-  .vo-cells i { height: 5px; }
+  /* One ruled line: 5 long-form, 20 Shorts, 5 thumbnails. */
+  .vo-tally { gap: 12px; margin-top: 12px; }
+  .vo-tally li { padding: 8px 0 0; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; }
+  .vo-tally strong { font-size: 22px; }
+  .vo-tally-l { font-size: 12px; }
+  .vo-cells { display: none; }
 
-  /* Course flow on phones: the same stack, tighter */
+  /* Course flow on phones: the finished course only (Problem and the timeline
+     already explain raw to finished), first lessons plus the workbook. */
+  .vo-raw, .vo-pipe { display: none; }
+  .vo-mods:not([data-all]) > .vo-mod-extra { display: none; }
+  .vo-mod-all { display: block; }
   .vo-raw { padding: 14px 12px 12px; border-radius: 20px; }
   .vo-raw-top { margin-bottom: 8px; }
   .vo-flow-label { font-size: 13.5px; }
@@ -572,25 +655,35 @@ export const VO_CSS = `
   .vo-course-bar { gap: 8px; }
   .vo-course-ex { padding: 3px 8px; font-size: 11px; }
   .vo-course-live { padding: 4px 8px; font-size: 11.5px; }
-  .vo-mods > li > button, .vo-mod-book { grid-template-columns: 104px minmax(0, 1fr) 22px; gap: 10px; padding: 5px 8px 5px 5px; }
+  .vo-mods > li > button, .vo-mod-book { min-height: 44px; }
   .vo-mod-t { font-size: 13px; }
-  .vo-mod-ok { width: 22px; height: 22px; }
   .vo-pipe-steps svg { display: none; }
-  .vo-mod-img, .vo-mod-pdf { width: 104px; height: 58px; }
+  .vo-course-now { margin-top: 8px; }
+  .vo-course-foot { gap: 10px 8px; }
+  .vo-course-mins { flex: 1 1 auto; }
+  .vo-plats { order: 3; flex: 1 1 100%; flex-wrap: nowrap; gap: 4px; }
+  .vo-plats button { flex: 1 1 auto; min-height: 44px; padding: 0 6px; font-size: 12.5px; }
+  .vo-plats button::before { display: none; }
 
   .vo-answer-sec { padding: 56px 0; }
   .vo-answer { padding: 24px 22px; }
   .vo .vo-answer-q { font-size: 20px; }
   .vo-answer p { font-size: 16.5px; }
-  .vo-facts { gap: 24px 16px; }
+  .vo-facts li { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+  .vo-facts strong { font-size: 20px; }
   .vo-facts span { font-size: 14px; }
 
   .vo-tube-meta { flex-direction: column; align-items: flex-start; }
   .vo-tube-chips { width: 100%; }
   .vo-tube-chips button { flex: 1 1 auto; }
-  .vo-stage-play { width: 60px; height: 60px; }
+  .vo-stage-play { width: 48px; height: 48px; left: 12px; bottom: 12px; }
+  .vo-stage-len { left: 68px; bottom: 23px; font-size: 12px; }
   .vo-shorts-head { margin-top: 48px; padding-top: 24px; }
-  .vo-shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .vo-shorts, .vo-work-split .vo-shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .vo-shorts .vo-short:nth-child(n+5) { display: none; }
+  .vo-work-split, .vo-work-split-course .vo-pod { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 48px; padding-top: 24px; }
+  .vo-work-split-course { margin-top: 0; padding-top: 0; }
+  .vo-work-split-course .vo-pod { margin-top: 0; padding-top: 0; gap: 0; }
   .vo-lesson-list { grid-template-columns: minmax(0, 1fr); }
   .vo-lesson-bar { padding: 10px 14px; }
   .vo-lesson-meta { padding: 14px 16px 16px; }
@@ -604,15 +697,27 @@ export const VO_CSS = `
   .vo-turn p { font-size: 16.5px; }
 
   .vo-gets-price strong { font-size: 48px; }
-  .vo-gets-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .vo-gets-list li { flex-direction: row; gap: 16px; padding: 22px; }
+  .vo-gets-list { grid-template-columns: minmax(0, 1fr); }
+  .vo-gets-list li { padding: 20px 0; }
+  .vo-gets-list li:nth-child(2) { border-top-width: 1px; border-top-color: ${LINE}; }
   .vo-not { margin-top: 40px; }
 
   .vo-steps { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .vo-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; padding-bottom: 32px; }
-  .vo-steps li::before { content: ''; position: absolute; left: 27px; top: 56px; bottom: 0; width: 0; border-left: 2px dashed ${O}; }
-  .vo-steps li:last-child::before { display: none; }
-  .vo-steps-time li::before { top: 88px; }
+  /* Vertical line through the nodes, filled with scaleY as it scrolls. */
+  .vo-steps::before, .vo-steps::after { display: block; left: 27px; right: auto; top: 28px; bottom: 64px; width: 2px; height: auto; }
+  .vo-steps-time::before, .vo-steps-time::after { top: 60px; }
+  .vo-steps::after { transform-origin: center top; }
+  /* The line ends at the last node: an ink mask under the last node. */
+  .vo-steps li:last-child::before { content: ''; position: absolute; z-index: 1; left: 18px; width: 20px; top: 56px; bottom: 0; background: ${INK}; }
+  .vo-steps-time li:last-child::before { top: 84px; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) { .vo-steps::after { animation-name: vo-fill-y; } }
+    @supports not (animation-timeline: view()) {
+      .vo-steps[data-armed]::after { transform: scaleY(0); }
+      .vo-steps[data-armed][data-lit]::after { transform: scaleY(1); }
+    }
+  }
   .vo-node { grid-row: 1 / span 3; width: 56px; height: 56px; margin-bottom: 0; }
   .vo-steps-time .vo-node { grid-row: 2 / span 3; }
   .vo-when { grid-column: 2; height: auto; margin-bottom: 4px; }
@@ -630,6 +735,17 @@ export const VO_CSS = `
   .vo-plan-featured .vo-plan-price strong { font-size: 48px; }
 
   .vo-results { grid-template-columns: minmax(0, 1fr); }
+  .vo-cmp { display: none; }
+  .vo-cmp-m { display: grid; gap: 12px; }
+  .vo-cmp-m .vo-cmp-col { display: block; padding: 0 20px; }
+  .vo-cmp-m .vo-cmp-cell { display: block; }
+  .vo-cmp-fold summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; min-height: 56px; padding: 18px 28px 18px 0; position: relative; }
+  .vo-cmp-fold summary::-webkit-details-marker { display: none; }
+  .vo-cmp-fold summary::after { content: '+'; position: absolute; right: 0; top: 16px; font-size: 22px; font-weight: 700; color: ${O_TEXT}; }
+  .vo-cmp-fold[open] summary::after { content: '\\2212'; }
+  .vo-cmp-fold summary h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .vo-cmp-fold summary p { margin: 0; font-size: 14px; font-weight: 700; color: ${O_TEXT}; }
+  .vo-cmp-fold summary:focus-visible { outline: 3px solid ${O}; outline-offset: 3px; border-radius: 8px; }
   .vo-result { padding: 24px; }
 
   .vo-cmp-col { padding: 0 20px; }
@@ -644,8 +760,7 @@ export const VO_CSS = `
   .vo-founder { gap: 28px; }
   .vo-founder-photo { max-width: 240px; }
 
-  .vo-proof { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .vo-video-label { left: 12px; bottom: 12px; font-size: 13px; }
+  .vo-video-label { left: 66px; bottom: 21px; font-size: 12.5px; }
 
   .vo-fit { grid-template-columns: minmax(0, 1fr); }
   .vo-fit > div { padding: 24px 22px; }
@@ -658,11 +773,59 @@ export const VO_CSS = `
   .vo .fn-container { padding-left: 16px; padding-right: 16px; }
   .vo-tally strong { font-size: 22px; }
 }
+/* ---------------- Motion ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance on load. Never the H1 (LCP on the course page) and never
+     the poster image: the board and the course flow only lift (no fade), so
+     the poster paints at once. */
+  .vo-lede, .vo-price, .vo-asks, .vo-micro, .vo-chips, .vo-hf { animation: vo-rise .48s cubic-bezier(.16,1,.3,1) both; }
+  .vo-lede { animation-delay: 80ms; }
+  .vo-price { animation-delay: 140ms; }
+  .vo-asks { animation-delay: 200ms; }
+  .vo-micro { animation-delay: 240ms; }
+  .vo-chips { animation-delay: 260ms; }
+  .vo-hf { animation-delay: 320ms; }
+  .vo-board, .vo-flow { animation: vo-lift .48s cubic-bezier(.16,1,.3,1) 160ms both; }
+  /* Tally cells draw in from the left, 25ms apart (the 20-cell row capped at 400ms). */
+  .vo-cells i { animation: vo-cell .22s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(300ms + var(--d, 0ms)); }
+
+  /* Scroll reveals with stagger (components/motion/Lit): the HTML is the
+     final state; children hide only once armed below the fold. */
+  .vo-stagger > * { transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1), border-color .2s; }
+  .vo-stagger[data-armed]:not([data-lit]) > * { opacity: 0; transform: translateY(16px); }
+  .vo-stagger > :nth-child(2) { transition-delay: 60ms; }
+  .vo-stagger > :nth-child(3) { transition-delay: 120ms; }
+  .vo-stagger > :nth-child(n+4) { transition-delay: 180ms; }
+  .vo-stagger[data-lit] > * { transition-delay: 0s, 0s, 0s; }
+  .vo-stagger[data-lit] > :nth-child(2) { transition-delay: 60ms, 60ms, 0s; }
+  .vo-stagger[data-lit] > :nth-child(3) { transition-delay: 120ms, 120ms, 0s; }
+  .vo-stagger[data-lit] > :nth-child(n+4) { transition-delay: 180ms, 180ms, 0s; }
+
+  /* The one parallax: the hero Shorts fan, desktop only, tiles 0 and 2 in
+     opposite directions. 'translate' composes with each tile's rotation. */
+  @media (min-width: 1181px) {
+    @supports (animation-timeline: view()) {
+      .vo-fan { view-timeline-name: --vo-fan; }
+      .vo-fan-0 { animation: vo-par-up linear both; animation-timeline: --vo-fan; animation-range: cover 0% cover 60%; }
+      .vo-fan-2 { animation: vo-par-down linear both; animation-timeline: --vo-fan; animation-range: cover 0% cover 60%; }
+    }
+  }
+}
+@keyframes vo-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes vo-lift { from { transform: translateY(12px); } to { transform: none; } }
+@keyframes vo-cell { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes vo-par-up { from { translate: 0 10px; } to { translate: 0 -10px; } }
+@keyframes vo-par-down { from { translate: 0 -10px; } to { translate: 0 10px; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .vo-course-now { animation: none; }
+  .vo-course-stage .vo-cw-layer, .vo-pipe::before { transition: none; }
+  .vo-pipe-steps li { background: rgba(232,84,26,0.12); color: ${O_TEXT}; }
+  .vo-pipe-steps li svg { opacity: 1; }
   .vo-short video, .vo-arrow, .vo-stage-play { transition: none; }
-  .vo-take, .vo-tl-head, .vo-thumb img, .vo-pipe-steps li, .vo-pipe-steps li svg, .vo-mods > li > button, .vo-mod-img img, .vo-plats button, .vo-course-play, .vo-text-link, .vo-hero .fn-btn, .vo-plan { transition: none !important; }
+  .vo-take, .vo-tl-head, .vo-thumb img, .vo-pipe-steps li, .vo-pipe-steps li svg, .vo-mods > li > button, .vo-mod-img img, .vo-plats button, .vo-course-play, .vo-text-link, .vo-hero .fn-btn, .vo-plan, .vo .fn-btn, .vo .vo-btn-ghost { transition: none !important; }
+  .vo .fn-btn:hover, .vo .vo-btn-ghost:hover, .vo-raw:hover .vo-tl-head, .vo-stage-btn:hover .vo-stage-play { transform: none !important; }
   .vo-pipe-steps li { transition-delay: 0s !important; }
-  .vo-course-player img { animation: none; }
   .vo-take:hover, .vo-thumb:hover img, .vo-mods > li > button.is-on, .vo-mods > li > button.is-on .vo-mod-img img, .vo-hero .fn-btn:hover, .vo-plan:hover { transform: none !important; }
 }
 `;

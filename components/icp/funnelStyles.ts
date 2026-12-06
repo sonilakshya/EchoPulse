@@ -118,6 +118,21 @@ export const FUNNEL_CSS = `
 .fn-faq details > div p { margin: 0 0 12px; font-size: 16px; line-height: 1.7; color: var(--fn-text); max-width: 68ch; }
 .fn-faq details > div p:last-child { margin-bottom: 0; }
 
+/* Motion language shared by every funnel page (see content/blog-data/
+   _page-audit/ui-motion.md): two easings, transform and opacity only, and a
+   reduced-motion fallback for each rule. */
+.fn { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-std: cubic-bezier(.2, .8, .2, 1); }
+.fn .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Count-ups (components/motion/CountUp.tsx): tabular figures so the number never reflows. */
+.u-count { display: inline-block; font-variant-numeric: tabular-nums; }
+/* FAQ: the answer eases open (280ms) and closed (200ms) where the browser
+   supports ::details-content; elsewhere it toggles instantly, as before. */
+@media (prefers-reduced-motion: no-preference) {
+  .fn-faq { interpolate-size: allow-keywords; }
+  .fn-faq details::details-content { block-size: 0; overflow: clip; transition: block-size .2s var(--ease-std), content-visibility .2s allow-discrete; }
+  .fn-faq details[open]::details-content { block-size: auto; transition-duration: .28s; }
+}
+
 /* Comparison table */
 .fn-cmp { border: 1px solid var(--fn-line); border-radius: 16px; overflow: hidden; background: rgba(255,255,255,0.62); }
 .fn-paper .fn-cmp { background: #fff; }
@@ -160,6 +175,8 @@ export const FUNNEL_CSS = `
 /* Hover lift, only where there is a real pointer and motion is welcome */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .fn-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(12,12,11,0.22); }
+  .fn-btn .vo-arrow, .fn-btn .u-nudge { transition: transform .2s var(--ease-out, ease); }
+  .fn-btn:hover .vo-arrow, .fn-btn:hover .u-nudge { transform: translateX(3px); }
   a.fn-card:hover, .fn-card-hover:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(12,12,11,0.10); }
   .fn-ink a.fn-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.4); border-color: rgba(242,238,231,0.26); }
 }
