@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { CHANNEL, COURSE_SPRINT } from '@/lib/pricing';
 import { HERO_LONG, HERO_THUMBS, LESSON_THUMBS, RAW_STRIP, RAW_TAKES, SHORTS } from '@/lib/videoOfferMedia';
 import { HeroTube, ShortTile } from './Players';
+import { CourseWindow, PipeSteps } from './CourseWindow';
 import { Icon } from './Icons';
 
 /**
@@ -10,15 +11,15 @@ import { Icon } from './Icons';
  *
  * MonthBoard   /youtube-video-editing: what one month on the Channel plan
  *              produces. A YouTube-style frame playing a real long-form edit,
- *              a fan of real Shorts, three designed thumbnails and the tally.
+ *              a fan of real Shorts, three published thumbnails and the tally.
  * CourseFlow   /coaches/course-video-editing: raw takes and a timeline on
  *              top, the edit in the middle, a finished course below.
  * HeroFounder  the founder card under both hero headlines.
  *
- * Thumbnails and lesson thumbnails are code-built renders of real frames
- * (public/media). Their words come from each video's own title or header.
- * The course in CourseFlow is an example built from those same two videos,
- * and says "Example" on it.
+ * The board's poster and thumbnail row are the client channel's own
+ * published thumbnails. The lesson thumbnails in CourseFlow are new designs
+ * in that channel's style, made from real frames of each video; the course is
+ * an example built from those real videos, and says "Example" on it.
  */
 
 const LINKEDIN = 'https://www.linkedin.com/in/lakshyasoni/';
@@ -50,7 +51,7 @@ export function MonthBoard() {
             <span className="vo-yt-avatar" aria-hidden="true"><Icon name="youtube" size={18} /></span>
             <span>
               <strong>{long.title}</strong>
-              <span>Real client edit, with chapters and captions.</span>
+              <span>Edited with chapters and captions, thumbnail as published.</span>
             </span>
           </div>
         </div>
@@ -64,8 +65,8 @@ export function MonthBoard() {
       </div>
 
       <div className="vo-thumbs-wrap">
-        <p className="vo-thumbs-h" aria-hidden="true"><Icon name="thumb" size={15} />Thumbnails, built for the feed</p>
-        <ul className="vo-thumbs" aria-label="Thumbnails made for real client videos">
+        <p className="vo-thumbs-h" aria-hidden="true"><Icon name="thumb" size={15} />Thumbnails, as published on the client&apos;s channel</p>
+        <ul className="vo-thumbs" aria-label="Published thumbnails from a client channel">
           {HERO_THUMBS.map((t) => (
             <li key={t.id} className="vo-thumb">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -100,8 +101,6 @@ export function MonthBoard() {
   );
 }
 
-const PLATFORMS = ['Kajabi', 'Skool', 'Thinkific', 'Teachable'];
-
 /** A fixed, drawn waveform for the timeline's audio track (illustration). */
 const WAVE = Array.from({ length: 120 }, (_, i) => {
   const gap = i % 37 > 31 || i % 23 === 0;
@@ -111,7 +110,6 @@ const WAVE = Array.from({ length: 120 }, (_, i) => {
 const STEPS = ['Planned', 'Cut', 'Captioned', 'Uploaded'];
 
 export function CourseFlow() {
-  const [welcome, ...lessons] = LESSON_THUMBS;
   return (
     <figure className="vo-flow" aria-label={`Raw recordings turned into a finished course: a welcome lesson, up to 6 lessons and a workbook, uploaded to your platform, for ${COURSE_SPRINT.priceLabel} fixed`}>
       <div className="vo-raw" aria-hidden="true">
@@ -147,52 +145,10 @@ export function CourseFlow() {
         <span className="vo-pipe-ico">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v15" /><path d="M6 13l6 6 6-6" /></svg>
         </span>
-        <ol className="vo-pipe-steps">
-          {STEPS.map((s) => <li key={s}>{TICK}{s}</li>)}
-        </ol>
+        <PipeSteps steps={STEPS} />
       </div>
 
-      <div className="vo-course" aria-hidden="true">
-        <div className="vo-course-bar">
-          <span className="vo-dots"><i /><i /><i /></span>
-          <span className="vo-course-name">Your course</span>
-          <span className="vo-course-ex">Example</span>
-          <span className="vo-course-live"><Icon name="upload" size={14} />Uploaded</span>
-        </div>
-        <div className="vo-course-body">
-          <div className="vo-course-main">
-            <div className="vo-course-player">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={welcome.big} alt="" loading="lazy" decoding="async" width={640} height={360} />
-              <span className="vo-course-play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg></span>
-              <span className="vo-course-prog"><i /></span>
-            </div>
-            <p className="vo-course-now">{welcome.t}</p>
-            <div className="vo-plats">
-              {PLATFORMS.map((p, i) => <span key={p} className={i === 0 ? 'is-on' : undefined}>{p}</span>)}
-            </div>
-          </div>
-          <ol className="vo-mods">
-            {lessons.map((l, i) => (
-              <li key={l.t}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={l.src} alt="" loading="lazy" decoding="async" width={320} height={180} />
-                <span className="vo-mod-t"><b>Lesson {i + 1}</b>{l.t}</span>
-                <span className="vo-mod-ok">{TICK}</span>
-              </li>
-            ))}
-            <li className="vo-mod-book">
-              <span className="vo-mod-pdf"><Icon name="workbook" size={20} /><b>PDF</b></span>
-              <span className="vo-mod-t"><b>Workbook</b>Course workbook</span>
-              <span className="vo-mod-ok">{TICK}</span>
-            </li>
-          </ol>
-        </div>
-        <div className="vo-course-foot">
-          <span>Up to 40 finished minutes</span>
-          <span className="vo-pill">{COURSE_SPRINT.priceLabel} fixed</span>
-        </div>
-      </div>
+      <CourseWindow lessons={LESSON_THUMBS} price={COURSE_SPRINT.priceLabel} />
     </figure>
   );
 }

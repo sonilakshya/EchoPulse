@@ -78,8 +78,11 @@ export interface VideoOfferPage {
     accent: string;
     sub: string;
     facts: { value: string; label: string }[];
-    /** Short ticked lines under the asks. */
+    /** The price, read straight from lib/pricing, and the line under it. */
+    price: { main: string; note: string };
+    /** One-line ticks: what gets edited, what comes back, how it works, who does it. */
     chips: string[];
+    /** The text link beside the main button. */
     secondary: { label: string; href: string };
   };
   answer: { q: string; a: string[] };
@@ -122,15 +125,21 @@ export const YOUTUBE_PAGE: VideoOfferPage = {
   hero: {
     line1: 'YouTube video editing',
     accent: 'that keeps people watching',
-    sub: 'For coaches, consultants and business owners. Send the raw recording. Get back the long video cut for watch time, a thumbnail built to be clicked and the Shorts cut from it, every month, from one team that also builds the course, the site and the search around it.',
+    sub: 'Send your raw recordings. Each month we edit 5 YouTube videos, cut 20 Shorts and design every thumbnail.',
     facts: [
       { value: '5', label: 'long-form YouTube edits a month' },
       { value: '20', label: 'Shorts cut from those videos' },
       { value: CHANNEL.priceLabel, label: 'a month, month-to-month' },
       { value: '2 free', label: 'edits before you pay anything' },
     ],
-    chips: ['5 long-form edits a month', '20 Shorts cut from them', 'A thumbnail for every video', 'Month-to-month'],
-    secondary: { label: 'See the price', href: '#plans' },
+    price: { main: `${CHANNEL.priceLabel} a month.`, note: 'Month to month. Try 2 free edits first.' },
+    chips: [
+      'Zoom calls, webinars, camera or phone footage, as it is',
+      'Chapters, captions and title ideas with every upload',
+      'You record, we edit, you approve, it is ready to upload',
+      'Edited by Lakshya\u2019s team for coaches, consultants and business owners',
+    ],
+    secondary: { label: 'Try 2 free edits', href: '/free-edits' },
   },
   answer: {
     q: "What does EchoPulse's YouTube editing service include?",
@@ -417,14 +426,23 @@ export const COURSE_PAGE: VideoOfferPage = {
   hero: {
     line1: 'Course video editing',
     accent: 'that turns your recordings into a finished course',
-    sub: 'For coaches and consultants. Send the recordings you never finished, or the YouTube videos you already made, and get back a course people complete. Fixed price, a delivery date in writing, uploaded into your platform.',
+    sub: 'We edit your course lessons, or turn your YouTube videos into a short course, uploaded to your platform.',
     facts: [
       { value: COURSE_SPRINT.priceLabel, label: 'fixed, for the whole course' },
       { value: '4 to 6', label: 'lessons plus a welcome lesson' },
       { value: '~3 weeks', label: 'with the date agreed in writing' },
       { value: '1 free', label: 'lesson edited after a call' },
     ],
-    chips: ['One fixed price, date in writing', 'Kajabi, Skool, Thinkific or Teachable', 'First lesson edited free after a call'],
+    price: {
+      main: `${COURSE_SPRINT.priceLabel} fixed, about 3 weeks.`,
+      note: `${COURSE_SPRINT_FOUNDING.priceLabel} ${COURSE_SPRINT_FOUNDING.condition}.`,
+    },
+    chips: [
+      '4 to 6 lessons plus a welcome lesson, captions and a workbook',
+      'Uploaded into Kajabi, Skool, Thinkific or Teachable',
+      'Your first lesson edited free after a call',
+      'Lakshya reviews every module map, and the team edits',
+    ],
     secondary: { label: 'See the price', href: '#plans' },
   },
   answer: {

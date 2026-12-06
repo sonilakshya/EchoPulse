@@ -117,13 +117,16 @@ function Hero({ page }: { page: VideoOfferPage }) {
             {page.hero.line1} <span className="vo-o">{page.hero.accent}</span>
           </h1>
           <p className="vo-lede">{page.hero.sub}</p>
-          <div className="vo-asks">
-            <ICPBookButton label={BOOK_CALL_LABEL} location={`${page.track}_hero_primary`} accent={ACCENT} className="fn-btn" />
-            <a href={page.hero.secondary.href} className="vo-btn-ghost" data-track-location={`${page.track}_hero_prices`}>{page.hero.secondary.label}</a>
-          </div>
-          <ul className="vo-chips" aria-label="The offer in brief">
+          <p className="vo-price"><strong>{page.hero.price.main}</strong> <span>{page.hero.price.note}</span></p>
+          <ul className="vo-chips" aria-label="How it works">
             {page.hero.chips.map((c) => <li key={c}><Check size={14} />{c}</li>)}
           </ul>
+          <div className="vo-asks">
+            <ICPBookButton label={BOOK_CALL_LABEL} location={`${page.track}_hero_primary`} accent={ACCENT} className="fn-btn" />
+            <a href={page.hero.secondary.href} className="vo-text-link" data-track-location={`${page.track}_hero_${page.hero.secondary.href === '/free-edits' ? 'free_edits' : 'prices'}`}>
+              <span className="vo-text-link-t">{page.hero.secondary.label}</span><span className="vo-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
           <HeroFounder />
         </div>
         <div className="vo-hero-visual">

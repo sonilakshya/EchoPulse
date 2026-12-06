@@ -157,6 +157,7 @@ export function HeroTube({ clip }: { clip: LongClip }) {
   return (
     <div className="vo-yt-screen">
       <Stage clip={clip} playing={playing} onPlay={() => setPlaying(true)} label="Play a long-form edit" />
+      {!playing && <span className="vo-real-tag" aria-hidden="true">Real client edit</span>}
       {!playing && (
         <div className="vo-yt-controls" aria-hidden="true">
           <span className="vo-yt-track"><i style={{ width: '38%' }} /><b style={{ left: '22%' }} /><b style={{ left: '51%' }} /><b style={{ left: '74%' }} /></span>

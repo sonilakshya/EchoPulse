@@ -69,48 +69,53 @@ export const SHORTS: ShortClip[] = [
 ];
 
 /**
- * The player in the YouTube hero board: the event pricing edit, with a real
- * frame from it as the poster instead of the channel's old text thumbnail.
+ * The player in the YouTube hero board: the event pricing edit, with the
+ * thumbnail the channel actually published for it as the poster.
  */
-export const HERO_LONG: LongClip = { ...YT_PRICING, poster: '/media/poster-yt-event-pricing-1280.webp' };
+export const HERO_LONG: LongClip = {
+  ...YT_PRICING,
+  title: 'Why Normal Airbnb Pricing Breaks During Big Events',
+  poster: '/media/yt-real-normal-pricing-1280.webp',
+};
 
 /**
- * Thumbnails for the hero board, built in code from real frames of each
- * video (scripts kept outside the repo; see the commit message). The words
- * come from each video's own title or on-screen header, never invented:
- *   event pricing  "Why Normal Airbnb Pricing Breaks During Big Events"
- *   policy         "Airbnb changed two policies on October 20 and most hosts only read the first"
- *   forest fire    the coach reel headed "Economy forest fire" (FOREST_FIRE_hlwwy7)
+ * The client channel's own published thumbnails (downloaded from i.ytimg.com,
+ * unchanged apart from resizing), each captioned with the video's real title.
  */
-export type DesignedThumb = { id: string; src: string; srcSm: string; title: string; alt: string };
-export const HERO_THUMBS: DesignedThumb[] = [
+export type ChannelThumb = { id: string; youtube: string; src: string; srcSm: string; title: string; alt: string };
+export const HERO_THUMBS: ChannelThumb[] = [
   {
-    id: 'event-pricing',
-    src: '/media/thumb-yt-event-pricing-1280.webp',
-    srcSm: '/media/thumb-yt-event-pricing-640.webp',
-    title: 'Why Normal Airbnb Pricing Breaks During Big Events',
-    alt: 'Thumbnail: Normal pricing breaks',
+    id: 'wrong-one',
+    youtube: '9FL4FP3U2XE',
+    src: '/media/yt-real-wrong-one-1280.webp',
+    srcSm: '/media/yt-real-wrong-one-640.webp',
+    title: 'Airbnb changed two policies on October 20 and most hosts only read the first',
+    alt: 'Published thumbnail: Everyone\u2019s watching the wrong one.',
   },
   {
-    id: 'airbnb-rules',
-    src: '/media/thumb-yt-airbnb-rules-1280.webp',
-    srcSm: '/media/thumb-yt-airbnb-rules-640.webp',
-    title: 'Airbnb changed two policies on October 20',
-    alt: 'Thumbnail: Airbnb changed 2 rules',
+    id: 'amenities',
+    youtube: 'Xi4-0qKAOls',
+    src: '/media/yt-real-amenities-1280.webp',
+    srcSm: '/media/yt-real-amenities-640.webp',
+    title: 'Airbnb\u2019s AI Doesn\u2019t Read Your Title Anymore',
+    alt: 'Published thumbnail: It reads amenities.',
   },
   {
-    id: 'forest-fire',
-    src: '/media/thumb-yt-economy-forest-fire-1280.webp',
-    srcSm: '/media/thumb-yt-economy-forest-fire-640.webp',
-    title: 'Economy forest fire, coach talking head',
-    alt: 'Thumbnail: Economy forest fire',
+    id: 'guest-favorite',
+    youtube: 'bubqaUkeMVg',
+    src: '/media/yt-real-guest-favorite-1280.webp',
+    srcSm: '/media/yt-real-guest-favorite-640.webp',
+    title: 'Superhost Doesn\u2019t Matter Anymore. Here\u2019s the Airbnb Badge That Does',
+    alt: 'Published thumbnail: Guest favorite.',
   },
 ];
 
 /**
- * The course hero: raw frames (left ungraded on purpose) and the lesson
- * thumbnails of an example course cut from the two YouTube edits above. The
- * lesson topics follow those videos; the course itself is an illustration.
+ * The course hero: raw frames (left ungraded on purpose) and an example course
+ * built from five real videos on the same client channel. Each lesson
+ * thumbnail is a new design in the channel's own style, made from a real frame
+ * of that video; pressing play loads the real video. The course itself is an
+ * illustration.
  */
 export const RAW_TAKES = [
   { src: '/media/raw-take-room-640.webp', name: 'Video 1 raw.mp4', tc: '00:14:32:07' },
@@ -119,12 +124,22 @@ export const RAW_TAKES = [
 ];
 export const RAW_STRIP = '/media/raw-timeline-strip.webp';
 
-export const LESSON_THUMBS = [
-  { t: 'Welcome: start here', src: '/media/lesson-start-here-320.webp', big: '/media/lesson-start-here-640.webp' },
-  { t: 'Why normal pricing breaks', src: '/media/lesson-event-pricing-320.webp' },
-  { t: 'Pricing for LA 2028', src: '/media/lesson-la-2028-320.webp' },
-  { t: 'Airbnb\u2019s first policy change', src: '/media/lesson-policy-one-320.webp' },
-  { t: 'The second policy change', src: '/media/lesson-policy-two-320.webp' },
+export type Lesson = { label: string; t: string; youtube: string; length: string; src: string; big: string; alt: string };
+const lesson = (file: string, label: string, t: string, youtube: string, length: string, words: string): Lesson => ({
+  label,
+  t,
+  youtube,
+  length,
+  src: `/media/${file}-320.webp`,
+  big: `/media/${file}-640.webp`,
+  alt: `Lesson thumbnail: ${words}`,
+});
+export const LESSON_THUMBS: Lesson[] = [
+  lesson('lesson-start-here', 'Welcome', 'The 5 things to fix first', 'TfNP9duIdiA', '', 'Start here.'),
+  lesson('lesson-event-pricing', 'Lesson 1', 'Why normal pricing breaks during events', 'yyRL4NTlwrw', '8:17', 'Events break pricing.'),
+  lesson('lesson-house-rules', 'Lesson 2', 'Airbnb\u2019s two October 20 policy changes', '9FL4FP3U2XE', '', 'Two new rules.'),
+  lesson('lesson-amenities', 'Lesson 3', 'What Airbnb\u2019s AI reads instead of your title', 'Xi4-0qKAOls', '', 'Amenities beat your title.'),
+  lesson('lesson-guest-favorite', 'Lesson 4', 'The badge that matters more than Superhost', 'bubqaUkeMVg', '', 'Get Guest favorite.'),
 ];
 
 /** The real-work player under the hero opens on a different edit from the hero. */
