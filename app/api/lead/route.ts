@@ -26,7 +26,8 @@ import { countryFromHeaders, formatCameFromLine, formatOriginNotes, sanitizeAttr
  *
  * Source values to use:
  *   "Contact form" | "Lead magnet" | "Cal.com" | "WhatsApp" | "DM" |
- *   "Referral" | "Cold outbound reply" | "Footer newsletter"
+ *   "Referral" | "Cold outbound reply" | "Footer newsletter" |
+ *   "free_audit" (the /free-audit form; the report is due 2 business days after the call)
  */
 export async function POST(req: Request) {
   if (!rateLimit(req, 'lead', 6, 60_000)) {
@@ -65,12 +66,12 @@ export async function POST(req: Request) {
         notes: leadNotes ?? `${serviceInterest ? `Interest: ${serviceInterest}` : ''}${company ? ` · Company: ${company}` : ''}`,
         cameFrom,
         asanaTaskUrl: asanaTask?.permalink_url,
-        title: started ? '🟡 Free edits started (not finished)' : source === 'free_edits_form' ? '🎬 Free edits request' : source === 'plan_intake' ? '📦 Plan request' : undefined,
+        title: started ? '🟡 Free edits started (not finished)' : source === 'free_edits_form' ? '🎬 Free edits request' : source === 'plan_intake' ? '📦 Plan request' : source === 'free_audit' ? '🔎 Free audit request' : undefined,
       }),
     );
 
     // 3. Email copy to the owner (no-op until RESEND_API_KEY is set)
-    const kind = started ? 'Free edits started (not finished)' : source === 'free_edits_form' ? 'Free edits request' : source === 'plan_intake' ? 'Plan request' : 'New lead';
+    const kind = started ? 'Free edits started (not finished)' : source === 'free_edits_form' ? 'Free edits request' : source === 'plan_intake' ? 'Plan request' : source === 'free_audit' ? 'Free audit request' : 'New lead';
     await notifyOwner({
       subject: `${kind}: ${fullName}`,
       replyTo: email,

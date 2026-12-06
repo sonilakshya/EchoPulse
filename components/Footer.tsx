@@ -223,6 +223,7 @@ export default function Footer() {
             { label: 'Case studies', href: '/case-studies' },
             { label: 'See pricing', href: '/pricing' },
             { label: 'Book a call', href: '/book' },
+            { label: 'Free audit', href: '/free-audit' },
             { label: '2 free edits', href: '/free-edits' },
             { label: 'Pilot', href: '/pilot' },
             { label: 'FAQ', href: '/faq' },

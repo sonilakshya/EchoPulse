@@ -18,7 +18,7 @@
 import { getAllPosts, type BlogPostSummary } from '@/lib/blog';
 import { urlFor } from '@/lib/sanity';
 import { NICHE_INDEX } from '@/lib/nicheIndex';
-import { BOOK_CALL_URL } from '@/lib/links';
+import { BOOK_CALL_URL, FREE_AUDIT_LABEL, FREE_AUDIT_URL, FREE_EDITS_URL, freeAuditUrl } from '@/lib/links';
 import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH } from '@/lib/pricing';
 
 export type IcpKey = 'real-estate' | 'founders' | 'coaches' | 'dtc' | 'business-owners';
@@ -150,23 +150,31 @@ export function blogBookUrl(medium: string, slug: string): string {
 }
 
 /**
- * What a blog post asks the reader to do, keyed off the post's service.
+ * What a blog post asks the reader to do, keyed off the post's service and
+ * audience.
  *
- * Video and ad-creative readers have footage, so they get the free sample.
- * Everyone else gets the 15-minute call as the button and one text link that
- * fits what they came to read about. A post about blog writing or websites
- * never mentions footage. Plain serialisable data, so server components can
- * hand it to the client ones (footer card, phone bar) as props.
+ * Video and ad-creative readers have footage, so they get the free sample
+ * first and the free audit as the text link. Everyone else gets the free
+ * audit (app/free-audit): what AI tools say when buyers ask for what they do,
+ * plus their website, social and what to automate, walked through live with
+ * Lakshya and followed by a written report. Its headline is a question for the
+ * post's audience. Replaced the "first 3 things I'd fix" call card on 6 Dec
+ * 2026 (owner: it read as AI slop; the debate is in
+ * content/blog-data/_cta-debate/). Plain serialisable data, so server
+ * components can hand it to the client ones (footer card, phone bar).
  */
 export type BlogAsk = {
-  kind: 'sample' | 'call';
+  kind: 'sample' | 'audit';
   /** The one button. */
   buttonLabel: string;
-  /** The one text link beside it. For `sample` posts this is the call. */
+  /** Untagged target of the button; tag it with askHref(). */
+  buttonHref: string;
+  /** The one text link beside it. */
   linkLabel: string;
+  /** Untagged target of the link; tag it with askHref(). */
   linkHref: string;
-  /** True when linkHref is the booking link (needs the per-post UTM). */
-  linkIsCall: boolean;
+  /** The audience question ("Which agent does ChatGPT recommend in your city?"). */
+  question: string;
   /** Lead line of the first in-article card. */
   lead: string;
   /** One line for the compact card further down. */
@@ -176,58 +184,61 @@ export type BlogAsk = {
   closeSub: string;
 };
 
-const CALL_SUB =
-  '15 minutes with Lakshya, the founder. You get the first three things to fix on your site.';
+/** The hook for each audience. The audit answers it for the reader's own business. */
+export const AUDIT_QUESTION: Record<IcpKey, string> = {
+  founders: 'What does ChatGPT say about your company?',
+  coaches: 'Does ChatGPT recommend you when someone needs a coach?',
+  'real-estate': 'Which agent does ChatGPT recommend in your city?',
+  'business-owners': 'Who does ChatGPT send customers to in your town?',
+  dtc: 'What does ChatGPT say about your business?',
+};
 
-export function blogAskFor(service: ServiceSlug): BlogAsk {
+/** One line on what the audit is, for cards with room for a sub line. */
+export const AUDIT_SUB =
+  'A free audit of what AI tools, your website and your social say to buyers. Lakshya walks you through it live, then sends a written report you keep.';
+
+/**
+ * Tag an internal /free-audit link with the button and the post, so the
+ * request shows which article earned it. Other links come back unchanged.
+ */
+export function askHref(href: string, location: string, slug: string): string {
+  return href === FREE_AUDIT_URL ? freeAuditUrl(location, slug) : href;
+}
+
+export function blogAskFor(service: ServiceSlug, icp: IcpKey = 'founders'): BlogAsk {
+  const question = AUDIT_QUESTION[icp] ?? AUDIT_QUESTION.founders;
   if (service === 'video-editing' || service === 'ad-creatives') {
     return {
       kind: 'sample',
       buttonLabel: BLOG_SAMPLE_LABEL,
-      linkLabel: BLOG_CALL_LABEL,
-      linkHref: BOOK_CALL_URL,
-      linkIsCall: true,
-      lead: 'Reading this because you need it done? Send raw footage and get 2 edited videos back free within 48 hours. No card, no call.',
+      buttonHref: FREE_EDITS_URL,
+      linkLabel: 'Or get a free audit of your AI search, site and social',
+      linkHref: FREE_AUDIT_URL,
+      question,
+      lead: 'Reading this because you need it done? Send raw footage and get 2 edited videos back free within 48 hours.',
       short: 'Want this done for you? Send footage, get 2 edited videos back free within 48 hours.',
       closeHead: 'Send footage. Get 2 edited videos back, free.',
-      closeSub: 'Back within 48 hours. No card and no call. You keep the files whether or not you hire us.',
+      closeSub: 'Back within 48 hours. You keep the files whether or not you hire us.',
     };
   }
-  const call = { kind: 'call' as const, buttonLabel: BLOG_CALL_LABEL, linkIsCall: false, closeSub: CALL_SUB };
-  if (service === 'blog-production') {
-    return {
-      ...call,
-      linkLabel: 'See what this did for MagicBNB',
-      linkHref: '/case-studies/magicbnb-seo-aeo',
-      lead: 'Want posts like this on your own site? Book 15 minutes with Lakshya and get the first three things to fix on your site.',
-      short: 'Want posts like this on your own site? Book 15 minutes and get the first three things to fix.',
-      closeHead: 'Want the first three fixes for your own site?',
-    };
-  }
-  if (service === 'linkedin-ghostwriting') {
-    return {
-      ...call,
-      linkLabel: `See the ${PILOT.priceLabel} Pilot`,
-      linkHref: PILOT_URL,
-      lead: `Want this done for you, in your own voice? Book 15 minutes with Lakshya, or look at the ${PILOT.priceLabel} Pilot: 14 days of real work before any monthly plan.`,
-      short: `Want this done for you, in your own voice? Book 15 minutes, or look at the ${PILOT.priceLabel} Pilot.`,
-      closeHead: 'Want this done for you, in your own voice?',
-      closeSub:
-        '15 minutes with Lakshya, the founder. You get the first three things to fix on your profile and your last few posts.',
-    };
-  }
-  // Websites, automations, apps: builds, quoted in writing before any payment.
-  const website = service === 'websites-funnels';
-  return {
-    ...call,
-    linkLabel: 'See prices',
-    linkHref: '/pricing',
-    lead: `${website ? 'Pricing a website?' : 'Want this built for you?'} Book 15 minutes with Lakshya. You get a written scope and a fixed price before you pay anything.`,
-    short: `${website ? 'Pricing a website?' : 'Want this built for you?'} Book 15 minutes. Written scope and a fixed price before you pay anything.`,
-    closeHead: website ? 'Want a fixed price for your own site?' : 'Want a fixed price for your own build?',
+  const audit = {
+    kind: 'audit' as const,
+    buttonLabel: FREE_AUDIT_LABEL,
+    buttonHref: FREE_AUDIT_URL,
+    question,
+    lead: `${question} Find out with a free audit of your AI search, website and social. Lakshya walks you through it live, then sends a written report within 2 business days.`,
+    short: `${question} Get a free audit of your AI search, website and social.`,
+    closeHead: question,
     closeSub:
-      '15 minutes with Lakshya, the founder. You get a written scope and a fixed price before you pay anything.',
+      'A free audit of what ChatGPT, Google, your website and your social say to buyers, plus what you could automate. Walked through live with Lakshya, with a written report you keep.',
   };
+  if (service === 'blog-production' || service === 'seo-aeo') {
+    return { ...audit, linkLabel: 'See what this did for MagicBNB', linkHref: '/case-studies/magicbnb-seo-aeo' };
+  }
+  if (service === 'linkedin-ghostwriting' || service === 'personal-branding') {
+    return { ...audit, linkLabel: `See the ${PILOT.priceLabel} Pilot`, linkHref: PILOT_URL };
+  }
+  return { ...audit, linkLabel: 'See prices', linkHref: '/pricing' };
 }
 
 /** True for posts about what something costs. They get the price line. */

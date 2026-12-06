@@ -1,9 +1,8 @@
 import Link from 'next/link';
-import { FREE_EDITS_URL } from '@/lib/links';
 import {
   BLOG_PRICE_LINE,
+  askHref,
   blogAskFor,
-  blogBookUrl,
   isPricingPost,
   nicheLinkLabel,
   nichePageFor,
@@ -21,8 +20,9 @@ import {
  * leaves. Variant "mid" is the compact repeat about two thirds of the way down.
  *
  * The offer follows the post's service (blogAskFor in lib/blogLinks.ts): video
- * and ad posts get the free sample, everything else gets the 15-minute call
- * plus one text link. One button and one text link, never more.
+ * and ad posts get the free sample, everything else gets the free audit
+ * (AI search, website, social, automation) plus one text link. One button and
+ * one text link, never more. /free-audit links carry ?from=&post=.
  */
 export default function BlogInlineCTA({
   icp,
@@ -35,8 +35,10 @@ export default function BlogInlineCTA({
   variant?: 'intro' | 'mid';
   slug: string;
 }) {
-  const ask = blogAskFor(service);
-  const bookUrl = blogBookUrl(`inline_${variant}`, slug);
+  const ask = blogAskFor(service, icp);
+  const loc = `inline_${variant}`;
+  const buttonHref = askHref(ask.buttonHref, loc, slug);
+  const linkHref = askHref(ask.linkHref, `${loc}_link`, slug);
   const compact = variant === 'mid';
   const linkStyle: React.CSSProperties = {
     color: '#F2EEE7',
@@ -72,9 +74,9 @@ export default function BlogInlineCTA({
         </p>
       ) : null}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 18px', marginTop: 14, alignItems: 'center' }}>
-        <a
-          href={ask.kind === 'sample' ? FREE_EDITS_URL : bookUrl}
-          {...(ask.kind === 'call' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        <Link
+          href={buttonHref}
+          data-track-location={loc}
           className="blog-inline-cta-btn"
           style={{
             display: 'inline-flex',
@@ -92,16 +94,10 @@ export default function BlogInlineCTA({
           }}
         >
           {ask.buttonLabel}
-        </a>
-        {ask.linkIsCall ? (
-          <a href={bookUrl} target="_blank" rel="noopener noreferrer" className="blog-inline-cta-link" style={linkStyle}>
-            {ask.linkLabel}
-          </a>
-        ) : (
-          <Link href={ask.linkHref} className="blog-inline-cta-link" style={linkStyle}>
-            {ask.linkLabel}
-          </Link>
-        )}
+        </Link>
+        <Link href={linkHref} data-track-location={`${loc}_link`} className="blog-inline-cta-link" style={linkStyle}>
+          {ask.linkLabel}
+        </Link>
       </div>
       {!compact ? (
         <p className="blog-inline-cta-more" style={{ margin: '10px 0 0', fontSize: 12.5, color: 'rgba(242,238,231,0.62)', lineHeight: 1.5 }}>

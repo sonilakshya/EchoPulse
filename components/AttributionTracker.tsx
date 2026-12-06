@@ -4,8 +4,8 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useConsent } from '@/lib/consent';
 import { captureAttribution } from '@/lib/attribution';
-import { decorateBookingUrl, isBookingUrl, FREE_EDITS_URL } from '@/lib/links';
-import { firedRecently, track, trackCallClick, trackFreeEditsClick, trackPilotClick } from '@/lib/analytics';
+import { decorateBookingUrl, isBookingUrl, FREE_EDITS_URL, FREE_AUDIT_URL } from '@/lib/links';
+import { firedRecently, track, trackCallClick, trackFreeAuditClick, trackFreeEditsClick, trackPilotClick } from '@/lib/analytics';
 
 /**
  * Mounted once, from components/AnalyticsProvider (which app/layout.tsx
@@ -23,6 +23,7 @@ import { firedRecently, track, trackCallClick, trackFreeEditsClick, trackPilotCl
  *        href just before the browser follows it (so it stays a real anchor
  *        with a working static href), and fires `book_call_click`
  *      - any link to /free-edits fires `free_edits_click`
+ *      - any link to /free-audit fires `free_audit_click`
  *      - any element with data-track="event_name" fires that event too
  *    Components that already track their own click are not double counted:
  *    the check is deferred until their handler has run, and firedRecently()
@@ -115,20 +116,23 @@ export default function AttributionTracker() {
       const booking = isBookingUrl(a.href);
       let freeEdits = false;
       let pilot = false;
+      let freeAudit = false;
       if (!booking) {
         try {
           const u = new URL(a.href);
           const same = u.origin === window.location.origin;
           freeEdits = same && u.pathname === FREE_EDITS_URL;
           pilot = same && u.pathname === '/pilot';
+          freeAudit = same && u.pathname === FREE_AUDIT_URL && window.location.pathname !== FREE_AUDIT_URL;
         } catch { /* not a URL we track */ }
       }
       const extra = a.closest<HTMLElement>('[data-track]')?.dataset.track;
-      if (!booking && !freeEdits && !pilot && !extra) return;
+      if (!booking && !freeEdits && !pilot && !freeAudit && !extra) return;
       const location = locationFor(a);
       if (pilot && !firedRecently('cta_pilot_click')) trackPilotClick(location);
       if (booking && !firedRecently('book_call_click')) trackCallClick(location);
       if (freeEdits && !firedRecently('free_edits_click')) trackFreeEditsClick(location);
+      if (freeAudit && !firedRecently('free_audit_click')) trackFreeAuditClick(location);
       if (extra && /^[a-z0-9_]{3,40}$/.test(extra) && !firedRecently(extra)) {
         track(extra, {
           location,

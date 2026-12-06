@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { track, trackCallClick } from '@/lib/analytics';
+import { track } from '@/lib/analytics';
 
 /**
  * Phone-only bar on blog posts (max-width 860px).
@@ -27,7 +27,8 @@ export default function BlogStickyBar({
   label,
   href,
 }: {
-  kind: 'sample' | 'call';
+  kind: 'sample' | 'audit';
+  /** For the audit, /free-audit?from=blog_sticky_bar&post=<slug>. */
   label: string;
   href: string;
 }) {
@@ -82,16 +83,13 @@ export default function BlogStickyBar({
   };
 
   const visible = shown && !closed && !atClosingCard;
-  const external = kind === 'call';
 
   return (
     <div className={`blog-bar${visible ? ' is-on' : ''}`} data-ask={kind}>
       <a
         href={href}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        onClick={() =>
-          external ? trackCallClick('blog_sticky_bar') : track('cta_free_edits_click', { location: 'blog_sticky_bar' })
-        }
+        data-track-location="blog_sticky_bar"
+        onClick={kind === 'sample' ? () => track('cta_free_edits_click', { location: 'blog_sticky_bar' }) : undefined}
         className="blog-bar-btn"
       >
         {label}

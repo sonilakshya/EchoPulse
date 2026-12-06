@@ -78,6 +78,26 @@ export const FREE_EDITS_LABEL = 'Get 2 free edits';
 export const FREE_EDITS_URL = '/free-edits';
 
 /**
+ * The free audit (app/free-audit). What AI tools (ChatGPT, Perplexity, Google
+ * AI Overviews, Gemini) say when buyers ask for what the visitor does, plus
+ * their website, their social profiles and what they could automate. The
+ * visitor answers a few questions, picks a time for a live walkthrough with
+ * Lakshya on the one booking event, and gets a downloadable written report
+ * within 2 business days of the call (the owner's promise, 6 Dec 2026).
+ * Internal path, same tab. Blog links carry ?from=<button>&post=<slug>, never
+ * UTMs, so GA4 keeps the visitor's real source.
+ */
+export const FREE_AUDIT_URL = '/free-audit';
+export const FREE_AUDIT_LABEL = 'Get my free audit';
+
+/** /free-audit link that says which button and which post sent the visitor. */
+export function freeAuditUrl(from: string, post?: string): string {
+  const q = new URLSearchParams({ from });
+  if (post) q.set('post', post);
+  return `${FREE_AUDIT_URL}?${q.toString()}`;
+}
+
+/**
  * Per-plan booking calendars, used by the plan intake modal
  * (components/PlanIntakeModal.tsx) after a visitor picks a plan on a pricing
  * card and answers a few questions.

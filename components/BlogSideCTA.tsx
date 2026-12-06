@@ -1,111 +1,112 @@
 import Link from 'next/link';
-import { FREE_EDITS_URL } from '@/lib/links';
-import { ICP_LABEL, blogAskFor, blogBookUrl, nichePageFor, type IcpKey, type ServiceSlug } from '@/lib/blogLinks';
-import { PILOT, PRESENCE } from '@/lib/pricing';
+import { FREE_EDITS_URL, freeAuditUrl } from '@/lib/links';
+import { AUDIT_QUESTION, AUDIT_SUB, PILOT_URL, blogAskFor, type IcpKey, type ServiceSlug } from '@/lib/blogLinks';
+import { PILOT } from '@/lib/pricing';
 
 /**
  * Sticky right-rail offer on blog posts (desktop only).
  *
- * Two slim cards. Which one leads follows the post's service, the same rule
- * the in-article card uses (blogAskFor in lib/blogLinks.ts):
- *   - Video and ad posts: the free sample first (no card, no call, a concrete
- *     thing back in 48 hours), then the 15-minute call with the proof number.
- *   - Every other post: the 15-minute call first, sold as an outcome ("the
- *     first 3 things I'd fix"), then one quiet card for the matching text
- *     link (the MagicBNB case study, prices, or the Pilot). No footage copy.
+ * Two slim cards, each one link you can click anywhere on (stretched link).
+ * No eyebrow labels: the title carries the card.
+ *   - Most posts: the free audit first, headed by a question for the post's
+ *     audience ("Which agent does ChatGPT recommend in your city?"), then one
+ *     quiet card that fits the post: MagicBNB's numbers on SEO, blog and
+ *     website posts, the Whites and Brights saving on automation and software
+ *     posts, the $299 Pilot on LinkedIn and personal branding posts.
+ *   - Video and ad posts: the free sample first (a concrete thing back in 48
+ *     hours), then the audit.
  *
- * Plain links, server-rendered, UTM-tagged per post so bookings can be traced
- * to the article that earned them.
+ * Plain links, server-rendered. Links to /free-audit carry ?from=&post= so a
+ * request shows which article earned it.
  */
 export default function BlogSideCTA({ icp, service, slug }: { icp: IcpKey; service: ServiceSlug; slug: string }) {
-  const ask = blogAskFor(service);
-  const bookUrl = blogBookUrl('side_rail', slug);
-  const card: React.CSSProperties = {
-    borderRadius: 14,
-    padding: '14px 14px 13px',
-    marginBottom: 10,
-    background: 'rgba(255,255,255,0.55)',
-    border: '1px solid rgba(12,12,11,0.08)',
-    color: '#0C0C0B',
-  };
-  const eyebrow: React.CSSProperties = { margin: 0, fontSize: 10, fontWeight: 700, letterSpacing: 1.4, textTransform: 'uppercase', color: '#8A867D' };
-  const title: React.CSSProperties = { margin: '5px 0 4px', fontSize: 14.5, fontWeight: 800, lineHeight: 1.25, letterSpacing: '-0.2px' };
-  const sub: React.CSSProperties = { margin: '0 0 10px', fontSize: 12, lineHeight: 1.45, color: '#6E6B63' };
-  const link: React.CSSProperties = { display: 'inline-block', fontSize: 12.5, fontWeight: 800, textDecoration: 'none' };
-  const pill: React.CSSProperties = { ...link, padding: '7px 13px', borderRadius: 100, background: '#0C0C0B', color: '#fff' };
-  const underlined: React.CSSProperties = { ...link, color: '#0C0C0B', borderBottom: '1.5px solid #E8541A', paddingBottom: 1 };
-  const lead: React.CSSProperties = { ...card, borderLeft: '3px solid #E8541A' };
-  const callSub = (
-    <p style={sub}>
-      For{' '}
-      <Link href={nichePageFor(icp, service)} style={{ color: '#6E6B63', textDecoration: 'underline', textUnderlineOffset: 2 }}>
-        {ICP_LABEL[icp]}
-      </Link>
-      . Plans from {PRESENCE.priceLabel} a month.
-    </p>
-  );
-  const proof = (
-    <>
-      <strong style={{ color: '#0C0C0B' }}>5.8 &rarr; 4,803</strong> daily Google impressions.
-    </>
-  );
-
-  if (ask.kind === 'sample') {
-    return (
-      <div className="blog-side-cta">
-        <div style={lead}>
-          <p style={{ ...eyebrow, color: '#E8541A' }}>Free, no card</p>
-          <p style={title}>2 edited videos back in 48 hours.</p>
-          <p style={sub}>Send any footage. You keep the edits either way.</p>
-          <a href={FREE_EDITS_URL} style={pill}>
-            {ask.buttonLabel}
-          </a>
-        </div>
-
-        <div style={card}>
-          <p style={eyebrow}>15 minutes, free</p>
-          <p style={title}>The first 3 things I&apos;d fix on your site.</p>
-          {callSub}
-          <a href={bookUrl} target="_blank" rel="noopener noreferrer" style={underlined}>
-            Pick a time &rarr;
-          </a>
-          <Link
-            href="/case-studies/magicbnb-seo-aeo"
-            style={{ display: 'block', marginTop: 10, paddingTop: 9, borderTop: '1px solid rgba(12,12,11,0.08)', fontSize: 11.5, lineHeight: 1.4, color: '#6E6B63', textDecoration: 'none' }}
-          >
-            {proof} <span style={{ color: '#E8541A', fontWeight: 700 }}>See proof &rarr;</span>
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  const ask = blogAskFor(service, icp);
+  const question = AUDIT_QUESTION[icp] ?? AUDIT_QUESTION.founders;
+  const audit = freeAuditUrl('blog_side_rail', slug);
 
   const second =
-    service === 'blog-production'
-      ? { eyebrow: 'Case study', title: proof, sub: 'The Search Console numbers for one client, including what is still not working.' }
-      : service === 'linkedin-ghostwriting'
-        ? { eyebrow: `${PILOT.priceLabel}, one-off`, title: 'The 14-day Pilot.', sub: PILOT.tagline }
-        : { eyebrow: 'Prices', title: `Plans from ${PRESENCE.priceLabel} a month.`, sub: 'Month-to-month. Builds get a written scope and a fixed price first.' };
+    service === 'linkedin-ghostwriting' || service === 'personal-branding'
+      ? { href: PILOT_URL, title: `The ${PILOT.priceLabel} Pilot`, sub: PILOT.tagline, link: `See the ${PILOT.priceLabel} Pilot`, loc: 'blog_side_pilot' }
+      : service === 'automations' || service === 'apps-software'
+        ? {
+            href: '/case-studies/whites-and-brights-operating-system',
+            title: 'Over $3,400 saved',
+            sub: 'One operating system for every outlet of a laundry chain. By our estimate with the client.',
+            link: 'See the case study',
+            loc: 'blog_side_proof',
+          }
+        : {
+            href: '/case-studies/magicbnb-seo-aeo',
+            title: (
+              <>
+                5.8 <span className="bsc-to">to</span> 4,803
+              </>
+            ),
+            sub: 'Average daily Google impressions for MagicBNB, April 2026 to early November 2026, after a site rebuild and more than 200 articles. One client, not a typical result.',
+            link: 'See the case study',
+            loc: 'blog_side_proof',
+          };
 
   return (
     <div className="blog-side-cta">
-      <div style={lead}>
-        <p style={{ ...eyebrow, color: '#E8541A' }}>15 minutes, free</p>
-        <p style={title}>The first 3 things I&apos;d fix on your site.</p>
-        {callSub}
-        <a href={bookUrl} target="_blank" rel="noopener noreferrer" style={pill}>
-          {ask.buttonLabel}
-        </a>
-      </div>
+      {ask.kind === 'sample' ? (
+        <>
+          <div className="bsc-card bsc-lead">
+            <p className="bsc-title">2 edited videos back in 48 hours, free.</p>
+            <p className="bsc-sub">Send any footage. You keep the edits either way.</p>
+            <a href={FREE_EDITS_URL} className="bsc-btn" data-track-location="blog_side_rail">
+              {ask.buttonLabel}
+            </a>
+          </div>
+          <div className="bsc-card">
+            <p className="bsc-title">{question}</p>
+            <p className="bsc-sub">{AUDIT_SUB}</p>
+            <Link href={audit} className="bsc-link" data-track-location="blog_side_rail">
+              Get my free audit <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="bsc-card bsc-lead">
+            <p className="bsc-title">{question}</p>
+            <p className="bsc-sub">{AUDIT_SUB}</p>
+            <Link href={audit} className="bsc-btn" data-track-location="blog_side_rail">
+              {ask.buttonLabel}
+            </Link>
+          </div>
+          <div className="bsc-card">
+            <p className="bsc-title">{second.title}</p>
+            <p className="bsc-sub">{second.sub}</p>
+            <Link href={second.href} className="bsc-link" data-track-location={second.loc}>
+              {second.link} <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+        </>
+      )}
 
-      <div style={card}>
-        <p style={eyebrow}>{second.eyebrow}</p>
-        <p style={title}>{second.title}</p>
-        <p style={sub}>{second.sub}</p>
-        <Link href={ask.linkHref} style={underlined}>
-          {`${ask.linkLabel} \u2192`}
-        </Link>
-      </div>
+      <style>{`
+        .bsc-card { position: relative; border-radius: 16px; padding: 16px 16px 14px; margin-bottom: 12px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.10); color: #0C0C0B; transition: border-color .2s, transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; }
+        .bsc-lead { background: #0C0C0B; border-color: #0C0C0B; color: #F2EEE7; box-shadow: 0 12px 32px rgba(232,84,26,0.16); }
+        .bsc-title { margin: 0 0 6px; font-size: 16px; font-weight: 900; line-height: 1.22; letter-spacing: -0.02em; text-wrap: balance; }
+        .bsc-to { font-size: 0.7em; color: #6E6B63; font-weight: 800; }
+        .bsc-sub { margin: 0 0 12px; font-size: 12.5px; line-height: 1.5; color: #5A574F; }
+        .bsc-lead .bsc-sub { color: rgba(242,238,231,0.68); }
+        .bsc-btn, .bsc-link { position: static; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; text-decoration: none; }
+        .bsc-btn { min-height: 40px; padding: 0 16px; border-radius: 999px; background: #E8541A; color: #fff; }
+        .bsc-link { color: #0C0C0B; border-bottom: 1.5px solid #E8541A; padding-bottom: 1px; }
+        /* Whole card is the link. The anchor stays position:static so the
+           card is the containing block; see the transform:none rule at the
+           end of app/globals.css. */
+        .bsc-btn::after, .bsc-link::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+        .bsc-card:has(:focus-visible) { outline: 3px solid #E8541A; outline-offset: 2px; }
+        .bsc-btn:focus-visible, .bsc-link:focus-visible { outline: none; }
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+          .bsc-card:hover { transform: translateY(-2px); border-color: #E8541A; box-shadow: 0 12px 28px rgba(12,12,11,0.10); }
+          .bsc-lead:hover { box-shadow: 0 16px 36px rgba(232,84,26,0.26); }
+          .bsc-card:hover .bsc-btn { background: #D14812; }
+        }
+      `}</style>
     </div>
   );
 }

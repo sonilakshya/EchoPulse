@@ -14,8 +14,7 @@ import BlogServiceLink from '@/components/BlogServiceLink';
 import BlogSideCTA from '@/components/BlogSideCTA';
 import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogStickyBar from '@/components/BlogStickyBar';
-import { audienceFor, blogAskFor, blogBookUrl } from '@/lib/blogLinks';
-import { FREE_EDITS_URL } from '@/lib/links';
+import { askHref, audienceFor, blogAskFor } from '@/lib/blogLinks';
 import TableOfContents from '@/components/TableOfContents';
 import { getPostBySlug, getAllPostSlugs, getRelatedPosts, resolveCategory, resolveAuthor, type BlogPostSummary } from '@/lib/blog';
 import { BLOG_SEO } from '@/lib/seoOverrides';
@@ -144,7 +143,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     .catch(() => null);
   const audience = audienceFor(post, stored);
   // What the post asks for (free sample or the call), keyed off its service.
-  const ask = blogAskFor(audience.service);
+  const ask = blogAskFor(audience.service, audience.icp);
 
   const headerImageSrc = withVanityName(
     post.mainImage?.asset
@@ -581,7 +580,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             {/* Closing card: one offer, above the newsletter form and Related
                 Articles. See components/BlogFooterCTA. */}
-            <BlogFooterCTA ask={ask} bookUrl={blogBookUrl('blog_footer', slug)} category={resolveCategory(post)} />
+            <BlogFooterCTA
+              ask={ask}
+              buttonHref={askHref(ask.buttonHref, 'blog_footer', slug)}
+              linkHref={askHref(ask.linkHref, 'blog_footer_link', slug)}
+            />
 
             <BlogEmailCapture />
           </article>
@@ -609,7 +612,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <BlogStickyBar
           kind={ask.kind}
           label={ask.buttonLabel}
-          href={ask.kind === 'sample' ? FREE_EDITS_URL : blogBookUrl('sticky_bar', slug)}
+          href={askHref(ask.buttonHref, 'blog_sticky_bar', slug)}
         />
 
         <style>{`

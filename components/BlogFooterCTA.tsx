@@ -2,44 +2,42 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { track, trackCallClick } from '@/lib/analytics';
+import { track } from '@/lib/analytics';
 import { fadeUp, stagger, DUR, RISE } from '@/lib/motion';
-import { FREE_EDITS_URL } from '@/lib/links';
 import type { BlogAsk } from '@/lib/blogLinks';
 
 /**
  * Closing card on a blog post.
  *
- * One offer per card, and the button does what the copy says. The old card had
- * a "14-day Pilot" chip, a Pilot deliverables list and a $299 price block over
- * a button that booked a free call, so the reader could not tell what a click
- * would do. Now the copy comes from blogAskFor (lib/blogLinks.ts): video and
- * ad posts get the free sample, every other post gets the 15-minute call. Under
- * the button sits one text link (the call, the MagicBNB case study, prices or
- * the Pilot, by service).
+ * One offer per card, and the button does what the copy says. The copy comes
+ * from blogAskFor (lib/blogLinks.ts): video and ad posts get the free sample,
+ * every other post gets the free audit, headed by the audience question
+ * ("Which agent does ChatGPT recommend in your city?"). Under the button sits
+ * one text link (the audit on sample posts; the MagicBNB case study, the Pilot
+ * or prices on audit posts). No chip or eyebrow above the headline.
  *
  * Placement: the last thing inside <article>, above the newsletter form and
- * Related Articles, because the newsletter is the weaker ask. It used to be
- * the final block on the page (y=17,316 on a phone). The card is short now, so
- * it sits comfortably in the 760px prose column.
+ * Related Articles.
  *
  * This is a client component only for the click events. The page works the
- * ask out on the server and passes it in as plain props, so lib/blogLinks.ts
- * (which imports the Sanity client) stays out of the browser bundle, and both
- * links are in the server-rendered HTML.
+ * ask and both hrefs out on the server (askHref adds ?from=&post= to
+ * /free-audit links) and passes them in as plain props, so lib/blogLinks.ts
+ * (which imports the Sanity client) stays out of the browser bundle.
+ * Clicks on /free-audit links are tracked by AttributionTracker from
+ * data-track-location, so they carry no onClick here.
  */
 export default function BlogFooterCTA({
   ask,
-  bookUrl,
-  category,
+  buttonHref,
+  linkHref,
 }: {
   ask: BlogAsk;
-  /** Booking link already UTM-tagged for this post (blogBookUrl). */
-  bookUrl: string;
-  category?: string;
+  /** ask.buttonHref with ?from=blog_footer&post= when it is the audit. */
+  buttonHref: string;
+  /** ask.linkHref with ?from=blog_footer_link&post= when it is the audit. */
+  linkHref: string;
 }) {
   const sample = ask.kind === 'sample';
-  const chip = sample ? 'Free sample' : '15 minutes, free';
   const arrow = (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
       <path d="M5 12h14M12 5l7 7-7 7" />
@@ -49,22 +47,17 @@ export default function BlogFooterCTA({
   return (
     <div className="blog-cta" data-dark-bg="true" data-ask={ask.kind}>
       <div className="blog-cta-inner">
-        <motion.span className="blog-cta-chip" {...fadeUp({ y: RISE.sm, duration: DUR.md })}>
-          <span className="blog-cta-chip-dot" aria-hidden="true" />
-          {category ? `${category} · ${chip}` : chip}
-        </motion.span>
-
-        <motion.h2 className="blog-cta-head" {...fadeUp({ delay: stagger(1) })}>
+        <motion.h2 className="blog-cta-head" {...fadeUp({ y: RISE.sm, duration: DUR.md })}>
           {ask.closeHead}
         </motion.h2>
 
-        <motion.p className="blog-cta-sub" {...fadeUp({ delay: stagger(2) })}>
+        <motion.p className="blog-cta-sub" {...fadeUp({ delay: stagger(1) })}>
           {ask.closeSub}
         </motion.p>
 
         {sample ? (
           <a
-            href={FREE_EDITS_URL}
+            href={buttonHref}
             onClick={() => track('cta_free_edits_click', { location: 'blog_footer' })}
             data-cursor-hover
             className="blog-cta-btn"
@@ -73,35 +66,15 @@ export default function BlogFooterCTA({
             {arrow}
           </a>
         ) : (
-          <a
-            href={bookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackCallClick('blog_footer')}
-            data-cursor-hover
-            className="blog-cta-btn"
-          >
+          <Link href={buttonHref} data-track-location="blog_footer" data-cursor-hover className="blog-cta-btn">
             {ask.buttonLabel}
             {arrow}
-          </a>
-        )}
-
-        {ask.linkIsCall ? (
-          <a
-            href={bookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackCallClick('blog_footer_link')}
-            data-cursor-hover
-            className="blog-cta-alt"
-          >
-            {ask.linkLabel}
-          </a>
-        ) : (
-          <Link href={ask.linkHref} data-cursor-hover className="blog-cta-alt">
-            {ask.linkLabel}
           </Link>
         )}
+
+        <Link href={linkHref} data-track-location="blog_footer_link" data-cursor-hover className="blog-cta-alt">
+          {ask.linkLabel}
+        </Link>
       </div>
 
       <style>{`
@@ -123,28 +96,6 @@ export default function BlogFooterCTA({
           margin: 0 auto;
           padding: 44px 36px 38px;
           text-align: center;
-        }
-        .blog-cta-chip {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-          background: rgba(232,84,26,0.13);
-          border: 1px solid rgba(232,84,26,0.32);
-          color: #F0763F;
-          font-size: 10.5px;
-          font-weight: 800;
-          letter-spacing: 1.4px;
-          text-transform: uppercase;
-          padding: 7px 15px;
-          border-radius: 100px;
-          margin-bottom: 22px;
-        }
-        .blog-cta-chip-dot {
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #E8541A;
-          flex-shrink: 0;
         }
         .blog-cta-head {
           font-family: Inter, sans-serif;

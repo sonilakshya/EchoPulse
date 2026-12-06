@@ -110,6 +110,20 @@ export const trackBookCallClick = trackCallClick;
 export const trackFreeEditsClick = (location: string) =>
   track('free_edits_click', { location, page: pagePath() });
 
+/** Any link to /free-audit (blog cards, footer, the page's own buttons). */
+export const trackFreeAuditClick = (location: string) =>
+  track('free_audit_click', { location, page: pagePath() });
+
+/** First interaction with the /free-audit form. Fired once per page view. */
+export const trackFreeAuditFormStart = (from: string) =>
+  track('free_audit_form_start', { from, page: pagePath() });
+
+/** The /free-audit answers were sent. `saved` = /api/lead confirmed it. The calendar follows. */
+export function trackFreeAuditSubmit(saved: boolean, from: string) {
+  rememberBookingClick('free_audit');
+  track('free_audit_submit', { saved, from, page: pagePath(), ...firstTouchParams() });
+}
+
 /** A plan was chosen: a pricing card button, or a switch inside the intake modal. */
 export const trackPlanSelect = (plan: string, location: string) =>
   track('plan_select', { plan, location, page: pagePath() });

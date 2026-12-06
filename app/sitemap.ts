@@ -156,6 +156,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   };
 
+  // /free-audit: the free audit (AI search, website, social, automation),
+  // the main offer on blog posts.
+  const freeAudit: MetadataRoute.Sitemap[number] = {
+    url: `${SITE_URL}/free-audit`,
+    lastModified: new Date('2026-12-06'),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  };
+
   // Free resources (lead magnets). Each is complete on the page, with an
   // email box for the printable version.
   const resourcePages: MetadataRoute.Sitemap = ['/resources', '/resources/listing-video-shot-list', '/resources/offcut', '/resources/offcut/extension'].map((path) => ({
@@ -408,6 +417,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     faq,
     pilot,
     freeEdits,
+    freeAudit,
     book,
     founderPage,
     ...resourcePages,
