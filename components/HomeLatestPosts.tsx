@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { formatPostDate } from '@/lib/formatDate';
-import Image from '@/components/SmartImage';
+import Image from 'next/image';
 import { getAllPosts } from '@/lib/blog';
 import { urlFor } from '@/lib/sanity';
 import { BLOG_REDIRECTS } from '@/lib/redirects';

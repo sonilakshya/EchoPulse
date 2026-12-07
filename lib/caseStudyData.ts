@@ -1659,7 +1659,7 @@ const workingWithGod: CaseStudy = {
   ],
 
   comparison: {
-    beforeSrc: '/case-studies/wwg-before-home.png',
+    beforeSrc: '/case-studies/wwg-before-home.webp',
     beforeAlt:
       'The old Reframed Reality homepage on GoDaddy Airo: a green and white template with a stock bridge photo, a "Got Growth?" headline, a wall of body copy, and a broken right-hand column where an image is followed by a white gap and a stray sliver of a second image.',
     beforeWidth: 850,
@@ -1812,28 +1812,28 @@ const workingWithGod: CaseStudy = {
       {
         label: 'Homepage',
         note: 'From a "Got Growth?" template speaking to two audiences, to one line that says who it is for, one button, and the credentials directly under the headline.',
-        before: { src: '/case-studies/wwg-before-home.png', alt: 'Old homepage on GoDaddy Airo: green and white template, stock bridge photo, a wall of body copy and a broken right-hand column.', width: 850, height: 1600 },
+        before: { src: '/case-studies/wwg-before-home.webp', alt: 'Old homepage on GoDaddy Airo: green and white template, stock bridge photo, a wall of body copy and a broken right-hand column.', width: 850, height: 1600 },
         after: { src: '/case-studies/wwg-after-home.jpg', alt: 'New homepage: navy hero, the headline about perspective, "Coaching for Christian Professionals", one booking button, credential strip, a client quote and a welcome video.', width: 1200, height: 2500 },
         afterUrl: 'https://workingwithgod.live',
       },
       {
         label: 'About',
         note: 'From unbroken bullet lists of certifications most visitors never scrolled through, to a page that tells the thirty-year story in order and keeps the credentials readable.',
-        before: { src: '/case-studies/wwg-before-about.png', alt: 'Old About page: one very long column of certifications, publications and organizations as unbroken bullet lists.', width: 427, height: 1600 },
+        before: { src: '/case-studies/wwg-before-about.webp', alt: 'Old About page: one very long column of certifications, publications and organizations as unbroken bullet lists.', width: 427, height: 1600 },
         after: { src: '/case-studies/wwg-after-about.jpg', alt: 'New About page for Dr. Eliyahu Lotzar, with a portrait, a short narrative and the credentials broken into sections.', width: 1200, height: 2500 },
         afterUrl: 'https://workingwithgod.live/about',
       },
       {
         label: 'Services',
         note: 'From two columns of centred body copy with no next step, to a page of named ways to engage, each with its own button and its own depth of commitment.',
-        before: { src: '/case-studies/wwg-before-individual.png', alt: 'Old Individual-Level Services page: two columns of centred body text and no call to action.', width: 1132, height: 1600 },
+        before: { src: '/case-studies/wwg-before-individual.webp', alt: 'Old Individual-Level Services page: two columns of centred body text and no call to action.', width: 1132, height: 1600 },
         after: { src: '/case-studies/wwg-after-services.jpg', alt: 'New Ways to Engage page: coaching, the Masters Class and speaking laid out as separate offers with their own buttons.', width: 1200, height: 2500 },
         afterUrl: 'https://workingwithgod.live/services',
       },
       {
         label: 'Getting in touch',
         note: 'From a bare form telling the visitor to "specify your interest in the message section", to a booking page that says what the call is for and puts the calendar on the page.',
-        before: { src: '/case-studies/wwg-before-contact.png', alt: 'Old Contact Us page: an empty form with the instruction to specify your interest in the message section.', width: 1600, height: 1480 },
+        before: { src: '/case-studies/wwg-before-contact.webp', alt: 'Old Contact Us page: an empty form with the instruction to specify your interest in the message section.', width: 1600, height: 1480 },
         after: { src: '/case-studies/wwg-after-book-a-call.jpg', alt: 'New Book a call page: a headline about the decision you are stuck on, above an embedded booking calendar.', width: 1200, height: 1625 },
         afterUrl: 'https://workingwithgod.live/book-a-call',
       },

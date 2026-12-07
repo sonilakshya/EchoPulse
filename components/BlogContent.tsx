@@ -1,4 +1,4 @@
-import Image from '@/components/SmartImage';
+import Image from 'next/image';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import type { PortableTextBlock } from '@portabletext/types';
 import { urlFor } from '@/lib/sanity';
