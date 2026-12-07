@@ -13,7 +13,6 @@ import BlogOfferNote from '@/components/BlogOfferNote';
 import BlogServiceLink from '@/components/BlogServiceLink';
 import BlogSideCTA from '@/components/BlogSideCTA';
 import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogStickyBar from '@/components/BlogStickyBar';
 import { askHref, audienceFor, blogAskFor } from '@/lib/blogLinks';
 import TableOfContents from '@/components/TableOfContents';
 import { getPostBySlug, getAllPostSlugs, getRelatedPosts, resolveCategory, resolveAuthor, type BlogPostSummary } from '@/lib/blog';
@@ -515,9 +514,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {/* Body content. The first ask sits directly after the answer
                 paragraph (the first paragraph of the body) on every screen
                 size: these posts answer the question up top, and on a phone
-                the old slot before the second H2 was seven screens down. A
-                compact repeat sits about two thirds of the way down. Both are
-                plain links; see components/BlogInlineCTA. */}
+                the old slot before the second H2 was seven screens down.
+                About two thirds of the way down, phones and tablets get the
+                topic card the desktop rail shows (components/BlogSideCTA).
+                All plain links. */}
             {post.content && post.content.length > 0 ? (
               (() => {
                 const blocks = post.content;
@@ -542,7 +542,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 return parts.map((part) => (
                   <div key={part.key}>
                     {part.value.length > 0 ? <BlogContent value={part.value} /> : null}
-                    {part.after ? <BlogInlineCTA icp={audience.icp} service={audience.service} variant={part.after} slug={slug} /> : null}
+                    {part.after === 'intro' ? <BlogInlineCTA icp={audience.icp} service={audience.service} variant="intro" slug={slug} /> : null}
+                    {/* Under 1280px the side card has no rail, so the same
+                        card sits here in the flow instead (hidden at 1280+
+                        where the rail shows it). See BlogSideCTA. */}
+                    {part.after === 'mid' ? <BlogSideCTA service={audience.service} slug={slug} placement="inline" /> : null}
                   </div>
                 ));
               })()
@@ -589,11 +593,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <BlogEmailCapture />
           </article>
 
-          {/* Right rail: sticky offer cards, desktop only (hidden under 1280px,
-              where the inline CTAs in the article do the same job). */}
-          <aside className="blog-post-rail">
-            <BlogSideCTA icp={audience.icp} service={audience.service} slug={slug} />
-          </aside>
+          {/* Right rail: the sticky topic card, 1280px and wider. Under that
+              the same card sits in the article flow (see the mid slot). */}
+          <div className="blog-post-rail">
+            <BlogSideCTA service={audience.service} slug={slug} />
+          </div>
         </div>
 
         {related.length > 0 && (
@@ -607,13 +611,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </section>
         )}
 
-        {/* Phone only: one-line bar with the same single button as the first
-            in-article card, shown after 50% scroll. See BlogStickyBar. */}
-        <BlogStickyBar
-          kind={ask.kind}
-          label={ask.buttonLabel}
-          href={askHref(ask.buttonHref, 'blog_sticky_bar', slug)}
-        />
 
         <style>{`
           .blog-post-breadcrumb {
