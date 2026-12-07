@@ -1,47 +1,44 @@
 import Link from 'next/link';
 import { FREE_AUDIT_LABEL, FREE_EDITS_URL, freeAuditUrl } from '@/lib/links';
-import { BLOG_SAMPLE_LABEL, type ServiceSlug } from '@/lib/blogLinks';
+import type { ServiceSlug } from '@/lib/blogLinks';
 
 /**
- * The topic card: the blog's side call to action.
+ * The blog's side call to action: the free full digital presence audit, done
+ * by Lakshya, on every post (owner's call, 7 Dec 2026: "the full audit by a
+ * professional for free"). It replaced the "Book a free 15-minute call" rail.
  *
- * Replaced the "Book a free 15-minute call" rail on 7 Dec 2026 (owner asked
- * for a better ask than a call). A reader who lands from Google on a how-to or
- * a price question is not ready to book a call, so the card offers the
- * smallest useful next step for the post's topic, says exactly what they get,
- * and keeps the call as one quiet line for the few who are ready:
- *   - video and ad posts: 2 free edits of footage they already have
- *   - SEO, AI search and blog posts: the free digital presence audit, led by
- *     the Google and ChatGPT question, with MagicBNB's numbers under it
- *   - website posts: the audit, led by where the site loses visitors
- *   - LinkedIn and personal branding posts: the audit, led by what buyers see
- *     when they look the reader up
- *   - automation and software posts: the audit's automation part, with the
- *     Whites and Brights saving under it
+ * The offer never changes. Only the order of what it covers does: the part of
+ * the audit closest to the post's topic is listed first, and the proof line
+ * under it matches the topic (Whites and Brights for automation, MagicBNB
+ * for everything else). Video posts also get the 2 free edits as a text link.
  *
- * One card, one button. Two placements, same content:
+ * Two placements, same content:
  *   - "rail": the sticky right rail, 1280px and wider (page CSS shows it)
  *   - "inline": in the article flow about two thirds of the way down, under
- *     1280px only, so phones and tablets get it without a fixed bar over the
- *     text
+ *     1280px only, so phones and tablets get it without a fixed bar
  *
- * Plain server-rendered links, no client JS. No motion beyond a hover lift
- * that is off for reduced motion and touch. /free-audit links carry
+ * Plain server-rendered links, no client JS. /free-audit links carry
  * ?from=&post= so a request shows which post and which placement earned it.
  */
 
-type Topic = 'video' | 'search' | 'website' | 'presence' | 'automation';
+type Area = 'search' | 'website' | 'social' | 'automation';
 
-function topicFor(service: ServiceSlug): Topic {
+const AREAS: Record<Area, string> = {
+  search: 'Google and AI search: what ChatGPT, Perplexity and Google say about you',
+  website: 'Your website: where it loses buyers before they get in touch',
+  social: 'Your social and LinkedIn: what buyers see when they look you up',
+  automation: 'Automation: the repeat tasks worth taking off your plate',
+};
+
+function firstAreaFor(service: ServiceSlug): Area {
   switch (service) {
-    case 'video-editing':
-    case 'ad-creatives':
-      return 'video';
     case 'websites-funnels':
       return 'website';
     case 'linkedin-ghostwriting':
     case 'personal-branding':
-      return 'presence';
+    case 'video-editing':
+    case 'ad-creatives':
+      return 'social';
     case 'automations':
     case 'apps-software':
       return 'automation';
@@ -49,9 +46,6 @@ function topicFor(service: ServiceSlug): Topic {
       return 'search';
   }
 }
-
-/** The audit's last line, the same on every audit card (owner's promise: report within 2 business days). */
-const AUDIT_HOW = 'A 15-minute walkthrough with Lakshya, then a written report within 2 business days';
 
 type Proof = { lead: string; body: string; href: string; link: string };
 
@@ -69,66 +63,6 @@ const WHITES: Proof = {
   link: 'See the case study',
 };
 
-const COPY: Record<
-  Topic,
-  { head: string; accent: string; points: string[]; offer: 'edits' | 'audit'; proof?: Proof; who?: string }
-> = {
-  video: {
-    head: 'Try us on your own footage.',
-    accent: '2 edits, free.',
-    points: [
-      'Send clips you already have',
-      'Get 2 edited short videos back within 48 hours',
-      'Captions, hooks and music done. You keep the files.',
-    ],
-    offer: 'edits',
-  },
-  search: {
-    head: 'Is Google finding you?',
-    accent: 'Is ChatGPT naming you?',
-    points: [
-      'What ChatGPT, Perplexity and Google AI Overviews say when your buyers ask',
-      'Your website and Google Business Profile, checked by hand',
-      AUDIT_HOW,
-    ],
-    offer: 'audit',
-    proof: MAGICBNB,
-  },
-  website: {
-    head: 'Where does your website lose people?',
-    accent: 'Get it checked free.',
-    points: [
-      'The step between landing and booking where visitors drop',
-      'Page titles that get cut off in phone search results',
-      AUDIT_HOW,
-    ],
-    offer: 'audit',
-    proof: MAGICBNB,
-  },
-  presence: {
-    head: 'What do buyers see when they look you up?',
-    accent: 'Get a free audit.',
-    points: [
-      'Your social profiles and website, reviewed by hand',
-      'What ChatGPT says when buyers ask about you',
-      AUDIT_HOW,
-    ],
-    offer: 'audit',
-    who: 'Run by Lakshya Soni: 6 years in marketing, 5 in SEO.',
-  },
-  automation: {
-    head: 'What could you stop doing by hand?',
-    accent: 'Find out free.',
-    points: [
-      'The one to three repeat tasks worth automating first',
-      'Your website and social profiles checked too',
-      AUDIT_HOW,
-    ],
-    offer: 'audit',
-    proof: WHITES,
-  },
-};
-
 export default function BlogSideCTA({
   service,
   slug,
@@ -138,48 +72,56 @@ export default function BlogSideCTA({
   slug: string;
   placement?: 'rail' | 'inline';
 }) {
-  const topic = topicFor(service);
-  const c = COPY[topic];
+  const first = firstAreaFor(service);
+  const areas = [first, ...(Object.keys(AREAS) as Area[]).filter((a) => a !== first)];
+  const proof = first === 'automation' ? WHITES : MAGICBNB;
+  const video = service === 'video-editing' || service === 'ad-creatives';
   const loc = placement === 'rail' ? 'blog_side_rail' : 'blog_mid_card';
-  const button =
-    c.offer === 'edits'
-      ? { href: FREE_EDITS_URL, label: BLOG_SAMPLE_LABEL }
-      : { href: freeAuditUrl(loc, slug), label: FREE_AUDIT_LABEL };
 
   return (
-    <aside className={`btc btc-${placement}`} data-topic={topic} aria-label={c.offer === 'edits' ? '2 free edits' : 'Free digital presence audit'}>
+    <aside className={`btc btc-${placement}`} data-topic={first} aria-label="Free digital presence audit">
       <p className="btc-head">
-        {c.head} <span className="btc-accent">{c.accent}</span>
+        A full audit of your digital presence. <span className="btc-accent">Done by a pro, free.</span>
       </p>
       <ul className="btc-points">
-        {c.points.map((p) => (
-          <li key={p}>
+        {areas.map((a) => (
+          <li key={a}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M5 12.5l4.2 4.2L19 7" stroke="#E8541A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span>{p}</span>
+            <span>{AREAS[a]}</span>
           </li>
         ))}
       </ul>
-      <Link href={button.href} className="btc-btn" data-track-location={loc}>
-        {button.label}
+      <p className="btc-who">
+        <b>Lakshya Soni</b> checks it by hand: 6 years in marketing, 5 in SEO. A live walkthrough, then a written report within 2 business days.
+      </p>
+      <Link href={freeAuditUrl(loc, slug)} className="btc-btn" data-track-location={loc}>
+        {FREE_AUDIT_LABEL}
       </Link>
       <p className="btc-talk">
-        Rather talk it through?{' '}
-        <Link href="/book" data-track-location={`${loc}_call`} data-track="blog_book_click">
-          Book a free 15-minute call
+        {video ? (
+          <>
+            Just need video edited?{' '}
+            <Link href={FREE_EDITS_URL} data-track-location={`${loc}_edits`}>
+              Get 2 free edits
+            </Link>
+          </>
+        ) : (
+          <>
+            Rather talk it through?{' '}
+            <Link href="/book" data-track-location={`${loc}_call`} data-track="blog_book_click">
+              Book a free 15-minute call
+            </Link>
+          </>
+        )}
+      </p>
+      <p className="btc-proof">
+        <b>{proof.lead}</b> {proof.body}{' '}
+        <Link href={proof.href} data-track-location={`${loc}_proof`}>
+          {proof.link}
         </Link>
       </p>
-      {c.proof ? (
-        <p className="btc-proof">
-          <b>{c.proof.lead}</b> {c.proof.body}{' '}
-          <Link href={c.proof.href} data-track-location={`${loc}_proof`}>
-            {c.proof.link}
-          </Link>
-        </p>
-      ) : c.who ? (
-        <p className="btc-proof">{c.who}</p>
-      ) : null}
 
       <style>{`
         .btc { box-sizing: border-box; position: relative; border-radius: 20px; padding: 22px 20px 18px; background: rgba(255,255,255,0.66); border: 1px solid rgba(12,12,11,0.10); color: #0C0C0B; box-shadow: 0 14px 36px rgba(12,12,11,0.07); }
@@ -188,6 +130,8 @@ export default function BlogSideCTA({
         .btc-points { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 9px; }
         .btc-points li { display: grid; grid-template-columns: 16px 1fr; gap: 9px; align-items: start; font-size: 13.5px; line-height: 1.45; color: #2C2A26; }
         .btc-points svg { margin-top: 2px; }
+        .btc-who { margin: 0 0 16px; font-size: 12.5px; line-height: 1.5; color: #5A574F; }
+        .btc-who b { color: #0C0C0B; font-weight: 800; }
         .btc-btn { display: flex; align-items: center; justify-content: center; min-height: 46px; box-sizing: border-box; padding: 10px 18px; border-radius: 999px; background: #E8541A; color: #fff; font-size: 14.5px; font-weight: 800; text-decoration: none; text-align: center; transition: background-color .2s, box-shadow .25s; }
         .btc-btn:focus-visible { outline: 3px solid #0C0C0B; outline-offset: 3px; }
         .btc-talk { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: #5A574F; text-align: center; }

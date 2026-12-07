@@ -216,16 +216,16 @@ export type BlogAsk = {
 
 /** The hook for each audience. The audit answers it for the reader's own business. */
 export const AUDIT_QUESTION: Record<IcpKey, string> = {
-  founders: 'What does ChatGPT say about your company?',
-  coaches: 'Does ChatGPT recommend you when someone needs a coach?',
-  'real-estate': 'Which agent does ChatGPT recommend in your city?',
-  'business-owners': 'Who does ChatGPT send customers to in your town?',
-  dtc: 'What does ChatGPT say about your business?',
+  founders: 'What do buyers see when they look up your company?',
+  coaches: 'What do clients see when they look you up?',
+  'real-estate': 'What do buyers and sellers see when they look you up?',
+  'business-owners': 'What do customers see when they look up your business?',
+  dtc: 'What do customers see when they look up your brand?',
 };
 
 /** One line on what the audit is, for cards with room for a sub line. */
 export const AUDIT_SUB =
-  'A free audit of what AI tools, your website and your social say to buyers. Lakshya walks you through it live, then sends a written report you keep.';
+  'A full audit of your digital presence, free: Google and AI search, your website, your social and what you could automate. Done by Lakshya, walked through live, with a written report you keep.';
 
 /**
  * Tag an internal /free-audit link with the button and the post, so the
@@ -235,33 +235,26 @@ export function askHref(href: string, location: string, slug: string): string {
   return href === FREE_AUDIT_URL ? freeAuditUrl(location, slug) : href;
 }
 
+/**
+ * Every post asks for the same thing (owner's call, 7 Dec 2026): the free full
+ * digital presence audit, done by Lakshya. Only the side link changes by topic.
+ */
 export function blogAskFor(service: ServiceSlug, icp: IcpKey = 'founders'): BlogAsk {
   const question = AUDIT_QUESTION[icp] ?? AUDIT_QUESTION.founders;
-  if (service === 'video-editing' || service === 'ad-creatives') {
-    return {
-      kind: 'sample',
-      buttonLabel: BLOG_SAMPLE_LABEL,
-      buttonHref: FREE_EDITS_URL,
-      linkLabel: 'Or get a free audit of your AI search, site and social',
-      linkHref: FREE_AUDIT_URL,
-      question,
-      lead: 'Reading this because you need it done? Send raw footage and get 2 edited videos back free within 48 hours.',
-      short: 'Want this done for you? Send footage, get 2 edited videos back free within 48 hours.',
-      closeHead: 'Send footage. Get 2 edited videos back, free.',
-      closeSub: 'Back within 48 hours. You keep the files whether or not you hire us.',
-    };
-  }
   const audit = {
     kind: 'audit' as const,
     buttonLabel: FREE_AUDIT_LABEL,
     buttonHref: FREE_AUDIT_URL,
     question,
-    lead: `${question} Find out with a free audit of your AI search, website and social. Lakshya walks you through it live, then sends a written report within 2 business days.`,
-    short: `${question} Get a free audit of your AI search, website and social.`,
-    closeHead: question,
+    lead: `${question} Get a full audit of your digital presence, free: Google and AI search, your website, your social and what you could automate. Lakshya does it by hand, walks you through it live, then sends a written report within 2 business days.`,
+    short: `${question} Get a full digital presence audit from Lakshya, free.`,
+    closeHead: 'Get a full audit of your digital presence, free.',
     closeSub:
-      'A free audit of what ChatGPT, Google, your website and your social say to buyers, plus what you could automate. Walked through live with Lakshya, with a written report you keep.',
+      'Google and AI search, your website, your social and what you could automate, checked by hand by Lakshya: 6 years in marketing, 5 in SEO. Walked through live, with a written report you keep.',
   };
+  if (service === 'video-editing' || service === 'ad-creatives') {
+    return { ...audit, linkLabel: 'Or send footage and get 2 free edits', linkHref: FREE_EDITS_URL };
+  }
   if (service === 'blog-production' || service === 'seo-aeo') {
     return { ...audit, linkLabel: 'See what this did for MagicBNB', linkHref: '/case-studies/magicbnb-seo-aeo' };
   }
