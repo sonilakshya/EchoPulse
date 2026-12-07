@@ -63,6 +63,7 @@ export default function Footer() {
       <div>
         <Link
           href="/"
+          aria-label="EchoPulse Media, home"
           style={{
             fontFamily: 'Inter, sans-serif',
             fontSize: '20px',
@@ -229,6 +230,10 @@ export default function Footer() {
             { label: 'FAQ', href: '/faq' },
             { label: 'Free resources', href: '/resources' },
             { label: 'What is EchoPulse Media', href: '/what-is-echopulse-media' },
+            // The founder's entity page (Person schema mainEntityOfPage) had
+            // no site-wide link, only in-body bylines. One footer link on
+            // every page tells Google it is a main section of the site.
+            { label: 'About Lakshya Soni', href: '/about/lakshya-soni' },
             { label: 'Blog', href: '/blog' },
             { label: 'Terms of Service', href: '/terms' },
             { label: 'Privacy Policy', href: '/privacy' },

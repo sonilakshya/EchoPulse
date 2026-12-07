@@ -8,14 +8,17 @@ export const metadata: Metadata = {
   // Titled for the search query, not for the nav label. "Blog" ranks for
   // nothing; "content agency pricing and guides" is closer to what the people
   // we want are actually typing.
-  title: { absolute: 'Content Agency Pricing, Guides & Comparisons | EchoPulse' },
+  // Brand SERP pass, 7 Dec 2026: leads with "Blog" so it reads as the
+  // section when Google shows it as a sitelink, keeps the query terms, and
+  // uses the full brand name like every other key page. 57 chars.
+  title: { absolute: 'Blog: Content Agency Pricing and Guides | EchoPulse Media' },
   description:
-    'Real agency pricing, honest comparisons, and the systems behind founder-led content. Every number sourced, written by the team doing the work.',
+    'The EchoPulse Media blog: sourced guides and price comparisons on video editing, content, personal branding, SEO and AI search, written by the team.',
   alternates: { canonical: '/blog' },
   openGraph: {
-    title: 'Content Agency Pricing, Guides & Comparisons | EchoPulse',
+    title: 'Blog: Content Agency Pricing and Guides | EchoPulse Media',
     description:
-      'Real agency pricing, honest comparisons, and the systems behind founder-led content. Every number sourced.',
+      'The EchoPulse Media blog: sourced guides and price comparisons on video editing, content, personal branding, SEO and AI search, written by the team.',
     url: 'https://echopulse.media/blog',
     siteName: 'EchoPulse Media',
     type: 'website',
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Content Agency Pricing, Guides & Comparisons | EchoPulse',
+    title: 'Blog: Content Agency Pricing and Guides | EchoPulse Media',
     images: ogImages('blog'),
   },
 };

@@ -52,11 +52,11 @@ import { FUNNEL_CSS, CHECK_PATH } from '@/components/icp/funnelStyles';
 const canonical = 'https://echopulse.media/free-audit';
 const PERSON_ID = 'https://echopulse.media/about/lakshya-soni#person';
 const ORG_ID = 'https://echopulse.media/#organization';
-/** Set as title.absolute so the layout does not append the brand (58 characters). */
-const TITLE = 'Free Digital Presence Audit and AI Search Audit by Lakshya';
-/** 152 characters. */
+/** Set as title.absolute; carries the brand itself so it reads as an EchoPulse Media page when shown as a sitelink (59 characters). */
+const TITLE = 'Free Digital Presence and AI Search Audit | EchoPulse Media';
+/** 154 characters. Names the brand so it reads as an EchoPulse Media page when shown as a sitelink. */
 const DESCRIPTION =
-  'Lakshya Soni, 6 years in marketing and 5 in SEO, checks what ChatGPT and Google say about you, your site and social. Free, with a ranked written report.';
+  'A free audit by Lakshya Soni, founder of EchoPulse Media: what ChatGPT and Google say about your business, plus your site and social, in a written report.';
 const OG_TITLE = 'Free AI visibility audit by Lakshya Soni, 5 years in SEO | EchoPulse Media';
 const UPDATED_ISO = '2026-12-06';
 const UPDATED_LABEL = '6 December 2026';

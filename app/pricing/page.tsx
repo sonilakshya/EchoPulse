@@ -112,7 +112,9 @@ assertInScope(GROWTH, GROWTH_PHRASES);
 const PRESENCE_COVERS = `8 to 9 short-form videos, 8 photo or carousel posts and 2 SEO blogs a month, a call every week, posting, a website tune-up and Google Business Profile work`;
 
 /** 160 characters or fewer for search snippets (160 when written). */
-const DESCRIPTION = `Done-for-you content, video and website plans in USD: 2 free edits, a ${PILOT.priceLabel} 14-day ${PILOT.name}, ${PRESENCE.name} at ${PRESENCE.priceLabel} a month, ${GROWTH.name} at ${GROWTH.priceLabel} a month. No contract.`;
+// Brand SERP pass, 7 Dec 2026: a plain list of the plans and what the page
+// holds, with prices from lib/pricing.ts and no sales line. 152 chars.
+const DESCRIPTION = `EchoPulse Media plans in USD: 2 free edits, the ${PILOT.priceLabel} 14-day ${PILOT.name}, ${PRESENCE.name} at ${PRESENCE.priceLabel} a month and ${GROWTH.name} at ${GROWTH.priceLabel} a month, and what each includes.`;
 
 export const metadata: Metadata = {
   title: { absolute: 'Pricing | EchoPulse Media' },
@@ -120,8 +122,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/pricing` },
   openGraph: {
     title: 'Pricing | EchoPulse Media',
-    description:
-      'Free sample, $299 Pilot, $399 a month Presence Engine, $1,997 a month Growth. What each includes, what it does not, and how billing works.',
+    description: DESCRIPTION,
     url: `${SITE_URL}/pricing`,
     siteName: 'EchoPulse Media',
     type: 'website',
@@ -130,8 +131,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Pricing | EchoPulse Media',
-    description:
-      'Free sample, $299 Pilot, $399 a month Presence Engine, $1,997 a month Growth. What each includes, what it does not, and how billing works.',
+    description: DESCRIPTION,
     images: ogImages('pricing'),
   },
 };

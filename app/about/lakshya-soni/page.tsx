@@ -21,7 +21,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/lakshyasoni/';
 export const metadata: Metadata = {
   title: { absolute: 'Lakshya Soni, Founder of EchoPulse Media' },
   description:
-    'Lakshya Soni is the founder and owner of EchoPulse Media, a growth partner for founders and businesses in Bhopal, India. Background, facts, work and contact.',
+    'Lakshya Soni founded EchoPulse Media in 2025 and runs it from Bhopal, India. Background, the work Lakshya does on every account, and how to get in touch.',
   alternates: { canonical: `${SITE_URL}/about/lakshya-soni` },
   openGraph: {
     title: 'Lakshya Soni, Founder of EchoPulse Media',

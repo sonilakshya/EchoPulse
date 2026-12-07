@@ -51,7 +51,10 @@ const HUB = serviceContent.hub;
  */
 const H1 = 'Done-for-you content, marketing and software';
 const PAGE_TITLE = 'Services | EchoPulse Media';
-const DESCRIPTION = `Video, LinkedIn posts, blogs, ads, websites, SEO and AI search, automations and software for founders and business owners. Plans from ${PRESENCE.priceLabel} a month.`;
+// Brand SERP pass, 7 Dec 2026: says what EchoPulse Media does, no price or
+// offer, since this is a likely sitelink under the brand result. 147 chars.
+const DESCRIPTION =
+  'What EchoPulse Media does: video editing, LinkedIn and social posts, blogs, ad creative, websites, automations, custom software, SEO and AI search.';
 const HUB_FAQ = HUB?.faq ?? [];
 
 /** The hub entry in the shape the shared service sections render. */

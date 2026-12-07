@@ -5,8 +5,10 @@ import { wallClips, youtubeWallClips } from '@/lib/videos';
 
 const SITE_URL = 'https://echopulse.media';
 const canonical = `${SITE_URL}/work`;
+// Brand SERP pass, 7 Dec 2026: the old line ended on mouse instructions,
+// which mean nothing in a search result or on a phone. 152 chars.
 const DESCRIPTION =
-  'Every edit in one wall: listing reels, founder videos, podcast clips and brand films cut by EchoPulse Media. Move your mouse to explore, click to watch.';
+  'Video edits by EchoPulse Media in one place: listing reels, founder videos, podcast clips, YouTube long-form and brand films, each playable on the page.';
 
 export const metadata: Metadata = {
   title: { absolute: 'Our Work | EchoPulse Media' },

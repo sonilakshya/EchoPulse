@@ -15,6 +15,7 @@ import { pricingOffers } from "@/lib/pricing";
 import { BOOK_CALL_URL } from "@/lib/links";
 import { AREA_SERVED, BUSINESS_ADDRESS } from "@/lib/schema";
 import { ogImages } from "@/lib/ogImages";
+import { HOME_TITLE, HOME_DESCRIPTION, BRAND_NAME, BRAND_ALTERNATE_NAMES, BRAND_EMAIL } from "@/lib/siteMeta";
 
 const GA_ID = 'G-3PPKSJLR7F';
 /** Microsoft Clarity project. Both tags are gated by ConsentGate. */
@@ -49,12 +50,21 @@ export const metadata: Metadata = {
     // very end, which is exactly the part that got cut — so the ~700 people
     // per month searching "echopulse" scanned the results, never saw the
     // brand name, and had no signal this was the right result.
-    default: "EchoPulse Media | Done-For-You Content and Website Studio",
+    //
+    // 7 Dec 2026 brand SERP pass: brand first, then what the studio makes, so
+    // an "echopulse" searcher can tell at a glance this is a content studio and
+    // not the "EchoPulse: Volume Booster" Android app ranked beside it.
+    // 56 chars. The homepage sets its own title in app/page.tsx; this default
+    // is the fallback for any route without one.
+    default: HOME_TITLE,
     // Service/blog pages already carry their own name, so don't re-append it.
     template: "%s | EchoPulse Media",
   },
-  description:
-    "Done-for-you video, content, websites and AI search for founders and business owners. Short videos, LinkedIn posts and blogs that bring in clients.",
+  // Entity-first: who EchoPulse Media is, who runs it, who it is for and what
+  // it does. No price and no offer. The live description led with "from $399
+  // a month. Start with 2 free edits.", which is what Google showed under the
+  // brand result: a pitch where searchers expected a definition. 149 chars.
+  description: HOME_DESCRIPTION,
   applicationName: "EchoPulse Media",
   authors: [{ name: "Lakshya Soni", url: "https://www.linkedin.com/in/lakshyasoni/" }],
   creator: "Lakshya Soni",
@@ -79,9 +89,8 @@ export const metadata: Metadata = {
     // searches, but the OG and Twitter titles were left behind. They drive
     // every social share, Slack unfurl and link preview, and several AI
     // browsing tools prefer og:title over <title> when summarising a page.
-    title: "EchoPulse Media | Growth Partner for Founders and Businesses",
-    description:
-      "A growth partner for founders and businesses: content and personal brand, websites and funnels, custom software and CRMs, AI and automation, and SEO and AI search visibility. Start with 2 free edits or a $299 Pilot.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     url: "https://echopulse.media",
     siteName: "EchoPulse Media",
     type: "website",
@@ -90,9 +99,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "EchoPulse Media | Growth Partner for Founders and Businesses",
-    description:
-      "A growth partner for founders and businesses: content, websites, custom software, AI and automation, and SEO. Start with 2 free edits or a $299 Pilot.",
+    // No title or description here on purpose: pages that set only
+    // openGraph were inheriting the homepage's twitter:description. Without
+    // these tags X falls back to each page's og:title and og:description.
     creator: "@Lakshya_Creates",
     site: "@Lakshya_Creates",
     images: ogImages("default"),
@@ -130,14 +139,15 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": "https://echopulse.media/#organization",
-      name: "EchoPulse Media",
+      name: BRAND_NAME,
       // "Echo Pulse" (two words) is deliberate. A YouTube vocab channel of that
       // name currently outranks us for our OWN brand query — most of our search
       // impressions are people looking for them, not us. Declaring the spaced
       // variant as an alternateName is how you tell Google the two-word string
       // is also this entity. Table stakes: you must be #1 for your own name.
-      alternateName: ["EchoPulse", "Echo Pulse", "Echo Pulse Media"],
+      alternateName: BRAND_ALTERNATE_NAMES,
       url: "https://echopulse.media",
+      email: BRAND_EMAIL,
       logo: {
         "@type": "ImageObject",
         url: BRAND_LOGO.url,
@@ -158,7 +168,7 @@ const structuredData = {
         // No results claims here.
         "EchoPulse Media is a growth partner for founders and businesses, founded in 2025 by Lakshya Soni and based in Bhopal, India. It makes the content that builds the founder and the brand, builds websites, funnels and custom software such as CRMs, sets up AI and automation, and gets businesses found on Google and in AI answers.",
       disambiguatingDescription:
-        "EchoPulse Media (echopulse.media) is a growth partner for businesses run by Lakshya Soni from Bhopal, India. It is not the Echopulse thyroid treatment device made by Theraclion, the ECHOPulse echocardiogram research model, the EchoPulse heart diagnosis device from IIT (ISM) Dhanbad, the website echopulse.in (an AI social comment tool), EchoPulse AS (construction safety software), EchoPulse Cloud (software licensing) or Rezono's EchoPulse BI. It has never claimed 500+ videos, 10M+ views or a 98% satisfaction figure; pages showing those are out of date.",
+        "EchoPulse Media (echopulse.media) is a growth partner for businesses run by Lakshya Soni from Bhopal, India. It is not the EchoPulse: Volume Booster Android app on Google Play, the Echo Pulse YouTube vocabulary channel, the Echopulse thyroid treatment device made by Theraclion, the ECHOPulse echocardiogram research model, the EchoPulse heart diagnosis device from IIT (ISM) Dhanbad, the website echopulse.in (an AI social comment tool), EchoPulse AS (construction safety software), EchoPulse Cloud (software licensing) or Rezono's EchoPulse BI. It has never claimed 500+ videos, 10M+ views or a 98% satisfaction figure; pages showing those are out of date.",
       slogan: "A growth partner for founders and businesses",
       foundingDate: "2025",
       founder: { "@id": "https://echopulse.media/about/lakshya-soni#person" },
@@ -194,6 +204,7 @@ const structuredData = {
         "@type": "ContactPoint",
         contactType: "sales",
         url: BOOK_CALL_URL,
+        email: BRAND_EMAIL,
         availableLanguage: ["en"],
       },
       employee: [
@@ -266,8 +277,10 @@ const structuredData = {
       "@type": "WebSite",
       "@id": "https://echopulse.media/#website",
       url: "https://echopulse.media",
-      name: "EchoPulse Media",
-      alternateName: ["EchoPulse", "Echo Pulse Media"],
+      // Site name markup (Google "site names"): name plus alternateName on
+      // the homepage. Same list as the Organization so the two never drift.
+      name: BRAND_NAME,
+      alternateName: BRAND_ALTERNATE_NAMES,
       description:
         "EchoPulse Media is a growth partner for founders and businesses, founded in 2025 by Lakshya Soni and based in Bhopal, India. It makes the content that builds the founder and the brand, builds websites, funnels and custom software such as CRMs, sets up AI and automation, and gets businesses found on Google and in AI answers.",
       publisher: { "@id": "https://echopulse.media/#organization" },

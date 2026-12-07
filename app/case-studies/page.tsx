@@ -8,10 +8,10 @@ const SITE_URL = 'https://echopulse.media';
 const canonical = `${SITE_URL}/case-studies`;
 
 const META_DESCRIPTION =
-  'Client work with named companies and live URLs you can check: a search engagement, a website rebuild, and an operating system for a multi-outlet laundry chain.';
+  'EchoPulse Media case studies with named clients and live URLs: MagicBNB search and AI search growth, and the Whites & Brights operating system and app.';
 
 export const metadata: Metadata = {
-  title: 'Case Studies',
+  title: { absolute: 'Case Studies | EchoPulse Media' },
   description: META_DESCRIPTION,
   alternates: { canonical },
   openGraph: {
