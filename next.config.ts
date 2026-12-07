@@ -27,7 +27,13 @@ const nextConfig: NextConfig = {
   // delivery) and `player.cloudinary.com` (embed player) up-front so a
   // future next/image swap doesn't fail the Vercel build.
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: two formats meant every image was transformed twice against
+    // Vercel's free 5,000 transformations a month. Sanity images bypass the
+    // optimizer entirely (components/SmartImage.tsx).
+    formats: ["image/webp"],
+    // Keep optimized copies for 31 days so the same image is not re-made.
+    // Changed images get a new filename, so a long cache is safe here.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       { protocol: "https", hostname: "cdn.jsdelivr.net" },        // Twemoji
       { protocol: "https", hostname: "emojicdn.elk.sh" },         // Apple emoji proxy

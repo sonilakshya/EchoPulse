@@ -4,7 +4,7 @@ import { formatPostDate } from '@/lib/formatDate';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { track } from '@/lib/analytics';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/SmartImage';
 
 /**
  * Post shape the index client needs. The server precomputes `resolvedCategory`
