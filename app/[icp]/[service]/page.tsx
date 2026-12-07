@@ -32,7 +32,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { icp, service } = await params;
   const page = getNichePage(icp, service);
   if (!page) return {};
-  const canonical = `${SITE_URL}/${page.icp}/${page.service}`;
+  // A page whose intent another page owns points its canonical there
+  // (lib/nicheServiceData.ts `canonicalPath`).
+  const canonical = `${SITE_URL}${page.canonicalPath ?? `/${page.icp}/${page.service}`}`;
   // `absolute` opts out of the root "%s | EchoPulse Media" template so the tag
   // stays under 60 characters. The short brand suffix is added only if it fits.
   const withBrand = `${page.metaTitle} | EchoPulse`;

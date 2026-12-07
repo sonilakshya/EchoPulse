@@ -276,9 +276,13 @@ export const serviceContent: Record<string, ServiceContent> = {
   // VIDEO EDITING
   // ─────────────────────────────────────────────────────────────────────────
   'video-editing': {
-    title: 'Video Editing for Founders, 2 Free Edits | EchoPulse',
+    // 7 Dec 2026 ranking diagnosis: the old title "Video Editing for Founders"
+    // was word for word the title of /founders/video-editing, so the two pages
+    // competed for one query. This page now owns the head term "video editing
+    // services"; the niche page keeps "for founders".
+    title: 'Video Editing Services, 2 Free Edits in 48 Hours | EchoPulse',
     metaDescription: `Video editing for founders, coaches and agents: Reels, Shorts, YouTube and podcast edits with captions and hooks. 2 free edits in 48 hours, then from ${PI}.`,
-    h1: 'Video editing for founders, coaches and real estate agents',
+    h1: 'Video editing services for founders, coaches and real estate agents',
     quickAnswer: [
       'Video editing here means we cut your raw footage into finished Reels, TikToks, Shorts, YouTube videos, podcast episodes and listing tours, with captions, hooks, pacing and music done.',
       `It is for founders, business owners, coaches and real estate agents who already record, and it starts with 2 free edits back in 48 hours, then a ${PI} Pilot or ${P} a month.`,
@@ -363,9 +367,13 @@ export const serviceContent: Record<string, ServiceContent> = {
   // LINKEDIN GHOSTWRITING
   // ─────────────────────────────────────────────────────────────────────────
   'linkedin-ghostwriting': {
-    title: 'LinkedIn Ghostwriting Services for Founders | EchoPulse',
+    // 7 Dec 2026 ranking diagnosis: "LinkedIn Ghostwriting Services for
+    // Founders" competed with /founders/linkedin-ghostwriting ("LinkedIn
+    // Ghostwriting for Founders"). This page owns "LinkedIn ghostwriting
+    // services"; the niche page keeps "for founders".
+    title: 'LinkedIn Ghostwriting Services in Your Own Voice | EchoPulse',
     metaDescription: `LinkedIn ghostwriting for founders and business owners, written from your own recorded words so it sounds like you. You approve every post. From ${PI}.`,
-    h1: 'LinkedIn ghostwriting for founders and business owners',
+    h1: 'LinkedIn ghostwriting services, written in your own voice',
     quickAnswer: [
       'LinkedIn ghostwriting means someone writes the posts and carousels that publish under your name; we write them from your own words, recorded on a strategy session or weekly calls, and you approve each one first.',
       `It is for founders, business owners and business coaches with real opinions and stories but no time to write, and it starts with the ${PI} 14-day Pilot (2 posts) or ${P} a month for 8 posts.`,

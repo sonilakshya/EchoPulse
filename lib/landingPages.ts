@@ -628,7 +628,7 @@ export const PERSONAL_BRANDING: LandingPage = {
     items: [
       { href: '/pricing', label: 'Every plan and price', body: `The ${PI} Pilot, Presence Engine at ${P} a month and Growth at ${G} a month, with full scope.` },
       { href: '/services/personal-branding', label: 'How the personal branding service works', body: 'The process, the deliverables and the questions founders ask.' },
-      { href: '/founders/personal-branding', label: 'Personal branding for founders', body: 'What we make for founders, from LinkedIn posts to short videos.' },
+      { href: '/founders/linkedin-ghostwriting', label: 'LinkedIn ghostwriting for founders', body: 'Posts and carousels written from your own recorded words, approved by you.' },
       { href: '/pilot', label: `The ${PI} Pilot`, body: '14 days of real work on your brand before any monthly plan.' },
       { href: '/blog/how-much-does-a-personal-branding-agency-cost', label: 'What a personal branding agency costs', body: 'What personal branding agencies charge, and what the price buys.' },
       { href: '/blog/how-to-choose-a-personal-branding-agency', label: 'How to choose a personal branding agency', body: 'What to check before you sign with one.' },

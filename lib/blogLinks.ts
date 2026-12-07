@@ -129,6 +129,8 @@ export function audienceFor(
 export function nichePageFor(icp: string, service: string, slug?: string): string {
   const offer = offerPageFor(service, slug);
   if (offer) return offer.href;
+  const owner = CANONICAL_OWNER[`${icp}/${service}`];
+  if (owner) return owner.href;
   return NICHE_INDEX.some((e) => e.icp === icp && e.service === service) ? `/${icp}/${service}` : `/${icp}`;
 }
 
@@ -145,10 +147,21 @@ export function offerPageFor(service: string, slug?: string): { href: string; la
   return null;
 }
 
+/**
+ * Niche pages whose search intent another page owns (their canonical points
+ * there, see `canonicalPath` in lib/nicheServiceData.ts). Posts link straight
+ * to the owner so internal links and the canonical agree.
+ */
+const CANONICAL_OWNER: Record<string, { href: string; label: string }> = {
+  'founders/personal-branding': { href: '/services/personal-branding', label: 'personal branding services for founders' },
+};
+
 /** Link text to go with nichePageFor: the niche page's own H1, or the audience. */
 export function nicheLinkLabel(icp: IcpKey, service: string, slug?: string): string {
   const offer = offerPageFor(service, slug);
   if (offer) return offer.label;
+  const owner = CANONICAL_OWNER[`${icp}/${service}`];
+  if (owner) return owner.label;
   const hit = NICHE_INDEX.find((e) => e.icp === icp && e.service === service);
   if (!hit) return `how we work with ${ICP_LABEL[icp]}`;
   // Sentence-internal: lower the first letter unless the H1 opens with a name.

@@ -95,6 +95,13 @@ export interface NichePage {
   serviceLink?: { href: string; label: string };
   /** Extra links under "On this site". */
   extraLinks?: { href: string; label: string }[];
+  /**
+   * Set when another page owns this page's search intent. The page stays up
+   * for readers and links, but its canonical points at `canonicalPath` and it
+   * is left out of the sitemap, so Google ranks one page for the query
+   * instead of splitting signals between two near-identical ones.
+   */
+  canonicalPath?: string;
 }
 
 // Short handles so the copy below reads naturally and every number stays tied
@@ -948,6 +955,12 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     serviceLink: { href: '/services/personal-branding', label: 'How the personal branding service works' },
     extraLinks: [{ href: '/services/linkedin-ghostwriting', label: 'LinkedIn ghostwriting on its own' }, { href: '/pilot', label: `The ${PILOT_P} Pilot in detail` }],
+    // Ranking diagnosis, 7 Dec 2026: this page and /services/personal-branding
+    // ("Personal Branding Services for Founders", H1 "Personal branding for
+    // founders and business owners") target the same query with the same
+    // scope, and blog posts linked both with the same anchor. One page owns
+    // the intent: the service page. See content/blog-data/_page-audit/ranking-diagnosis.md.
+    canonicalPath: '/services/personal-branding',
   },
 
   // ─────────────────────────────────────────────────────────────────────────

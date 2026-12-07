@@ -249,7 +249,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Niche-plus-service pages (/real-estate/video-editing and 11 more). Only the
   // combinations listed in lib/nicheServiceData.ts exist; every other
   // /[icp]/[service] path 404s.
-  const nicheRoutes: MetadataRoute.Sitemap = NICHE_PAGES.map((p) => ({
+  // A page canonicalised to another URL stays out: a sitemap lists canonicals only.
+  const nicheRoutes: MetadataRoute.Sitemap = NICHE_PAGES.filter((p) => !p.canonicalPath).map((p) => ({
     url: `${SITE_URL}/${p.icp}/${p.service}`,
     lastModified: new Date(NICHE_PAGES_UPDATED_ISO),
     changeFrequency: 'monthly',

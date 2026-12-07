@@ -99,6 +99,20 @@ type Entry = {
   compare?: { href: string; anchor: string };
   /** A more specific page than /services/<service>, with its own sentence. */
   page?: { href: string; copy: Copy };
+  /** One extra sentence linking a related offer page (lead, anchor, tail). */
+  also?: { lead: string; href: string; anchor: string; tail: string };
+};
+
+/**
+ * Long-form posts also point at the YouTube offer page. Before 7 Dec 2026 it
+ * had no contextual link from any post (ranking diagnosis), because no slug
+ * contains "youtube" for offerPageFor in lib/blogLinks.ts to match.
+ */
+const YOUTUBE_ALSO = {
+  lead: 'For long-form, ',
+  href: '/youtube-video-editing',
+  anchor: 'YouTube video editing',
+  tail: ' runs as its own monthly plan: long videos edited, plus the Shorts cut from them.',
 };
 
 /** Course posts point at the course offer page, not the general video page. */
@@ -115,15 +129,15 @@ const COURSE_PAGE = {
 const MAP: Record<string, Entry> = {
   'best-personal-branding-agencies': { service: 'personal-branding', fallback: 'linkedin-ghostwriting' },
   'online-course-completion-rates-real-data': { service: 'video-editing', page: COURSE_PAGE },
-  'video-editing-turnaround-time': { service: 'video-editing' },
+  'video-editing-turnaround-time': { service: 'video-editing', also: YOUTUBE_ALSO },
   'local-seo-ranking-factors-evidence': { service: 'seo-aeo', compare: COMPARE_AI },
   'ugc-ad-hook-scripts-by-product-category': { service: 'ad-creatives', compare: COMPARE_ADS },
   'best-content-agency-for-startups-2026': { service: 'blog-production' },
   'ugc-creator-rates-vs-agency-cost': { service: 'ad-creatives', compare: COMPARE_ADS },
   'course-platform-pricing-compared-2026': { service: 'websites-funnels' },
   'real-estate-video-editing-cost': { service: 'video-editing' },
-  'best-video-editing-services-for-founders': { service: 'video-editing' },
-  'video-editing-retainer-cost-per-month': { service: 'video-editing' },
+  'best-video-editing-services-for-founders': { service: 'video-editing', also: YOUTUBE_ALSO },
+  'video-editing-retainer-cost-per-month': { service: 'video-editing', also: YOUTUBE_ALSO },
   'short-form-video-editing-cost-per-video': { service: 'video-editing' },
   'meta-ad-specs-2026-sources-disagree': { service: 'ad-creatives', compare: COMPARE_ADS },
   'real-estate-social-media-marketing-cost': { service: 'video-editing' },
@@ -154,6 +168,40 @@ const MAP: Record<string, Entry> = {
   'ad-creative-subscription-published-prices': { service: 'ad-creatives', compare: COMPARE_ADS },
   'meta-andromeda-explained-2026': { service: 'ad-creatives', compare: COMPARE_ADS },
   'how-to-get-cited-by-chatgpt': { service: 'seo-aeo', compare: COMPARE_AI },
+  // 7 Dec 2026 ranking diagnosis: posts that had no contextual link to the
+  // service page they are about. /services/seo-aeo had links from 2 posts,
+  // /services/personal-branding from 4, /youtube-video-editing from none.
+  'personal-branding-agency-vs-ghostwriter': { service: 'personal-branding', fallback: 'linkedin-ghostwriting' },
+  'personal-brand-positioning-statement': { service: 'personal-branding', fallback: 'linkedin-ghostwriting' },
+  'why-founders-get-brand-positioning-wrong-2026': { service: 'personal-branding', fallback: 'linkedin-ghostwriting' },
+  'how-to-build-thought-leadership-system-high-ticket-clients-2026': { service: 'personal-branding', fallback: 'linkedin-ghostwriting' },
+  'local-seo-pricing-for-service-businesses': { service: 'seo-aeo', compare: COMPARE_AI },
+  'google-business-profile-setup-checklist': { service: 'seo-aeo', compare: COMPARE_AI },
+  'posting-content-vs-digital-presence': { service: 'seo-aeo', compare: COMPARE_AI },
+  'inbound-leads-without-cold-outreach': { service: 'seo-aeo', compare: COMPARE_AI },
+  'course-video-editing-cost-2026': { service: 'video-editing', page: COURSE_PAGE },
+  'how-to-film-an-online-course-at-home': { service: 'video-editing', page: COURSE_PAGE },
+  'course-editor-handoff-brief-template': { service: 'video-editing', page: COURSE_PAGE },
+  'cost-to-create-an-online-course-2026': { service: 'video-editing', page: COURSE_PAGE },
+  'podcast-editing-cost-2026': { service: 'video-editing', also: YOUTUBE_ALSO },
+  'turn-podcast-episode-into-clips': { service: 'video-editing' },
+  'hard-to-find-good-video-editor': { service: 'video-editing', also: YOUTUBE_ALSO },
+  'ai-real-estate-video-vs-human-editor': { service: 'video-editing' },
+  'how-to-add-captions-reels-shorts-tiktok': { service: 'video-editing' },
+  'short-form-video-hooks-for-founders': { service: 'video-editing' },
+  'ai-linkedin-tools-vs-ghostwriter-cost': { service: 'linkedin-ghostwriting' },
+  'linkedin-headline-examples-for-founders': { service: 'linkedin-ghostwriting' },
+  'linkedin-post-does-not-read-as-ai': { service: 'linkedin-ghostwriting' },
+  'linkedin-post-openers-for-founders': { service: 'linkedin-ghostwriting' },
+  'podcast-episode-into-15-linkedin-posts': { service: 'linkedin-ghostwriting' },
+  'b2b-blog-writing-cost-per-article': { service: 'blog-production' },
+  'how-to-tell-if-blog-post-written-by-ai': { service: 'blog-production' },
+  'does-ai-written-content-rank': { service: 'blog-production' },
+  'content-agency-cost-per-month': { service: 'blog-production' },
+  'done-for-you-content-agency-cost': { service: 'blog-production' },
+  'ad-creative-agency-pricing': { service: 'ad-creatives', compare: COMPARE_ADS },
+  'how-to-choose-an-ad-creative-agency': { service: 'ad-creatives', compare: COMPARE_ADS },
+  'ad-creative-testing-how-long-to-run': { service: 'ad-creatives', compare: COMPARE_ADS },
 };
 
 /** The service a post links to, after the fallback check. Exported for tests and audits. */
@@ -199,6 +247,14 @@ export default function BlogServiceLink({ slug }: { slug: string }) {
           ) : (
             '.'
           )}
+        </>
+      ) : null}
+      {entry.also ? (
+        <>
+          {' '}
+          {entry.also.lead}
+          <Link href={entry.also.href} data-track-location={`blog_also_${service}`}>{entry.also.anchor}</Link>
+          {entry.also.tail}
         </>
       ) : null}
     </p>
