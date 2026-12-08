@@ -6,7 +6,7 @@ import BlogIndexClient, { type IndexPost } from '@/components/BlogIndexClient';
 import BlogPagination from '@/components/blog/BlogPagination';
 import { getIndexPosts, pageCount, pageHref, pageRange } from '@/components/blog/blogIndex';
 import { formatPostDate } from '@/lib/formatDate';
-import { FREE_AUDIT_LABEL, FREE_AUDIT_URL, FREE_EDITS_URL } from '@/lib/links';
+import { FREE_AUDIT_LABEL, FREE_AUDIT_URL } from '@/lib/links';
 
 const SITE_URL = 'https://echopulse.media';
 
@@ -199,27 +199,15 @@ export default async function BlogIndexPage({ page }: { page: number }) {
               <h2 id="bio-h" className="bio-h2">
                 Want this done <span className="bih-o">for you?</span>
               </h2>
-              <p className="bio-text">
-                EchoPulse Media makes the videos, posts, blogs and website, and gets you found on Google and
-                in AI answers. See <Link href="/services" data-track-location="blog_index_outro">what we do</Link> and{' '}
-                <Link href="/pricing" data-track-location="blog_index_outro">pricing</Link>.
-              </p>
+              <p className="bio-text">See what&apos;s costing you clients online. Free audit, done by hand.</p>
             </div>
             <div className="bio-act">
-              <p className="bio-act-text">
-                Lakshya checks what ChatGPT and Google show when buyers look for what you sell, plus your
-                website and socials, then walks you through it live.
-              </p>
               <Link href={FREE_AUDIT_URL} className="bio-btn" data-track-location="blog_index_outro_audit" data-cursor-hover>
                 {FREE_AUDIT_LABEL}
                 <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" />
                 </svg>
               </Link>
-              <p className="bio-alt">
-                Or <Link href={FREE_EDITS_URL} data-track-location="blog_index_outro_edits">get 2 free edits</Link> of
-                footage you already have.
-              </p>
             </div>
           </aside>
         </div>
@@ -258,7 +246,7 @@ export default async function BlogIndexPage({ page }: { page: number }) {
 
           /* Closing block: the dark card, one orange button. */
           .bio {
-            display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end;
+            display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center;
             margin-top: 24px; padding: 56px 56px; border-radius: 28px;
             background: #0C0C0B; color: #F2EEE7; box-shadow: 0 18px 44px rgba(232,84,26,0.08);
           }
@@ -269,8 +257,7 @@ export default async function BlogIndexPage({ page }: { page: number }) {
           .bio-text { margin: 0; font-size: 17px; line-height: 1.6; color: rgba(242,238,231,0.78); max-width: 52ch; }
           .bio a { color: #F2EEE7; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(232,84,26,0.7); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
           .bio a:hover { text-decoration-color: #E8541A; }
-          .bio-act { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-          .bio-act-text { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(242,238,231,0.78); }
+          .bio-act { display: flex; justify-content: flex-end; }
           .bio .bio-btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px;
             border-radius: 999px; background: #E8541A; color: #fff; text-decoration: none;
@@ -280,7 +267,6 @@ export default async function BlogIndexPage({ page }: { page: number }) {
           .bio .bio-btn:hover { background: #D14812; }
           .bio .bio-btn:hover svg { transform: translateX(3px); }
           .bio .bio-btn:focus-visible { outline: 2px solid #F2EEE7; outline-offset: 3px; }
-          .bio-alt { margin: 0; font-size: 15px; color: rgba(242,238,231,0.62); }
 
           @media (max-width: 1100px) {
             .blog-inner { padding: 0 32px; }
