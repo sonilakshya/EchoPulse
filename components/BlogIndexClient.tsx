@@ -389,7 +389,6 @@ function TopicCard({
 export default function BlogIndexClient({
   posts,
   page,
-  totalPages,
   start,
   end,
   hero,
@@ -709,7 +708,6 @@ export default function BlogIndexClient({
           </div>
           <span className="bx-count" aria-live="polite">
             {filtered ? filtered.length : posts.length} {(filtered ? filtered.length : posts.length) === 1 ? 'post' : 'posts'}
-            {!filtered && totalPages > 1 ? ` · Page ${page} of ${totalPages}` : null}
           </span>
         </div>
 
