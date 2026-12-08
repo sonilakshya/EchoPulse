@@ -7,12 +7,12 @@ import { useInitialGeo } from '@/components/GeoProvider';
  * Geo + pricing detection.
  *
  * Architecture (inspired by Stripe / Linear / Notion):
- *   1. proxy.ts reads the platform geo headers on a visitor's first page
- *      request and writes them into the ep_geo cookie (30 days).
+ *   1. (Removed Dec 2026) proxy.ts and the ep_geo cookie. Prices are USD
+ *      everywhere, so the only use of region is the consent banner.
  *   2. The root layout no longer reads geo on the server (that made every
  *      page dynamic), so <GeoProvider> always passes nulls.
- *   3. This hook therefore runs the client path: ep_geo cookie -> timezone
- *      guess -> ipapi.co (which then writes the cookie itself).
+ *   3. This hook therefore uses the browser time zone only (formerly cookie -> timezone
+ *      guess -> ipapi.co, which then wrote the cookie).
  *
  * Pricing model: hand-tuned per market, not raw FX.
  *
@@ -222,73 +222,27 @@ function regionFromTimezone(): Region {
   } catch { return 'OTHER'; }
 }
 
-const COOKIE_NAME = 'ep_geo';
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
-
-function readGeoCookie(): { country: string | null; city: string | null } | null {
-  if (typeof document === 'undefined') return null;
-  const m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_NAME + '=([^;]+)'));
-  if (!m) return null;
-  try {
-    let decoded = decodeURIComponent(m[1]);
-    // Cookies written by the old middleware were encoded twice
-    // (`US%257CCity`). Undo the second layer so those 30-day cookies still
-    // resolve to the right country instead of region OTHER.
-    if (!decoded.includes('|') && /%7C/i.test(decoded)) decoded = decodeURIComponent(decoded);
-    const [country, city] = decoded.split('|');
-    return { country: country || null, city: city || null };
-  } catch { return null; }
-}
-
-function writeGeoCookie(country: string | null, city: string | null): void {
-  if (typeof document === 'undefined') return;
-  const val = encodeURIComponent(`${country || ''}|${city || ''}`);
-  document.cookie = `${COOKIE_NAME}=${val}; Max-Age=${COOKIE_MAX_AGE}; Path=/; SameSite=Lax`;
-}
-
-async function fetchGeoFromIp(signal: AbortSignal): Promise<{ country: string | null; city: string | null } | null> {
-  try {
-    const res = await fetch('https://ipapi.co/json/', { signal });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { country_code?: string; city?: string };
-    return { country: data.country_code ?? null, city: data.city ?? null };
-  } catch { return null; }
-}
-
 export function useGeoPrice(): GeoPricing {
   const { initialCountry, initialCity } = useInitialGeo();
   const hasServerGeo = initialCountry !== null;
 
   const [region, setRegion] = useState<Region>(countryToRegion(initialCountry));
-  const [country, setCountry] = useState<string | null>(initialCountry);
-  const [city, setCity] = useState<string | null>(initialCity);
+  const [country] = useState<string | null>(initialCountry);
+  const [city] = useState<string | null>(initialCity);
   const [ready, setReady] = useState(hasServerGeo);
 
   useEffect(() => {
     if (hasServerGeo) return;
-    const ctrl = new AbortController();
+    // Region only decides whether the consent banner shows (prices are USD
+    // everywhere). The browser's time zone is enough for that, so there is
+    // no cookie, no middleware and no third-party IP lookup.
+    let cancelled = false;
     queueMicrotask(() => {
-      if (ctrl.signal.aborted) return;
-      const cookie = readGeoCookie();
-      if (cookie && cookie.country) {
-        setCountry(cookie.country);
-        setCity(cookie.city);
-        setRegion(countryToRegion(cookie.country));
-        setReady(true);
-        return;
-      }
+      if (cancelled) return;
       setRegion(regionFromTimezone());
       setReady(true);
-      void (async () => {
-        const geo = await fetchGeoFromIp(ctrl.signal);
-        if (!geo || ctrl.signal.aborted) return;
-        writeGeoCookie(geo.country, geo.city);
-        setCountry(geo.country);
-        setCity(geo.city);
-        setRegion(countryToRegion(geo.country));
-      })();
     });
-    return () => ctrl.abort();
+    return () => { cancelled = true; };
   }, [hasServerGeo]);
 
   const data = PRICING_BY_REGION[region];

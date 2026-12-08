@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { useGeoPrice } from '@/lib/useGeoPrice';
 import { type BookablePlanKey } from '@/lib/links';
 import { trackPlanSelect } from '@/lib/analytics';
 import { PRICING_CARDS, PROMISES, type Plan } from '@/lib/pricing';
@@ -76,7 +75,6 @@ function useMobilePricingDots() {
 export type PricingCopy = Partial<Record<Plan['key'], string[]>>;
 
 export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } = {}) {
-  const { countryLabel, ready } = useGeoPrice();
   // (Old `mobileSelectedTier` picker state was removed when the mobile UX
   // changed from a tier-picker row to a horizontal swipe carousel. Cards
   // are equal-weight peers in the carousel — none is "selected" globally.)
@@ -178,17 +176,6 @@ export default function Pricing({ pricingCopy }: { pricingCopy?: PricingCopy } =
             <Link href="/pricing" className="pricing-full-link" data-track-location="home_pricing_full" style={{ color: '#0C0C0B', fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#E8541A', textDecorationThickness: '2px', textUnderlineOffset: '4px' }}>See full pricing</Link>
           </motion.p>
 
-          {/* Region indicator */}
-          <motion.div
-            className="pricing-region"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: ready ? 1 : 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 12px', background: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.85)', borderRadius: '100px', fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.3px', color: '#6E6B63', marginBottom: '28px' }}
-          >
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981', display: 'inline-block', flexShrink: 0 }} />
-            Showing {countryLabel}. Same price and scope worldwide. Start with 2 free edits, no card.
-          </motion.div>
 
           {/* ── Mobile-only swipeable pricing carousel ─────────────────
              Reference: workout-analytics card with a BEST VALUE badge,

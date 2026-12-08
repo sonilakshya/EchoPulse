@@ -15,8 +15,7 @@ import Footer from '@/components/Footer';
  * Everything stated here is checked against the code that does it:
  *   - components/ConsentGate.tsx: GA4 and Clarity load only after "Allow".
  *   - lib/consent.ts: the choice is stored in localStorage, not a cookie.
- *   - proxy.ts (and lib/useGeoPrice.ts as fallback): ep_geo cookie, 30 days,
- *     country and city only.
+ *   - (removed Dec 2026) the ep_geo cookie and proxy.ts; region now comes from the time zone,
  *   - app/api/*: forms go to Asana, Slack and Resend; payments to Razorpay
  *     or Dodo Payments; bookings to Cal.com.
  * If one of those changes, change the matching section here.
@@ -26,7 +25,7 @@ import Footer from '@/components/Footer';
 
 const SITE_URL = 'https://echopulse.media';
 const CONTACT_EMAIL = 'support@echopulse.media';
-const LAST_UPDATED = '10 November 2026';
+const LAST_UPDATED = '8 December 2026';
 const LAST_UPDATED_ISO = '2026-11-10';
 
 export const metadata: Metadata = {
@@ -192,9 +191,9 @@ export default function PrivacyPage() {
               server. To change it, clear site data for echopulse.media and the banner will ask
               again. To opt out from anywhere: turn on Global Privacy Control in your browser (we
               honour it and load nothing), block the domains googletagmanager.com and clarity.ms,
-              or email us and we will delete any session recordings tied to your visit. Your
-              region is read from the <code>ep_geo</code> cookie described below, never from your
-              identity.
+              or email us and we will delete any session recordings tied to your visit. Whether
+              the banner shows is decided from your browser&apos;s time zone, never from your
+              identity, and nothing about it is stored.
             </p>
             <p>
               Google and Microsoft process this data on their own terms, with IP anonymisation
@@ -215,16 +214,6 @@ export default function PrivacyPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><code>ep_geo</code></td>
-                  <td>echopulse.media</td>
-                  <td>
-                    Stores your country and city as detected from your IP by the hosting platform,
-                    so pages can show the right region without detecting it again. It holds no
-                    identifier.
-                  </td>
-                  <td>30 days</td>
-                </tr>
                 <tr>
                   <td><code>_ga</code>, <code>_ga_*</code></td>
                   <td>Google Analytics</td>

@@ -306,7 +306,7 @@ export default function RootLayout({
   // so the 150-URL site had no CDN cache and the blog's `revalidate = 60` did
   // nothing. Tier prices are flat USD worldwide (lib/pricing.ts) and only the
   // /order flow localizes, which useGeoPrice already does on the client from
-  // the ep_geo cookie or a timezone fallback. Pages are static/ISR again.
+  // the browser time zone. Pages are static/ISR again.
   const country: string | null = null;
   const city: string | null = null;
 

@@ -29,14 +29,15 @@ const SITE_URL = 'https://echopulse.media';
  * revalidateTag(SANITY_TAG), so a new post is in the sitemap on the next fetch
  * after publishing. The day is only the safety net for a missed webhook.
  *
- * The homepage's lastModified is `new Date()`, which now means "when this
- * sitemap was last regenerated" rather than "this request".
+ * The homepage's lastModified is the later of HOME_UPDATED and the newest
+ * post (the homepage lists the latest posts), never "now": Google only trusts
+ * lastmod when it reflects real changes.
  */
 export const revalidate = 3600;
 
 /** Fixed dates for pages that change by hand. Bump when the page changes. */
 const TERMS_UPDATED = new Date('2026-05-28');
-const PRIVACY_UPDATED = new Date('2026-11-10');
+const PRIVACY_UPDATED = new Date('2026-12-08');
 const PRICING_UPDATED = new Date(PRICES_UPDATED_ISO);
 /**
  * The rest of the static pages. Only the homepage keeps `new Date()`: it is
@@ -46,6 +47,8 @@ const PRICING_UPDATED = new Date(PRICES_UPDATED_ISO);
  */
 const STATIC_PAGES_UPDATED = new Date('2026-11-10');
 const BRAND_PAGE_UPDATED = new Date('2026-11-10');
+/** Bump when a release changes the homepage itself. */
+const HOME_UPDATED = new Date('2026-12-08');
 
 type SitemapPost = {
   slug: string;
@@ -73,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const home: MetadataRoute.Sitemap[number] = {
     url: SITE_URL,
-    lastModified: now,
+    lastModified: HOME_UPDATED,
     changeFrequency: 'weekly',
     priority: 1.0,
     // Image sitemap entries: the brand logo and the founder photo, under file
@@ -334,6 +337,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .map((p) => (p.lastModified instanceof Date ? p.lastModified.getTime() : 0))
     .reduce((a, b) => Math.max(a, b), 0);
   if (newest > 0) blogIndex.lastModified = new Date(newest);
+  if (newest > HOME_UPDATED.getTime()) home.lastModified = new Date(newest);
 
   // /blog/page/2 onwards: the rest of the blog index, the only crawl path to
   // older posts besides this file. Page count and page contents come from the
