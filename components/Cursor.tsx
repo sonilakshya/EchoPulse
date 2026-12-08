@@ -43,10 +43,6 @@ export default function Cursor() {
     // in the middle of the screen before the visitor touches the mouse.
     dot.style.opacity = '0';
     ring.style.opacity = '0';
-    // Snap positions to whole device pixels: fractional positions blur the
-    // 1.5px ring edge, most visibly on Windows at 125% or 150% scaling.
-    const dpr = window.devicePixelRatio || 1;
-    const px = (v: number) => Math.round(v * dpr) / dpr;
     // The ring is drawn at its hover size (44px) and scaled DOWN at rest.
     // Scaling down stays sharp; scaling a 28px ring up blurred it on hover.
     const REST = 28 / 44;
@@ -94,16 +90,14 @@ export default function Cursor() {
         // frame-rate independent so 120 Hz screens do not make it lag more.
         const now = performance.now();
         const dt = Math.min(64, now - (last || now)); last = now;
-        const k = 1 - Math.pow(1 - 0.5, dt / 16.67);
+        const k = 1 - Math.pow(1 - 0.35, dt / 16.67);
         dx = mx; dy = my;
         rx += (mx - rx) * k; ry += (my - ry) * k;
-        dot.style.transform = `translate3d(${px(dx - 4)}px,${px(dy - 4)}px,0)`;
+        dot.style.transform = `translate3d(${dx - 4}px,${dy - 4}px,0)`;
         // Ring grows on hover via scale in the same transform write, so no
         // width/height transition forces layout while the pointer moves.
-        sc += ((hover ? 1 : REST) - sc) * (1 - Math.pow(1 - 0.3, dt / 16.67));
-        // Snap to the target once close, so the ring settles on whole pixels.
-        if (Math.abs(mx - rx) < 0.3 && Math.abs(my - ry) < 0.3) { rx = mx; ry = my; }
-        ring.style.transform = `translate3d(${px(rx - 22)}px,${px(ry - 22)}px,0) scale(${sc.toFixed(3)})`;
+        sc += ((hover ? 1 : REST) - sc) * (1 - Math.pow(1 - 0.22, dt / 16.67));
+        ring.style.transform = `translate3d(${rx - 22}px,${ry - 22}px,0) scale(${sc.toFixed(3)})`;
         if (++fc % 6 === 0) probe();
       } catch {
         /* one bad frame shouldn't stop the cursor — keep ticking */
@@ -135,7 +129,7 @@ export default function Cursor() {
 
     const move = (e: MouseEvent) => {
       mx = e.clientX; my = e.clientY; moved = true;
-      dot.style.transform = `translate3d(${px(mx - 4)}px,${px(my - 4)}px,0)`;
+      dot.style.transform = `translate3d(${mx - 4}px,${my - 4}px,0)`;
       if (snap) { snap = false; dx = mx; dy = my; rx = mx; ry = my; }
       // Defensive: any real movement that isn't over a text input restores
       // the cursor. Cheap (string compares only when opacity is actually 0).

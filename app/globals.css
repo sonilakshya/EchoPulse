@@ -688,13 +688,8 @@ html.lenis, html.lenis body {
   overscroll-behavior: contain;
 }
 
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
+/* No .lenis-stopped lock rule (it once froze the page) and no iframe
+   pointer-events rule (it would block the Cal.com calendar). */
 
 /* ── KILL THE BLINKING CARET EVERYWHERE ──
    `cursor: none` hides the OS cursor, but browsers still draw a text caret

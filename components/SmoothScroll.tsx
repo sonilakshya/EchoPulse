@@ -1,9 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import Lenis from 'lenis';
 
 /**
- * SmoothScroll — Lenis-based smooth-scroll wrapper, now DISABLED.
+ * SmoothScroll — Lenis smooth scroll (re-enabled safely, see below) plus
+ * a guard that clears stray scroll locks.
+ *
+ * History: it was DISABLED for a while.
  *
  * Why disabled:
  *   Lenis kept getting wedged in a `.lenis-stopped` state — a CSS rule in
@@ -22,6 +26,37 @@ import { useEffect } from 'react';
  * have been left on <html> from a previous Lenis session (hot reload, etc.).
  */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+  // Smooth (inertial) wheel scrolling, desktop mouse only.
+  //
+  // Lenis is back, set up so the old "page will not scroll" bug cannot
+  // return: this code never calls lenis.stop(), and the CSS rule that locked
+  // the page on `.lenis-stopped` is gone from globals.css. When a modal locks
+  // the page (body overflow hidden or .modal-open), Lenis steps aside and the
+  // browser handles the wheel natively. Iframes (Cal.com), [data-lenis-prevent]
+  // panels, open dialogs and nested scroll areas scroll natively too. Touch
+  // screens and reduced-motion users keep plain native scrolling.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const body = document.body;
+    const locked = () =>
+      body.classList.contains('modal-open') ||
+      body.style.overflow === 'hidden' ||
+      document.documentElement.style.overflow === 'hidden';
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.11,
+      anchors: true,
+      allowNestedScroll: true,
+      prevent: (node: HTMLElement) =>
+        node.nodeName === 'IFRAME' ||
+        !!node.closest?.('[data-lenis-prevent],[aria-modal="true"],[role="dialog"]'),
+      virtualScroll: () => !locked(),
+    });
+    return () => lenis.destroy();
+  }, []);
+
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const html = document.documentElement;
