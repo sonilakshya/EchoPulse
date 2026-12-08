@@ -7,7 +7,6 @@ import NicheLinks from '@/components/niche/NicheLinks';
 import Reveal from '@/components/icp/Reveal';
 import { FUNNEL_CSS, ARROW_PATH } from '@/components/icp/funnelStyles';
 import type { Guide } from '@/lib/blogLinks';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { type ServiceData, services as ALL_SERVICES } from '@/lib/serviceData';
 import { useGeoPrice } from '@/lib/useGeoPrice';
@@ -319,16 +318,21 @@ function StickyBottomCTA({ accentColor, children }: { accentColor: string; child
   const visible = show && !finalCtaInView;
 
   return (
-    <motion.div
+    // A CSS transition (same distance, duration and curve as the framer-motion
+    // version it replaced), so service pages do not load framer-motion up front.
+    <div
       className="svc-sticky-cta"
-      initial={{ y: 80, opacity: 0 }}
-      animate={{ y: visible ? 0 : 90, opacity: visible ? 1 : 0 }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      style={{ pointerEvents: visible ? 'auto' : 'none', ['--fn-accent' as string]: accentColor }}
+      style={{
+        transform: `translateY(${visible ? 0 : 90}px)`,
+        opacity: visible ? 1 : 0,
+        transition: 'transform 0.45s cubic-bezier(0.16,1,0.3,1), opacity 0.45s cubic-bezier(0.16,1,0.3,1)',
+        pointerEvents: visible ? 'auto' : 'none',
+        ['--fn-accent' as string]: accentColor,
+      }}
     >
       <span className="svc-sticky-text">Ready to start?</span>
       {children}
-    </motion.div>
+    </div>
   );
 }
 

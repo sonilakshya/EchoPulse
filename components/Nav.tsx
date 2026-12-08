@@ -3,8 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { trackCallClick } from '@/lib/analytics';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { BOOK_CALL_URL, BOOK_CALL_LABEL, BOOK_CALL_LABEL_LONG, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
+import dynamic from 'next/dynamic';
+import { BOOK_CALL_LABEL } from '@/lib/links';
+
+// The phone menu (and framer-motion with it) is fetched only when the
+// hamburger is first touched, focused or pressed, so it is not part of the
+// first-load JavaScript of every page.
+const NavMobileMenu = dynamic(() => import('@/components/NavMobileMenu'), { ssr: false });
 
 export type NavLink = { label: string; href: string };
 
@@ -45,6 +50,9 @@ export default function Nav({
   const [scrolled, setScrolled] = useState(false);
   const [onDark, setOnDark] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // True once the menu chunk is wanted; it then stays mounted for the exit animation.
+  const [menuWanted, setMenuWanted] = useState(false);
+  const wantMenu = () => setMenuWanted(true);
   // Tracks which on-page section is currently in view. Drives both
   // aria-current on the nav link and a subtle visual highlight.
   const [activeSection, setActiveSection] = useState<string>('');
@@ -459,66 +467,15 @@ export default function Nav({
         }
       `}</style>
 
-      {/* Mobile dropdown */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-nav-menu"
-            className="mobile-nav-menu"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {links.map((link, i) => {
-              const isActive =
-                !!activeSection &&
-                (link.href === `/#${activeSection}` || link.href === `#${activeSection}`);
-              return (
-              <motion.div
-                key={link.label}
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <Link
-                  href={link.href}
-                  className="mobile-nav-link"
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={closeMobile}
-                  scroll={true}
-                >
-                  {link.label}
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8A49B" strokeWidth="2" strokeLinecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
-              </motion.div>
-              );
-            })}
-            {/* The two free ways in, so a phone visitor can start without a call. */}
-            <div className="mobile-nav-free" aria-label="Free ways to start" role="group">
-              <Link href="/free-audit?from=nav_mobile" className="mobile-nav-free-link" data-track-location="nav_mobile_free_audit" onClick={closeMobile}>
-                Free audit
-              </Link>
-              <Link href={FREE_EDITS_URL} className="mobile-nav-free-link" data-track-location="nav_mobile_free_edits" onClick={closeMobile}>
-                {FREE_EDITS_LABEL}
-              </Link>
-            </div>
-            <button
-              type="button"
-              className="mobile-nav-cta"
-              onClick={() => {
-                closeMobile();
-                trackCallClick('nav_mobile');
-                (window as unknown as { openBookCallModal?: () => void }).openBookCallModal?.();
-              }}
-              aria-label={BOOK_CALL_LABEL_LONG}
-              style={{ border: 'none', cursor: 'pointer' }}
-            >
-              {BOOK_CALL_LABEL_LONG}
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Mobile dropdown (components/NavMobileMenu), loaded on first use. */}
+      {menuWanted && (
+        <NavMobileMenu
+          open={mobileOpen}
+          links={links}
+          activeSection={activeSection}
+          onClose={closeMobile}
+        />
+      )}
 
       <nav
         ref={navRef}
@@ -622,7 +579,10 @@ export default function Nav({
         {/* Mobile hamburger */}
         <button
           className={`nav-hamburger${mobileOpen ? ' open' : ''}`}
-          onClick={() => setMobileOpen(o => !o)}
+          onClick={() => { setMenuWanted(true); setMobileOpen(o => !o); }}
+          onPointerEnter={wantMenu}
+          onTouchStart={wantMenu}
+          onFocus={wantMenu}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"

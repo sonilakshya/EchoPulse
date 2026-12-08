@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import type { ReactNode } from 'react';
 import { track } from '@/lib/analytics';
-import { fadeUp, stagger, DUR, RISE } from '@/lib/motion';
+import { stagger, DUR, RISE, EASE_CSS } from '@/lib/motion';
+import { useRevealOnce } from '@/lib/revealOnce';
 import type { BlogAsk } from '@/lib/blogLinks';
 
 /**
@@ -47,13 +48,13 @@ export default function BlogFooterCTA({
   return (
     <div className="blog-cta" data-dark-bg="true" data-ask={ask.kind}>
       <div className="blog-cta-inner">
-        <motion.h2 className="blog-cta-head" {...fadeUp({ y: RISE.sm, duration: DUR.md })}>
+        <FadeUp as="h2" className="blog-cta-head" y={RISE.sm} duration={DUR.md}>
           {ask.closeHead}
-        </motion.h2>
+        </FadeUp>
 
-        <motion.p className="blog-cta-sub" {...fadeUp({ delay: stagger(1) })}>
+        <FadeUp as="p" className="blog-cta-sub" delay={stagger(1)}>
           {ask.closeSub}
-        </motion.p>
+        </FadeUp>
 
         {sample ? (
           <a
@@ -162,5 +163,44 @@ export default function BlogFooterCTA({
         }
       `}</style>
     </div>
+  );
+}
+
+/**
+ * The same once-only scroll reveal lib/motion's fadeUp() gave these two lines
+ * (opacity 0 to 1, a short rise, the house expo-out curve, starting 80px
+ * before the viewport edge), done with lib/revealOnce and a CSS transition so
+ * every blog post does not load framer-motion for one closing card.
+ */
+function FadeUp({
+  as: Tag,
+  className,
+  children,
+  y = RISE.md,
+  duration = DUR.lg,
+  delay = 0,
+}: {
+  as: 'h2' | 'p';
+  className: string;
+  children: ReactNode;
+  y?: number;
+  duration?: number;
+  delay?: number;
+}) {
+  const [ref, shown] = useRevealOnce<HTMLElement>({ inset: 80 });
+  const T = Tag as 'h2';
+  return (
+    <T
+      ref={ref as React.Ref<HTMLHeadingElement>}
+      data-reveal=""
+      className={className}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? 'none' : `translateY(${y}px)`,
+        transition: `opacity ${duration}s ${EASE_CSS.out} ${delay}s, transform ${duration}s ${EASE_CSS.out} ${delay}s`,
+      }}
+    >
+      {children}
+    </T>
   );
 }

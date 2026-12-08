@@ -41,20 +41,24 @@ function cloudLong(needle: string, title: string, kind: string): LongClip {
   return { id: c.id, title, kind, poster: localMedia(c.poster), src: c.full };
 }
 
-/** YouTube long-form samples from /work (lib/videos.ts YOUTUBE_SAMPLES). */
+/**
+ * YouTube long-form samples from /work (lib/videos.ts YOUTUBE_SAMPLES).
+ * Posters use YouTube's WebP copy of the same thumbnail (vi_webp), about
+ * half the bytes of the .jpg.
+ */
 const YT_PRICING: LongClip = {
   id: 'yyRL4NTlwrw',
   title: 'Event pricing explainer',
   kind: 'YouTube explainer with motion graphics',
   length: '8:17',
-  poster: 'https://i.ytimg.com/vi/yyRL4NTlwrw/maxresdefault.jpg',
+  poster: 'https://i.ytimg.com/vi_webp/yyRL4NTlwrw/maxresdefault.webp',
   youtube: 'yyRL4NTlwrw',
 };
 const YT_POLICY: LongClip = {
   id: '9FL4FP3U2XE',
   title: 'Policy explainer',
   kind: 'YouTube explainer with graphics',
-  poster: 'https://i.ytimg.com/vi/9FL4FP3U2XE/maxresdefault.jpg',
+  poster: 'https://i.ytimg.com/vi_webp/9FL4FP3U2XE/maxresdefault.webp',
   youtube: '9FL4FP3U2XE',
 };
 

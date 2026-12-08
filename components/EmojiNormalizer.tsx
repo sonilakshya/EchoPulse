@@ -34,7 +34,7 @@ declare global {
   }
 }
 
-const TWEMOJI_SRC = 'https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js';
+const TWEMOJI_SRC = 'https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js';
 
 /** Convert a Twemoji codepoint string ("1f3ac" or "1f1fa-1f1f8") back to the actual emoji character. */
 function codepointToEmoji(codepoint: string): string {
