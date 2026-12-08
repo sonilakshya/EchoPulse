@@ -6,7 +6,7 @@ import BlogIndexClient, { type IndexPost } from '@/components/BlogIndexClient';
 import BlogPagination from '@/components/blog/BlogPagination';
 import { getIndexPosts, pageCount, pageHref, pageRange } from '@/components/blog/blogIndex';
 import { formatPostDate } from '@/lib/formatDate';
-import { FREE_AUDIT_LABEL, FREE_AUDIT_URL } from '@/lib/links';
+import { BOOK_CALL_REASSURANCE } from '@/lib/links';
 
 const SITE_URL = 'https://echopulse.media';
 
@@ -193,17 +193,17 @@ export default async function BlogIndexPage({ page }: { page: number }) {
             </div>
           </aside>
 
-          {/* One next step: the free audit. Plain links, no tracking params. */}
+          {/* One next step: a call with EchoPulse (owner's call, 8 Dec 2026). */}
           <aside className="bio" aria-labelledby="bio-h">
             <div className="bio-copy">
               <h2 id="bio-h" className="bio-h2">
                 Want this done <span className="bih-o">for you?</span>
               </h2>
-              <p className="bio-text">See what&apos;s costing you clients online. Free audit, done by hand.</p>
+              <p className="bio-text">{BOOK_CALL_REASSURANCE}</p>
             </div>
             <div className="bio-act">
-              <Link href={FREE_AUDIT_URL} className="bio-btn" data-track-location="blog_index_outro_audit" data-cursor-hover>
-                {FREE_AUDIT_LABEL}
+              <Link href="/book" className="bio-btn" data-track-location="blog_index_outro_book" data-cursor-hover>
+                Book a call with EchoPulse
                 <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" />
                 </svg>
