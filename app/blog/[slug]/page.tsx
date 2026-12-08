@@ -19,7 +19,7 @@ import { getPostBySlug, getAllPostSlugs, getRelatedPosts, resolveCategory, resol
 import { BLOG_SEO } from '@/lib/seoOverrides';
 import { withVanityName } from '@/lib/imageSeo';
 import { SLUG_ALIASES } from '@/lib/redirects';
-import { sanityClient, urlFor } from '@/lib/sanity';
+import { sanityClient, SANITY_FETCH_OPTIONS, urlFor } from '@/lib/sanity';
 import { extractHeadings } from '@/lib/toc';
 import { extractFaqPairs, buildFaqPageLd } from '@/lib/faqSchema';
 
@@ -113,8 +113,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-// Revalidate individual posts every 60s so edits in Sanity Studio appear quickly.
-export const revalidate = 60;
+// Cached for a day. Edits in Sanity Studio reach the post through the webhook
+// (/api/revalidate), which refreshes the post and every Related strip at once.
+export const revalidate = 86400;
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -137,7 +138,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     .fetch<{ icp?: string | null; service?: string | null; lastChecked?: string | null } | null>(
       `*[_type == "blog" && slug.current in $slugs] | order(select(slug.current == $slug => 0, 1) asc)[0]{ icp, service, lastChecked }`,
       { slug, slugs: SLUG_ALIASES[slug] ? [slug, SLUG_ALIASES[slug]] : [slug] },
-      { next: { revalidate: 60 } },
+      SANITY_FETCH_OPTIONS,
     )
     .catch(() => null);
   const audience = audienceFor(post, stored);

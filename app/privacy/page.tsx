@@ -15,7 +15,8 @@ import Footer from '@/components/Footer';
  * Everything stated here is checked against the code that does it:
  *   - components/ConsentGate.tsx: GA4 and Clarity load only after "Allow".
  *   - lib/consent.ts: the choice is stored in localStorage, not a cookie.
- *   - middleware.ts: ep_geo cookie, 30 days, country and city only.
+ *   - proxy.ts (and lib/useGeoPrice.ts as fallback): ep_geo cookie, 30 days,
+ *     country and city only.
  *   - app/api/*: forms go to Asana, Slack and Resend; payments to Razorpay
  *     or Dodo Payments; bookings to Cal.com.
  * If one of those changes, change the matching section here.

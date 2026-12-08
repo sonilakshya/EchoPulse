@@ -19,7 +19,7 @@ import { useConsent, setConsent } from '@/lib/consent';
  *   - Global Privacy Control, where the browser sends it, turns the tags off
  *     everywhere and suppresses the banner (the visitor has already answered).
  *
- * Region comes from useGeoPrice (ep_geo cookie from the edge middleware, then
+ * Region comes from useGeoPrice (ep_geo cookie from proxy.ts, then
  * a timezone fallback, then an IP lookup). Nothing loads while it is still
  * resolving, so a UK visitor is never tracked in the gap. Nothing renders on
  * the server.

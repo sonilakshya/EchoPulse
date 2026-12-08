@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { PRICES_UPDATED_ISO } from '@/lib/pricing';
 import { services } from '@/lib/serviceData';
 import { icps } from '@/lib/icpData';
-import { urlFor, sanityClient } from '@/lib/sanity';
+import { urlFor, sanityClient, SANITY_FETCH_OPTIONS } from '@/lib/sanity';
 import { BLOG_REDIRECTS, DEAD_SLUGS, SLUG_ALIASES } from '@/lib/redirects';
 import { BRAND_LOGO, FOUNDER_PHOTO, withVanityName } from '@/lib/imageSeo';
 import { caseStudies, heroImageFor } from '@/lib/caseStudyData';
@@ -19,23 +19,20 @@ import { getIndexPosts, pageCount, pageHref, pageRange } from '@/components/blog
 const SITE_URL = 'https://echopulse.media';
 
 /**
- * Revalidate the sitemap every 10 minutes. Without this, Next.js renders
- * sitemap.xml once at build time and caches it forever — new blog posts
- * published in Sanity would never appear until the next deploy. With ISR,
- * the first request after the 10-minute window triggers a fresh Sanity
- * fetch and the new post's URL shows up automatically. No redeploy needed.
+ * Static, cached for a day, refreshed on publish.
+ *
+ * History: it was ISR at 600s, then in November 2026 the live sitemap was
+ * found 58 hours old and missing the two newest posts, so it was switched to
+ * `force-dynamic` (a full render on every crawler fetch). That cost Active CPU
+ * on every hit. It is now cached again, and freshness comes from the Sanity
+ * webhook: /api/revalidate calls revalidatePath('/sitemap.xml') and
+ * revalidateTag(SANITY_TAG), so a new post is in the sitemap on the next fetch
+ * after publishing. The day is only the safety net for a missed webhook.
+ *
+ * The homepage's lastModified is `new Date()`, which now means "when this
+ * sitemap was last regenerated" rather than "this request".
  */
-export const revalidate = 600;
-
-/**
- * Rendered per request, not as a cached static file. In November 2026 the
- * live sitemap was found 58 hours old (x-vercel-cache: HIT, age 211154) and
- * missing the two newest posts, so the 10-minute ISR window was not being
- * honoured in production. The Sanity query below still caches for 10 minutes
- * through the fetch cache, so this costs one cheap render per crawl, and a new
- * post appears in the sitemap within 10 minutes of publishing.
- */
-export const dynamic = 'force-dynamic';
+export const revalidate = 86400;
 
 /** Fixed dates for pages that change by hand. Bump when the page changes. */
 const TERMS_UPDATED = new Date('2026-05-28');
@@ -295,7 +292,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const posts = await sanityClient.fetch<SitemapPost[]>(
       SITEMAP_POSTS_QUERY,
       { dead: DEAD_SLUGS },
-      { next: { revalidate: 600 } },
+      SANITY_FETCH_OPTIONS,
     );
     // A post still at its old slug in Sanity is listed under its new one.
     const renamed = Object.fromEntries(Object.entries(SLUG_ALIASES).map(([n, o]) => [o, n]));

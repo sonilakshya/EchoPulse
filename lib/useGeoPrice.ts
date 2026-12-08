@@ -7,14 +7,12 @@ import { useInitialGeo } from '@/components/GeoProvider';
  * Geo + pricing detection.
  *
  * Architecture (inspired by Stripe / Linear / Notion):
- *   1. Edge middleware reads platform geo headers and writes them into a
- *      cookie + request headers. (see middleware.ts)
- *   2. The root layout reads the cookie/headers on the SERVER and pipes the
- *      result into <GeoProvider>. This means the first paint already has the
- *      right region — no flash, no client-side fetch.
- *   3. This hook reads the server geo on first render. When present (the
- *      production case), it's done. When absent (local dev), it falls back
- *      to a quick client-side detection: cookie -> sessionStorage -> ipapi.co.
+ *   1. proxy.ts reads the platform geo headers on a visitor's first page
+ *      request and writes them into the ep_geo cookie (30 days).
+ *   2. The root layout no longer reads geo on the server (that made every
+ *      page dynamic), so <GeoProvider> always passes nulls.
+ *   3. This hook therefore runs the client path: ep_geo cookie -> timezone
+ *      guess -> ipapi.co (which then writes the cookie itself).
  *
  * Pricing model: hand-tuned per market, not raw FX.
  *
@@ -232,7 +230,11 @@ function readGeoCookie(): { country: string | null; city: string | null } | null
   const m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_NAME + '=([^;]+)'));
   if (!m) return null;
   try {
-    const decoded = decodeURIComponent(m[1]);
+    let decoded = decodeURIComponent(m[1]);
+    // Cookies written by the old middleware were encoded twice
+    // (`US%257CCity`). Undo the second layer so those 30-day cookies still
+    // resolve to the right country instead of region OTHER.
+    if (!decoded.includes('|') && /%7C/i.test(decoded)) decoded = decodeURIComponent(decoded);
     const [country, city] = decoded.split('|');
     return { country: country || null, city: city || null };
   } catch { return null; }

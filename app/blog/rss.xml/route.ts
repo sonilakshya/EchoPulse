@@ -11,13 +11,15 @@ import { getAllPosts, resolveAuthor, resolveCategory } from '@/lib/blog';
  *   • newsletter tools (Beehiiv, Kit, Mailchimp RSS-to-email campaigns)
  *   • readers who actually follow via Feedly/Inoreader
  *
- * Regenerated every 10 minutes so newly published Sanity posts appear without
- * a redeploy, matching the sitemap's revalidate window.
+ * Cached for a day and refreshed by the Sanity webhook (/api/revalidate) on
+ * every publish, the same as the sitemap. The day is only the safety net.
+ * (It was 600 here, but getAllPosts() caches for less, and the shorter of the
+ * two wins, so it was really regenerating every minute.)
  */
 
 const SITE_URL = 'https://echopulse.media';
 
-export const revalidate = 600;
+export const revalidate = 86400;
 
 /** XML-escape a string so titles/excerpts with & or quotes cannot break the feed. */
 function esc(s: string): string {

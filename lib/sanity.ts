@@ -24,9 +24,36 @@ export const sanityClient = createClient({
   projectId: SANITY_PROJECT_ID,
   dataset: SANITY_DATASET,
   apiVersion: SANITY_API_VERSION,
-  useCdn: true, // CDN reads are free + cached. Disable only if you need real-time previews.
+  // Off on purpose. Pages now cache Sanity reads for a day and rely on the
+  // /api/revalidate webhook for freshness. The webhook fires the moment a
+  // post is published, and Sanity's API CDN can still hand back the previous
+  // version for a short while after that; with the CDN on, the page would
+  // re-render from the stale copy and keep it for up to 24 hours. Next's own
+  // fetch cache sits in front of this client, so Sanity only sees a request
+  // when a page actually re-renders (build, webhook, or the daily window).
+  useCdn: false,
   perspective: 'published',
 });
+
+/**
+ * Cache tag on every Sanity read. /api/revalidate calls
+ * revalidateTag(SANITY_TAG) so every page that reads Sanity (home, /blog,
+ * /blog/page/N, posts, /services, ICP pages, sitemap, RSS) refreshes together,
+ * including any page added later that uses these helpers.
+ */
+export const SANITY_TAG = 'sanity';
+
+/**
+ * One day. Freshness comes from the webhook; this is only the safety net if
+ * a webhook call is ever missed. Route segment `revalidate` exports must be
+ * literals, so pages repeat 86400 rather than import this.
+ */
+export const SANITY_REVALIDATE_SECONDS = 86400;
+
+/** Fetch options for every cached Sanity read. */
+export const SANITY_FETCH_OPTIONS = {
+  next: { revalidate: SANITY_REVALIDATE_SECONDS, tags: [SANITY_TAG] },
+};
 
 const builder = createImageUrlBuilder(sanityClient);
 

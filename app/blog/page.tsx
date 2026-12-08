@@ -33,10 +33,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Revalidate the blog index once a minute. Long enough to keep CDN hits cheap,
-// short enough that new posts appear without a redeploy. /blog/page/[page]
-// uses the same window so a new post shifts every page at the same time.
-export const revalidate = 60;
+// Cached for a day. The Sanity webhook (/api/revalidate) refreshes /blog and
+// every /blog/page/N together the moment a post is published, so a new post
+// still shifts every page at the same time. The day is only the safety net.
+export const revalidate = 86400;
 
 export default function BlogIndex() {
   return <BlogIndexPage page={1} />;

@@ -11,7 +11,8 @@ import { getIndexPosts, pageCount, pageHref, parsePageParam } from '@/components
  */
 
 // Same window as /blog: a new post moves every page along by one at once.
-export const revalidate = 60;
+// The Sanity webhook (/api/revalidate) refreshes them all on publish.
+export const revalidate = 86400;
 
 type Params = { params: Promise<{ page: string }> };
 

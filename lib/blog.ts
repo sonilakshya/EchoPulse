@@ -1,4 +1,4 @@
-import { sanityClient } from './sanity';
+import { sanityClient, SANITY_FETCH_OPTIONS } from './sanity';
 import type { PortableTextBlock } from '@portabletext/types';
 import { DEAD_SLUGS, SLUG_ALIASES } from './redirects';
 
@@ -114,7 +114,7 @@ export async function getAllPosts(): Promise<BlogPostSummary[]> {
     coverText,
     lastChecked
   }`;
-  return sanityClient.fetch(query, {}, { next: { revalidate: 60 } });
+  return sanityClient.fetch(query, {}, SANITY_FETCH_OPTIONS);
 }
 
 /**
@@ -180,7 +180,7 @@ export async function getRelatedPosts(
   const rows = (await sanityClient.fetch<RelatedCandidate[]>(
     query,
     { dead: DEAD_SLUGS },
-    { next: { revalidate: 60 } },
+    SANITY_FETCH_OPTIONS,
   )).filter((r) => !dead.has(r.slug));
 
   const current = rows.find((r) => r.slug === currentSlug);
@@ -233,7 +233,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
   }`;
   let post: BlogPost | null;
   try {
-    post = await sanityClient.fetch<BlogPost | null>(query, { slug, slugs }, { next: { revalidate: 60 } });
+    post = await sanityClient.fetch<BlogPost | null>(query, { slug, slugs }, SANITY_FETCH_OPTIONS);
   } catch {
     // One retry, against Sanity's live API instead of its CDN (a different
     // host), for a transient network or CDN failure. A second failure is
@@ -242,7 +242,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     // null here would replace a live article with a cached 404.
     post = await sanityClient
       .withConfig({ useCdn: false })
-      .fetch<BlogPost | null>(query, { slug, slugs }, { next: { revalidate: 60 } });
+      .fetch<BlogPost | null>(query, { slug, slugs }, SANITY_FETCH_OPTIONS);
   }
   return post ? { ...post, slug } : null;
 }

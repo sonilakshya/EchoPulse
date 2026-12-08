@@ -7,9 +7,10 @@ import { BLOG_REDIRECTS } from '@/lib/redirects';
 
 /**
  * "From the blog": the three newest published posts, for the homepage.
- * Same fetch helper (and 60 second revalidation) as the /blog index, and the
+ * Same fetch helper (and cache: one day, refreshed by the Sanity webhook) as
+ * the /blog index, and the
  * same BLOG_REDIRECTS guard so no card links to a slug that redirects away.
- * Fails soft, but never to nothing. The page is static with a 60 second
+ * Fails soft, but never to nothing. The page is static with a one-day
  * revalidate, so if the Sanity fetch fails while the page is built or
  * revalidated, an empty result is what gets cached and the whole section
  * disappears at every width until the next successful revalidation. That is

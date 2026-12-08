@@ -12,8 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-// Same cadence as the blog index so new posts reach the homepage without a redeploy.
-export const revalidate = 60;
+// Cached for a day. New posts reach the homepage through the Sanity webhook
+// (/api/revalidate), not a timer; the day is only the safety net.
+export const revalidate = 86400;
 
 const SITE_URL = 'https://echopulse.media';
 
