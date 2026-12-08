@@ -706,9 +706,6 @@ export default function BlogIndexClient({
               </p>
             )}
           </div>
-          <span className="bx-count" aria-live="polite">
-            {filtered ? filtered.length : posts.length} {(filtered ? filtered.length : posts.length) === 1 ? 'post' : 'posts'}
-          </span>
         </div>
 
         {/* Topics: one bar of icon tabs that sticks under the nav while the
@@ -907,7 +904,6 @@ const STYLES = `
 .bx-posts { scroll-margin-top: 96px; }
 .bx-list-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
 .bx-list-titles { min-width: 0; }
-.bx-count { font: 500 14px/1.4 Inter, sans-serif; color: #6E6B63; white-space: nowrap; font-variant-numeric: tabular-nums; padding-bottom: 6px; }
 .bx-topic-blurb { margin: 12px 0 0; font-size: 16.5px; line-height: 1.55; color: #55524B; max-width: 62ch; }
 
 /* The filter bar sticks just under the fixed nav pill while the grid scrolls.
@@ -1078,7 +1074,6 @@ const STYLES = `
   .bx-feature-excerpt { font-size: 15.5px; margin-bottom: 16px; }
   .bx-read { display: none; }
   .bx-list-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 20px; }
-  .bx-count { padding-bottom: 0; }
   .bx-h2 { font-size: 30px !important; line-height: 1.06 !important; }
   /* Phone: a full-bleed frosted strip under the nav; separate pills that
      scroll sideways with snap. The strip scrolls, never the page. */
