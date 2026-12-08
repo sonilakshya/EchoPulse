@@ -443,7 +443,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How do I pay?',
-    a: 'By card, through Razorpay or Dodo Payments depending on how you check out. Card details go to the processor and never reach EchoPulse. Prices are in US dollars and the same everywhere, and clients in India may be charged in rupees. Bank transfer is available on request against an invoice. Plans, the Pilot and one-off orders are paid in advance, and work starts when payment clears. The 2 free edits need no card.',
+    a: 'By invoice. Once the scope is agreed, Lakshya sends an invoice in US dollars with the payment details. Prices are the same everywhere. Plans, the Pilot and one-off orders are paid in advance, and work starts when payment clears. The 2 free edits are free.',
   },
   {
     q: 'Can I see work before paying?',
@@ -861,7 +861,7 @@ export default function WhatIsEchoPulseMediaPage() {
                 </td>
               </tr>
               <tr><th scope="row">Currency</th><td>US dollars, the same price everywhere. Your bank or card issuer converts at its own rate. Clients in India may be charged in rupees.</td></tr>
-              <tr><th scope="row">Payment methods</th><td>Card, through Razorpay (mainly India) or Dodo Payments (clients outside India). Card details go to the processor, never to EchoPulse. Bank transfer is available on request against an invoice.</td></tr>
+              <tr><th scope="row">Payment methods</th><td>By invoice in US dollars, sent once the scope is agreed.</td></tr>
               <tr><th scope="row">When you pay</th><td>In advance. Work starts when payment has cleared. The 2 free edits need no card.</td></tr>
               <tr><th scope="row">Cancelling</th><td>Month-to-month, no contract. Send written notice at least 14 days before your next billing date. Email is fine.</td></tr>
               <tr><th scope="row">Who owns the work</th><td>You do. Final deliverables are yours once delivered and paid for in full. Your raw materials are always yours. EchoPulse keeps its own tools and templates.</td></tr>

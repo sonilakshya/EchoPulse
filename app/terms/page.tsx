@@ -17,8 +17,7 @@ import Nav from '@/components/Nav';
  *   - lib/serviceData.ts: code on the client's GitHub at launch.
  *   - app/privacy/page.tsx: processors, retention (90 days for footage,
  *     engagement plus 3 years for client records), transfers.
- *   - lib/dodo.ts and app/api/razorpay: Dodo Payments (merchant of record,
- *     international) and Razorpay (India) take payments.
+ *   - Payments are by invoice (card checkout removed Dec 2026).
  * If one of those changes, change the matching section here.
  *
  * The operator is Lakshya Soni, sole proprietor, trading as EchoPulse Media,
@@ -29,7 +28,7 @@ import Nav from '@/components/Nav';
 const SITE_URL = 'https://echopulse.media';
 const CONTACT_EMAIL = 'support@echopulse.media';
 const EFFECTIVE_DATE = '20 November 2026';
-const LAST_UPDATED = '20 November 2026';
+const LAST_UPDATED = '8 December 2026';
 const LAST_UPDATED_ISO = '2026-11-20';
 
 const TITLE = 'Terms of Service | EchoPulse Media';
@@ -348,8 +347,8 @@ export default function TermsPage() {
 
         <Section id="payment">
           <List>
-            <li><strong>Currency.</strong> Prices are in US dollars and the same worldwide unless your Order or SOW says otherwise. Your bank or card issuer converts at its own rate and may charge a fee. Clients in India may be charged in Indian rupees.</li>
-            <li><strong>How payments are taken.</strong> Card payments are processed by Razorpay (mainly for India) or Dodo Payments (for clients outside India). We never see your full card details. Bank transfer is available on request against an invoice.</li>
+            <li><strong>Currency.</strong> Prices are in US dollars and the same worldwide unless your Order or SOW says otherwise. Your bank or card issuer converts at its own rate and may charge a fee.</li>
+            <li><strong>How payments are taken.</strong> We send an invoice with the payment details once the scope is agreed.</li>
             <li><strong>Pay before work.</strong> Plans, the Pilot, the Build Blueprint, the Automation Audit and one-off orders are paid in advance. For Fixed-Price Builds, each milestone payment is due on the date in the SOW. Work starts when payment has cleared.</li>
             <li><strong>Invoices.</strong> Invoices sent for bank transfer are due within 7 days of the invoice date unless the invoice states otherwise.</li>
             <li><strong>Late payment.</strong> If an amount is not paid when due, we will send a reminder. Overdue amounts carry simple interest of 1% per month from the due date until paid, or the maximum rate allowed by law if that is lower. If a statute in your country gives a business creditor a different rate or fixed recovery amount, we may claim that instead, but never both. We do not charge any other late fee.</li>
@@ -361,7 +360,6 @@ export default function TermsPage() {
         <Section id="taxes">
           <List>
             <li>Prices exclude taxes such as VAT, GST and sales tax. Any tax that applies is added to the price or shown at checkout.</li>
-            <li><strong>Payments through Dodo Payments.</strong> For clients outside India, Dodo Payments acts as the merchant of record for the payment. It calculates and collects any VAT, GST or sales tax due in your country at checkout under its own terms, and the amount you are charged may include that tax.</li>
             <li><strong>Reverse charge.</strong> Where you pay us directly as a business and the reverse-charge rules of your country apply (for example VAT in the EU or UK, or GST in Australia), you are responsible for accounting for that tax. Give us your tax number if you want it on the invoice.</li>
             <li><strong>United States.</strong> Any sales or use tax that applies to your purchase in your state is your responsibility, unless collected at checkout.</li>
             <li><strong>India.</strong> EchoPulse is not currently registered for GST, so no GST is charged on our invoices. If we register in future, or the law requires us to charge GST, we will tell you before it applies and show it separately on the invoice. Services supplied to clients outside India are generally treated as an export of services under Indian GST law when the legal conditions are met.</li>

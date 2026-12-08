@@ -36,7 +36,7 @@ const SITE_URL = 'https://echopulse.media';
 export const revalidate = 3600;
 
 /** Fixed dates for pages that change by hand. Bump when the page changes. */
-const TERMS_UPDATED = new Date('2026-05-28');
+const TERMS_UPDATED = new Date('2026-12-08');
 const PRIVACY_UPDATED = new Date('2026-12-08');
 const PRICING_UPDATED = new Date(PRICES_UPDATED_ISO);
 /**

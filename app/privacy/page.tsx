@@ -16,8 +16,8 @@ import Footer from '@/components/Footer';
  *   - components/ConsentGate.tsx: GA4 and Clarity load only after "Allow".
  *   - lib/consent.ts: the choice is stored in localStorage, not a cookie.
  *   - (removed Dec 2026) the ep_geo cookie and proxy.ts; region now comes from the time zone,
- *   - app/api/*: forms go to Asana, Slack and Resend; payments to Razorpay
- *     or Dodo Payments; bookings to Cal.com.
+ *   - app/api/*: forms go to Asana, Slack and Resend; bookings to Cal.com.
+ *     No payments are taken on the site.
  * If one of those changes, change the matching section here.
  *
  * Server component, plain CSS, no client code. Same page shell as /about.
@@ -50,8 +50,6 @@ const PROCESSORS: { name: string; role: string; where: string }[] = [
   { name: 'Google Analytics 4', role: 'Page and event analytics, only after you allow it', where: 'United States' },
   { name: 'Microsoft Clarity', role: 'Session recording and heatmaps, only after you allow it', where: 'United States' },
   { name: 'Cal.com', role: 'Booking the free 15-minute call', where: 'United States' },
-  { name: 'Razorpay', role: 'Card and bank payments', where: 'India' },
-  { name: 'Dodo Payments', role: 'Card payments on the order page', where: 'United States' },
   { name: 'Asana', role: 'Our task and client records, where form submissions become tasks', where: 'United States' },
   { name: 'Slack', role: 'Internal alerts when a form or payment comes in', where: 'United States' },
   { name: 'Resend', role: 'Transactional email such as order confirmations', where: 'United States' },
@@ -270,11 +268,8 @@ export default function PrivacyPage() {
 
           <Section id="payments" title="6. Payments">
             <p>
-              Payments are taken by Razorpay or Dodo Payments, depending on how you check out. You
-              enter your card details in their checkout, and they send us a confirmation that the
-              payment succeeded along with your name, email and the amount. Your card number never
-              reaches our servers and we cannot see it. Both processors are PCI DSS certified and
-              have their own privacy policies.
+              We do not take card payments on this website. Work is paid by invoice, and we keep
+              the name, email and amount on each invoice for our accounts.
             </p>
           </Section>
 

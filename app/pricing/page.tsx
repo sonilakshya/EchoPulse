@@ -304,7 +304,7 @@ const FAQ: { q: string; a: string; link?: { text: string; href: string } }[] = [
   },
   {
     q: 'How do I pay?',
-    a: 'By card, through Razorpay or Dodo Payments depending on how you check out. Card details go to the processor, never to us. Monthly plans are charged on the same date each month. We can invoice for bank transfer on request.',
+    a: 'By invoice. Once the scope is agreed, Lakshya sends an invoice in US dollars with the payment details. Monthly plans are invoiced on the same date each month.',
   },
   {
     q: 'What if I do not like an edit?',
@@ -847,7 +847,7 @@ export default function PricingPage() {
               <dl className="ppg-rows">
                 <div className="ppg-row"><dt>Month-to-month</dt><dd>{PROMISES.noContract} Monthly plans are charged in advance on the same date each month.</dd></div>
                 <div className="ppg-row"><dt>14 days notice</dt><dd>To cancel, send written notice 14 days before the next billing date. The current month is not refunded, and the work for it is finished.</dd></div>
-                <div className="ppg-row"><dt>Card, through Razorpay or Dodo Payments</dt><dd>Your card details go to the processor. We never see them. Bank transfer is available on request for monthly plans.</dd></div>
+                <div className="ppg-row"><dt>Paid by invoice</dt><dd>Once the scope is agreed, you get an invoice in US dollars with the payment details.</dd></div>
                 <div className="ppg-row"><dt>USD, worldwide</dt><dd>One price everywhere, in US dollars. Your bank converts at its rate. Taxes your country requires you to self-account for are not included.</dd></div>
                 <div className="ppg-row"><dt>Work starts when payment clears</dt><dd>The 48-hour turnaround on short-form edits starts when we have the footage.</dd></div>
                 <div className="ppg-row"><dt>The Pilot is one payment</dt><dd>Nothing recurs after it unless you choose a monthly plan.</dd></div>
