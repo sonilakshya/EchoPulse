@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import Link from 'next/link';
 import { gsap } from 'gsap';
 import { motion } from 'framer-motion';
 import { BOOK_CALL_LABEL, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
@@ -214,10 +213,6 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
         .btn-p span,.btn-p svg{position:relative;z-index:1;}
         .btn-o{background:rgba(255,255,255,0.55);backdrop-filter:blur(12px);color:#0C0C0B;border:1px solid rgba(12,12,11,0.13);padding:15px 28px;border-radius:100px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-family:Inter,sans-serif;transition:all 0.3s;}
         .btn-o:hover{background:#0C0C0B;color:#F2EEE7;border-color:#0C0C0B;}
-        .hero-explore{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:18px;}
-        .hero-explore a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:#0C0C0B;text-decoration:underline;text-decoration-color:rgba(232,84,26,0.55);text-decoration-thickness:2px;text-underline-offset:5px;transition:color .2s,text-decoration-color .2s;}
-        .hero-explore a:hover{color:#E8541A;text-decoration-color:#E8541A;}
-        .hero-explore a:focus-visible{outline:3px solid #E8541A;outline-offset:3px;border-radius:4px;}
         /* The custom cursor replaces the native one, so hiding it is only ever
            correct on a device that has one. Touch keeps a normal affordance. */
         @media (hover: hover) and (pointer: fine) {
@@ -610,14 +605,6 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
                 {FREE_EDITS_LABEL}
               </a>
             </div>
-            {!copy && (
-              <nav aria-label="Explore EchoPulse Media" className="hero-explore">
-                <Link href="/services" data-track-location="hero_explore_services">Services</Link>
-                <Link href="/work" data-track-location="hero_explore_work">Our Work</Link>
-                <Link href="/pricing" data-track-location="hero_explore_pricing">Pricing</Link>
-                <Link href="/free-audit?from=home_hero" data-track-location="hero_explore_free_audit">See what ChatGPT says about your business: free audit</Link>
-              </nav>
-            )}
 
 
           </div>
