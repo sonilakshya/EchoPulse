@@ -6,7 +6,7 @@ import { trackLeadMagnetSubmit } from '@/lib/analytics';
 
 /**
  * Lead magnet — email capture for the LinkedIn Playbook PDF.
- * Posts to /api/lead-magnet which currently console.logs the email.
+ * Posts to /api/lead-magnet, which sends the email to the Slack leads channel.
  * Wire to Mailerlite / ConvertKit / your ESP when ready (see .env.example).
  */
 export default function LeadMagnet() {

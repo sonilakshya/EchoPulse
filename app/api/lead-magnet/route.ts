@@ -1,7 +1,7 @@
 /**
- * Lead-magnet endpoint — stub.
+ * Lead-magnet endpoint.
  *
- * Logs the email + source to server console for now.
+ * Posts each signup (email + source) to the Slack leads channel.
  * TODO: replace the body of POST() with a real ESP integration:
  *   • MailerLite: https://developers.mailerlite.com (POST /subscribers)
  *   • ConvertKit: https://developer.convertkit.com (POST /forms/:id/subscribe)
@@ -12,6 +12,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { postToSlack } from '@/lib/slack';
 
 export const runtime = 'nodejs';
 
@@ -31,10 +32,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'invalid_email' }, { status: 400 });
   }
 
-  // ── STUB ──────────────────────────────────────────────────────
-  // eslint-disable-next-line no-console
-  console.log('[lead-magnet]', { email, source, ts: new Date().toISOString() });
-  // ──────────────────────────────────────────────────────────────
+  // Production builds strip console.log (next.config.ts), so the old stub
+  // dropped every signup. Post each one to the Slack leads channel instead.
+  const delivered = await postToSlack({
+    channel: 'leads',
+    text: `New email signup: ${email.slice(0, 200)} (source: ${source.slice(0, 80)})`,
+  });
+  if (!delivered) {
+    console.error('[lead-magnet] Slack delivery failed', { source });
+  }
 
   // ── ESP INTEGRATION (uncomment + fill when ready) ────────────
   // const apiKey = process.env.MAILERLITE_API_KEY;
