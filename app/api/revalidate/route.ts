@@ -12,7 +12,7 @@ import { SANITY_TAG } from '@/lib/sanity';
  * What it does:
  *   1. Expires every page that reads Sanity, so the next visit, including
  *      Google's next fetch of the sitemap, gets fresh content. Those pages
- *      are cached for a day (revalidate = 86400) and rely on this call for
+ *      are cached for an hour (revalidate = 3600) and rely on this call for
  *      freshness, so the list must cover all of them:
  *        - revalidateTag(SANITY_TAG): every Sanity fetch is tagged (see
  *          lib/sanity.ts), so this alone reaches every page that read one,

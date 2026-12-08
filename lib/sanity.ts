@@ -44,11 +44,11 @@ export const sanityClient = createClient({
 export const SANITY_TAG = 'sanity';
 
 /**
- * One day. Freshness comes from the webhook; this is only the safety net if
+ * One hour. Freshness comes from the webhook; this is only the safety net if
  * a webhook call is ever missed. Route segment `revalidate` exports must be
- * literals, so pages repeat 86400 rather than import this.
+ * literals, so pages repeat 3600 rather than import this.
  */
-export const SANITY_REVALIDATE_SECONDS = 86400;
+export const SANITY_REVALIDATE_SECONDS = 3600;
 
 /** Fetch options for every cached Sanity read. */
 export const SANITY_FETCH_OPTIONS = {

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 // Cached for a day. New posts reach the homepage through the Sanity webhook
 // (/api/revalidate), not a timer; the day is only the safety net.
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 const SITE_URL = 'https://echopulse.media';
 

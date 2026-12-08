@@ -32,7 +32,7 @@ const SITE_URL = 'https://echopulse.media';
  * The homepage's lastModified is `new Date()`, which now means "when this
  * sitemap was last regenerated" rather than "this request".
  */
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 /** Fixed dates for pages that change by hand. Bump when the page changes. */
 const TERMS_UPDATED = new Date('2026-05-28');

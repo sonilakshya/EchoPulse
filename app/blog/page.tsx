@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 // Cached for a day. The Sanity webhook (/api/revalidate) refreshes /blog and
 // every /blog/page/N together the moment a post is published, so a new post
 // still shifts every page at the same time. The day is only the safety net.
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 export default function BlogIndex() {
   return <BlogIndexPage page={1} />;

@@ -19,7 +19,7 @@ import { getAllPosts, resolveAuthor, resolveCategory } from '@/lib/blog';
 
 const SITE_URL = 'https://echopulse.media';
 
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 /** XML-escape a string so titles/excerpts with & or quotes cannot break the feed. */
 function esc(s: string): string {

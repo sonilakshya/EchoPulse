@@ -115,7 +115,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 // Cached for a day. Edits in Sanity Studio reach the post through the webhook
 // (/api/revalidate), which refreshes the post and every Related strip at once.
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
