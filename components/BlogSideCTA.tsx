@@ -9,12 +9,10 @@ import type { ServiceSlug } from '@/lib/blogLinks';
  *
  * Copy cut to the bone on 8 Dec 2026 (owner: "we are talking too much"):
  * one pain headline, three short ticks, one line on who and when, the button,
- * one proof line. The free call link went; the footer and /free-audit cover it.
+ * no proof line (owner removed it, 8 Dec 2026). The free call link went; the footer and /free-audit cover it.
  *
  * The offer never changes. Only the order of what it covers does: the part of
- * the audit closest to the post's topic is listed first, and the proof line
- * under it matches the topic (Whites and Brights for automation, MagicBNB
- * for everything else). Video posts also get the 2 free edits as a text link.
+ * the audit closest to the post's topic is listed first. Video posts also get the 2 free edits as a text link.
  *
  * Two placements, same content:
  *   - "rail": the sticky right rail, 1280px and wider (page CSS shows it)
@@ -57,20 +55,6 @@ function lineFor(area: Area): Line {
   return area === 'website' || area === 'social' ? 'presence' : area;
 }
 
-type Proof = { lead: string; body: string; href: string };
-
-const MAGICBNB: Proof = {
-  lead: '5.8 to 4,803',
-  body: 'daily Google impressions for MagicBNB. One client, not typical.',
-  href: '/case-studies/magicbnb-seo-aeo',
-};
-
-const WHITES: Proof = {
-  lead: 'Over $3,400 saved',
-  body: 'for Whites and Brights, by EchoPulse’s estimate with the client.',
-  href: '/case-studies/whites-and-brights-operating-system',
-};
-
 export default function BlogSideCTA({
   service,
   slug,
@@ -83,7 +67,6 @@ export default function BlogSideCTA({
   const first = firstAreaFor(service);
   const firstLine = lineFor(first);
   const lines = [firstLine, ...(Object.keys(LINES) as Line[]).filter((l) => l !== firstLine)];
-  const proof = first === 'automation' ? WHITES : MAGICBNB;
   const video = service === 'video-editing' || service === 'ad-creatives';
   const loc = placement === 'rail' ? 'blog_side_rail' : 'blog_mid_card';
 
@@ -115,12 +98,6 @@ export default function BlogSideCTA({
           </Link>
         </p>
       ) : null}
-      <p className="btc-proof">
-        <Link href={proof.href} data-track-location={`${loc}_proof`}>
-          <b>{proof.lead}</b>
-        </Link>{' '}
-        {proof.body}
-      </p>
 
       <style>{`
         .btc { box-sizing: border-box; position: relative; border-radius: 20px; padding: 22px 20px 18px; background: rgba(255,255,255,0.66); border: 1px solid rgba(12,12,11,0.10); color: #0C0C0B; box-shadow: 0 14px 36px rgba(12,12,11,0.07); }
@@ -135,9 +112,7 @@ export default function BlogSideCTA({
         .btc-btn:focus-visible { outline: 3px solid #0C0C0B; outline-offset: 3px; }
         .btc-talk { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: #5A574F; text-align: center; }
         .btc-talk a { white-space: nowrap; }
-        .btc-talk a, .btc-proof a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-        .btc-proof { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(12,12,11,0.09); font-size: 12.5px; line-height: 1.5; color: #5A574F; }
-        .btc-proof b { font-weight: 900; }
+        .btc-talk a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
         .btc-inline { margin: 36px 0; max-width: 560px; }
         @media (min-width: 1280px) { .btc-inline { display: none; } }
         @media (max-width: 480px) {
