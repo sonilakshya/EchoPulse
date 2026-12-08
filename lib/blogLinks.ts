@@ -225,7 +225,7 @@ export const AUDIT_QUESTION: Record<IcpKey, string> = {
 
 /** One line on what the audit is, for cards with room for a sub line. */
 export const AUDIT_SUB =
-  'A full audit of your digital presence, free: Google and AI search, your website, your social and what you could automate. Done by Lakshya, walked through live, with a written report you keep.';
+  'Lakshya audits your Google and AI search, website, social and what you could automate. By hand, free. Written report in 2 business days.';
 
 /**
  * Tag an internal /free-audit link with the button and the post, so the
@@ -238,6 +238,8 @@ export function askHref(href: string, location: string, slug: string): string {
 /**
  * Every post asks for the same thing (owner's call, 7 Dec 2026): the free full
  * digital presence audit, done by Lakshya. Only the side link changes by topic.
+ * Copy shortened 8 Dec 2026 to match the side card (components/BlogSideCTA):
+ * same headline on the closing card, one line on what Lakshya checks.
  */
 export function blogAskFor(service: ServiceSlug, icp: IcpKey = 'founders'): BlogAsk {
   const question = AUDIT_QUESTION[icp] ?? AUDIT_QUESTION.founders;
@@ -246,17 +248,16 @@ export function blogAskFor(service: ServiceSlug, icp: IcpKey = 'founders'): Blog
     buttonLabel: FREE_AUDIT_LABEL,
     buttonHref: FREE_AUDIT_URL,
     question,
-    lead: `${question} Get a full audit of your digital presence, free: Google and AI search, your website, your social and what you could automate. Lakshya does it by hand, walks you through it live, then sends a written report within 2 business days.`,
-    short: `${question} Get a full digital presence audit from Lakshya, free.`,
-    closeHead: 'Get a full audit of your digital presence, free.',
-    closeSub:
-      'Google and AI search, your website, your social and what you could automate, checked by hand by Lakshya: 6 years in marketing, 5 in SEO. Walked through live, with a written report you keep.',
+    lead: `${question} Lakshya checks it by hand, free: Google and AI search, your website, your social, what to automate. Written report in 2 business days.`,
+    short: `${question} Find out free.`,
+    closeHead: 'See what’s costing you clients online.',
+    closeSub: AUDIT_SUB,
   };
   if (service === 'video-editing' || service === 'ad-creatives') {
-    return { ...audit, linkLabel: 'Or send footage and get 2 free edits', linkHref: FREE_EDITS_URL };
+    return { ...audit, linkLabel: 'Or get 2 free video edits', linkHref: FREE_EDITS_URL };
   }
   if (service === 'blog-production' || service === 'seo-aeo') {
-    return { ...audit, linkLabel: 'See what this did for MagicBNB', linkHref: '/case-studies/magicbnb-seo-aeo' };
+    return { ...audit, linkLabel: 'See the MagicBNB results', linkHref: '/case-studies/magicbnb-seo-aeo' };
   }
   if (service === 'linkedin-ghostwriting' || service === 'personal-branding') {
     return { ...audit, linkLabel: `See the ${PILOT.priceLabel} Pilot`, linkHref: PILOT_URL };

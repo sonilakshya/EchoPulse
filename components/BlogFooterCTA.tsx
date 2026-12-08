@@ -112,6 +112,7 @@ export default function BlogFooterCTA({
           color: rgba(242,238,231,0.62);
           margin: 0 auto 26px;
           max-width: 500px;
+          text-wrap: pretty;
         }
         .blog-cta-btn {
           display: inline-flex;
