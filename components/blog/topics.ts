@@ -17,8 +17,10 @@ export type Topic = {
   key: TopicKey;
   /** Full name: the topic's H3 in "Browse by topic". */
   label: string;
-  /** Short name: the filter tab and the topic on each post's meta line. */
+  /** Short name: the topic on each post's meta line. */
   short: string;
+  /** Shortest name: the icon tab in the filter bar (the icon carries the rest). */
+  tab: string;
   /** One line under the topic, written from the posts in it. */
   blurb: string;
   /** The matching service page, linked once per topic. */
@@ -43,6 +45,7 @@ export const TOPICS: Topic[] = [
     key: 'video',
     label: 'Video editing',
     short: 'Video editing',
+    tab: 'Video',
     blurb: 'What editors charge, how fast they deliver, and the specs, hooks and shot lists behind short and long videos.',
     href: '/services/video-editing',
     linkText: 'video editing services',
@@ -58,6 +61,7 @@ export const TOPICS: Topic[] = [
     key: 'linkedin',
     label: 'LinkedIn ghostwriting and personal branding',
     short: 'LinkedIn and branding',
+    tab: 'LinkedIn',
     blurb: 'Ghostwriter and agency prices, how to choose one, and the post and profile formats founders use.',
     href: '/services/linkedin-ghostwriting',
     linkText: 'LinkedIn ghostwriting in your own voice',
@@ -73,6 +77,7 @@ export const TOPICS: Topic[] = [
     key: 'search',
     label: 'Blogs, SEO and AI search',
     short: 'SEO and AI search',
+    tab: 'SEO and AI search',
     blurb: 'Getting cited by ChatGPT and Google AI, and what content agencies and blog writers charge.',
     href: '/services/seo-aeo',
     linkText: 'SEO and AI search service',
@@ -88,6 +93,7 @@ export const TOPICS: Topic[] = [
     key: 'websites',
     label: 'Websites and funnels',
     short: 'Websites and funnels',
+    tab: 'Websites',
     blurb: 'Website, funnel and course platform costs, local SEO and the lead magnets coaches use.',
     href: '/services/websites-funnels',
     linkText: 'websites and funnels',
@@ -103,6 +109,7 @@ export const TOPICS: Topic[] = [
     key: 'ads',
     label: 'Ad creatives',
     short: 'Ad creatives',
+    tab: 'Ad creatives',
     blurb: 'Ad creative agency and UGC prices, specs, testing windows and hooks for Meta and TikTok.',
     href: '/services/ad-creatives',
     linkText: 'ad creative services',
@@ -118,6 +125,7 @@ export const TOPICS: Topic[] = [
     key: 'automation',
     label: 'Automations',
     short: 'Automations',
+    tab: 'Automations',
     blurb: 'What to automate first, what it costs, and the email and review scripts that follow up for you.',
     href: '/services/automations',
     linkText: 'automation services',
@@ -133,6 +141,7 @@ export const TOPICS: Topic[] = [
     key: 'software',
     label: 'Custom software',
     short: 'Custom software',
+    tab: 'Software',
     blurb: 'Building web apps, internal tools and client portals.',
     href: '/services/apps-software',
     linkText: 'custom software and apps',

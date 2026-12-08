@@ -7,6 +7,7 @@ import { revealOnce } from '@/lib/revealOnce';
 import { MIN_TOPIC_POSTS, TOPICS, topicByKey, type Topic, type TopicKey } from '@/components/blog/topics';
 import Link from 'next/link';
 import Image from 'next/image';
+import TopicIcon from '@/components/blog/TopicIcon';
 
 /**
  * Post shape the index client needs. The server precomputes `resolvedCategory`
@@ -412,7 +413,22 @@ export default function BlogIndexClient({
   const inputRef = useRef<HTMLInputElement>(null);
   const listTopRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const stickRef = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
   const q = query.trim();
+
+  // The filter bar is position: sticky; this only adds its shadow once it
+  // has actually stuck (the sentinel above it has scrolled under the nav).
+  useEffect(() => {
+    const el = stickRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 120),
+      { rootMargin: '-96px 0px 0px 0px', threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const docs = useMemo<SearchDoc[]>(
     () => posts.map((post) => ({
@@ -544,27 +560,34 @@ export default function BlogIndexClient({
     if (next !== ALL) track('blog_topic', { topic: next });
   }
 
+  /** On phones the tab row scrolls sideways: keep the picked tab fully in view. */
+  function revealTab(btn: HTMLElement) {
+    const row = btn.parentElement;
+    if (!row || row.scrollWidth <= row.clientWidth) return;
+    const pad = 20;
+    const left = btn.offsetLeft - pad;
+    const right = btn.offsetLeft + btn.offsetWidth + pad - row.clientWidth;
+    const to = left < row.scrollLeft ? left : right > row.scrollLeft ? right : row.scrollLeft;
+    if (to !== row.scrollLeft) row.scrollTo({ left: Math.max(0, to), behavior: 'smooth' });
+  }
+
   function clearAll() {
     setQuery('');
     setActive(ALL);
   }
 
-  function suggest(s: string) {
-    setActive(ALL);
-    setQuery(s);
-    window.requestAnimationFrame(scrollToList);
-  }
-
-  const tab = (key: Active, label: string, count: number) => (
+  const tab = (key: Active, label: string, count: number, full?: string) => (
     <button
       key={key}
       type="button"
       aria-pressed={active === key}
+      title={full}
       className="bx-tab"
-      onClick={() => select(key)}
+      onClick={(e) => { select(key); revealTab(e.currentTarget); }}
       data-cursor-hover
     >
-      {label}
+      <TopicIcon topic={key} className="bx-tab-icon" />
+      <span className="bx-tab-label">{label}</span>
       <span className="bx-tab-count">
         {count}
         <span className="bi-sr"> {count === 1 ? 'post' : 'posts'}</span>
@@ -585,9 +608,9 @@ export default function BlogIndexClient({
             onSubmit={(e) => { e.preventDefault(); inputRef.current?.blur(); scrollToList(); }}
           >
             <label htmlFor="bi-q" className="bi-sr">Search the blog</label>
-            <svg className="bx-search-icon" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-              <circle cx="8.5" cy="8.5" r="5.75" />
-              <path d="m13 13 4.25 4.25" />
+            <svg className="bx-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+              <circle cx="10.75" cy="10.75" r="6.75" />
+              <path d="m15.75 15.75 4.75 4.75" />
             </svg>
             <input
               ref={inputRef}
@@ -599,43 +622,33 @@ export default function BlogIndexClient({
               autoComplete="off"
               spellCheck={false}
               maxLength={80}
-              placeholder={`Search ${posts.length} posts`}
+              placeholder={`Search ${posts.length} guides`}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Escape') { setQuery(''); } }}
             />
             {query ? (
               <button type="button" className="bx-search-clear" aria-label="Clear search" onClick={() => { setQuery(''); inputRef.current?.focus(); }}>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" /></svg>
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" /></svg>
               </button>
             ) : (
-              <kbd className="bx-search-kbd" aria-hidden="true">/</kbd>
+              <span className="bx-search-hint" aria-hidden="true">
+                Press <kbd className="bx-search-kbd">/</kbd>
+              </span>
             )}
-            <button type="submit" className="bx-search-go" data-cursor-hover>
-              Search
-            </button>
           </form>
-          <div className="bx-suggest-row">
-            {q ? (
-              <p className="bx-result-note" aria-live="polite">
-                {resultCount} {resultCount === 1 ? 'post matches' : 'posts match'}.{' '}
-                {resultCount > 0 && (
-                  <button type="button" className="bx-inline-btn" onClick={scrollToList}>
-                    See {resultCount === 1 ? 'it' : 'them'}
-                  </button>
-                )}
-              </p>
-            ) : (
-              <>
-                <span className="bx-suggest-label">Popular:</span>
-                {SUGGESTED.slice(0, 3).map((s) => (
-                  <button key={s} type="button" className="bx-chip" onClick={() => suggest(s)} data-cursor-hover>
-                    {s}
-                  </button>
-                ))}
-              </>
-            )}
-          </div>
+          {/* Search runs as you type; this line answers it. The old "Popular"
+              chips are gone: the topic filter below covers the same ground. */}
+          {q ? (
+            <p className="bx-result-note" aria-live="polite">
+              {resultCount} {resultCount === 1 ? 'post matches' : 'posts match'}.{' '}
+              {resultCount > 0 && (
+                <button type="button" className="bx-inline-btn" onClick={scrollToList}>
+                  See {resultCount === 1 ? 'it' : 'them'}
+                </button>
+              )}
+            </p>
+          ) : null}
         </div>
 
         {featured && (
@@ -700,11 +713,13 @@ export default function BlogIndexClient({
           </span>
         </div>
 
-        {/* Topics: six groups in one pill bar. Scrolls inside itself on narrow screens. */}
-        <div className="bx-tabs-wrap">
+        {/* Topics: one bar of icon tabs that sticks under the nav while the
+            grid scrolls. Scrolls inside itself (with snap) on narrow screens. */}
+        <div ref={stickRef} className="bx-tabs-sentinel" aria-hidden="true" />
+        <div className={`bx-tabs-wrap${stuck ? ' is-stuck' : ''}`}>
           <div className="bx-tabs hscroll" role="group" aria-label="Filter posts by topic">
-            {tab(ALL, 'All posts', posts.length)}
-            {topics.map((t) => tab(t.key, t.short, counts.get(t.key) ?? 0))}
+            {tab(ALL, 'All', posts.length)}
+            {topics.map((t) => tab(t.key, t.tab, counts.get(t.key) ?? 0, t.label))}
           </div>
         </div>
 
@@ -782,51 +797,54 @@ const STYLES = `
 
 /* ── Hero ── copy and search on the left, the latest post on the right. */
 .bx-hero {
-  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   gap: 72px; align-items: center; margin: 0 0 120px;
 }
 .bx-hero-n { grid-template-columns: minmax(0, 1fr); margin-bottom: 72px; }
 .bx-hero-n .bx-hero-copy { max-width: 760px; }
 .bx-hero-copy { min-width: 0; }
 
-/* Search: the hero's one control, sized like a primary button. */
+/* Search: the hero's one control. Live as you type, so no button: a quiet
+   white field, the icon warming to ink on focus, an orange focus ring. */
 .bx-search {
-  position: relative; display: flex; align-items: center; margin: 40px 0 0;
-  height: 68px; border-radius: 999px; background: #fff;
-  border: 1px solid rgba(12,12,11,0.12);
-  box-shadow: 0 1px 2px rgba(12,12,11,0.04), 0 18px 40px -22px rgba(12,12,11,0.28);
+  position: relative; display: flex; align-items: center; margin: 36px 0 0; max-width: 560px;
+  height: 60px; border-radius: 18px; background: #fff;
+  border: 1px solid rgba(12,12,11,0.11);
+  box-shadow: 0 1px 2px rgba(12,12,11,0.04), 0 14px 32px -24px rgba(12,12,11,0.35);
   transition: border-color .2s ease, box-shadow .2s ease;
 }
-.bx-search:hover { border-color: rgba(12,12,11,0.24); }
-.bx-search:focus-within { border-color: #0C0C0B; box-shadow: 0 0 0 5px rgba(232,84,26,0.16), 0 18px 40px -22px rgba(12,12,11,0.28); }
-.bx-search-icon { position: absolute; left: 24px; color: #0C0C0B; pointer-events: none; }
+.bx-search:hover { border-color: rgba(12,12,11,0.22); }
+.bx-search:focus-within { border-color: #0C0C0B; box-shadow: 0 0 0 4px rgba(232,84,26,0.2), 0 14px 32px -24px rgba(12,12,11,0.35); }
+.bx-search-icon { position: absolute; left: 20px; color: #8A867D; pointer-events: none; transition: color .2s ease; }
+.bx-search:focus-within .bx-search-icon { color: #0C0C0B; }
 .bx-search-input {
-  flex: 1; min-width: 0; height: 100%; padding: 0 12px 0 60px; border: 0; background: transparent; border-radius: 999px;
-  color: #0C0C0B; font: 500 17px/1 Inter, sans-serif; outline: none; -webkit-appearance: none; appearance: none;
+  flex: 1; min-width: 0; height: 100%; padding: 0 12px 0 52px; border: 0; background: transparent; border-radius: 18px;
+  color: #0C0C0B; font: 500 16.5px/1 Inter, sans-serif; letter-spacing: -0.005em; outline: none; -webkit-appearance: none; appearance: none;
 }
-.bx-search-input::placeholder { color: #6E6B63; }
+.bx-search-input::placeholder { color: #8A867D; }
+/* The field's own ring (on .bx-search) is the focus indicator, so the site's
+   global :focus-visible outline would only draw a second box inside it. */
+.blog-main .bx-search-input:focus-visible { outline: none !important; box-shadow: none !important; }
 .bx-search-input::-webkit-search-cancel-button { display: none; }
+.bx-search-hint {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; margin-right: 16px;
+  font: 500 13px/1 Inter, sans-serif; color: #A8A49B; transition: opacity .15s ease;
+}
+.bx-search:focus-within .bx-search-hint { opacity: 0; }
 .bx-search-kbd {
-  flex: none; min-width: 26px; height: 26px; padding: 0 7px; margin-right: 10px; border-radius: 8px;
-  border: 1px solid rgba(12,12,11,0.14); background: #F2EEE7;
-  font: 600 12px/24px Inter, sans-serif; color: #6E6B63; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px;
+  border-radius: 7px; border: 1px solid rgba(12,12,11,0.12); border-bottom-width: 2px; background: #FAF8F4;
+  font: 600 12px/1 Inter, sans-serif; color: #55524B;
 }
 .bx-search-clear {
-  flex: none; width: 44px; height: 44px; margin-right: 4px; border-radius: 50%; border: 0; background: transparent;
-  color: #55524B; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-}
-.bx-search-clear:hover { background: rgba(12,12,11,0.06); color: #0C0C0B; }
-.bx-search-go {
-  flex: none; height: 52px; margin-right: 8px; padding: 0 26px; border-radius: 999px; border: 0; cursor: pointer;
-  background: #0C0C0B; color: #F2EEE7; font: 700 15px/1 Inter, sans-serif;
+  flex: none; width: 32px; height: 32px; margin-right: 14px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(12,12,11,0.07); color: #0C0C0B; display: inline-flex; align-items: center; justify-content: center;
   transition: background-color .15s ease;
 }
-.bx-search-go:hover { background: #E8541A; color: #fff; }
-.bx-search-go:focus-visible { outline: 2px solid #E8541A; outline-offset: 3px; }
-@media (hover: none) { .bx-search-kbd { display: none; } }
+.bx-search-clear:hover { background: rgba(12,12,11,0.13); }
+.bx-search-clear:focus-visible { outline: 2px solid #E8541A; outline-offset: 2px; }
+@media (hover: none) { .bx-search-hint { display: none; } }
 
-.bx-suggest-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 40px; margin-top: 18px; }
-.bx-suggest-label { font: 500 14px/1 Inter, sans-serif; color: #6E6B63; margin-right: 2px; }
 .bx-chip {
   height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent;
   border: 1px solid rgba(12,12,11,0.12); background: rgba(255,255,255,0.62); color: #0C0C0B;
@@ -834,7 +852,7 @@ const STYLES = `
 }
 .bx-chip:hover { background: #fff; border-color: #0C0C0B; }
 .bx-chip:focus-visible, .bx-inline-btn:focus-visible { outline: 2px solid #E8541A; outline-offset: 2px; }
-.bx-result-note { margin: 0; font: 500 15px/1.4 Inter, sans-serif; color: #55524B; }
+.bx-result-note { margin: 14px 0 0 4px; font: 500 15px/1.4 Inter, sans-serif; color: #55524B; }
 .bx-inline-btn {
   border: 0; padding: 0; background: none; cursor: pointer; color: #0C0C0B; font: 700 15px/1.4 Inter, sans-serif;
   text-decoration: underline; text-decoration-color: rgba(232,84,26,0.6); text-decoration-thickness: 1.5px; text-underline-offset: 3px;
@@ -894,23 +912,34 @@ const STYLES = `
 .bx-count { font: 500 14px/1.4 Inter, sans-serif; color: #6E6B63; white-space: nowrap; font-variant-numeric: tabular-nums; padding-bottom: 6px; }
 .bx-topic-blurb { margin: 12px 0 0; font-size: 16.5px; line-height: 1.55; color: #55524B; max-width: 62ch; }
 
-.bx-tabs-wrap { position: relative; margin: 0 0 36px; }
+/* The filter bar sticks just under the fixed nav pill while the grid scrolls.
+   It is a frosted pill of icon tabs; the shadow only appears once stuck. */
+.bx-tabs-sentinel { height: 0; }
+.bx-tabs-wrap { position: sticky; top: 84px; z-index: 40; margin: 0 0 36px; pointer-events: none; }
 .blog-main .bx-tabs {
-  display: inline-flex; gap: 4px; padding: 6px; max-width: 100%; overflow-x: auto; scrollbar-width: none;
-  border-radius: 999px; background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.08);
+  position: relative; pointer-events: auto;
+  display: inline-flex; gap: 2px; padding: 5px; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  border-radius: 999px; background: rgba(255,255,255,0.72); border: 1px solid rgba(12,12,11,0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  transition: box-shadow .3s ease, background-color .3s ease;
 }
+.bx-tabs-wrap.is-stuck .bx-tabs { background: rgba(255,255,255,0.95); box-shadow: 0 12px 36px -14px rgba(12,12,11,0.28); }
 .bx-tabs::-webkit-scrollbar { display: none; }
 .bx-tab {
-  position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px;
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px 0 13px;
   border: 0; border-radius: 999px; background: transparent; cursor: pointer; white-space: nowrap;
-  font: 600 14.5px/1 Inter, sans-serif; letter-spacing: -0.005em; color: #55524B;
+  font: 600 14.5px/1 Inter, sans-serif; letter-spacing: -0.01em; color: #55524B;
   -webkit-tap-highlight-color: transparent; transition: background-color .2s ease, color .2s ease;
 }
+.bx-tab-icon { flex: none; color: #8A867D; transition: color .2s ease; }
 .bx-tab:hover { color: #0C0C0B; background: rgba(12,12,11,0.05); }
+.bx-tab:hover .bx-tab-icon { color: #0C0C0B; }
 .bx-tab[aria-pressed="true"] { background: #0C0C0B; color: #F2EEE7; }
-.bx-tab-count { font-size: 12.5px; font-weight: 600; color: #8A867D; font-variant-numeric: tabular-nums; }
-.bx-tab[aria-pressed="true"] .bx-tab-count { color: #E8541A; }
-.bx-tab:focus-visible { outline: 2px solid #E8541A; outline-offset: 2px; }
+.bx-tab[aria-pressed="true"] .bx-tab-icon { color: #E8541A; }
+/* Counts stay quiet: small, light, tabular; brighter only on the active tab. */
+.bx-tab-count { margin-left: -1px; font-size: 12px; font-weight: 500; color: #A8A49B; font-variant-numeric: tabular-nums; }
+.bx-tab[aria-pressed="true"] .bx-tab-count { color: rgba(242,238,231,0.55); }
+.bx-tab:focus-visible { outline: 2px solid #E8541A; outline-offset: -2px; }
 
 /* ── Post cards ── */
 .bx-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
@@ -1006,7 +1035,7 @@ const STYLES = `
   .bx-topic-post:hover { color: #C9440F; }
   .bx-topic-post:hover svg { color: #E8541A; transform: translateX(3px); }
   .bx-topic-all:hover svg { transform: translateX(3px); }
-  .bx-tab, .bx-chip, .bx-topic-all, .bx-search-go { cursor: none; }
+  .bx-tab, .bx-chip, .bx-topic-all, .bx-search-clear { cursor: none; }
 }
 
 /* Below-the-fold reveal (useBelowFoldReveal). */
@@ -1037,14 +1066,10 @@ const STYLES = `
 /* ── Phone ── */
 @media (max-width: 640px) {
   .bx-hero { gap: 36px; margin-bottom: 72px; }
-  .bx-search { height: 60px; margin-top: 28px; }
-  .bx-search-icon { left: 18px; width: 20px; height: 20px; }
-  .bx-search-input { padding-left: 48px; font-size: 16px !important; }
-  .bx-search-go { height: 46px; padding: 0 18px; margin-right: 6px; font-size: 14.5px; }
-  .bx-suggest-row { gap: 8px; margin-top: 14px; }
-  .bx-suggest-label { font-size: 13.5px; }
-  .bx-suggest-row .bx-chip:nth-of-type(n+3) { display: none; }
-  .bx-search-kbd { display: none; }
+  .bx-search { height: 56px; margin-top: 26px; border-radius: 16px; }
+  .bx-search-icon { left: 17px; }
+  .bx-search-input { padding-left: 47px; font-size: 16px !important; }
+  .bx-search-hint { display: none; }
   .bx-feature .bi-meta > span:first-child { flex-basis: 100%; }
   .bx-feature .bi-meta > span:first-child + .bi-dot { display: none; }
   .bx-chip { height: 44px; padding: 0 15px; font-size: 14px; }
@@ -1057,10 +1082,28 @@ const STYLES = `
   .bx-list-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 20px; }
   .bx-count { padding-bottom: 0; }
   .bx-h2 { font-size: 30px !important; line-height: 1.06 !important; }
-  /* The pill bar bleeds to the screen edges and scrolls inside itself. */
-  .blog-main .bx-tabs-wrap { max-width: none; margin: 0 -20px 28px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
-  .bx-tabs-wrap::-webkit-scrollbar { display: none; }
-  .blog-main .bx-tabs { max-width: none; overflow: visible; }
+  /* Phone: a full-bleed frosted strip under the nav; separate pills that
+     scroll sideways with snap. The strip scrolls, never the page. */
+  .blog-main .bx-tabs-wrap {
+    top: 76px; max-width: none; margin: 0 -20px 22px; padding: 8px 0;
+    pointer-events: auto; transition: background-color .25s ease, box-shadow .25s ease;
+  }
+  .blog-main .bx-tabs-wrap.is-stuck {
+    background: rgba(242,238,231,0.95); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(12,12,11,0.08);
+  }
+  .blog-main .bx-tabs {
+    display: flex; gap: 8px; width: 100%; max-width: none; padding: 0 20px; border: 0; border-radius: 0; background: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none !important;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding: 0 20px;
+  }
+  .blog-main .bx-tabs-wrap.is-stuck .bx-tabs { background: none; }
+  .bx-tab {
+    scroll-snap-align: start; height: 40px; padding: 0 14px 0 12px; gap: 7px; font-size: 14px;
+    background: rgba(255,255,255,0.7); border: 1px solid rgba(12,12,11,0.09);
+  }
+  .bx-tab[aria-pressed="true"] { border-color: #0C0C0B; }
+  .bx-tab-icon { width: 16px; height: 16px; }
   .bx-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .bx-card { border-radius: 22px; }
   .bx-card-media { border-radius: 15px; }

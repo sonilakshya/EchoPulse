@@ -112,19 +112,20 @@ export default async function BlogIndexPage({ page }: { page: number }) {
 
   /*
    * Hero copy, server HTML: one H1 per URL (page N adds ", page N") and one
-   * short sub line that names the topics, the publisher and the author, with
-   * the byline link to /about/lakshya-soni. The client places it next to the
-   * search and the latest post.
+   * short sub line: why read this (real prices, honest comparisons) and the
+   * author, with the byline link to /about/lakshya-soni. The H1 keeps the
+   * index's search words (pricing, guides, video, LinkedIn, websites, SEO).
+   * The client places it next to the search and the latest post.
    */
   const heroCopy = (
     <>
       <h1 className="bih-h1">
-        Content agency pricing and guides,{' '}
+        Pricing guides for video, LinkedIn, websites and SEO,{' '}
         {page > 1 ? <span className="bih-o">page {page}</span> : <span className="bih-o">before you hire anyone.</span>}
       </h1>
       {page === 1 ? (
         <p className="bih-sub">
-          Price guides, comparisons and how-tos on video, LinkedIn, websites, SEO and AI search, by{' '}
+          Real prices and honest comparisons, written by{' '}
           <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of EchoPulse Media.
         </p>
       ) : (
@@ -220,12 +221,12 @@ export default async function BlogIndexPage({ page }: { page: number }) {
           /* Hero copy (rendered inside the client's hero grid). */
           .bih-h1 {
             margin: 0; font-family: Inter, sans-serif; font-weight: 900;
-            font-size: clamp(44px, 4.9vw, 72px); line-height: 0.98; letter-spacing: -0.05em;
+            font-size: clamp(40px, 4.2vw, 62px); line-height: 1; letter-spacing: -0.048em;
             color: #0C0C0B; text-wrap: balance;
           }
           .bih-sub {
-            margin: 26px 0 0; max-width: 34em;
-            font-size: 19px; line-height: 1.55; color: #55524B; text-wrap: pretty;
+            margin: 24px 0 0; max-width: 30em;
+            font-size: 18px; line-height: 1.55; color: #55524B; text-wrap: pretty;
           }
           .bih-sub a { color: #0C0C0B; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(232,84,26,0.55); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
           .bih-sub a:hover { text-decoration-color: #E8541A; }
@@ -279,8 +280,8 @@ export default async function BlogIndexPage({ page }: { page: number }) {
             .blog-main { padding: 108px 0 72px; }
             .blog-inner { padding: 0 20px; }
             /* !important: globals.css caps every phone h1 at 34px. */
-            .blog-main .bih-h1 { font-size: clamp(38px, 11vw, 46px) !important; line-height: 1 !important; letter-spacing: -0.045em !important; }
-            .bih-sub { margin-top: 18px; font-size: 16.5px; line-height: 1.55; }
+            .blog-main .bih-h1 { font-size: clamp(36px, 10.2vw, 42px) !important; line-height: 1.01 !important; letter-spacing: -0.045em !important; }
+            .bih-sub { margin-top: 16px; font-size: 16px; line-height: 1.5; }
             .bia { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 88px; padding: 28px 22px; border-radius: 22px; }
             .bia-photo { width: 72px; height: 72px; }
             .bia-text { font-size: 15.5px; }
