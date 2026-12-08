@@ -16,11 +16,13 @@ export const BLOG_INDEX_DESCRIPTION =
 export const BLOG_INDEX_TITLE = 'Blog: Content Agency Pricing and Guides';
 
 /**
- * The quotable summary under the H1 on page 1 (SEO spec, blog-index-seo.md,
- * section 3): who publishes, what, for whom, and who writes it, in full
- * sentences with no pronouns that lean on earlier text. Every post in Sanity
- * is by Lakshya Soni (checked 8 Dec 2026); if that ever changes, say "Most
- * posts are by Lakshya Soni" here and drop `author` from the Blog node below.
+ * The quotable summary (SEO spec, blog-index-seo.md, sections 3 and 14): who
+ * publishes, what, for whom, and who writes it, in full sentences with no
+ * pronouns that lean on earlier text. Since the Dec 2026 redesign the hero
+ * keeps one short sub line and this summary sits in the "About this blog"
+ * strip under the grid, still plain server HTML. Every post in Sanity is by
+ * Lakshya Soni (checked 8 Dec 2026); if that ever changes, say "Most posts are
+ * by Lakshya Soni" here and drop `author` from the Blog node below.
  */
 const INTRO_FIRST =
   'The EchoPulse Media blog publishes price guides, side-by-side comparisons and how-to guides on short-form video, LinkedIn ghostwriting, websites, SEO and AI search.';
@@ -108,6 +110,29 @@ export default async function BlogIndexPage({ page }: { page: number }) {
 
   const jsonLd = indexJsonLd(page, totalPages, shown, newestIso);
 
+  /*
+   * Hero copy, server HTML: one H1 per URL (page N adds ", page N") and one
+   * short sub line that names the topics, the publisher and the author, with
+   * the byline link to /about/lakshya-soni. The client places it next to the
+   * search and the latest post.
+   */
+  const heroCopy = (
+    <>
+      <h1 className="bih-h1">
+        Content agency pricing and guides,{' '}
+        {page > 1 ? <span className="bih-o">page {page}</span> : <span className="bih-o">before you hire anyone.</span>}
+      </h1>
+      {page === 1 ? (
+        <p className="bih-sub">
+          Price guides, comparisons and how-tos on video, LinkedIn, websites, SEO and AI search, by{' '}
+          <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder of EchoPulse Media.
+        </p>
+      ) : (
+        <p className="bih-sub">Older posts from the EchoPulse Media blog, newest first.</p>
+      )}
+    </>
+  );
+
   return (
     <>
       <script
@@ -118,42 +143,11 @@ export default async function BlogIndexPage({ page }: { page: number }) {
       {/* id="main": target of the layout's skip-to-content link. */}
       <main id="main" className="blog-main">
         <div className="blog-inner">
-          {/* Hero: what this is, who writes it, how fresh it is. All server HTML. */}
-          <header className="bih">
-            <h1 className="bih-h1">
-              Content agency pricing, <span className="bih-o">comparisons and guides</span>
-              {page > 1 ? <span className="bih-page">, page {page}</span> : null}
-            </h1>
-            {page === 1 ? (
-              <>
-                <p className="bih-intro">
-                  {INTRO_FIRST} {INTRO_REST}
-                </p>
-                <div className="bih-byline">
-                  <Image
-                    className="bih-avatar"
-                    src="/lakshya-soni-echopulse-media.jpg"
-                    alt="Lakshya Soni"
-                    width={44}
-                    height={44}
-                  />
-                  <p className="bih-by">
-                    <span>
-                      By <Link href="/about/lakshya-soni" className="bih-by-link">Lakshya Soni</Link>, founder of EchoPulse Media
-                    </span>
-                    <span className="bih-fresh">
-                      {posts.length} posts.{newest ? <> Newest: <time dateTime={newestIso}>{newest}</time>.</> : null}
-                    </span>
-                  </p>
-                </div>
-              </>
-            ) : (
-              <p className="bih-intro bih-intro-n">Older posts from the EchoPulse Media blog, newest first.</p>
-            )}
-          </header>
-
           {posts.length === 0 ? (
-            <EmptyState />
+            <>
+              <header className="bih">{heroCopy}</header>
+              <EmptyState />
+            </>
           ) : (
             <BlogIndexClient
               posts={posts}
@@ -161,6 +155,7 @@ export default async function BlogIndexPage({ page }: { page: number }) {
               totalPages={totalPages}
               start={start}
               end={end}
+              hero={heroCopy}
               pagination={
                 <BlogPagination
                   page={page}
@@ -173,7 +168,32 @@ export default async function BlogIndexPage({ page }: { page: number }) {
             />
           )}
 
-          {/* One next step, then one proof link. Plain links, no tracking params. */}
+          {/* About this blog: the entity summary and the byline, as server HTML. */}
+          <aside className="bia" aria-labelledby="bia-h">
+            <Image
+              className="bia-photo"
+              src="/lakshya-soni-echopulse-media.jpg"
+              alt="Lakshya Soni"
+              width={150}
+              height={150}
+            />
+            <div className="bia-copy">
+              <h2 id="bia-h" className="bia-h2">About this blog</h2>
+              <p className="bia-text">
+                {INTRO_FIRST} {INTRO_REST}
+              </p>
+              <p className="bia-by">
+                <span>
+                  By <Link href="/about/lakshya-soni" className="bia-link">Lakshya Soni</Link>, founder of EchoPulse Media
+                </span>
+                <span className="bia-fresh">
+                  {posts.length} posts.{newest ? <> Newest: <time dateTime={newestIso}>{newest}</time>.</> : null}
+                </span>
+              </p>
+            </div>
+          </aside>
+
+          {/* One next step: the free audit. Plain links, no tracking params. */}
           <aside className="bio" aria-labelledby="bio-h">
             <div className="bio-copy">
               <h2 id="bio-h" className="bio-h2">
@@ -183,12 +203,6 @@ export default async function BlogIndexPage({ page }: { page: number }) {
                 EchoPulse Media makes the videos, posts, blogs and website, and gets you found on Google and
                 in AI answers. See <Link href="/services" data-track-location="blog_index_outro">what we do</Link> and{' '}
                 <Link href="/pricing" data-track-location="blog_index_outro">pricing</Link>.
-              </p>
-              <p className="bio-proof">
-                <Link href="/case-studies/magicbnb-seo-aeo" data-track-location="blog_index_proof">
-                  See how MagicBNB went from 5.8 to 4,803 average daily Google impressions
-                </Link>
-                . One client, not a typical result.
               </p>
             </div>
             <div className="bio-act">
@@ -211,43 +225,50 @@ export default async function BlogIndexPage({ page }: { page: number }) {
         </div>
 
         <style>{`
-          .blog-main { background: #F2EEE7; min-height: 100vh; padding: 148px 0 120px; }
-          .blog-inner { max-width: 1212px; margin: 0 auto; padding: 0 56px; }
+          .blog-main { background: #F2EEE7; min-height: 100vh; padding: 148px 0 120px; overflow-x: clip; }
+          .blog-inner { max-width: 1328px; margin: 0 auto; padding: 0 56px; }
           .bih-o { color: #E8541A; }
 
-          .bih { margin: 0 0 36px; max-width: 900px; }
+          /* Hero copy (rendered inside the client's hero grid). */
           .bih-h1 {
             margin: 0; font-family: Inter, sans-serif; font-weight: 900;
-            font-size: clamp(40px, 5.4vw, 72px); line-height: 1.0; letter-spacing: -0.045em;
+            font-size: clamp(44px, 4.9vw, 72px); line-height: 0.98; letter-spacing: -0.05em;
             color: #0C0C0B; text-wrap: balance;
           }
-          .bih-page { color: #0C0C0B; }
-          .bih-intro {
-            margin: 28px 0 0; max-width: 64ch;
-            font-size: 19px; line-height: 1.6; color: #55524B; text-wrap: pretty;
+          .bih-sub {
+            margin: 26px 0 0; max-width: 34em;
+            font-size: 19px; line-height: 1.55; color: #55524B; text-wrap: pretty;
           }
-          .bih-intro-n { margin-top: 18px; }
-          .bih-byline { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
-          .bih-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; background: #E4DED3; }
-          .bih-by { margin: 0; display: flex; flex-direction: column; gap: 2px; font: 500 15px/1.4 Inter, sans-serif; color: #0C0C0B; }
-          .bih-by-link { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(232,84,26,0.5); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-          .bih-by-link:hover { text-decoration-color: #E8541A; }
-          .bih-fresh { color: #6E6B63; font-size: 14px; font-variant-numeric: tabular-nums; }
+          .bih-sub a { color: #0C0C0B; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(232,84,26,0.55); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+          .bih-sub a:hover { text-decoration-color: #E8541A; }
+
+          /* About this blog: photo, the entity summary, the byline. */
+          .bia {
+            display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 36px; align-items: center;
+            margin-top: 128px; padding: 36px 44px; border-radius: 28px;
+            background: rgba(255,255,255,0.62); border: 1px solid rgba(12,12,11,0.08);
+          }
+          .bia-photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; background: #E4DED3; }
+          .bia-h2 { margin: 0 0 10px; font: 800 22px/1.2 Inter, sans-serif; letter-spacing: -0.025em; color: #0C0C0B; }
+          .bia-text { margin: 0; max-width: 78ch; font-size: 16.5px; line-height: 1.6; color: #55524B; text-wrap: pretty; }
+          .bia-by { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font: 500 15px/1.5 Inter, sans-serif; color: #0C0C0B; }
+          .bia-link { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(232,84,26,0.55); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+          .bia-link:hover { text-decoration-color: #E8541A; }
+          .bia-fresh { color: #6E6B63; font-variant-numeric: tabular-nums; }
 
           /* Closing block: the dark card, one orange button. */
           .bio {
             display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end;
-            margin-top: 112px; padding: 52px 56px; border-radius: 28px;
+            margin-top: 24px; padding: 56px 56px; border-radius: 28px;
             background: #0C0C0B; color: #F2EEE7; box-shadow: 0 18px 44px rgba(232,84,26,0.08);
           }
           .bio-h2 {
             margin: 0 0 16px; font-family: Inter, sans-serif; font-weight: 900;
-            font-size: clamp(30px, 3.2vw, 44px); line-height: 1.04; letter-spacing: -0.04em; color: #F2EEE7; text-wrap: balance;
+            font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -0.045em; color: #F2EEE7; text-wrap: balance;
           }
           .bio-text { margin: 0; font-size: 17px; line-height: 1.6; color: rgba(242,238,231,0.78); max-width: 52ch; }
           .bio a { color: #F2EEE7; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(232,84,26,0.7); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
           .bio a:hover { text-decoration-color: #E8541A; }
-          .bio-proof { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid rgba(242,238,231,0.14); font-size: 15px; line-height: 1.55; color: rgba(242,238,231,0.62); }
           .bio-act { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
           .bio-act-text { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(242,238,231,0.78); }
           .bio .bio-btn {
@@ -269,16 +290,15 @@ export default async function BlogIndexPage({ page }: { page: number }) {
             .bio { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 44px 36px; }
           }
           @media (max-width: 640px) {
-            .blog-main { padding: 112px 0 72px; }
+            .blog-main { padding: 108px 0 72px; }
             .blog-inner { padding: 0 20px; }
-            .bih { margin-bottom: 28px; }
             /* !important: globals.css caps every phone h1 at 34px. */
-            .bih .bih-h1 { font-size: clamp(32px, 9.8vw, 40px) !important; line-height: 1.02; }
-            .bih-intro { margin-top: 18px; font-size: 16.5px; line-height: 1.6; }
-            .bih-byline { margin-top: 22px; }
-            .bih-by { font-size: 14.5px; }
-            .bih-fresh { font-size: 13.5px; }
-            .bio { margin-top: 80px; padding: 36px 24px 28px; border-radius: 22px; }
+            .blog-main .bih-h1 { font-size: clamp(38px, 11vw, 46px) !important; line-height: 1 !important; letter-spacing: -0.045em !important; }
+            .bih-sub { margin-top: 18px; font-size: 16.5px; line-height: 1.55; }
+            .bia { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 88px; padding: 28px 22px; border-radius: 22px; }
+            .bia-photo { width: 72px; height: 72px; }
+            .bia-text { font-size: 15.5px; }
+            .bio { padding: 36px 24px 28px; border-radius: 22px; }
             .bio-h2 { font-size: 32px; }
             .bio-text { font-size: 16px; }
             .bio .bio-btn { width: 100%; }
