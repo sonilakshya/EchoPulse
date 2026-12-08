@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ogImages } from '@/lib/ogImages';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -71,6 +72,17 @@ const ANSWER =
   'The EchoPulse Media free AI visibility audit checks whether ChatGPT, Perplexity, Google AI Overviews, Gemini and Copilot name your business when buyers ask for what you sell. Founder Lakshya Soni tests real buyer prompts by hand, records who gets named and why, and sends a written report with ranked fixes within 2 business days.';
 
 const ASK = 'Start my AI visibility audit';
+
+/** The sample report. Same PDF as the Fiverr gig, minus its Fiverr pricing page. Business and numbers are fictional and say so. */
+const SAMPLE_PDF = '/resources/echopulse-sample-ai-visibility-audit.pdf';
+const SAMPLE_PAGES: Array<{ n: number; src: string; cap: string; alt: string }> = [
+  { n: 1, src: '/samples/sample-ai-audit-p01.webp', cap: 'The score', alt: 'Sample AI visibility audit cover: an AI visibility score of 11 out of 100, named in 16 of 80 AI answers' },
+  { n: 3, src: '/samples/sample-ai-audit-p03.webp', cap: 'The summary', alt: 'Sample executive summary page: the three biggest problems and the three fastest wins' },
+  { n: 7, src: '/samples/sample-ai-audit-p07.webp', cap: 'Every answer, logged', alt: 'Sample scorecard page: 20 buyer questions checked in four AI engines, named or missing in each' },
+  { n: 8, src: '/samples/sample-ai-audit-p08.webp', cap: 'Who AI names instead', alt: 'Sample competitor share of voice page: how often each competitor is named in AI answers' },
+  { n: 11, src: '/samples/sample-ai-audit-p11.webp', cap: 'What buyers actually read', alt: 'Sample page of real AI answers with notes on why the business was left out' },
+  { n: 19, src: '/samples/sample-ai-audit-p19.webp', cap: 'Fixes, ranked', alt: 'Sample ranked fix list: 18 fixes ordered by impact, effort and dependency' },
+];
 
 const ENGINES: Array<{ t: string; d: string }> = [
   { t: 'ChatGPT', d: 'The AI name most buyers know. Its search draws partly on Bing.' },
@@ -418,6 +430,30 @@ export default function FreeAiVisibilityAuditPage() {
           </div>
         </section>
 
+        {/* Sample report */}
+        <section className="fn-section fn-ink" aria-labelledby="av-sample">
+          <div className="fn-container">
+            <Reveal>
+              <h2 id="av-sample" className="fn-h2">See a sample report, <span className="av-o">page by page.</span></h2>
+              <p className="fn-lead av-sample-lead">The business, competitors and numbers in it are made up, so no real company is exposed. The method and the format are the ones we use.</p>
+            </Reveal>
+            <Lit as="ul" className="av-sample av-stagger">
+              {SAMPLE_PAGES.map((p) => (
+                <li key={p.n}>
+                  <a href={`${SAMPLE_PDF}#page=${p.n}`} target="_blank" rel="noopener" data-track-location="ai_sample_page">
+                    <Image src={p.src} alt={p.alt} width={900} height={1273} sizes="(max-width: 640px) 70vw, (max-width: 900px) 40vw, 30vw" />
+                    <span className="av-sample-cap"><span className="av-sample-n">Page {p.n}</span>{p.cap}</span>
+                  </a>
+                </li>
+              ))}
+            </Lit>
+            <div className="av-sample-actions">
+              <a href={SAMPLE_PDF} className="fn-btn" download data-track-location="ai_sample_download">Download the sample (PDF, 22 pages)</a>
+              <a href="#audit-form" className="av-sample-ask">{ASK}</a>
+            </div>
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="fn-section fn-cream" aria-labelledby="av-faq">
           <div className="fn-container av-faq-wrap">
@@ -633,6 +669,25 @@ const PAGE_CSS = `
 
   @media (max-width: 1100px) {
     .av-engines { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  /* Sample report */
+  .av-sample-lead { margin-top: 20px; font-size: 18px; max-width: 640px; }
+  .av-sample { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+  .av-sample a { display: block; color: #F2EEE7; text-decoration: none; }
+  .av-sample img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); transition: transform .3s ease; }
+  .av-sample-cap { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .av-sample-n { font-size: 13px; font-weight: 700; color: #E8541A; }
+  .av-sample-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 48px; }
+  .av-sample-ask { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: #F2EEE7; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  @media (hover: hover) and (pointer: fine) { .av-sample a:hover img { transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .av-sample img { transition: none; } }
+  @media (max-width: 900px) { .av-sample { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .av-sample { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; width: calc(100% + 48px); max-width: none; margin: 32px -24px 0; padding: 0 24px 16px; scroll-padding-left: 24px; }
+    .av-sample li { flex: 0 0 72%; scroll-snap-align: start; }
+    .av-sample-actions { margin-top: 28px; }
+    .av-sample-actions .fn-btn { width: 100%; }
+    .av-sample-ask { display: none; }
   }
   @media (max-width: 1024px) {
     .av-hero { column-gap: 40px; }
