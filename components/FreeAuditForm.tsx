@@ -538,7 +538,7 @@ export default function FreeAuditForm() {
           <div className="fa-status" role="status">
             <span>
               {saved
-                ? `Got it${firstName ? `, ${firstName}` : ''}. Pick a time below and Lakshya will run your searches before the call.`
+                ? `Your answers are saved${firstName ? `, ${firstName}` : ''}. One step left: pick a time for your 15-minute call below. Lakshya runs your searches before the call, and your written report arrives within 2 business days of it.`
                 : 'We could not save your answers on our side just now. They are in the booking notes below, so pick a time and nothing is lost.'}
             </span>
             <button
@@ -576,6 +576,13 @@ export default function FreeAuditForm() {
               />
             )}
           </div>
+          {calUrl && (
+            <p className="fa-cal-alt">
+              <a href={calUrl} className="fa-cal-alt-link" data-track-location="free_audit_calendar_tab" data-no-modal target="_blank" rel="noopener noreferrer">
+                Calendar not showing? Pick a time in a new tab
+              </a>
+            </p>
+          )}
         </div>
         <style>{styles}</style>
       </div>
@@ -928,6 +935,8 @@ const styles = `
   .fa-cal iframe { width: 100%; height: 100%; border: 0; display: block; color-scheme: light; transition: opacity .3s ease; }
   .fa-cal-wait { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #0C0C0B; font-size: 15px; font-weight: 600; text-align: center; padding: 24px; }
   .fa-cal-wait a { color: #0C0C0B; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+  .fa-cal-alt { margin: 0; text-align: center; }
+  .fa-cal-alt-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; color: #F2EEE7; font-size: 15px; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; overflow-wrap: anywhere; }
   .fa-booked { gap: 12px; }
   .fa-body { margin: 0; font-size: 15.5px; line-height: 1.55; color: rgba(242,238,231,0.85); overflow-wrap: anywhere; }
   .fa-strong { font-weight: 800; color: #F2EEE7; margin-top: 4px; }

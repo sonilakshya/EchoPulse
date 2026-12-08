@@ -197,7 +197,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   const q = isFounder
     ? {
         situation: `Where did ${who} work before EchoPulse?`,
-        work: 'What did he edit for those agents?',
+        work: `What did ${who} edit for those agents?`,
         numbers: 'What are the numbers?',
         pages: 'What changed on each page?',
         screens: 'Which pages are new?',

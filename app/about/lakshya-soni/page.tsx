@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 const DEFINITION =
-  'Lakshya Soni is the founder and owner of EchoPulse Media, a growth partner for founders and businesses based in Bhopal, India. He is an engineer and developer who also edits video and writes, so the same person builds the website, cuts the videos and writes the articles.';
+  'Lakshya Soni is the founder and owner of EchoPulse Media, a growth partner for founders and businesses based in Bhopal, India. Lakshya is an engineer and developer who also edits video and writes, so the same person builds the website, cuts the videos and writes the articles.';
 
 /**
  * MagicBNB average daily Google search impressions by month, copied from the
@@ -66,9 +66,9 @@ export default function LakshyaSoniPage() {
     { label: 'From', value: 'Bhopal, Madhya Pradesh, India' },
     { label: 'Based in', value: 'Bhopal, India' },
     {
-      label: 'What he does himself',
+      label: 'What Lakshya does personally',
       value:
-        'Engineering and web development (he builds the sites, dashboards and tools), video editing, long-form writing and SEO, and growing social media accounts.',
+        'Engineering and web development (Lakshya builds the sites, dashboards and tools), video editing, long-form writing and SEO, and growing social media accounts.',
     },
     {
       label: 'Writing for MagicBNB',
@@ -84,7 +84,7 @@ export default function LakshyaSoniPage() {
     {
       label: 'Background',
       value:
-        'Before EchoPulse, an editor at a Canadian real estate media company, where he edited listing tours, agent brand videos and ads for more than 200 Canadian real estate agents. Those agents were that company\'s clients, not EchoPulse clients.',
+        'Before EchoPulse, an editor at a Canadian real estate media company, where Lakshya edited listing tours, agent brand videos and ads for more than 200 Canadian real estate agents. Those agents were that company\'s clients, not EchoPulse clients.',
     },
     { label: 'Email', value: <a href="mailto:support@echopulse.media">support@echopulse.media</a> },
     { label: 'LinkedIn', value: <a href={LINKEDIN} rel="noopener noreferrer" target="_blank">{LINKEDIN}</a> },
@@ -177,7 +177,7 @@ export default function LakshyaSoniPage() {
           <p className="au-eyebrow">To be clear</p>
           <h2 id="not-heading" className="au-h2">Not to be confused with</h2>
           <p>
-            This is the Lakshya Soni who founded EchoPulse Media. He is not connected to other people or
+            This is the Lakshya Soni who founded EchoPulse Media. Lakshya is not connected to other people or
             companies of the same name. For the company, see{' '}
             <Link href="/what-is-echopulse-media">what EchoPulse Media is</Link>.
           </p>
@@ -185,7 +185,7 @@ export default function LakshyaSoniPage() {
 
         <section aria-labelledby="results-heading">
           <p className="au-eyebrow">Results</p>
-          <h2 id="results-heading" className="au-h2">What his writing did for MagicBNB</h2>
+          <h2 id="results-heading" className="au-h2">What Lakshya&apos;s team did for MagicBNB</h2>
           <p>
             Lakshya writes the blog for MagicBNB, a portfolio analytics product for short-term rental operators, as part of
             the marketing EchoPulse runs for it end to end. Average daily Google search impressions went from 5.8 in April
@@ -217,17 +217,17 @@ export default function LakshyaSoniPage() {
           <p className="au-eyebrow">Social media</p>
           <h2 id="social-heading" className="au-h2">Growing social media accounts</h2>
           <p>
-            Through EchoPulse he runs social content for clients as well as their sites: the MagicBNB founder&apos;s brand on
+            Through EchoPulse, Lakshya runs social content for clients as well as their sites: the MagicBNB founder&apos;s brand on
             Instagram and LinkedIn, and the Instagram and Facebook reels and posts for{' '}
             <Link href="/case-studies/whites-and-brights-operating-system">Whites &amp; Brights</Link>, a laundry chain in
-            Patna (an EchoPulse partner is a director of that client company). Before EchoPulse he edited listing tours,
+            Patna (an EchoPulse partner is a director of that client company). Before EchoPulse, Lakshya edited listing tours,
             agent brand videos and ads for more than 200 real estate agents in Canada.
           </p>
         </section>
 
         <section aria-labelledby="writes-heading">
           <p className="au-eyebrow">Writing</p>
-          <h2 id="writes-heading" className="au-h2">What he writes about</h2>
+          <h2 id="writes-heading" className="au-h2">What Lakshya writes about</h2>
           <p>
             Pricing guides, comparisons and how-tos about content, video editing and websites for founders,
             coaches, business owners and real estate agents. <Link href="/blog">Read the blog</Link>.

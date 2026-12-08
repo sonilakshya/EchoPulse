@@ -141,6 +141,31 @@ export async function notifyOwner(args: { subject: string; lines: Array<string |
   });
 }
 
+/**
+ * Confirmation email to a lead (free audit, free edits), built by
+ * leadConfirmationEmail() in lib/leadFollowUp.ts. Reply-to is the owner's
+ * inbox, so a reply starts a real conversation with Lakshya.
+ *
+ * Safe no-op (returns false, sends nothing) until BOTH are set in Vercel:
+ *   RESEND_API_KEY  the Resend API key
+ *   RESEND_FROM     a sender on a domain verified in Resend, for example
+ *                   support@echopulse.media
+ * Resend's shared test sender (onboarding@resend.dev) can only deliver to
+ * the Resend account's own address, so without RESEND_FROM a lead would
+ * never receive it. No key is ever written in code.
+ */
+export async function sendLeadConfirmation(args: { to: string; subject: string; text: string }): Promise<boolean> {
+  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM) return false;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(args.to)) return false;
+  return sendEmail({
+    to: args.to,
+    subject: args.subject.slice(0, 180),
+    text: args.text,
+    fromName: 'Lakshya at EchoPulse',
+    replyTo: OWNER_EMAIL,
+  });
+}
+
 // ── Templates ─────────────────────────────────────────────────────────
 // Single source of truth for transactional copy. Edit here, callers pick up.
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { trackCallClick } from '@/lib/analytics';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BOOK_CALL_URL, BOOK_CALL_LABEL, BOOK_CALL_LABEL_LONG } from '@/lib/links';
+import { BOOK_CALL_URL, BOOK_CALL_LABEL, BOOK_CALL_LABEL_LONG, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
 
 export type NavLink = { label: string; href: string };
 
@@ -20,7 +20,9 @@ const HOMEPAGE_LINKS: NavLink[] = [
   { label: 'Case studies', href: '/case-studies' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
-  { label: 'FAQ', href: '/#faq' },
+  // The /faq page, not the homepage anchor: from an inner page '/#faq'
+  // reloaded the long homepage just to scroll to a short FAQ.
+  { label: 'FAQ', href: '/faq' },
 ];
 
 // The homepage sections the active-highlight observer watches by default.
@@ -411,8 +413,31 @@ export default function Nav({
         }
         .mobile-nav-link:last-of-type { border-bottom: none; }
         .mobile-nav-link:active { color: #E8541A; }
+        .mobile-nav-free {
+          margin-top: 16px;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .mobile-nav-free-link {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 48px;
+          padding: 10px 12px;
+          border-radius: 100px;
+          border: 1.5px solid rgba(12,12,11,0.22);
+          color: #0C0C0B;
+          font-family: Inter, sans-serif;
+          font-size: 15px;
+          font-weight: 700;
+          text-decoration: none;
+          text-align: center;
+          box-sizing: border-box;
+        }
+        .mobile-nav-free-link:active { border-color: #E8541A; color: #E8541A; }
         .mobile-nav-cta {
-          margin-top: 28px;
+          margin-top: 16px;
           display: block;
           width: 100%;
           text-align: center;
@@ -469,6 +494,15 @@ export default function Nav({
               </motion.div>
               );
             })}
+            {/* The two free ways in, so a phone visitor can start without a call. */}
+            <div className="mobile-nav-free" aria-label="Free ways to start" role="group">
+              <Link href="/free-audit?from=nav_mobile" className="mobile-nav-free-link" data-track-location="nav_mobile_free_audit" onClick={closeMobile}>
+                Free audit
+              </Link>
+              <Link href={FREE_EDITS_URL} className="mobile-nav-free-link" data-track-location="nav_mobile_free_edits" onClick={closeMobile}>
+                {FREE_EDITS_LABEL}
+              </Link>
+            </div>
             <button
               type="button"
               className="mobile-nav-cta"

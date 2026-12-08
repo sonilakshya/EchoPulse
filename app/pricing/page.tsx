@@ -22,6 +22,8 @@ import {
   pricingOffers,
   PRICES_UPDATED_ISO,
   PRICES_UPDATED_LABEL,
+  CHANNEL,
+  COURSE_SPRINT,
   type Plan,
   type PlanKey,
 } from '@/lib/pricing';
@@ -37,9 +39,10 @@ import './pricing.css';
  * lib/pricing.ts; nothing is typed here that would drift when the ladder
  * changes.
  *
- * Reading order: hero with every price at a glance, the three priced cards
- * (Growth featured, dark), the free sample strip, proof, then a short answer
- * block an AI tool can quote, then Custom, the comparison and the fine print.
+ * Reading order: hero with every price at a glance, the three plans
+ * (Growth featured, dark), then Custom, then the separate video editing
+ * offers (YouTube Channel, Course Sprint), the free sample strip, proof, a
+ * short answer block an AI tool can quote, the comparison and the fine print.
  *
  * Server component. Client islands: the plan buttons (intake modal), the
  * phone comparison switcher and the closing call button. Motion is CSS only
@@ -53,6 +56,16 @@ const SITE_URL = 'https://echopulse.media';
 /** The plan the page steers toward: dark card, badge, the only orange button. */
 const FEATURED_PLAN: PlanKey = 'growth';
 const FEATURED_BADGE = 'Everything handled';
+
+/**
+ * The two video offers sold on their own pages. Shown on /pricing as a
+ * separate group under the three plans and Custom, so a buyer sees the whole
+ * menu: three plans, then Custom, then these. Prices come from lib/pricing.ts.
+ */
+const VIDEO_OFFERS = [
+  { plan: CHANNEL, href: '/youtube-video-editing', link: 'See the YouTube Channel plan' },
+  { plan: COURSE_SPRINT, href: '/coaches/course-video-editing', link: 'See the Course Sprint' },
+] as const;
 
 /**
  * Growth's monthly output, counted from its scope lines in lib/pricing.ts:
@@ -573,11 +586,11 @@ export default function PricingPage() {
           <div className="ppg-wrap">
             <header className="ppg-head">
               <h2 id="plans-heading" className="ppg-h2">
-                Three plans. <span className="ppg-acc">Growth covers every channel.</span>
+                Three plans. <span className="ppg-acc">Pick by how much you want handled.</span>
               </h2>
               <p className="ppg-sub">
-                Each plan starts with what changes for your business, then exactly what you get. Monthly plans run
-                month to month.
+                {PILOT.name} to see the work. {PRESENCE.name} to show up every week. {GROWTH.name} to have your
+                content, website and search run for you. Monthly plans run month to month.
               </p>
             </header>
 
@@ -590,6 +603,47 @@ export default function PricingPage() {
             <p className="ppg-only">
               Growth takes blogs from 2 to 12 a month, and is the only plan with ad creative, long-form video and a full website rebuild.
             </p>
+
+            {customPlan && (
+              <div className="ppg-group">
+                <PlanBand
+                  plan={customPlan}
+                  priceText={customPlan.per.charAt(0).toUpperCase() + customPlan.per.slice(1)}
+                  action={
+                    <>
+                      <PlanButton planKey={customPlan.key as BookablePlanKey} variant="secondary" />
+                      <Link href="/case-studies/whites-and-brights-operating-system" className="ppg-textlink ppg-tap">
+                        See the Whites &amp; Brights build
+                      </Link>
+                    </>
+                  }
+                />
+              </div>
+            )}
+
+            <div className="ppg-offers" aria-labelledby="offers-heading">
+              <div className="ppg-offers-head">
+                <h3 id="offers-heading" className="ppg-offers-title">Video editing offers</h3>
+                <p className="ppg-offers-sub">
+                  Separate from the three plans, for YouTube channels and course creators. Each has its own page.
+                </p>
+              </div>
+              <ul className="ppg-offers-list">
+                {VIDEO_OFFERS.map((o) => (
+                  <li key={o.plan.key} className="ppg-offer">
+                    <h4 className="ppg-offer-name">{o.plan.name}</h4>
+                    <p className="ppg-offer-price">
+                      <span className="ppg-offer-amount">{o.plan.priceLabel}</span>
+                      <span className="ppg-offer-per">{o.plan.per.startsWith('/') ? o.plan.per : `, ${o.plan.per}`}</span>
+                    </p>
+                    <p className="ppg-offer-for">{o.plan.tagline}</p>
+                    <Link href={o.href} className="ppg-textlink ppg-tap" data-track-location="pricing_page_video_offer">
+                      {o.link}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             <Rise className="ppg-free" id="free-sample">
               <div className="ppg-free-copy">
@@ -642,7 +696,7 @@ export default function PricingPage() {
           </section>
         )}
 
-        {/* Answer block, then Custom */}
+        {/* Answer block */}
         <section className="ppg-sec ppg-sec-answer" aria-labelledby="cost-heading">
           <div className="ppg-wrap">
             <div className="ppg-answer">
@@ -664,21 +718,6 @@ export default function PricingPage() {
                 <p className="ppg-answer-close">{ANSWER.close}</p>
               </div>
             </div>
-
-            {customPlan && (
-              <PlanBand
-                plan={customPlan}
-                priceText={customPlan.per.charAt(0).toUpperCase() + customPlan.per.slice(1)}
-                action={
-                  <>
-                    <PlanButton planKey={customPlan.key as BookablePlanKey} variant="secondary" />
-                    <Link href="/case-studies/whites-and-brights-operating-system" className="ppg-textlink ppg-tap">
-                      See the Whites &amp; Brights build
-                    </Link>
-                  </>
-                }
-              />
-            )}
 
             <ul className="ppg-promises" aria-label="Every plan includes">
               {[PROMISES.turnaround, PROMISES.revisions, PROMISES.ownership, 'One price in US dollars, worldwide'].map((p) => (

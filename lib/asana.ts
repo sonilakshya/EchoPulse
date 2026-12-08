@@ -182,6 +182,12 @@ export async function createLead(args: {
   followers?: string;
   /** Override the auto-generated title (used by Pune flow to make it actionable: "📞 Call ..."). */
   titleOverride?: string;
+  /** Appended to the auto-generated title, e.g. "booking reminder due 2026-12-09". */
+  titleSuffix?: string;
+  /** YYYY-MM-DD due date, e.g. tomorrow for the booking reminder (lib/leadFollowUp.ts). */
+  dueOn?: string;
+  /** Block printed at the top of the notes, e.g. the booking reminder flag and mailto link. */
+  followUpNotes?: string;
 }): Promise<AsanaTask | null> {
   const titleParts = [
     args.fullName,
@@ -190,7 +196,9 @@ export async function createLead(args: {
     args.source,
   ].filter(Boolean);
 
-  const notesBody = [
+  if (args.titleSuffix) titleParts.push(args.titleSuffix);
+
+  const notesBody = (args.followUpNotes ? `${args.followUpNotes}\n` : '') + [
     `Email: ${args.email}`,
     args.phone ? `Phone: ${args.phone}` : null,
     args.company ? `Company: ${args.company}` : null,
@@ -206,6 +214,7 @@ export async function createLead(args: {
     name: args.titleOverride ?? titleParts.join(' · '),
     notes: notesBody,
     followers: args.followers,
+    dueOn: args.dueOn,
   });
 }
 

@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { track, trackFreeEditsSubmit } from '@/lib/analytics';
+import Link from 'next/link';
+import { track, trackCallClick, trackFreeEditsSubmit } from '@/lib/analytics';
+import { BOOK_CALL_LABEL } from '@/lib/links';
 import { getAttribution } from '@/lib/attribution';
 
 const BUSINESS_TYPES = ['Real estate', 'Coaching', 'Founder or SaaS', 'Home services', 'DTC', 'Other'] as const;
@@ -218,9 +220,27 @@ export default function FreeEditsForm() {
 
   if (status === 'sent') {
     return (
-      <div className="fe-card" role="status">
-        <p className="fe-success">Got it. Two edited videos will be back within 48 hours of the footage arriving.</p>
-        <p className="fe-hint">We reply from {CONTACT_EMAIL}. If the footage link needs access, we will ask there.</p>
+      <div className="fe-card">
+        <div role="status">
+          <p className="fe-success">Got it. Two edited videos will be back within 48 hours of the footage arriving.</p>
+          <p className="fe-hint fe-sent-hint">We reply from {CONTACT_EMAIL}. If the footage link needs access, we will ask there.</p>
+        </div>
+        <div className="fe-next">
+          <p className="fe-next-h">While we edit, book 15 minutes with Lakshya to plan what comes next.</p>
+          <div className="fe-next-actions">
+            <Link
+              href="/book"
+              className="fe-btn fe-next-btn"
+              data-track-location="free_edits_success"
+              onClick={() => trackCallClick('free_edits_success')}
+            >
+              {BOOK_CALL_LABEL}
+            </Link>
+            <Link href="/work" className="fe-back fe-next-btn" data-track-location="free_edits_success_work">
+              See the edits we have cut
+            </Link>
+          </div>
+        </div>
         <style>{styles}</style>
       </div>
     );
@@ -430,5 +450,11 @@ const styles = `
   .fe-btn:hover:not(:disabled) { background: #FF6A2B; transform: translateY(-1px); }
   .fe-btn:disabled { opacity: 0.65; cursor: progress; }
   .fe-success { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.35; }
+  .fe-sent-hint { margin-top: 8px; }
+  .fe-next { display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px solid rgba(242,238,231,0.12); }
+  .fe-next-h { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: #F2EEE7; }
+  .fe-next-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fe-next-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; }
+  @media (max-width: 520px) { .fe-next-actions { flex-direction: column; } .fe-next-btn { width: 100%; } }
   @media (max-width: 480px) { .fe-card { padding: 24px 16px; } }
 `;

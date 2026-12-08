@@ -166,8 +166,15 @@ export function buildLeadMessage(args: {
   asanaTaskUrl?: string;
   /** Overrides the header, e.g. for the free-edits form. */
   title?: string;
+  /**
+   * Booking reminder for a lead with no call time picked (lib/leadFollowUp.ts):
+   * the flag line and a mailto: link with the reminder prefilled.
+   */
+  followUp?: { flag: string; mailto: string; dueOn?: string };
 }): SlackPostOptions {
   const title = args.title ?? '🔥 New Lead';
+  // Slack mrkdwn: escape the three control characters inside the link URL.
+  const slackUrl = (u: string) => u.replace(/&/g, '&amp;').replace(/</g, '%3C').replace(/>/g, '%3E');
   return {
     text: `${title}: ${args.fullName} (${args.source})`,
     channel: 'leads',
@@ -180,6 +187,13 @@ export function buildLeadMessage(args: {
           text: `*${args.fullName}*  ·  ${args.email}\n*Source:* ${args.source}${args.cameFrom ? `\n*Came from:* ${args.cameFrom.slice(0, 700)}` : ''}${args.notes ? `\n${args.notes.includes('\n') ? args.notes.split('\n').map((l) => l.replace(/^([^:]{1,40}):/, '*$1:*')).join('\n') : `*Notes:* ${args.notes}`}` : ''}`.slice(0, 2900),
         },
       },
+      ...(args.followUp ? [{
+        type: 'section' as const,
+        text: {
+          type: 'mrkdwn' as const,
+          text: `⏰ *${args.followUp.flag}*${args.followUp.dueOn ? `\nDue: ${args.followUp.dueOn}` : ''}\n<${slackUrl(args.followUp.mailto)}|✉️ Send the booking reminder (opens a ready email)>`.slice(0, 2990),
+        },
+      }] : []),
       ...(args.asanaTaskUrl ? [{
         type: 'actions' as const,
         elements: [{ type: 'button' as const, text: { type: 'plain_text' as const, text: 'Open in Asana' }, url: args.asanaTaskUrl, style: 'primary' as const }],

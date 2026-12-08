@@ -462,11 +462,11 @@ export const serviceContent: Record<string, ServiceContent> = {
   // ─────────────────────────────────────────────────────────────────────────
   'blog-production': {
     title: 'SEO Blog Writing Service for Business Owners | EchoPulse',
-    metaDescription: `SEO blog writing for founders, coaches and agents. Sourced posts of 1,500 to 2,500 words, edited by a person. 1 blog in the ${PI} Pilot, 12 a month on Growth.`,
+    metaDescription: `SEO blog writing for founders, coaches and agents. Sourced posts of 1,500 to 2,500 words, edited by a person. 1 in the ${PI} Pilot, 2 a month on Presence Engine, 12 on Growth.`,
     h1: 'SEO blog writing for founders, coaches and business owners',
     quickAnswer: [
       'EchoPulse writes long-form blog posts that answer the questions your buyers type into Google and ask ChatGPT, with a working source link on every statistic and a person editing every draft.',
-      `It is for founders, business owners, business coaches and real estate agents, starting with 1 blog in the ${PI} Pilot, or 12 blogs a month on the Growth plan at ${G} a month.`,
+      `It is for founders, business owners, business coaches and real estate agents, starting with 1 blog in the ${PI} Pilot, then 2 blogs a month on Presence Engine at ${P} a month, or 12 a month on Growth at ${G} a month.`,
     ],
     lede: 'Blogs pay off over months. We pick topics from what your buyers search, write each post once, source it, and keep improving the ones that start to rank.',
     whoFor: [

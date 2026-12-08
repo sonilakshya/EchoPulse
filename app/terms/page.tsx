@@ -218,7 +218,7 @@ export default function TermsPage() {
             EchoPulse Media (&quot;<strong>EchoPulse</strong>&quot;, &quot;<strong>we</strong>&quot;, &quot;<strong>us</strong>&quot;) is the trading name of
             Lakshya Soni, an individual operating as a sole proprietor in Bhopal, Madhya Pradesh, India. EchoPulse is
             not a company, partnership or LLP. When these terms say &quot;we&quot;, the legal party to your contract is
-            Lakshya Soni, trading as EchoPulse Media. He works with a small team, including Shaurya (design),
+            Lakshya Soni, trading as EchoPulse Media. Lakshya works with a small team, including Shaurya (design),
             and with vetted freelancers.
           </p>
           <p>

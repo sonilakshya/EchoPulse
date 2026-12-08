@@ -338,7 +338,7 @@ export const AD_CREATIVE_COMPARE: ComparePageData = {
   ],
   faq: AD_FAQ,
   ctaHeading: 'Not sure which type you need?',
-  ctaText: 'Tell Lakshya your ad spend and what you run today. He will tell you which type on this page fits, even when it is not EchoPulse.',
+  ctaText: 'Tell Lakshya your ad spend and what you run today. You will hear which type on this page fits, even when it is not EchoPulse.',
   trackPrefix: 'compare_ads',
 };
 
@@ -576,13 +576,13 @@ export const AI_SEARCH_COMPARE: ComparePageData = {
   echoPulse: {
     heading: 'Where EchoPulse fits',
     paragraphs: [
-      `EchoPulse Media is a small content studio. Search is part of the ${PRESENCE.priceLabel} a month Presence Engine: ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, run alongside your weekly video and posts. Growth, at ${GROWTH.priceLabel} a month, adds sourced long-form blogs that answer what your buyers ask, a month-one AI search audit and a weekly audit of the numbers.`,
+      `EchoPulse Media is a small content studio. Search is part of the ${PRESENCE.priceLabel} a month Presence Engine: ${PRESENCE_SEARCH_LINE.charAt(0).toLowerCase()}${PRESENCE_SEARCH_LINE.slice(1)}, run alongside your weekly video and posts. Presence Engine also includes 2 sourced SEO blogs a month. Growth, at ${GROWTH.priceLabel} a month, takes blogs from 2 to 12 a month and adds a month-one AI search audit and a weekly audit of the numbers.`,
       'You work 1:1 with Lakshya Soni, the founder, with a call every week on both monthly plans. Search work takes months, so we plan it as part of a presence that builds over years. If you need enterprise prompt tracking across many markets, a specialist or a tool on this page will suit you better.',
       'Our one published search case is MagicBNB, a software client: average daily Google impressions went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026, measured in Google Search Console. That is one client, not a typical result, and it measures impressions, not AI answers.',
     ],
     facts: [
       { label: 'Plan with SEO and AI Search basics', value: `Presence Engine, ${PRESENCE.priceLabel}/month, month to month` },
-      { label: 'Plan with sourced blogs', value: `Growth, ${GROWTH.priceLabel}/month, month to month` },
+      { label: 'Plans with sourced blogs', value: `Presence Engine, ${PRESENCE.priceLabel}/month (2 a month). Growth, ${GROWTH.priceLabel}/month (12 a month)` },
       { label: 'Who you work with', value: 'Lakshya Soni, the founder, 1:1' },
       { label: 'Published search case', value: 'MagicBNB: 5.8 to 4,803 Google impressions a day (April to November 2026)' },
     ],
@@ -594,6 +594,6 @@ export const AI_SEARCH_COMPARE: ComparePageData = {
   ],
   faq: AI_FAQ,
   ctaHeading: 'Not sure where to start?',
-  ctaText: 'Lakshya will look at how Google and ChatGPT see your business today and tell you the first three things he would fix, even if you do them yourself.',
+  ctaText: 'Lakshya will look at how Google and ChatGPT see your business today and tell you the first three things to fix, even if you do them yourself.',
   trackPrefix: 'compare_ai',
 };

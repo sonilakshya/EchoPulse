@@ -16,9 +16,9 @@ import { trackPilotClick } from '@/lib/analytics';
  * source, and a "read the full letter" toggle hiding the rest. It read as a
  * template, and it sat directly under another dark section.
  *
- * This one is a short letter on a plain card: who is writing, what he did
- * before, what he saw, the growth-partner role he built because of it, and
- * one next step (a single button: the owner asked for no rows of three). Every claim is the founder's own account of his work history and is
+ * This one is a short letter on a plain card: who is writing, what Lakshya did
+ * before, what Lakshya saw, the growth-partner role built because of it, and
+ * one next step (a single button: the owner asked for no rows of three). Every claim is Lakshya's own account of that work history and is
  * repeated, with its caveats, on /case-studies/founder-200-real-estate-agents.
  * No toggle: the whole letter is on the page, so readers and crawlers see the
  * same thing.

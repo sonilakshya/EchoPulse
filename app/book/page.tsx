@@ -21,7 +21,7 @@ const SITE_URL = 'https://echopulse.media';
 const canonical = `${SITE_URL}/book`;
 const TITLE = BOOK_CALL_LABEL;
 const DESCRIPTION =
-  'Book a free 15-minute call with Lakshya Soni, founder of EchoPulse Media. Tell him how your business runs and get the first three things he would fix.';
+  'Book a free 15-minute call with Lakshya Soni, founder of EchoPulse Media. Tell Lakshya how your business runs and get the first three things to fix.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
 
 const STEPS = [
   { t: 'Your business, in your words', d: 'What you sell, who buys it and what is working or stuck right now.' },
-  { t: 'What Lakshya sees', d: 'He looks at your site and your last few posts before the call and tells you the first three things he would fix.' },
-  { t: 'Your next step', d: 'If we are a fit, the simplest way to start. If we are not, he will tell you so.' },
+  { t: 'What Lakshya sees', d: 'Lakshya looks at your site and your last few posts before the call and tells you the first three things to fix.' },
+  { t: 'Your next step', d: 'If we are a fit, the simplest way to start. If we are not, Lakshya will tell you so.' },
 ];
 
 const FAQ = [
@@ -69,9 +69,6 @@ export default function BookPage() {
             <p className="bk-lead">
               A quick, practical call with Lakshya Soni, founder of EchoPulse Media. Pick a time below. You get a calendar invite and a video link straight away.
             </p>
-            <p className="bk-audit">
-              <Link href="/free-audit?from=book">Want your AI search and website checked first? Use the free audit</Link>
-            </p>
           </header>
 
           <ol className="bk-steps" aria-label="What happens on the call">
@@ -87,6 +84,10 @@ export default function BookPage() {
           </ol>
 
           <BookPageEmbed />
+
+          <p className="bk-audit">
+            <Link href="/free-audit?from=book">Want your AI search and website checked first? Use the free audit</Link>
+          </p>
 
           <section className="bk-more" aria-labelledby="bk-faq-h">
             <div className="bk-who">
@@ -135,7 +136,7 @@ export default function BookPage() {
         .bk-more h2 { margin: 0 0 16px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
         .bk-who p { margin: 0 0 16px; font-size: 16px; line-height: 1.65; color: #3E3D3A; }
         .bk-more a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
-        .bk-audit { margin: 12px 0 0; font-size: 16px; line-height: 1.5; }
+        .bk-audit { margin: 24px 0 0; font-size: 16px; line-height: 1.5; }
         .bk-audit a { display: inline-flex; align-items: center; min-height: 44px; color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
         .bk-links { display: flex; flex-wrap: wrap; gap: 24px; }
         .bk-faq dl { margin: 0; }

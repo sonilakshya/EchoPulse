@@ -110,7 +110,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'What happens on the call?',
-        a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix. If you want to know which step fits (the free sample, the Pilot or a monthly plan), ask him then.',
+        a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix. If you want to know which step fits (the free sample, the Pilot or a monthly plan), ask Lakshya then.',
       },
     ],
   },
@@ -146,7 +146,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: 'Is EchoPulse Media legit?',
-        a: 'EchoPulse Media is a small studio run by Lakshya Soni from Bhopal, India, with Shaurya on design and a small delivery team. It has three published client case studies, MagicBNB (with the Search Console export on the page), the Working With God site rebuild and the Whites & Brights operating system, and it has no customer reviews yet and says so rather than inventing any. Some directory listings carry old or wrong details that EchoPulse does not claim: no 500+ videos, 10M+ views or 98 percent figure, and no brokerage clients. The free sample, 2 edited videos with no card and no call, is the cheapest way to check the work yourself.',
+        a: 'EchoPulse Media is a small studio founded in 2025 by Lakshya Soni in Bhopal, India, with Shaurya on design and a small delivery team. Its published case studies name the client and link the source: MagicBNB (5.8 to 4,803 average daily Google impressions, with the Search Console export on the page), Whites and Brights (over $3,400 saved, by EchoPulse\'s estimate with the client) and the Working With God site rebuild. There are no customer reviews yet, and the site says so rather than inventing any. If a directory lists other figures, they did not come from EchoPulse. The 2 free edits are the cheapest way to check the work yourself.',
         link: { href: '/what-is-echopulse-media', label: 'EchoPulse Media facts in one table' },
       },
       {

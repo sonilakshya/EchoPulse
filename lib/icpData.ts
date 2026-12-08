@@ -422,7 +422,7 @@ export const icps: IcpData[] = [
     deliverables: [
       { title: 'Show up in your buyers’ research window', desc: 'LinkedIn posts written from a recorded interview, in your actual voice, shipped on cadence. When a buyer quietly evaluates you weeks before reaching out, there is a body of thinking for them to find.' },
       { title: 'Build trust before the first call', desc: 'Face-to-camera short-form cut for retention. Buyers who have watched you talk for weeks arrive at the first call already half-convinced, which is how long B2B cycles get shorter.' },
-      { title: 'Get found when they Google you', desc: 'Researched articles written to rank for your category, on the Growth plan. Mid-cycle, every serious buyer searches your name and your space; this is what they land on.' },
+      { title: 'Get found when they Google you', desc: 'Researched articles written to rank for your category: 2 a month on Presence Engine, 12 on Growth. Mid-cycle, every serious buyer searches your name and your space; this is what they land on.' },
       { title: 'Scale what already works', desc: 'Your best-performing organic posts get recut into static and video ads. You only pay to amplify content that proved itself, so ad spend stops being a guess.' },
       { title: 'Never leak an inbound lead', desc: 'DM and CRM automations route every reply and profile visit to a follow-up while you are heads-down running the company. Interest that used to evaporate becomes booked calls.' },
       { title: 'Spend 2-3 hours a month, not 20', desc: 'The weekly call and batched approvals are your entire involvement. You review, we produce, and the machine runs whether you posted that day or not.' },

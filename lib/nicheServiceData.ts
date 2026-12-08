@@ -175,7 +175,7 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         title: 'Stay or leave',
-        body: `Month-to-month, cancel with 14 days notice. Growth is ${GROW_P} a month if you also want blogs, a rebuilt site, a weekly audit and ads when you run them.`,
+        body: `Month-to-month, cancel with 14 days notice. Growth is ${GROW_P} a month if you also want 12 blogs a month, a rebuilt site, a weekly audit and ads when you run them.`,
       },
     ],
     ladder: {
@@ -1009,7 +1009,7 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         title: 'Grow or stop',
-        body: `Growth at ${GROW_P} a month adds 10 clips, 2 long-form edits, posts, blogs, a weekly audit, and ads if you run them. Everything is month-to-month.`,
+        body: `Growth at ${GROW_P} a month adds 10 clips, 2 long-form edits, more posts, 12 blogs a month, a weekly audit, and ads if you run them. Everything is month-to-month.`,
       },
     ],
     ladder: {

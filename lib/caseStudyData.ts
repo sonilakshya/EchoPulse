@@ -1270,7 +1270,7 @@ const magicbnb: CaseStudy = {
  * the founder's own experience and as the reason EchoPulse is built the way it
  * is, not as an accusation against an identifiable business.
  *
- * Every figure is the founder's own account of his work history. Nothing here
+ * Every figure is Lakshya's own account of that work history. Nothing here
  * is a measured result, so there is no chart, no funnel and no Dataset node.
  * The stills are frames from listing reels already shown on /work.
  */
@@ -1282,7 +1282,7 @@ const founderStory: CaseStudy = {
     'Listing tours, agent brand videos and UGC-style ads for more than 200 agents across Canada. What I saw from the editing desk, and why EchoPulse is built the opposite way.',
   heroNote: 'These agents were clients of the company I worked for, not EchoPulse clients.',
   indexTags: ['Listing tours in 4K', 'Agent brand content', 'UGC-style ads'],
-  resultLine: 'No client result is claimed on this page. It is the founder\'s work history, in his own account.',
+  resultLine: 'No client result is claimed on this page. It is Lakshya\'s work history, in Lakshya\'s own account.',
   fit: {
     suits: [
       'You are a real estate agent with listing footage that needs editing.',
@@ -1295,8 +1295,8 @@ const founderStory: CaseStudy = {
     ],
   },
   answer: [
-    'Lakshya Soni founded EchoPulse Media after working as a video editor at a Canadian real estate media company, where he edited listing tours, agent personal brand videos and UGC-style ads for more than 200 real estate agents across Canada.',
-    'This page is his account of that work, what he saw from the editing desk, and why EchoPulse publishes its prices and keeps the person who hears the brief on the edit.',
+    'Lakshya Soni founded EchoPulse Media after working as a video editor at a Canadian real estate media company, where Lakshya edited listing tours, agent personal brand videos and UGC-style ads for more than 200 real estate agents across Canada.',
+    'This page is Lakshya\'s account of that work, what Lakshya saw from the editing desk, and why EchoPulse publishes its prices and keeps the person who hears the brief on the edit.',
   ],
   keyFacts: [
     { label: 'Who', value: 'Lakshya Soni, founder of EchoPulse Media', href: 'https://echopulse.media/about/lakshya-soni' },
@@ -1305,16 +1305,16 @@ const founderStory: CaseStudy = {
     { label: 'Period', value: 'Before EchoPulse. No dated window is claimed.' },
     { label: 'Starting point', value: 'Video editor at a Canadian real estate media company that offered shooting and editing to agents' },
     { label: 'Result', value: 'No measured result is claimed. Edited for more than 200 real estate agents across Canada, as an editor at the previous company.' },
-    { label: 'Data source', value: 'The founder\'s own account of his work history. There is no export, and no numbers from those agents.' },
+    { label: 'Data source', value: 'Lakshya\'s own account of that work history. There is no export, and no numbers from those agents.' },
     { label: 'Last updated', value: '13 November 2026' },
   ],
   indexResult:
     'Founder background, not a client result: before EchoPulse, Lakshya Soni edited videos for more than 200 Canadian real estate agents as an editor at a previous company. No results are claimed. Published 13 November 2026.',
   measurement: {
-    tool: 'None. This page is the founder\'s own account of his work history, not a measured result.',
+    tool: 'None. This page is Lakshya\'s own account of that work history, not a measured result.',
     dateRanges: 'No dated window is claimed. The work was done before EchoPulse Media. This page was published on 13 November 2026.',
     counted: 'The number of agents edited for (more than 200, across Canada), the footage format (4K, at 120 frames per second and above) and the three kinds of work.',
-    notCounted: 'Any result for those agents. The founder edited the videos, did not run those agents\' marketing and does not have their numbers, so none are printed. This is a founder background page, not a client case study: those agents were the previous company\'s clients, not EchoPulse clients, and no agent or brokerage mentioned on the page endorses EchoPulse. The figure of more than 200 agents is the founder\'s own account of his work history, with no dated period.',
+    notCounted: 'Any result for those agents. The founder edited the videos, did not run those agents\' marketing and does not have their numbers, so none are printed. This is a founder background page, not a client case study: those agents were the previous company\'s clients, not EchoPulse clients, and no agent or brokerage mentioned on the page endorses EchoPulse. The figure of more than 200 agents is Lakshya\'s own account of that work history, with no dated period.',
   },
   client: 'Lakshya Soni, founder',
   clientUrl: 'https://echopulse.media/about',
@@ -1325,7 +1325,7 @@ const founderStory: CaseStudy = {
 
   metaTitle: 'Founder Story: 200+ Real Estate Agents Edited',
   metaDescription:
-    'Before EchoPulse, founder Lakshya Soni edited listing tours, agent brand videos and ads for 200+ Canadian real estate agents. What he saw, and what he built.',
+    'Before EchoPulse, founder Lakshya Soni edited listing tours, agent brand videos and ads for 200+ Canadian real estate agents. What Lakshya saw, and what Lakshya built.',
 
   eyebrow: 'Founder story',
   headline: 'I edited for 200+ Canadian real estate agents.',
@@ -1378,7 +1378,7 @@ const founderStory: CaseStudy = {
     { label: 'Who', value: 'Lakshya Soni, founder of EchoPulse Media' },
     { label: 'Role', value: 'Video editor at a Canadian real estate media company that offered shooting and editing to agents' },
     { label: 'Agents edited for', value: 'More than 200 real estate agents across Canada' },
-    { label: 'Brokerages', value: 'Agents at RE/MAX offices and other large Canadian brokerages' },
+    { label: 'Brokerages', value: 'Agents at large Canadian brokerages' },
     { label: 'Footage', value: 'Listing and property tours shot in 4K, at 120 frames per second and above' },
     { label: 'Types of work', value: 'Listing tour videos, agent personal brand content, UGC-style ads' },
     { label: 'Whose clients', value: 'The previous company\'s clients, not EchoPulse clients. No brokerage or agent mentioned here endorses EchoPulse.' },
@@ -1967,7 +1967,7 @@ const whitesBrights: CaseStudy = {
     here: { name: 'Operating system', detail: 'Counter, orders, drivers, HQ and Brighty' },
     there: { name: 'Customer app', detail: 'Android, on Google Play: book, track, pay' },
   },
-  callLine: 'Tell Lakshya how your business runs today; he will tell you what he would build first.',
+  callLine: 'Tell Lakshya how your business runs today, and hear what Lakshya would build first.',
   credits: [
     { name: 'Lakshya Soni', role: 'Founder, EchoPulse Media. Product and engineering lead.', href: '/about/lakshya-soni', isAuthor: true },
     { name: 'Shaurya', role: 'Partner and design lead, EchoPulse Media. Design and marketing creative. Later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
@@ -1995,14 +1995,14 @@ const whitesBrights: CaseStudy = {
   resultLine:
     'Result: more than US$3,400 saved in running costs and losses since launch, by EchoPulse\'s estimate with the client.',
   answer: [
-    'EchoPulse Media built and runs the technology and marketing behind Whites & Brights, a premium laundry and dry-cleaning chain in Patna, India, run by WNB Cleantech Pvt Ltd: one operating system for every outlet, the public website, and an AI-led content programme on Instagram and Facebook. Lakshya Soni, EchoPulse\'s founder, led the product and engineering; his partner Shaurya, EchoPulse\'s design lead, led the design and marketing creative.',
+    'EchoPulse Media built and runs the technology and marketing behind Whites & Brights, a premium laundry and dry-cleaning chain in Patna, India, run by WNB Cleantech Pvt Ltd: one operating system for every outlet, the public website, and an AI-led content programme on Instagram and Facebook. Lakshya Soni, EchoPulse\'s founder, led the product and engineering; Lakshya\'s partner Shaurya, EchoPulse\'s design lead, led the design and marketing creative.',
     'The result: more than US$3,400 saved in running costs and losses since launch, by EchoPulse\'s estimate with the client. Managing the outlets is no longer a daily headache for the owners, and ordering at the counter and between shops is simpler.',
     'The operating system has 13 store screens across 2 panels (store and head office), a price list of more than 240 items per outlet, and Brighty, an in-browser assistant that answers staff in Hindi, Hinglish and English at 0 monthly AI fees. The website is live at whitesandbrights.com, and the reels and posts are public on Instagram, @whitesandbrights.in.',
   ],
   keyFacts: [
     { label: 'Client', value: 'Whites & Brights (whitesandbrights.com), WNB Cleantech Pvt Ltd', href: 'https://whitesandbrights.com' },
     { label: 'Company', value: 'WNB Cleantech Pvt Ltd, a private company incorporated on 2 July 2025 and registered with the Registrar of Companies, Patna (CIN U96010BR2025PTC077191). Source: IndiaFilings company record and the client\'s site footer, read 19 November 2026.' },
-    { label: 'Built and run by', value: 'Lakshya Soni, founder of EchoPulse Media (product and engineering lead), with his partner Shaurya, EchoPulse\'s design lead (design and marketing creative). Disclosure: Shaurya, EchoPulse\'s design partner, was later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
+    { label: 'Built and run by', value: 'Lakshya Soni, founder of EchoPulse Media (product and engineering lead), with Lakshya\'s partner Shaurya, EchoPulse\'s design lead (design and marketing creative). Disclosure: Shaurya, EchoPulse\'s design partner, was later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
     { label: 'Industry', value: 'Premium laundry and dry cleaning, a multi-outlet chain with a head office, pickup and delivery riders, monthly plans and business (B2B) customers' },
     { label: 'Location', value: 'Patna, Bihar, India. Three outlets on the client\'s site: Sona Market (Danapur), Anandmai Colony (Phulwari Sharif) and R.K. Puram (Danapur)' },
     { label: 'Services', value: 'Laundry by the kilo, dry cleaning, steam ironing, shoe care, household items such as bedding, curtains and sofa covers, same-day express and monthly plans, with free doorstep pickup and delivery across Danapur and Phulwari Sharif and a 48-hour standard turnaround. Source: whitesandbrights.com, read 19 November 2026.' },
@@ -2165,9 +2165,9 @@ const whitesBrights: CaseStudy = {
   proof: [],
 
   midCtaText:
-    'Running branches on spreadsheets, phone calls and WhatsApp? Tell Lakshya how your business runs today; he will tell you what he would build first.',
+    'Running branches on spreadsheets, phone calls and WhatsApp? Tell Lakshya how your business runs today, and hear what Lakshya would build first.',
   closeText:
-    'Tell Lakshya how your counters, branches and staff work today. He will tell you which of the problems above you share, what he would build first, and say plainly when off-the-shelf software would do.',
+    'Tell Lakshya how your counters, branches and staff work today. You will hear which of the problems above you share, what Lakshya would build first, and say plainly when off-the-shelf software would do.',
   openProblemsAccent: 'and what comes next.',
 
   /* Nothing open to list on this page. CaseStudyPage hides the section and
@@ -2906,7 +2906,7 @@ const whitesBrights: CaseStudy = {
       heading: 'Founder-led, scoped in writing, tested with your staff.',
       intro: 'Lakshya Soni, EchoPulse\'s founder, leads the build. This is the path every apps and software project follows.',
       steps: [
-        { title: 'A free 15-minute call', detail: 'Tell Lakshya how your business runs today. He tells you what he would build first, and whether custom software is the right move at all.' },
+        { title: 'A free 15-minute call', detail: 'Tell Lakshya how your business runs today. You hear what Lakshya would build first, and whether custom software is the right move at all.' },
         { title: 'A written scope before any work', detail: 'You get a written scope, a fixed price and a delivery date. If off-the-shelf software would do the job, we say so.' },
         { title: 'Short cycles with your staff', detail: 'Working screens every week, tried by the people who will use them, with what slowed them down fixed in the next cycle.' },
         { title: 'Launch with clean data', detail: 'The price list, the catalogue and the team guide are done alongside the code, so day one runs on correct data.' },
@@ -2972,7 +2972,7 @@ const whitesBrights: CaseStudy = {
       note: 'Plans as of 19 November 2026. This section will be updated as work ships.',
     },
     faq: [
-      { q: 'Who built the Whites & Brights system?', a: 'EchoPulse Media built it: Lakshya Soni, EchoPulse\'s founder, as product and engineering lead, with his partner Shaurya, EchoPulse\'s design lead, on design and marketing creative. The system has 13 store screens, an HQ panel and Brighty, an in-browser assistant in Hindi, Hinglish and English. EchoPulse also built the website, whitesandbrights.com, and runs the brand\'s AI-led marketing. Shaurya, EchoPulse\'s design partner, was later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
+      { q: 'Who built the Whites & Brights system?', a: 'EchoPulse Media built it: Lakshya Soni, EchoPulse\'s founder, as product and engineering lead, with Lakshya\'s partner Shaurya, EchoPulse\'s design lead, on design and marketing creative. The system has 13 store screens, an HQ panel and Brighty, an in-browser assistant in Hindi, Hinglish and English. EchoPulse also built the website, whitesandbrights.com, and runs the brand\'s AI-led marketing. Shaurya, EchoPulse\'s design partner, was later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
       { q: 'What did the system save Whites & Brights?', a: 'More than US$3,400 in running costs and losses since launch, by EchoPulse\'s estimate with the client. The figure is an estimate of operating costs and losses avoided, shared by EchoPulse\'s founder; the breakdown is not published. The owners also say managing the outlets is no longer a daily headache, and ordering at the counter and between shops is simpler.' },
       { q: 'Can EchoPulse build a custom POS or CRM for my business?', a: 'Yes. The Whites & Brights system includes a point of sale, a customer directory with history and important dates, monthly plans, delivery lists and reports. EchoPulse builds the same kind of system around how your counters and branches work.' },
       { q: 'Does it work on phones?', a: 'Yes. It is one responsive web app for the shop PC and the phone. It opens in the browser, can be added to the home screen, and has large tap targets and a full-screen assistant.' },
@@ -2981,7 +2981,7 @@ const whitesBrights: CaseStudy = {
       { q: 'Can EchoPulse run the marketing too?', a: 'Yes. For Whites & Brights, EchoPulse runs AI-generated video, animated explainers, Hindi and English posts, the website and branch launch content, all built from the same catalogue the counter uses and all pointing to WhatsApp.' },
       { q: 'What is EchoPulse building next for Whites & Brights?', a: 'Further builds and optimisation are planned with the client. The areas are growth of the customer app, more outlets on the same system, and onboarding franchise stores, which the brand\'s franchise page already offers with its own POS and management software. These are plans, not delivered work.' },
       { q: 'Is there a customer app?', a: 'Yes. EchoPulse also built the Whites & Brights Android app on Google Play. Orders placed in it land in the store panel\'s App orders screen, ready to be assigned a pickup driver, and it reads the same catalogue and prices as the counter. It has its own case study: the Whites & Brights customer app.' },
-      { q: 'How do I start?', a: 'Book a free 15-minute call. Tell Lakshya how your business runs today; he will tell you what he would build first. You then get a written scope, a fixed price and a delivery date before any work starts.' },
+      { q: 'How do I start?', a: 'Book a free 15-minute call. Tell Lakshya how your business runs today, and hear what Lakshya would build first. You then get a written scope, a fixed price and a delivery date before any work starts.' },
     ],
   },
 };
@@ -3007,7 +3007,7 @@ const whitesBrightsApp: CaseStudy = {
   slug: 'whites-and-brights-customer-app',
   shortName: 'Whites & Brights app',
   crumbLabel: 'Whites & Brights customer app',
-  callLine: 'Tell Lakshya how your customers order today; he will tell you whether an app is the right next step.',
+  callLine: 'Tell Lakshya how your customers order today, and hear whether an app is the right next step.',
   credits: [
     { name: 'Lakshya Soni', role: 'Founder, EchoPulse Media. Engineering lead.', href: '/about/lakshya-soni', isAuthor: true },
     { name: 'Shaurya', role: 'Partner and design lead, EchoPulse Media. App design. Later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
@@ -3036,13 +3036,13 @@ const whitesBrightsApp: CaseStudy = {
     'Result: a customer app live on Google Play whose orders land in the store panel ready for a pickup driver, on the same price list as the counter.',
   answer: [
     'EchoPulse Media built the Android customer app for Whites & Brights, a premium laundry and dry-cleaning chain in Patna, India, run by WNB Cleantech Pvt Ltd. Customers sign in with a WhatsApp code, choose items and a pickup slot, place the request and follow the order to their door; the app is live on Google Play as "Whites and Brights", version 1.3.1, updated 18 October 2026.',
-    'Each app order lands in the store panel of the operating system EchoPulse built for the chain, ready to be assigned a pickup driver, and the app, the counter and Brighty read the same catalogue and prices. Lakshya Soni, EchoPulse\'s founder, led the engineering; his partner Shaurya, EchoPulse\'s design lead, led the design.',
+    'Each app order lands in the store panel of the operating system EchoPulse built for the chain, ready to be assigned a pickup driver, and the app, the counter and Brighty read the same catalogue and prices. Lakshya Soni, EchoPulse\'s founder, led the engineering; Lakshya\'s partner Shaurya, EchoPulse\'s design lead, led the design.',
     'The app was released on Google Play on 1 October 2026 and updated on 18 October 2026, and it is the customer channel of the same system the counters and head office run on.',
   ],
   keyFacts: [
     { label: 'Client', value: 'Whites & Brights (whitesandbrights.com), WNB Cleantech Pvt Ltd, Patna, India', href: 'https://whitesandbrights.com' },
     { label: 'The app', value: 'Whites and Brights, an Android app on Google Play (package com.whitesandbrights.app). Free, Android 7.0 and up.', href: PLAY_URL },
-    { label: 'Built by', value: 'EchoPulse Media: Lakshya Soni, founder (engineering lead), with his partner Shaurya, EchoPulse\'s design lead (app design). Disclosure: Shaurya, EchoPulse\'s design partner, was later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
+    { label: 'Built by', value: 'EchoPulse Media: Lakshya Soni, founder (engineering lead), with Lakshya\'s partner Shaurya, EchoPulse\'s design lead (app design). Disclosure: Shaurya, EchoPulse\'s design partner, was later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
     { label: 'Listing', value: `Offered by Whites and Brights; developer account WNB Cleantech Private Limited, Patna, Bihar. Category Lifestyle, rated for 3+. Released 1 October 2026, updated 18 October 2026, version 1.3.1. Source: Google Play, read ${PLAY_READ}.` },
     { label: 'What customers do in it', value: 'Sign in with a phone number and a 6-digit WhatsApp code, choose a service and a pickup slot, save home and work addresses, track orders in real time, see past orders and invoices, apply offers and coupon codes, and pay cash on delivery.' },
     { label: 'How it connects', value: 'App orders land in the store panel\'s App orders screen, ready to be assigned a pickup driver. Staff and customers can follow the rider on a map. The app, the counter and Brighty read the same catalogue and prices. HQ manages app customers and runs offers.' },
@@ -3127,9 +3127,9 @@ const whitesBrightsApp: CaseStudy = {
   proof: [],
 
   midCtaText:
-    'Taking orders on calls and WhatsApp and typing them in again? Tell Lakshya how your customers order today; he will tell you whether an app, a booking page or neither is the right next step.',
+    'Taking orders on calls and WhatsApp and typing them in again? Tell Lakshya how your customers order today, and hear whether an app, a booking page or neither is the right next step.',
   closeText:
-    'Tell Lakshya how your customers order and how the order reaches your team today. He will tell you what he would build first, and say plainly when WhatsApp and a booking page are enough.',
+    'Tell Lakshya how your customers order and how the order reaches your team today. You will hear what Lakshya would build first, and say plainly when WhatsApp and a booking page are enough.',
   openProblemsAccent: 'and what comes next.',
   openProblems: [],
 
@@ -3380,7 +3380,7 @@ const whitesBrightsApp: CaseStudy = {
       heading: 'Founder-led, scoped in writing, tested with your team.',
       intro: 'Lakshya Soni, EchoPulse\'s founder, leads the build. This is the path every apps and software project follows.',
       steps: [
-        { title: 'A free 15-minute call', detail: 'Tell Lakshya how your customers order today. He tells you what he would build first, and whether custom software is the right move at all.' },
+        { title: 'A free 15-minute call', detail: 'Tell Lakshya how your customers order today. You hear what Lakshya would build first, and whether custom software is the right move at all.' },
         { title: 'A written scope before any work', detail: 'You get a written scope, a fixed price and a delivery date. If off-the-shelf software would do the job, we say so.' },
         { title: 'Working screens every week', detail: 'Real screens you can click through, tried by the people who will use them, with what slowed them down fixed in the next cycle.' },
         { title: 'Launch with clean data', detail: 'The catalogue and prices are done alongside the code, so day one runs on correct data.' },
@@ -3395,7 +3395,7 @@ const whitesBrightsApp: CaseStudy = {
       source: { label: 'How the apps and software service works', href: '/services/apps-software' },
     },
     faq: [
-      { q: 'Who built the Whites & Brights app?', a: 'EchoPulse Media built it: Lakshya Soni, EchoPulse\'s founder, led the engineering, and his partner Shaurya, EchoPulse\'s design lead, led the design. EchoPulse also built the operating system the app\'s orders land in, and the website, whitesandbrights.com. Shaurya, EchoPulse\'s design partner, was later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
+      { q: 'Who built the Whites & Brights app?', a: 'EchoPulse Media built it: Lakshya Soni, EchoPulse\'s founder, led the engineering, and Lakshya\'s partner Shaurya, EchoPulse\'s design lead, led the design. EchoPulse also built the operating system the app\'s orders land in, and the website, whitesandbrights.com. Shaurya, EchoPulse\'s design partner, was later made a director of WNB Cleantech, the company behind Whites & Brights, in recognition of his work on the business.' },
       { q: 'Where can customers download it?', a: 'On Google Play, as "Whites and Brights", for Android 7.0 and up. The client\'s site links to it from every page. No App Store listing was found on 19 November 2026, so there is no iPhone version.' },
       { q: 'How does an app order reach the store?', a: 'It lands in the store panel\'s App orders screen, ready to be assigned a pickup driver. The app is connected to the same real-time back end as the store system, so nobody re-types it from a call.' },
       { q: 'Can customers track the rider?', a: 'Yes. The listing says orders can be tracked in real time, the client\'s FAQ says every order can be followed live in the app, and in the store system staff and customers can follow the rider on a map.' },

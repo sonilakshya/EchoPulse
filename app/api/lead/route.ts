@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { createLead } from '@/lib/asana';
 import { postToSlack, buildLeadMessage } from '@/lib/slack';
-import { notifyOwner } from '@/lib/email';
+import { notifyOwner, sendLeadConfirmation } from '@/lib/email';
+import { asanaFollowUpNotes, leadConfirmationEmail, needsBookingReminder, nextDayIso, reminderFlag, reminderMailto } from '@/lib/leadFollowUp';
 import { rateLimit } from '@/lib/rateLimit';
 import { countryFromHeaders, formatCameFromLine, formatOriginNotes, sanitizeAttribution } from '@/lib/attribution';
 
@@ -28,6 +29,13 @@ import { countryFromHeaders, formatCameFromLine, formatOriginNotes, sanitizeAttr
  *   "Contact form" | "Lead magnet" | "Cal.com" | "WhatsApp" | "DM" |
  *   "Referral" | "Cold outbound reply" | "Footer newsletter" |
  *   "free_audit" (the /free-audit form; the report is due 2 business days after the call)
+ *
+ * Booking reminder: "free_audit" and "free_edits_form" leads have not picked
+ * a call time when they land here. Their Slack post and Asana card carry a
+ * "No time picked yet" flag, a mailto: link with the reminder prefilled, and
+ * (Asana) a due date of tomorrow. The lead also gets a confirmation email,
+ * which is a no-op until RESEND_API_KEY and RESEND_FROM are set. See
+ * lib/leadFollowUp.ts.
  */
 export async function POST(req: Request) {
   if (!rateLimit(req, 'lead', 6, 60_000)) {
@@ -53,10 +61,22 @@ export async function POST(req: Request) {
       ? `Started, not finished: they passed step 1 of the free edits form but have not sent footage yet.${notes ? `\n${notes}` : ''}`
       : notes;
 
+    // Booking reminder for leads who have not picked a call time yet.
+    const remind = !started && needsBookingReminder(source);
+    const dueOn = remind ? nextDayIso() : undefined;
+    const followUp = remind && dueOn
+      ? { flag: reminderFlag(source), mailto: reminderMailto({ fullName, email, source }), dueOn }
+      : undefined;
+
     // 1. Asana card (Sales Pipeline · New Lead)
     const asanaTask = await createLead({
       fullName, email, phone, company, serviceInterest, source, notes: leadNotes, originNotes,
       titleOverride: started ? `${fullName} · 2 free edits · started, not finished` : undefined,
+      ...(remind && dueOn ? {
+        titleSuffix: `booking reminder due ${dueOn}`,
+        dueOn,
+        followUpNotes: asanaFollowUpNotes({ fullName, email, source, dueOn }),
+      } : {}),
     });
 
     // 2. Slack ping (#leads channel — falls back to firehose)
@@ -66,6 +86,7 @@ export async function POST(req: Request) {
         notes: leadNotes ?? `${serviceInterest ? `Interest: ${serviceInterest}` : ''}${company ? ` · Company: ${company}` : ''}`,
         cameFrom,
         asanaTaskUrl: asanaTask?.permalink_url,
+        followUp,
         title: started ? '🟡 Free edits started (not finished)' : source === 'free_edits_form' ? '🎬 Free edits request' : source === 'plan_intake' ? '📦 Plan request' : source === 'free_audit' ? '🔎 Free audit request' : undefined,
       }),
     );
@@ -85,10 +106,17 @@ export async function POST(req: Request) {
         serviceInterest && `Interest: ${serviceInterest}`,
         `Source: ${source}`,
         leadNotes && `\n${leadNotes}`,
+        followUp && `\n${followUp.flag}\nReminder due: ${followUp.dueOn}\nSend it: ${followUp.mailto}`,
         cameFrom && `\nCame from: ${cameFrom}`,
         asanaTask?.permalink_url && `Asana: ${asanaTask.permalink_url}`,
       ],
     });
+
+    // 4. Confirmation to the lead (no-op until RESEND_API_KEY and RESEND_FROM are set)
+    if (remind) {
+      const confirmation = leadConfirmationEmail({ fullName, source });
+      await sendLeadConfirmation({ to: String(email).trim(), ...confirmation });
+    }
 
     return NextResponse.json({
       ok: true,

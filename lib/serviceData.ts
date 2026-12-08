@@ -109,7 +109,7 @@ export const services: ServiceData[] = [
       { q: 'Who will I actually work with?', a: 'Lakshya Soni, the founder, takes your calls and leads the work. Shaurya, our design lead, handles design. A small team edits and writes against your brief. You are not handed to an account manager you have never met.' },
       { q: 'Do you do PR or get me into the press?', a: 'No. We do content, your website and search visibility. We do not sell press placements, media training or speaking bookings. If PR is what you need, hire a PR firm; we are happy to work alongside one.' },
       { q: 'Do you guarantee followers or leads?', a: 'No. We commit to what we control: the number of posts and videos, a 48-hour turnaround on short-form edits, re-dos until you would post it under your own name, and a weekly look at the numbers. A reputation builds over months.' },
-      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix.' },
     ],
   },
   {
@@ -159,7 +159,7 @@ export const services: ServiceData[] = [
       { q: 'How fast is the turnaround?', a: 'Standard is 48 hours per short-form edit. Long-form takes longer, depending on the length of the video. If something is genuinely time-sensitive, a launch date or a listing going live, ask on the call or in the shared folder and we will tell you honestly whether a faster turnaround is possible that week.' },
       { q: 'How do I send footage?', a: 'We set up a shared Google Drive or Dropbox folder for each client. Upload your raw footage with a brief. We handle the rest.' },
       { q: 'Do you edit for all platforms?', a: 'Yes. Reels, TikTok, YouTube Shorts, YouTube long-form, LinkedIn video, podcast video, and listing-site MP4 exports are all standard.' },
-      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix.' },
     ],
   },
   {
@@ -209,7 +209,7 @@ export const services: ServiceData[] = [
       { q: 'Will my audience know it is written by someone else?', a: 'That is the bar we write to. The brand brief is built from a recorded interview of about an hour, so every post is anchored to phrases and stories you have actually used, not to a template. You approve each draft before it goes out, so nothing publishes in a voice you would not use yourself.' },
       { q: 'How many posts per month?', a: `Presence Engine at ${PRESENCE_P} a month includes 8 photo or carousel posts a month. Growth at ${GROWTH_P} a month includes 20 social posts a month. Carousels count toward those totals.` },
       { q: 'Do I have to approve every post?', a: 'Yes. You see every draft before it publishes. Revisions are unlimited until you are satisfied with the post. Expect more changes on the first few posts while we learn how you talk, and fewer after that.' },
-      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix.' },
     ],
   },
   {
@@ -229,14 +229,14 @@ export const services: ServiceData[] = [
     ],
     solutionHeadline: 'Real research. Real writing. Human editing.',
     solutionBody: 'Every blog goes through eight steps: brand strategy, topic research, SERP analysis, outline approval, source research, draft, human edit, then title, meta description and slug. Real data, real customer examples, real expert quotes (with working source links). A human editor rewrites anything that sounds like generic AI output. The piece ships when it fits your business, not before.',
-    methodTimeline: '4 SOURCED BLOGS A MONTH ON GROWTH',
+    methodTimeline: '2 SOURCED BLOGS A MONTH ON PRESENCE ENGINE, 12 ON GROWTH',
     steps: [
       { num: '01', title: 'Topic and Outline', body: 'Monthly topic calendar built from your brief, the questions your buyers are searching, and where you have real authority. You approve each outline before we research or write.' },
       { num: '02', title: 'Research and Draft', body: 'Real statistics with real source links. Real customer examples. Real expert quotes. The first draft is written against your brief, not pulled from a template.' },
       { num: '03', title: 'Edit and Ship', body: 'A human editor reads the draft, flags anything generic, rewrites until it sounds like your business. Each post comes with a title, meta description and slug.' },
     ],
     deliverables: [
-      { icon: '📝', title: 'Long-form blogs', desc: '4 a month of 1,500 to 2,500 words on Growth, and 1 of about 1,500 words in the Pilot. A person writes and edits the final draft.' },
+      { icon: '📝', title: 'Long-form blogs', desc: '12 a month of 1,500 to 2,500 words on Growth, 2 a month of about 1,500 words on Presence Engine, and 1 of about 1,500 words in the Pilot. A person writes and edits the final draft.' },
       { icon: '🔬', title: 'Sourced statistics', desc: 'Every statistic and quote has a working source link. If a number cannot be sourced, it comes out of the post.' },
       { icon: '🎯', title: 'Title, meta and slug', desc: 'Each post comes with a title, meta description, slug and internal link suggestions.' },
       { icon: '✅', title: 'Outline approval', desc: 'You approve each outline before we research or write, so no post arrives on a topic or angle you would not stand behind.' },
@@ -259,7 +259,7 @@ export const services: ServiceData[] = [
       { q: 'Do you write generic listicles?', a: 'No. Every piece has a thesis. If we cannot find a specific angle or point of view your audience cares about, we propose a different topic.' },
       { q: 'How do you avoid blogs that sound like AI wrote them?', a: 'A human editor reads every draft and flags anything generic. We keep a running list of banned phrases (delve, navigate, in today\'s fast-paced world, and so on). If a draft does not fit your business, we rewrite until it does.' },
       { q: 'Do you provide SEO?', a: 'Yes. Every blog comes with a title, meta description, slug and internal link suggestions.' },
-      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix.' },
     ],
   },
   {
@@ -314,7 +314,7 @@ export const services: ServiceData[] = [
       // same two facts twice within one scroll. This one answers the question
       // the page's whole argument rests on and is not answered anywhere else.
       { q: 'How do you actually stop creative fatigue?', a: 'Volume and rotation, not one hero ad. Growth gives you 6 creatives a month, 4 static and 2 video, new versions of whatever is performing come out of those 6, and we replace ads as they tire. Fatigue is a math problem: the fix is having the next creative ready before the current one dies.' },
-      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix.' },
     ],
   },
   {
@@ -366,7 +366,7 @@ export const services: ServiceData[] = [
       { q: 'Do you write the copy?', a: 'Yes. Every project includes conversion copywriting. We do not design around placeholder text and we do not let clients ship a beautiful site with weak copy.' },
       { q: 'How long does a website take?', a: 'Brand websites: 3 to 4 weeks. Sales funnels and landing pages: 1 to 2 weeks. Custom Next.js builds: 4 to 6 weeks depending on complexity.' },
       { q: 'Can you redesign my existing site?', a: 'Yes. Redesigns are common. We audit what is and is not converting before starting, so we keep what works and replace what does not.' },
-      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix.' },
     ],
   },
   {
@@ -417,7 +417,7 @@ export const services: ServiceData[] = [
       { q: 'How long does setup take?', a: 'Most full automation stacks are live in 10 to 14 business days. A larger multi-platform build gets its own date in the written scope.' },
       { q: 'Do I need a large audience?', a: 'No. Automation works at any audience size, and a small engaged list converts better than a large cold one. What matters is that every inbound message gets answered and every interested person gets followed up, which is exactly what the system handles. The size of the audience is what you grow next, not a prerequisite for the system to pay for itself.' },
       { q: 'Will the messages sound robotic?', a: 'Not if they are written properly. Every message is written against your brand brief, not pulled from a default template, and we run test conversations end to end before anything goes live so you can read exactly what your audience will receive.' },
-      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix.' },
     ],
   },
   {
@@ -477,7 +477,7 @@ export const services: ServiceData[] = [
       { q: 'How does this work if I am already on a content plan?', a: `Growth clients, at ${GROWTH_P} a month, get 20% off any custom build. Standalone clients are welcome too, no monthly plan required.` },
       { q: 'Why work with a small team instead of a dev agency?', a: 'You talk to the people building it. Lakshya Soni, the founder, leads the build and Shaurya leads design, with a small team around them and no account managers in between. Feedback goes straight to the person making the change, and the scope, price and delivery date are fixed in writing before work starts.' },
       { q: 'Do you take equity instead of cash?', a: 'No. Fixed pricing keeps the relationship clean. Your equity should stay yours. Our incentive is shipping you working software, not negotiating a cap table.' },
-      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix.' },
     ],
   },
   {
@@ -529,7 +529,7 @@ export const services: ServiceData[] = [
       { q: 'Do you guarantee rankings or AI citations?', a: 'No. Nobody outside Google controls rankings, and we do not publish AI citation counts. We commit to the work: the pages, the structured data, the sourced blogs and the weekly audit on Growth.' },
       { q: 'What do I get at each price?', a: `Presence Engine, ${PRESENCE_P} a month, covers pages, Google Business Profile, structured data and 2 SEO blogs a month. Growth, ${GROWTH_P} a month, includes 12 SEO blogs a month, the month-one AI search audit, the website rebuilt in month one and tuned monthly, funnel tracking, and a call and an audit every week. Both are month-to-month.` },
       { q: 'Who is this not for?', a: 'Anyone who needs customers this month, since search takes months. Sites with no product or offer yet. Anyone who wants a guaranteed position. And a very small site with a tight budget, where the free sample or the Pilot is a better first step.' },
-      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. He looks at your site and your last few posts and tells you the first three things he would fix.' },
+      { q: 'What actually happens on the call?', a: '15 minutes with Lakshya, the founder. Lakshya looks at your site and your last few posts and tells you the first three things to fix.' },
     ],
   },
 ];
