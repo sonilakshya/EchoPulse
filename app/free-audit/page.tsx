@@ -576,6 +576,7 @@ export default function FreeAuditPage() {
                   {DIY.map((d) => <li key={d}>{d}</li>)}
                 </ol>
                 <p className="fa-diy-after">That is what Lakshya does before your call, for every tool, with each answer saved as a dated screenshot. Then the report says what to fix so the answer changes.</p>
+                <p className="fa-diy-after">Only want the AI side, in more depth? <Link href="/free-ai-visibility-audit">See the free AI visibility audit</Link>.</p>
               </div>
             </div>
             <div className="fa-vs-wrap">
@@ -903,7 +904,7 @@ const PAGE_CSS = `
   .fa-vs tbody td.is-ours { color: #0C0C0B; font-weight: 600; background: rgba(232,84,26,0.05); }
   .fa-vs td.is-ours svg { color: #E8541A; margin-right: 8px; vertical-align: -2px; }
   .fa-vs-note { margin: 20px 0 0; font-size: 16px; line-height: 1.6; color: #3E3D3A; max-width: 70ch; }
-  .fa-vs-note a, .fa-after a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .fa-vs-note a, .fa-after a, .fa-diy-after a { color: #0C0C0B; font-weight: 700; text-decoration: underline; text-decoration-color: #E8541A; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
   /* Proof on ink: two translucent cards, MagicBNB 7 / 12 with the meter */
   .fa-proof { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }

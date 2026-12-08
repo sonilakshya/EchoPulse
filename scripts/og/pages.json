@@ -123,6 +123,12 @@
     "reducedMotion": true
   },
   {
+    "name": "free-ai-visibility-audit",
+    "path": "/free-ai-visibility-audit",
+    "alt": "The EchoPulse Media free AI visibility audit page: \"Free AI visibility audit: is ChatGPT naming you, or your competitor?\", beside an example layout of one buyer prompt checked in five AI engines.",
+    "reducedMotion": true
+  },
+  {
     "name": "youtube-video-editing",
     "path": "/youtube-video-editing",
     "alt": "The EchoPulse Media YouTube editing page: \"YouTube video editing for coaches and consultants that keeps people watching\", beside one month on the $997 YouTube Channel plan: a long-form edit, Shorts and the tally of 5 edits, 20 Shorts and 5 thumbnails.",

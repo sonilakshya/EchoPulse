@@ -165,6 +165,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   };
 
+  // /free-ai-visibility-audit: the AI search side of the free audit, for the
+  // "AI visibility audit", "AEO audit" and "GEO audit" searches.
+  const freeAiVisibilityAudit: MetadataRoute.Sitemap[number] = {
+    url: `${SITE_URL}/free-ai-visibility-audit`,
+    lastModified: new Date('2026-12-08'),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  };
+
   // Free resources (lead magnets). Each is complete on the page, with an
   // email box for the printable version.
   const resourcePages: MetadataRoute.Sitemap = ['/resources', '/resources/listing-video-shot-list', '/resources/offcut', '/resources/offcut/extension'].map((path) => ({
@@ -429,6 +438,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     pilot,
     freeEdits,
     freeAudit,
+    freeAiVisibilityAudit,
     book,
     founderPage,
     ...resourcePages,
