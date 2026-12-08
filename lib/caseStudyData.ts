@@ -1325,7 +1325,7 @@ const founderStory: CaseStudy = {
 
   metaTitle: 'Founder Story: 200+ Real Estate Agents Edited',
   metaDescription:
-    'Before EchoPulse, founder Lakshya Soni edited listing tours, agent brand videos and ads for 200+ Canadian real estate agents. What Lakshya saw, and what Lakshya built.',
+    'Before EchoPulse, Lakshya Soni edited listing tours, agent videos and ads for 200+ Canadian real estate agents at a media company. What that work taught Lakshya.',
 
   eyebrow: 'Founder story',
   headline: 'I edited for 200+ Canadian real estate agents.',

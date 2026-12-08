@@ -37,16 +37,16 @@ export type ServiceView = {
 };
 
 /**
- * Proof shown when the copy owner has not chosen any yet. Only the two
- * published case studies may be used. MagicBNB is site, content, social, ads
- * and tracking, so it stands behind the content and marketing services;
- * Whites & Brights is custom software and an app, so it stands behind the
- * build services.
+ * Proof shown when the copy owner has not chosen any yet. Only published case
+ * studies may be used. MagicBNB is site, content, social, ads and tracking, so
+ * it stands behind the content and marketing services; Whites & Brights is
+ * custom software and an app, so it stands behind the build services; Working
+ * With God is a website rebuild, so it stands behind websites-funnels.
  */
 const DEFAULT_PROOF: Record<string, ProofKey[]> = {
   'apps-software': ['whites-and-brights'],
   automations: ['whites-and-brights', 'magicbnb'],
-  'websites-funnels': ['magicbnb', 'whites-and-brights'],
+  'websites-funnels': ['working-with-god', 'magicbnb'],
 };
 
 function nonEmpty<T>(list: T[] | undefined | null): list is T[] {

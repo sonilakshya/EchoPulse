@@ -149,6 +149,9 @@ export default function FAQ() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
+            // Named so the homepage WebPage node (app/page.tsx) can point at it.
+            '@id': 'https://echopulse.media/#faq',
+            isPartOf: { '@id': 'https://echopulse.media/#webpage' },
             mainEntity: flatFaqs.map((faq) => ({
               '@type': 'Question',
               name: faq.q,

@@ -200,6 +200,15 @@ const structuredData = {
       sameAs: ["https://www.linkedin.com/company/echopulse-media/"],
       mainEntityOfPage: "https://echopulse.media/what-is-echopulse-media",
       makesOffer: pricingOffers(),
+      // The full price list lives on /pricing as an OfferCatalog. Pointing at
+      // it by @id joins the two, so an engine reading the Organization on any
+      // page can follow one edge to every plan and its scope.
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        "@id": "https://echopulse.media/pricing#catalog",
+        name: "EchoPulse Media plans",
+        url: "https://echopulse.media/pricing",
+      },
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",

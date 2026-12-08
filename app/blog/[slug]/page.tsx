@@ -201,6 +201,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     // BlogPosting is a narrower subtype of Article. Being specific helps
     // answer engines classify the page instead of guessing.
     '@type': 'BlogPosting',
+    // A stable @id, and the Blog this post belongs to (the node the /blog
+    // index declares as `${SITE_URL}/blog#blog`). Without them each post was
+    // a loose node with no edge to the blog, the site or its own FAQ.
+    '@id': `${SITE_URL}/blog/${slug}#article`,
+    isPartOf: { '@type': 'Blog', '@id': `${SITE_URL}/blog#blog`, name: 'EchoPulse Media blog', url: `${SITE_URL}/blog` },
     headline: post.title,
     description: post.excerpt || undefined,
     datePublished: post.publishedAt || undefined,

@@ -338,7 +338,7 @@ export const icps: IcpData[] = [
     accentColor: '#E8541A',
     metaTitle: 'Done-For-You Content for Founders',
     metaDescription:
-      'Done-for-you content for SaaS, agency and consulting founders: LinkedIn posts, short-form video and 2 SEO blogs a month from $399, more blogs and ads on Growth, from one team.',
+      `Done-for-you content for SaaS, agency and consulting founders: LinkedIn posts, short-form video and 2 SEO blogs a month from ${PRESENCE.priceLabel}, all from one team.`,
     eyebrow: 'For SaaS, Agency & Consulting Founders',
     // Hero rewrite. The old line ("Stop reviewing five freelancers. Run the
     // business.") sold relief from admin — a real pain, but it frames us as a
@@ -818,7 +818,7 @@ export const icps: IcpData[] = [
     // named first.
     metaTitle: 'Inbound Leads for Service Businesses',
     metaDescription:
-      'Content and websites for local and national service businesses: video, posts, 2 SEO blogs and your Google profile from $399 a month, 12 blogs on Growth. 2 free edits first.',
+      `Content and websites for service businesses: video, posts, 2 SEO blogs and your Google profile from ${PRESENCE.priceLabel} a month. Start with 2 free edits.`,
     eyebrow: 'For Local and National Service Businesses',
     heroHeadline: 'Content for service businesses,',
     heroHeadlineAccent: 'found on Google and AI.',

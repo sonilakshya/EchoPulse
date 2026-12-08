@@ -244,7 +244,7 @@ export function PriceTable({ view }: { view: ServiceView }) {
   );
 }
 
-/* ── Proof: MagicBNB and Whites & Brights only, figures from caseStudyData ── */
+/* ── Proof: published case studies only, figures from caseStudyData ── */
 
 export function ProofBlock({ cards }: { cards: ProofCard[] }) {
   if (!cards.length) return null;

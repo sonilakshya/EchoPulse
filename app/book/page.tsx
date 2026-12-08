@@ -3,7 +3,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import BookPageEmbed from '@/components/BookPageEmbed';
 import Link from 'next/link';
-import { BOOK_CALL_LABEL } from '@/lib/links';
+import { BOOK_CALL_LABEL, BOOK_CALL_URL } from '@/lib/links';
 import { ogImages } from '@/lib/ogImages';
 
 /**
@@ -51,16 +51,65 @@ const STEPS = [
 ];
 
 const FAQ = [
-  { q: 'Is it really free?', a: 'Yes. 15 minutes, no card and no obligation.' },
+  { q: 'Is it really free?', a: 'Yes. 15 minutes with Lakshya, free, and you are under no obligation to hire us.' },
   { q: 'What do I get from the call?', a: 'An honest read of your content, website and setup. If there is a fit, we tell you how to start, and you decide.' },
   { q: 'Which time zone are the slots in?', a: 'The calendar shows times in your own time zone automatically. We work with clients in the US, UK, Canada, Australia, Western Europe and India.' },
   { q: 'What should I have ready?', a: 'Nothing to prepare. If you want more out of the 15 minutes, have your website or main social profile open and one goal for the next 90 days.' },
   { q: 'No time that works?', a: 'Email support@echopulse.media with two or three times that suit you, or start with 2 free edited videos instead.' },
 ];
 
+/**
+ * JSON-LD for /book. The page had none of its own, so answer engines asked
+ * "how do I talk to EchoPulse Media" or "is the EchoPulse call free" saw only
+ * the site-wide Organization node. The FAQPage is built from the FAQ array the
+ * page renders below, so every question and answer is visible on the page.
+ * The Person and Organization are referenced by @id, never redeclared.
+ */
+const bookLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: `${TITLE} with Lakshya Soni`,
+      description: DESCRIPTION,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#organization` },
+      mentions: { '@id': `${SITE_URL}/about/lakshya-soni#person` },
+      breadcrumb: { '@id': `${canonical}#breadcrumb` },
+      inLanguage: 'en',
+      potentialAction: {
+        '@type': 'ScheduleAction',
+        name: TITLE,
+        target: BOOK_CALL_URL,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      isPartOf: { '@id': `${canonical}#webpage` },
+      mainEntity: FAQ.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: TITLE, item: canonical },
+      ],
+    },
+  ],
+};
+
 export default function BookPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bookLd) }} />
       <Nav />
       <main id="main" className="bk-main">
         <div className="bk-wrap">

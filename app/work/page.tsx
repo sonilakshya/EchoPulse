@@ -50,6 +50,17 @@ export default function WorkPage() {
     description: DESCRIPTION,
     url: canonical,
     publisher: { '@id': `${SITE_URL}/#organization` },
+    // Schema only, nothing visible changes: tie the page to the site and
+    // give it the same Home > page trail every other indexable page has.
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Our work', item: canonical },
+      ],
+    },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: clips.length,

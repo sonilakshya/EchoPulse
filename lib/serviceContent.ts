@@ -12,12 +12,13 @@
  *
  * Rules for every string: no em or en dashes, no invented numbers, clients,
  * results or testimonials. Prices only from lib/pricing.ts (import them).
- * Proof only from the MagicBNB and Whites & Brights case studies.
+ * Proof only from the published case studies: MagicBNB, Whites & Brights and
+ * Working With God (a website rebuild, so it stands behind websites-funnels).
  */
 
 import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH, FULL_SYSTEM } from './pricing';
 
-export type ProofKey = 'magicbnb' | 'whites-and-brights';
+export type ProofKey = 'magicbnb' | 'whites-and-brights' | 'working-with-god';
 
 export interface PlanRow {
   /** Plan name exactly as in lib/pricing.ts (e.g. "Presence Engine"). */
@@ -462,7 +463,7 @@ export const serviceContent: Record<string, ServiceContent> = {
   // ─────────────────────────────────────────────────────────────────────────
   'blog-production': {
     title: 'SEO Blog Writing Service for Business Owners | EchoPulse',
-    metaDescription: `SEO blog writing for founders, coaches and agents. Sourced posts of 1,500 to 2,500 words, edited by a person. 1 in the ${PI} Pilot, 2 a month on Presence Engine, 12 on Growth.`,
+    metaDescription: `SEO blog writing for founders, coaches and agents: sourced posts of 1,500 to 2,500 words, edited by a person. 2 a month on ${PRESENCE.name}, 12 on ${GROWTH.name}.`,
     h1: 'SEO blog writing for founders, coaches and business owners',
     quickAnswer: [
       'EchoPulse writes long-form blog posts that answer the questions your buyers type into Google and ask ChatGPT, with a working source link on every statistic and a person editing every draft.',
@@ -660,7 +661,10 @@ export const serviceContent: Record<string, ServiceContent> = {
       rowCustom('A new website, funnel or landing page build, with written scope, fixed price and delivery date before you pay.'),
     ],
     priceNote: 'New builds are paid by the milestones in the written scope, and the price only changes if you approve a change.',
-    proof: ['magicbnb', 'whites-and-brights'],
+    // Working With God is a website rebuild and nothing else, so it is the
+    // closest proof for this page. Whites & Brights is mainly a software
+    // build and stays on apps-software and automations.
+    proof: ['working-with-god', 'magicbnb'],
     faq: [
       {
         q: 'How much does a website cost?',

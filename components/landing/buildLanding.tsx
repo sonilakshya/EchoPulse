@@ -51,6 +51,29 @@ export function LandingPageView({ page }: { page: LandingPage }) {
           };
         }),
       },
+      // The page node and its trail. These two search landing pages were the
+      // only indexable offer pages with no BreadcrumbList and no WebPage, so
+      // nothing tied the Service and the FAQ to a page or the page to the site.
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: page.metaTitle,
+        description: page.metaDescription,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${url}#service` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
+          { '@type': 'ListItem', position: 3, name: page.hero.eyebrow, item: url },
+        ],
+      },
       {
         '@type': 'FAQPage',
         '@id': `${url}#faq`,

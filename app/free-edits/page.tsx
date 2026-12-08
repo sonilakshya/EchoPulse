@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ogImages } from '@/lib/ogImages';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import FreeEditsForm from '@/components/FreeEditsForm';
-import { FREE_SAMPLE } from '@/lib/pricing';
+import { FREE_SAMPLE, PILOT } from '@/lib/pricing';
 import { FUNNEL_CSS, CHECK_PATH } from '@/components/icp/funnelStyles';
 
-const canonical = 'https://echopulse.media/free-edits';
+const SITE_URL = 'https://echopulse.media';
+const canonical = `${SITE_URL}/free-edits`;
 const DESCRIPTION =
-  'A free EchoPulse Media sample for business owners and creators: send raw footage and get 2 edited short-form videos back within 48 hours. No card, no call.';
+  'A free EchoPulse Media sample for business owners and creators: send raw footage and get 2 edited short-form videos back within 48 hours. You keep the files.';
 
 export const metadata: Metadata = {
   title: 'Get 2 Free Edits',
@@ -33,6 +35,11 @@ export const metadata: Metadata = {
 export default function FreeEditsPage() {
   // Plain facts about the offer for crawlers and AI assistants: what it is,
   // that it costs nothing, and the two ways to ask for it.
+  //
+  // The Offer carries the same @id as the free-sample Offer in the
+  // Organization's makesOffer list (lib/pricing.ts pricingOffers), so the two
+  // merge into one offer instead of reading as two different free samples.
+  // The price comes from FREE_SAMPLE, never a typed number.
   const offerLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -40,15 +47,19 @@ export default function FreeEditsPage() {
     url: canonical,
     name: 'Get 2 free edits',
     description: DESCRIPTION,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${canonical}#breadcrumb` },
     mainEntity: {
       '@type': 'Offer',
+      '@id': `${SITE_URL}/pricing#offer-${FREE_SAMPLE.key}`,
       name: '2 free edited short-form videos',
       description:
-        'EchoPulse Media edits 2 short-form videos from footage you already have and returns them within 48 hours of receiving the footage. No card and no call are required, and you keep the files whether or not you hire the studio.',
-      price: '0',
+        'EchoPulse Media edits 2 short-form videos from footage you already have and returns them within 48 hours of receiving the footage. The sample is free, and you keep the files whether or not you hire the studio.',
+      price: String(FREE_SAMPLE.priceUsd),
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      offeredBy: { '@id': 'https://echopulse.media/#organization' },
+      offeredBy: { '@id': `${SITE_URL}/#organization` },
       url: canonical,
     },
     potentialAction: [
@@ -59,6 +70,17 @@ export default function FreeEditsPage() {
         description:
           'Fill in name, email, type of business and a share link to the raw footage (Google Drive, Dropbox or WeTransfer). Editing style, captions, music, a reference video and brand details are optional.',
       },
+    ],
+  };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Pricing', item: `${SITE_URL}/pricing` },
+      { '@type': 'ListItem', position: 3, name: 'Get 2 free edits', item: canonical },
     ],
   };
 
@@ -73,16 +95,16 @@ export default function FreeEditsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offerLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <Nav />
       <main id="main" className="fn fe-main">
         <div className="fn-container fe-page">
           <header className="fe-head">
-            <p className="fn-eyebrow" style={{ color: '#E8541A' }}>{FREE_SAMPLE.name}</p>
             <h1 className="fn-h1 fe-h1">Get 2 free edits</h1>
             <p className="fn-lead">{FREE_SAMPLE.tagline}</p>
             <ul className="fn-proof" aria-label="The terms">
-              <li><Check />No card</li>
-              <li><Check />No call</li>
+              <li><Check />Free</li>
+              <li><Check />Back within 48 hours</li>
               <li><Check />You keep the files</li>
             </ul>
           </header>
@@ -116,6 +138,18 @@ export default function FreeEditsPage() {
               </ol>
             </div>
 
+            {/* Somewhere to go next. The page linked nowhere inside the site,
+                so it was a dead end for readers and for crawlers. */}
+            <div aria-labelledby="fe-more" role="group">
+              <h2 id="fe-more" className="fe-h2">Before you send footage</h2>
+              <ul className="fe-more">
+                <li><Link href="/work">See the edits we have cut</Link></li>
+                <li><Link href="/services/video-editing">How the video editing service works</Link></li>
+                <li><Link href="/pilot">The {PILOT.priceLabel}, 14-day Pilot</Link></li>
+                <li><Link href="/pricing">Every plan and price</Link></li>
+              </ul>
+            </div>
+
           </div>
         </div>
       </main>
@@ -142,6 +176,8 @@ export default function FreeEditsPage() {
         .fe-step-n { width: 32px; height: 32px; border-radius: 50%; background: #0C0C0B; color: #F2EEE7; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
         .fe-steps h3 { margin: 4px 0 4px; font-size: 16px !important; line-height: 1.4 !important; font-weight: 800; letter-spacing: -0.01em; color: #0C0C0B; }
         .fe-steps p { margin: 0; font-size: 15px; line-height: 1.55; color: #6E6B63; }
+        .fe-more { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+        .fe-more a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: #0C0C0B; text-decoration: underline; text-decoration-color: #E8541A; text-underline-offset: 4px; }
         @media (max-width: 1024px) {
           .fe-page { column-gap: 48px; }
         }

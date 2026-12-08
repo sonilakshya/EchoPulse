@@ -33,6 +33,7 @@ export type ProofCard = {
 const DID: Record<ProofKey, string> = {
   magicbnb: 'We rebuilt the site, planned and wrote the article library, ran the founder videos and the ads, and set up the tracking.',
   'whites-and-brights': 'We designed and built the operating system the outlets run on, and the Android app customers order from.',
+  'working-with-god': 'We split the coaching practice off a shared GoDaddy site and gave it a site of its own: positioning, copy, design, build, tracking and handover.',
 };
 
 /**
@@ -69,12 +70,16 @@ const CONTEXT: Record<ProofKey, Record<string, string>> = {
     automations: 'Whites & Brights is a custom software build, shown here as our build work, not an automation result.',
     'personal-branding': 'Whites & Brights is a business, not a personal brand. These figures are about the software we built for it.',
   },
+  'working-with-god': {
+    'websites-funnels': 'A website rebuild for a coaching practice. No traffic or conversion figure is claimed: there was no analytics baseline on the old site.',
+  },
 };
 
 
 const SOURCES: Record<ProofKey, string[]> = {
   magicbnb: ['magicbnb-seo-aeo'],
   'whites-and-brights': ['whites-and-brights-operating-system', 'whites-and-brights-customer-app'],
+  'working-with-god': ['working-with-god-rebuild'],
 };
 
 function host(url: string): string {

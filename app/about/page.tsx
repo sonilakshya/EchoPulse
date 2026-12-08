@@ -89,6 +89,7 @@ const TIMELINE: { period: string; title: string; body: string }[] = [
 const FACTS: { label: string; value: string }[] = [
   { label: 'Founded', value: '2025' },
   { label: 'Founder', value: 'Lakshya Soni' },
+  { label: 'Founder experience', value: 'Lakshya has 6 years in marketing and 5 in SEO' },
   { label: 'Model', value: 'Growth partner: content, websites, custom software, AI automation and search' },
   { label: 'Serves', value: 'Founders, coaches, course creators, business owners, real estate agents' },
   { label: 'Markets', value: 'United States, United Kingdom, Canada, Australia, Western Europe' },
@@ -304,7 +305,9 @@ export default function AboutPage() {
       {/* ── Services: real internal links to the money pages ──────────────── */}
       <section className="about-services" aria-labelledby="services-heading">
         <p className="about-eyebrow">What we do</p>
-        <h2 id="services-heading" className="about-h2">Eight services, one team</h2>
+        {/* Counted from the list, so the heading cannot drift from it again
+            (it said "Eight" while the list held nine). */}
+        <h2 id="services-heading" className="about-h2">{services.length} services, one team</h2>
 
         <ul className="about-service-list">
           {services.map((s) => (
@@ -315,12 +318,39 @@ export default function AboutPage() {
         </ul>
       </section>
 
+      {/* ── Published work: the proof, and where to check it ─────────────────
+          The About page linked to the services but not to a single case study,
+          the prices, the blog or the FAQ, so a reader (or an answer engine)
+          checking who EchoPulse is had no path to the evidence. Facts only
+          from the published case studies. */}
+      <section className="about-services about-proof" aria-labelledby="proof-heading">
+        <h2 id="proof-heading" className="about-h2">Published work you can check</h2>
+        <p className="about-proof-lede">
+          Every result on this site names the client and links the live site.
+          MagicBNB&apos;s average daily Google impressions went from 5.8 in April 2026 to 4,803 in
+          1 to 16 November 2026, and its sessions were up 220% in the 90 days to 16 November.
+          For Whites &amp; Brights, a laundry chain in Patna, EchoPulse built the operating system
+          the outlets run on and the Android app customers order from. Working With God, a
+          coaching practice, moved off a shared GoDaddy site to a site of its own.
+        </p>
+        <ul className="about-service-list">
+          <li><Link href="/case-studies/magicbnb-seo-aeo">MagicBNB case study</Link></li>
+          <li><Link href="/case-studies/whites-and-brights-operating-system">Whites &amp; Brights case study</Link></li>
+          <li><Link href="/case-studies/working-with-god-rebuild">Working With God case study</Link></li>
+          <li><Link href="/case-studies">All case studies</Link></li>
+          <li><Link href="/work">Video edits</Link></li>
+          <li><Link href="/pricing">Pricing</Link></li>
+          <li><Link href="/blog">Blog</Link></li>
+          <li><Link href="/faq">FAQ</Link></li>
+        </ul>
+      </section>
+
       {/* ── CTA ───────────────────────────────────────────────────────────── */}
       <section className="about-cta">
         <h2 className="about-h2">Want to see the work before you commit?</h2>
         <p>
           Send footage you already have and get 2 edited videos back within 48 hours,
-          free. No card, no call, and the files are yours to keep.
+          free, and the files are yours to keep.
         </p>
         {/* Was "Start the Pilot" linking to /#pricing, a paid step as the only
             ask on the page buyers open to check who is behind the studio. The
@@ -473,6 +503,7 @@ export default function AboutPage() {
           font-size: 14.5px; font-weight: 600; color: #0C0C0B;
           text-decoration: none; transition: all 0.2s ease;
         }
+        .about-proof-lede { max-width: 720px; margin: 0 0 24px; color: #4A4740; font-size: 16.5px; line-height: 1.65; }
         .about-service-list a:hover {
           background: #0C0C0B; color: #F2EEE7; border-color: #0C0C0B;
         }
