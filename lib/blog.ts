@@ -23,6 +23,14 @@ export type BlogPost = {
   readTime?: number;
   mainImage?: SanityImageRef;
   mainImageUrl?: string;
+  /** EchoPulse service the post supports (e.g. "video-editing"). */
+  service?: string;
+  /** Buyer the post is written for (e.g. "coaches"). */
+  icp?: string;
+  /** The words printed on the cover image (its alt text). */
+  coverText?: string;
+  /** Date the facts were last checked (YYYY-MM-DD), from the publisher. */
+  lastChecked?: string;
   content?: PortableTextBlock[];
 };
 
@@ -49,7 +57,7 @@ export function resolveAuthor(author?: string): string {
 
 export type BlogPostSummary = Pick<
   BlogPost,
-  '_id' | 'title' | 'slug' | 'publishedAt' | 'category' | 'excerpt' | 'author' | 'readTime' | 'mainImage' | 'mainImageUrl'
+  '_id' | 'title' | 'slug' | 'publishedAt' | 'category' | 'excerpt' | 'author' | 'readTime' | 'mainImage' | 'mainImageUrl' | 'service' | 'coverText' | 'lastChecked'
 >;
 
 /**
@@ -101,7 +109,10 @@ export async function getAllPosts(): Promise<BlogPostSummary[]> {
     author,
     readTime,
     mainImage,
-    mainImageUrl
+    mainImageUrl,
+    service,
+    coverText,
+    lastChecked
   }`;
   return sanityClient.fetch(query, {}, { next: { revalidate: 60 } });
 }

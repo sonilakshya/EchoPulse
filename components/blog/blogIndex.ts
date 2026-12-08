@@ -3,16 +3,16 @@ import type { IndexPost } from '@/components/BlogIndexClient';
 import { getAllPosts, resolveCategory } from '@/lib/blog';
 import { urlFor } from '@/lib/sanity';
 import { BLOG_REDIRECTS } from '@/lib/redirects';
+import { topicFor } from '@/components/blog/topics';
 
 /**
  * Server-side data and page maths for the blog index: /blog is page 1 and
  * /blog/page/N are the rest. The routes and the sitemap all read from here, so
  * they can never disagree about how many pages exist or which post is where.
  *
- * Page 1 opens with the newest post as the "Latest" card, followed by a full
- * grid. Every later page is a full grid. So page 1 lists 1 + POSTS_PER_PAGE
- * posts and every other page lists POSTS_PER_PAGE. 24 divides into the 3, 2
- * and 1 column grids with no ragged last row.
+ * Page 1 opens with the newest post as the "Latest post" lead, followed by a
+ * full list. Every later page is a full list. So page 1 lists 1 +
+ * POSTS_PER_PAGE posts and every other page lists POSTS_PER_PAGE.
  */
 export const POSTS_PER_PAGE = 24;
 const FEATURED = 1;
@@ -42,11 +42,26 @@ export const getIndexPosts = cache(async (): Promise<IndexPost[]> => {
     readTime: post.readTime,
     publishedAt: post.publishedAt,
     resolvedCategory: resolveCategory(post),
+    topic: topicFor(post.service, post.category),
+    coverText: post.coverText?.trim() || null,
+    updatedAt: updatedDate(post.publishedAt, post.lastChecked),
     imageSrc: post.mainImage?.asset
       ? urlFor(post.mainImage).width(1200).height(630).fit('crop').auto('format').url()
       : post.mainImageUrl || null,
   }));
 });
+
+/**
+ * The "Updated" date for a post, by the same rule the post page uses
+ * (app/blog/[slug]/page.tsx, showUpdated): the stored lastChecked date, and
+ * only when it is more than a day after publishing. Never _updatedAt.
+ */
+function updatedDate(publishedAt?: string, lastChecked?: string): string | null {
+  if (!lastChecked || !publishedAt) return null;
+  return new Date(lastChecked).getTime() - new Date(publishedAt).getTime() > 24 * 60 * 60 * 1000
+    ? lastChecked
+    : null;
+}
 
 /** Number of index pages for `total` posts. Always at least 1. */
 export function pageCount(total: number): number {

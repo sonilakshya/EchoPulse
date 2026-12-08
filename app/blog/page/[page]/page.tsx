@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { ogImages } from '@/lib/ogImages';
-import BlogIndexPage from '@/components/blog/BlogIndexPage';
+import BlogIndexPage, { pageDescription } from '@/components/blog/BlogIndexPage';
 import { getIndexPosts, pageCount, pageHref, parsePageParam } from '@/components/blog/blogIndex';
 
 /**
@@ -39,8 +39,10 @@ async function resolvePage(raw: string): Promise<{ page: number; totalPages: num
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { page, totalPages } = await resolvePage((await params).page);
-  const title = `Content Agency Pricing, Guides & Comparisons, Page ${page} | EchoPulse`;
-  const description = `Page ${page} of ${totalPages} of the EchoPulse blog: real agency pricing, honest comparisons, and the systems behind founder-led content.`;
+  // Same words as page 1's title so the series reads as one set (SEO spec,
+  // blog-index-seo.md, section 1).
+  const title = `Blog: Content Agency Pricing and Guides, Page ${page} | EchoPulse Media`;
+  const description = pageDescription(page, totalPages);
   const path = pageHref(page);
   return {
     title: { absolute: title },
@@ -60,6 +62,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title,
+      description,
       images: ogImages('blog'),
     },
   };

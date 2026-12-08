@@ -3,12 +3,15 @@
 import { formatPostDate } from '@/lib/formatDate';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { track } from '@/lib/analytics';
+import { revealOnce } from '@/lib/revealOnce';
+import { MIN_TOPIC_POSTS, TOPICS, topicByKey, type Topic, type TopicKey } from '@/components/blog/topics';
 import Link from 'next/link';
 import Image from 'next/image';
 
 /**
  * Post shape the index client needs. The server precomputes `resolvedCategory`
- * (real Sanity category, else keyword-derived) and `imageSrc` so this client
+ * (real Sanity category, else keyword-derived), `topic` (one of the six
+ * reading topics, from the post's service) and `imageSrc`, so this client
  * component stays free of server-only imports (Sanity client, image builder).
  */
 export type IndexPost = {
@@ -20,10 +23,16 @@ export type IndexPost = {
   readTime?: number;
   publishedAt?: string;
   resolvedCategory: string;
+  topic: TopicKey | null;
+  /** Words printed on the cover: its alt text. Null means a decorative cover. */
+  coverText: string | null;
+  /** lastChecked, when it is more than a day after publishing. */
+  updatedAt: string | null;
   imageSrc: string | null;
 };
 
-const ALL = 'All';
+const ALL = 'all';
+type Active = typeof ALL | TopicKey;
 
 /**
  * `imageSrc` is either a URL this app built from a Sanity asset or the raw
@@ -39,8 +48,8 @@ function isOptimizableHost(url?: string | null): boolean {
 
 /**
  * Sanity CDN filenames state their intrinsic size (`<hash>-1200x630.png`).
- * Reading it back is what lets next/image reserve the card's image box, so
- * the grid stops re-flowing under the reader's thumb as covers stream in.
+ * Reading it back is what lets next/image reserve the image box, so nothing
+ * re-flows as the cover streams in.
  */
 function sanityDims(url?: string | null): { w: number; h: number } | null {
   if (!url) return null;
@@ -51,22 +60,15 @@ function sanityDims(url?: string | null): { w: number; h: number } | null {
   return w > 0 && h > 0 ? { w, h } : null;
 }
 
-// The server requests every index cover at exactly 1200x630 (see app/blog/page.tsx),
-// so that is the ratio when the URL came from the image builder. When it came
-// from a raw mainImageUrl we read the ratio out of the filename instead.
+// The server requests every index cover at exactly 1200x630 (components/blog/
+// blogIndex.ts), so that is the ratio when the URL came from the image builder.
+// When it came from a raw mainImageUrl we read the ratio out of the filename.
 function cardDims(src: string): { w: number; h: number } | null {
   if (src.includes('cdn.sanity.io') && src.includes('w=1200') && src.includes('h=630')) return { w: 1200, h: 630 };
   return sanityDims(src);
 }
 
-/**
- * One cover, rendered through next/image where the host allows it.
- *
- * Every card on this page was a raw <img> pointed at a single fixed 900px
- * Sanity render with no width/height, so a phone downloaded a desktop-sized
- * file for a ~330px card and the grid re-flowed as each one decoded. `sizes`
- * is what makes the browser pick a width that matches the slot it is filling.
- */
+/** One cover, through next/image (and lib/imageLoader) where the host allows it. */
 function CoverImage({
   src,
   alt,
@@ -83,8 +85,6 @@ function CoverImage({
 }) {
   const dims = cardDims(src);
   if (!isOptimizableHost(src) || !dims) {
-    // Un-whitelisted host or unreadable size: explicit width/height still
-    // reserves the box, which is the layout-shift half of the problem.
     return (
       /* eslint-disable-next-line @next/next/no-img-element */
       <img
@@ -112,34 +112,53 @@ function CoverImage({
   );
 }
 
-// A category needs at least this many posts to sit in the main filter row.
-// Anything smaller goes behind "More topics" so a one-post category does not
-// get the same weight as one with sixty.
-const MIN_PRIMARY_COUNT = 3;
-
-function formatDate(iso?: string): string | null {
-  return formatPostDate(iso, 'short');
-}
-
-function Meta({ post }: { post: IndexPost }) {
-  const date = formatDate(post.publishedAt);
-  return (
-    <div className="blogx-meta">
-      {date && <time dateTime={post.publishedAt}>{date}</time>}
-      {date && post.readTime ? <span aria-hidden="true">·</span> : null}
-      {post.readTime ? <span>{post.readTime} min read</span> : null}
-    </div>
-  );
+function topicLabel(post: IndexPost): string {
+  return topicByKey(post.topic)?.short ?? post.resolvedCategory;
 }
 
 /**
- * The interactive part of the blog index: topic filter, the "Latest" card and
- * the post grid. The server decides which posts are on this page (start/end,
- * from components/blog/blogIndex.ts) and renders them as real links; nothing
- * is mounted hidden or as an empty placeholder. Choosing a topic swaps the
- * grid for every post in that topic across all pages, so the counts on the
- * chips are the real totals and the "All" count matches the page footer.
+ * The visible date: "Updated <date>" when the facts were re-checked later
+ * (same rule as the post page), else the publish date. Always a <time>.
  */
+function PostDate({ post, className }: { post: IndexPost; className?: string }) {
+  const iso = post.updatedAt ?? post.publishedAt;
+  const when = formatPostDate(iso, 'short');
+  if (!when) return null;
+  return (
+    <time className={className} dateTime={iso}>
+      {post.updatedAt ? `Updated ${when}` : when}
+    </time>
+  );
+}
+
+/** "Video editing · Dec 5, 2026 · 9 min read", under the title, never above it. */
+function Meta({ post, date = true }: { post: IndexPost; date?: boolean }) {
+  const hasDate = date && !!formatPostDate(post.updatedAt ?? post.publishedAt, 'short');
+  return (
+    <p className="bi-meta">
+      <span>{topicLabel(post)}</span>
+      {hasDate && (
+        <>
+          <span aria-hidden="true" className="bi-dot">·</span>
+          <PostDate post={post} />
+        </>
+      )}
+      {post.readTime ? (
+        <>
+          <span aria-hidden="true" className="bi-dot">·</span>
+          <span>{post.readTime} min read</span>
+        </>
+      ) : null}
+    </p>
+  );
+}
+
+const ArrowIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" />
+  </svg>
+);
+
 /* ── Search ────────────────────────────────────────────────────────────
    Runs in the browser over every post's title, summary and topic. The words
    are normalised (case, accents, simple plurals) and every word typed must
@@ -148,10 +167,10 @@ function Meta({ post }: { post: IndexPost }) {
    Results are ranked: title hits outweigh topic hits, which outweigh summary
    hits, then newest first.
 
-   SEO: the query lives in ?q= on /blog only, written with replaceState, so
-   no new URL is ever navigated to or linked. /blog's canonical has no query
-   string, so Google folds any ?q= URL it meets back into /blog and never
-   indexes thin search-result pages. */
+   SEO: the query lives in ?q= (and the topic in ?topic=) on the index only,
+   written with replaceState, so no new URL is ever navigated to or linked.
+   The canonical has no query string, so Google folds any such URL it meets
+   back into the page and never indexes thin search-result pages. */
 const SYNONYMS: Record<string, string[]> = {
   cost: ['price', 'pricing', 'rate', 'charge', 'budget', 'fee'],
   price: ['cost', 'pricing', 'rate', 'charge', 'fee'],
@@ -171,10 +190,10 @@ const SYNONYMS: Record<string, string[]> = {
   ugc: ['creator'],
 };
 const normWord = (w: string) => {
-  const x = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const x = w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   return x.length > 4 ? x.replace(/(ies)$/, 'y').replace(/(es|s)$/, '') : x;
 };
-const tokenize = (t: string) => t.split(/[^a-zA-Z0-9\u00C0-\u024F$]+/).filter(Boolean).map(normWord);
+const tokenize = (t: string) => t.split(/[^a-zA-Z0-9À-ɏ$]+/).filter(Boolean).map(normWord);
 
 type SearchDoc = { post: IndexPost; title: string[]; cat: string[]; body: string[] };
 
@@ -214,11 +233,108 @@ function highlight(text: string, query: string): ReactNode {
   if (!terms.length) return text;
   const re = new RegExp(`\\b(${terms.join('|')})`, 'gi');
   const parts = text.split(re);
-  return parts.map((part, i) => (i % 2 === 1 ? <mark key={i} className="blogx-mark">{part}</mark> : part));
+  return parts.map((part, i) => (i % 2 === 1 ? <mark key={i} className="bi-mark">{part}</mark> : part));
 }
 
 const SUGGESTED = ['LinkedIn', 'Personal branding', 'Video editing cost', 'ChatGPT', 'Website'];
 
+/* ── Motion ────────────────────────────────────────────────────────────
+   Rows and cards that start below the fold fade up once as they arrive
+   (lib/revealOnce, the trigger every reveal on the site uses). Anything
+   already on screen at load is left alone, so the server HTML is what the
+   reader sees first and nothing above the fold blinks. Reduced motion and
+   no-JS readers get the plain page. */
+function useBelowFoldReveal(root: React.RefObject<HTMLElement | null>, key: string) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const vh = window.innerHeight;
+    const offs: (() => void)[] = [];
+    let batch = 0;
+    let batchFrame = 0;
+    el.querySelectorAll<HTMLElement>('[data-bi-reveal]').forEach((node) => {
+      if (node.dataset.biState === 'in') return;
+      if (node.getBoundingClientRect().top < vh) return;
+      node.dataset.biState = 'pending';
+      offs.push(
+        revealOnce(
+          node,
+          () => {
+            // Items revealed in the same frame step in one after another.
+            node.style.transitionDelay = `${Math.min(batch, 5) * 50}ms`;
+            batch += 1;
+            if (!batchFrame) batchFrame = requestAnimationFrame(() => { batch = 0; batchFrame = 0; });
+            node.dataset.biState = 'in';
+          },
+          { inset: 40 },
+        ),
+      );
+    });
+    return () => {
+      offs.forEach((off) => off());
+      if (batchFrame) cancelAnimationFrame(batchFrame);
+      // Never leave anything hidden behind when the list changes.
+      el.querySelectorAll<HTMLElement>('[data-bi-state="pending"]').forEach((n) => { n.dataset.biState = 'in'; });
+    };
+  }, [root, key]);
+}
+
+/**
+ * One topic in "Browse by topic": the topic as an H3, one line on what it
+ * covers, its guides as plain links (title and one-line answer), a button that
+ * filters the list below to the whole topic, and one link to the service page.
+ * Phones show the first three guides; the rest stay in the HTML.
+ */
+function TopicSection({
+  topic,
+  posts,
+  total,
+  onSeeAll,
+}: {
+  topic: Topic;
+  posts: IndexPost[];
+  total: number;
+  onSeeAll: () => void;
+}) {
+  return (
+    <div className="bi-topic" data-bi-reveal>
+      <h3 className="bi-topic-title">{topic.label}</h3>
+      <p className="bi-topic-desc">{topic.blurb}</p>
+      <ol className="bi-topic-list">
+        {posts.map((post, i) => (
+          <li key={post._id} className={`bi-topic-item${i === 0 ? ' bi-topic-first' : ''}`}>
+            <Link href={`/blog/${post.slug}`} className="bi-topic-post" data-cursor-hover>
+              {post.title}
+            </Link>
+            {/* The first guide carries its one-line answer, the rest stay scannable. */}
+            {i === 0 && post.excerpt ? <p className="bi-topic-excerpt">{post.excerpt}</p> : null}
+            {post.readTime ? <span className="bi-topic-read">{post.readTime} min read</span> : null}
+          </li>
+        ))}
+      </ol>
+      <div className="bi-topic-foot">
+        <button type="button" className="bi-topic-all" onClick={onSeeAll} data-cursor-hover>
+          All {total} posts
+          <ArrowIcon />
+        </button>
+        <p className="bi-topic-svc">
+          Done for you:{' '}
+          <Link href={topic.href} className="bi-topic-link" data-track-location="blog_index_topic">
+            {topic.linkText}
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The interactive part of the blog index: search, topic tabs, the latest
+ * post, "Browse by topic" and the post list. The server decides which posts are on this
+ * page (start/end, from components/blog/blogIndex.ts) and every one of them is
+ * a real link in the server HTML. Picking a topic or searching swaps the list
+ * for every matching post across all pages.
+ */
 export default function BlogIndexClient({
   posts,
   page,
@@ -235,34 +351,38 @@ export default function BlogIndexClient({
   start: number;
   /** 0-based index one past the last post on this page. */
   end: number;
-  /** Server-rendered page links, shown under the unfiltered grid. */
+  /** Server-rendered page links, shown under the unfiltered list. */
   pagination: ReactNode;
 }) {
-  const [active, setActive] = useState<string>(ALL);
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [active, setActive] = useState<Active>(ALL);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const listTopRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const q = query.trim();
 
   const docs = useMemo<SearchDoc[]>(
     () => posts.map((post) => ({
       post,
       title: tokenize(post.title),
-      cat: tokenize(post.resolvedCategory),
+      cat: tokenize(`${topicLabel(post)} ${post.resolvedCategory}`),
       body: tokenize(post.excerpt ?? ''),
     })),
     [posts],
   );
 
-  // A shared /blog?q= link opens with its search applied. Read after mount,
-  // so the server HTML (the plain page) and the first client render agree.
+  // A shared ?q= or ?topic= link opens with it applied. Read after mount, so
+  // the server HTML (the plain page) and the first client render agree.
   const urlReady = useRef(false);
   useEffect(() => {
-    const initial = new URLSearchParams(window.location.search).get('q');
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get('q');
+    const initialTopic = topicByKey(params.get('topic'))?.key;
     // Deferred a tick (the URL is browser-only state); the sync effect below
-    // waits for this so it cannot strip ?q= before it has been read.
+    // waits for this so it cannot strip the params before they are read.
     const t = window.setTimeout(() => {
-      if (initial) setQuery(initial.slice(0, 80));
+      if (initialQ) setQuery(initialQ.slice(0, 80));
+      if (initialTopic) setActive(initialTopic);
       urlReady.current = true;
       // Arriving from an article's "Search the blog" link.
       if (window.location.hash === '#search') inputRef.current?.focus({ preventScroll: true });
@@ -270,13 +390,14 @@ export default function BlogIndexClient({
     return () => window.clearTimeout(t);
   }, []);
 
-  // Keep ?q= in step with the box without adding history entries.
+  // Keep ?q= and ?topic= in step without adding history entries.
   useEffect(() => {
     if (!urlReady.current) return;
     const url = new URL(window.location.href);
     if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
+    if (active !== ALL) url.searchParams.set('topic', active); else url.searchParams.delete('topic');
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
-  }, [q]);
+  }, [q, active]);
 
   // "/" jumps to the search box from anywhere on the page (not while typing).
   useEffect(() => {
@@ -291,27 +412,34 @@ export default function BlogIndexClient({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Category → count, sorted by count desc, split into the main row and the
-  // long tail.
-  const { primary, tail } = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const p of posts) {
-      counts.set(p.resolvedCategory, (counts.get(p.resolvedCategory) ?? 0) + 1);
-    }
-    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-    let main = sorted.filter(([, n]) => n >= MIN_PRIMARY_COUNT);
-    let rest = sorted.filter(([, n]) => n < MIN_PRIMARY_COUNT);
-    // Not worth a disclosure for one leftover, or when nothing qualifies.
-    if (main.length === 0 || rest.length < 2) {
-      main = sorted;
-      rest = [];
-    }
-    return { primary: main, tail: rest };
+  const counts = useMemo(() => {
+    const m = new Map<TopicKey, number>();
+    for (const p of posts) if (p.topic) m.set(p.topic, (m.get(p.topic) ?? 0) + 1);
+    return m;
   }, [posts]);
+  // Same list and threshold for the tabs and the topic sections.
+  const topics = TOPICS.filter((t) => (counts.get(t.key) ?? 0) >= MIN_TOPIC_POSTS);
+
+  // "Browse by topic": each topic's picks, topped up with its newest posts.
+  const sections = useMemo(() => {
+    const bySlug = new Map(posts.map((p) => [p.slug, p]));
+    return topics.map((t) => {
+      const chosen: IndexPost[] = [];
+      for (const slug of t.picks) {
+        const p = bySlug.get(slug);
+        if (p && p.topic === t.key) chosen.push(p);
+      }
+      for (const p of posts) {
+        if (chosen.length >= 5) break;
+        if (p.topic === t.key && !chosen.includes(p)) chosen.push(p);
+      }
+      return { topic: t, posts: chosen.slice(0, 5) };
+    });
+  }, [posts, topics]);
 
   const filtered = useMemo(() => {
     if (active === ALL && !q) return null;
-    const pool = active === ALL ? docs : docs.filter((d) => d.post.resolvedCategory === active);
+    const pool = active === ALL ? docs : docs.filter((d) => d.post.topic === active);
     return q ? searchPosts(pool, q) : pool.map((d) => d.post);
   }, [docs, active, q]);
 
@@ -327,18 +455,33 @@ export default function BlogIndexClient({
   }, [q, resultCount, active]);
 
   // Unfiltered: this page's slice, led on page 1 by the newest post as the
-  // "Latest" card (counted as post 1 of the page). Filtered: a plain uniform
-  // list of every post in the topic.
+  // lead story (counted as post 1 of the page). Filtered: every match.
   const featured = !filtered && page === 1 ? posts[0] : null;
-  const grid = filtered ?? posts.slice(featured ? start + 1 : start, end);
-  const count = filtered ? filtered.length : posts.length;
+  const list = filtered ?? posts.slice(featured ? start + 1 : start, end);
+  const showTopics = !filtered && page === 1 && sections.length > 0;
+  const topic = active === ALL ? undefined : topicByKey(active);
 
-  // The tail stays open while one of its categories is the active filter, so
-  // the pressed chip can never be hidden.
-  const tailOpen = moreOpen || tail.some(([cat]) => cat === active);
+  useBelowFoldReveal(rootRef, `${active}|${q}|${page}`);
 
-  function select(cat: string) {
-    setActive(cat);
+  // Picking a topic removes the sections above the list, so the list can land
+  // above the screen. After that render, bring its heading back into view.
+  const revealList = useRef(false);
+  useEffect(() => {
+    if (!revealList.current) return;
+    revealList.current = false;
+    const el = listTopRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) {
+      window.scrollTo({ top: Math.max(0, window.scrollY + top - 110), behavior: 'auto' });
+    }
+  }, [active]);
+
+  function select(next: Active) {
+    if (next === active) return;
+    revealList.current = true;
+    setActive(next);
+    if (next !== ALL) track('blog_topic', { topic: next });
   }
 
   function clearAll() {
@@ -346,159 +489,167 @@ export default function BlogIndexClient({
     setActive(ALL);
   }
 
-  const heading = q
-    ? `Results for \u201c${q}\u201d${active !== ALL ? ` in ${active}` : ''}`
-    : filtered ? active : 'All posts';
-
-  const chip = (cat: string, count: number, small?: boolean) => (
+  const tab = (key: Active, label: string, count: number) => (
     <button
-      key={cat}
+      key={key}
       type="button"
-      aria-pressed={active === cat}
-      className={`blogx-chip${small ? ' blogx-chip-sm' : ''}`}
-      onClick={() => select(cat)}
+      aria-pressed={active === key}
+      className="bi-tab"
+      onClick={() => select(key)}
       data-cursor-hover
     >
-      <span>{cat}</span>
-      <span className="blogx-chip-count">
+      {label}
+      <span className="bi-tab-count">
         {count}
-        <span className="blogx-sr"> {count === 1 ? 'post' : 'posts'}</span>
+        <span className="bi-sr"> {count === 1 ? 'post' : 'posts'}</span>
       </span>
     </button>
   );
 
   return (
-    <>
+    <div ref={rootRef}>
       {/* Search */}
-      <form id="search" className="blogx-search" role="search" onSubmit={(e) => { e.preventDefault(); inputRef.current?.blur(); }}>
-        <label htmlFor="blogx-q" className="blogx-sr">Search the blog</label>
-        <svg className="blogx-search-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <form id="search" className="bi-search" role="search" onSubmit={(e) => { e.preventDefault(); inputRef.current?.blur(); }}>
+        <label htmlFor="bi-q" className="bi-sr">Search the blog</label>
+        <svg className="bi-search-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
           <circle cx="8.5" cy="8.5" r="5.75" />
           <path d="m13 13 4.25 4.25" />
         </svg>
         <input
           ref={inputRef}
-          id="blogx-q"
-          className="blogx-search-input"
+          id="bi-q"
+          className="bi-search-input"
           type="search"
           inputMode="search"
           enterKeyHint="search"
           autoComplete="off"
           spellCheck={false}
           maxLength={80}
-          placeholder={`Search ${posts.length} posts: pricing, LinkedIn, video, AI search`}
+          placeholder={`Search ${posts.length} posts`}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Escape') { setQuery(''); } }}
         />
         {query ? (
-          <button type="button" className="blogx-search-clear" aria-label="Clear search" onClick={() => { setQuery(''); inputRef.current?.focus(); }}>
+          <button type="button" className="bi-search-clear" aria-label="Clear search" onClick={() => { setQuery(''); inputRef.current?.focus(); }}>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" /></svg>
           </button>
         ) : (
-          <kbd className="blogx-search-kbd" aria-hidden="true">/</kbd>
+          <kbd className="bi-search-kbd" aria-hidden="true">/</kbd>
         )}
       </form>
 
-      {/* Category filter */}
-      <div className="blogx-filters" role="group" aria-label="Filter posts by topic">
-        {chip(ALL, posts.length)}
-        {primary.map(([cat, count]) => chip(cat, count))}
-        {tail.length > 0 && (
-          <button
-            type="button"
-            className="blogx-more"
-            aria-expanded={tailOpen}
-            aria-controls="blogx-tail"
-            onClick={() => setMoreOpen(!tailOpen)}
-            data-cursor-hover
-          >
-            {tailOpen ? 'Fewer topics' : 'More topics'}
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d={tailOpen ? 'M2.5 7.5 6 4l3.5 3.5' : 'M2.5 4.5 6 8l3.5-3.5'} />
-            </svg>
-          </button>
-        )}
-        {tail.length > 0 && (
-          <div id="blogx-tail" className="blogx-tail" data-open={tailOpen}>
-            {tail.map(([cat, count]) => chip(cat, count, true))}
-          </div>
-        )}
+      {/* Topics: six groups, one row. Scrolls inside itself on narrow screens. */}
+      <div className="bi-tabs-wrap">
+        <div className="bi-tabs" role="group" aria-label="Filter posts by topic">
+          {tab(ALL, 'All posts', posts.length)}
+          {topics.map((t) => tab(t.key, t.short, counts.get(t.key) ?? 0))}
+        </div>
       </div>
 
       {/* Latest post */}
       {featured && (
-        <Link href={`/blog/${featured.slug}`} className="blogx-featured" data-cursor-hover>
-          {/* The LCP element on /blog for most visitors, hence `preload`. */}
-          {featured.imageSrc && (
-            <CoverImage
-              className="blogx-featured-img"
-              src={featured.imageSrc}
-              alt={featured.title}
-              sizes="(max-width: 860px) 100vw, 620px"
-              preload
-            />
-          )}
-          <div className="blogx-featured-body">
-            <div className="blogx-kicker">
-              <span className="blogx-kicker-new">Latest</span>
-              <span aria-hidden="true">·</span>
-              <span>{featured.resolvedCategory}</span>
-            </div>
-            <h2 className="blogx-featured-title">{featured.title}</h2>
-            {featured.excerpt && <p className="blogx-featured-excerpt">{featured.excerpt}</p>}
-            <div className="blogx-featured-foot">
+        <section className="bi-latest" aria-labelledby="bi-latest-h">
+          <h2 id="bi-latest-h" className="bi-h2 bi-h2-sm">Latest post</h2>
+          <article className="bi-lead">
+            {featured.imageSrc && (
+              <div className="bi-lead-media">
+                {/* The LCP element on /blog, hence `preload`. */}
+                <CoverImage
+                  className="bi-lead-img"
+                  src={featured.imageSrc}
+                  alt={featured.coverText ?? ''}
+                  sizes="(max-width: 900px) 100vw, 640px"
+                  preload
+                />
+              </div>
+            )}
+            <div className="bi-lead-body">
+              <h3 className="bi-lead-title">
+                <Link href={`/blog/${featured.slug}`} className="bi-stretch" data-cursor-hover>
+                  {featured.title}
+                </Link>
+              </h3>
+              {featured.excerpt && <p className="bi-lead-excerpt">{featured.excerpt}</p>}
               <Meta post={featured} />
-              <span className="blogx-read" aria-hidden="true">
+              <span className="bi-read" aria-hidden="true">
                 Read the post
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" />
-                </svg>
+                <ArrowIcon />
               </span>
             </div>
+          </article>
+        </section>
+      )}
+
+      {/* Browse by topic: every topic, its best guides, its service page */}
+      {showTopics && (
+        <section className="bi-topics" aria-labelledby="bi-topics-h">
+          <div className="bi-topics-head">
+            <h2 id="bi-topics-h" className="bi-h2">Browse by topic</h2>
+            <p className="bi-topics-sub">Five guides to start with in each topic. Every post is listed below.</p>
           </div>
-        </Link>
+          <div className="bi-topics-grid">
+            {sections.map(({ topic: t, posts: picks }) => (
+              <TopicSection
+                key={t.key}
+                topic={t}
+                posts={picks}
+                total={counts.get(t.key) ?? 0}
+                onSeeAll={() => select(t.key)}
+              />
+            ))}
+          </div>
+        </section>
       )}
 
       {/* Post list */}
-      <div className="blogx-section-head">
-        <h2 className="blogx-section-title">{heading}</h2>
-        <span className="blogx-section-count" aria-live="polite">
-          {count} {count === 1 ? 'post' : 'posts'}
-          {!filtered && page > 1 ? ` · Page ${page} of ${totalPages}` : null}
+      <div ref={listTopRef} className="bi-list-head">
+        <div>
+          <h2 className="bi-h2">
+            {q ? (
+              <>Results for &ldquo;{q}&rdquo;{topic ? <span className="bi-o"> in {topic.label}</span> : null}</>
+            ) : topic ? (
+              topic.label
+            ) : (
+              <>All posts, <span className="bi-o">newest first</span></>
+            )}
+          </h2>
+          {topic && !q && (
+            <p className="bi-topic-blurb">
+              {topic.blurb} Done for you:{' '}
+              <Link href={topic.href} className="bi-topic-link" data-track-location="blog_index_topic_head">{topic.linkText}</Link>.
+            </p>
+          )}
+        </div>
+        <span className="bi-count" aria-live="polite">
+          {filtered ? filtered.length : posts.length} {(filtered ? filtered.length : posts.length) === 1 ? 'post' : 'posts'}
+          {!filtered && totalPages > 1 ? ` · Page ${page} of ${totalPages}` : null}
         </span>
       </div>
 
-      <div className="blogx-grid">
-        {grid.map((post, i) => (
-          <Link key={post._id} href={`/blog/${post.slug}`} className="blogx-card" data-cursor-hover>
-            {post.imageSrc && (
-              <CoverImage
-                className="blogx-card-img"
-                src={post.imageSrc}
-                alt={post.title}
-                sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px"
-                // Without a "Latest" card the first cover is the LCP image.
-                preload={!featured && !filtered && i === 0}
-              />
-            )}
-            <div className="blogx-card-body">
-              <span className="blogx-cat">{post.resolvedCategory}</span>
-              <h3 className="blogx-card-title">{q ? highlight(post.title, q) : post.title}</h3>
-              {post.excerpt && <p className="blogx-card-excerpt">{post.excerpt}</p>}
-              <Meta post={post} />
-            </div>
-          </Link>
+      <ul className="bi-list">
+        {list.map((post) => (
+          <li key={post._id} className="bi-row" data-bi-reveal>
+            <PostDate post={post} className="bi-row-date" />
+            <h3 className="bi-row-title">
+              <Link href={`/blog/${post.slug}`} className="bi-stretch" data-cursor-hover>
+                {q ? highlight(post.title, q) : post.title}
+              </Link>
+            </h3>
+            {post.excerpt && <p className="bi-row-excerpt">{post.excerpt}</p>}
+            <Meta post={post} date={false} />
+            <span className="bi-row-arrow" aria-hidden="true"><ArrowIcon /></span>
+          </li>
         ))}
-      </div>
+      </ul>
 
       {filtered && filtered.length === 0 && (
-        <div className="blogx-empty" role="status">
-          <p className="blogx-empty-title">Nothing matches {q ? <>&ldquo;{q}&rdquo;</> : 'this topic'}{active !== ALL ? ` in ${active}` : ''}.</p>
-          <p className="blogx-empty-text">Try a shorter word, or one of these:</p>
-          <div className="blogx-empty-chips">
+        <div className="bi-empty" role="status">
+          <p className="bi-empty-title">Nothing matches {q ? <>&ldquo;{q}&rdquo;</> : 'this topic'}{topic ? ` in ${topic.label}` : ''}.</p>
+          <p className="bi-empty-text">Try a shorter word, or one of these:</p>
+          <div className="bi-empty-chips">
             {SUGGESTED.map((s) => (
-              <button key={s} type="button" className="blogx-chip blogx-chip-sm" onClick={() => { setActive(ALL); setQuery(s); }}>
+              <button key={s} type="button" className="bi-suggest" onClick={() => { setActive(ALL); setQuery(s); }}>
                 {s}
               </button>
             ))}
@@ -507,8 +658,8 @@ export default function BlogIndexClient({
       )}
 
       {filtered ? (
-        <div className="blogx-filter-foot">
-          <button type="button" className="blogx-clear" onClick={clearAll} data-cursor-hover>
+        <div className="bi-filter-foot">
+          <button type="button" className="bi-clear" onClick={clearAll} data-cursor-hover>
             Show all {posts.length} posts
           </button>
         </div>
@@ -516,415 +667,282 @@ export default function BlogIndexClient({
         pagination
       )}
 
-      <style>{`
-        .blogx-sr {
-          position: absolute; width: 1px; height: 1px; overflow: hidden;
-          clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
-        }
-
-        /* ── Filter ──────────────────────────────────────────────────────
-           Plain chips that wrap inside the content column. Nothing scrolls
-           sideways and nothing can be wider than its container. */
-        /* ── Search ── one quiet field above the topics. */
-        .blogx-search { position: relative; max-width: 560px; margin: 0 0 16px; }
-        .blogx-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #8A867D; pointer-events: none; }
-        .blogx-search-input {
-          width: 100%; height: 50px; padding: 0 48px 0 46px; border-radius: 100px;
-          border: 1px solid rgba(12,12,11,0.14); background: #FBF9F5; color: #0C0C0B;
-          font: 500 15px/1 Inter, sans-serif; outline: none; -webkit-appearance: none; appearance: none;
-          transition: border-color .15s, box-shadow .15s, background .15s;
-        }
-        .blogx-search-input::placeholder { color: #8A867D; }
-        .blogx-search-input::-webkit-search-cancel-button { display: none; }
-        .blogx-search-input:hover { border-color: rgba(12,12,11,0.24); }
-        .blogx-search-input:focus { border-color: #0C0C0B; background: #fff; box-shadow: 0 0 0 4px rgba(232,84,26,0.14); }
-        .blogx-search-kbd {
-          position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-          min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid rgba(12,12,11,0.16);
-          font: 600 12px/20px Inter, sans-serif; color: #8A867D; text-align: center; background: #F2EEE7;
-        }
-        .blogx-search-clear {
-          position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-          width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: #55524B;
-          display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-        }
-        .blogx-search-clear:hover { background: rgba(12,12,11,0.06); color: #0C0C0B; }
-        .blogx-mark { background: rgba(232,84,26,0.16); color: inherit; border-radius: 3px; padding: 0 1px; }
-        .blogx-empty { padding: 40px 0 8px; }
-        .blogx-empty-title { margin: 0 0 6px; font: 700 18px/1.4 Inter, sans-serif; color: #0C0C0B; }
-        .blogx-empty-text { margin: 0 0 14px; font-size: 15px; color: #55524B; }
-        .blogx-empty-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-        @media (hover: none) { .blogx-search-kbd { display: none; } }
-        @media (max-width: 640px) {
-          .blogx-search { max-width: none; }
-          /* 16px stops iOS zooming the page when the field is focused. */
-          .blogx-search-input { height: 48px; font-size: 16px; }
-        }
-
-        .blogx-filters {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 28px;
-        }
-        .blogx-chip, .blogx-more, .blogx-clear {
-          font-family: Inter, sans-serif;
-          cursor: pointer;
-          -webkit-tap-highlight-color: transparent;
-        }
-        .blogx-chip {
-          /* Containing block for the visually hidden "posts" label. */
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          height: 40px;
-          padding: 0 16px;
-          border-radius: 999px;
-          border: 1px solid rgba(12,12,11,0.12);
-          background: rgba(255,255,255,0.7);
-          color: #0C0C0B;
-          font-size: 14px;
-          font-weight: 600;
-          letter-spacing: -0.1px;
-          white-space: nowrap;
-          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-        }
-        .blogx-chip-count {
-          font-size: 13px;
-          font-weight: 500;
-          color: #6E6B63;
-          font-variant-numeric: tabular-nums;
-        }
-        .blogx-chip:hover { background: #fff; border-color: rgba(12,12,11,0.28); }
-        .blogx-chip[aria-pressed="true"] {
-          background: #0C0C0B;
-          border-color: #0C0C0B;
-          color: #fff;
-        }
-        .blogx-chip[aria-pressed="true"] .blogx-chip-count { color: rgba(255,255,255,0.7); }
-        .blogx-chip-sm {
-          height: 34px;
-          padding: 0 13px;
-          font-size: 13px;
-          font-weight: 500;
-          background: transparent;
-        }
-        .blogx-chip-sm .blogx-chip-count { font-size: 12px; }
-        .blogx-more {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          height: 40px;
-          padding: 0 10px;
-          border: 0;
-          border-radius: 999px;
-          background: transparent;
-          color: #55524B;
-          font-size: 14px;
-          font-weight: 500;
-          white-space: nowrap;
-          transition: color 0.15s ease;
-        }
-        .blogx-more:hover { color: #0C0C0B; }
-        .blogx-tail {
-          flex-basis: 100%;
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          padding-top: 2px;
-        }
-        /* A data attribute, not "hidden": the CSS reset forces [hidden] to
-           display:none from a cascade layer, which the narrow-screen rule
-           below could not undo. */
-        .blogx-tail[data-open="false"] { display: none; }
-        .blogx-chip:focus-visible, .blogx-more:focus-visible, .blogx-clear:focus-visible,
-        .blogx-featured:focus-visible, .blogx-card:focus-visible {
-          outline: 2px solid #E8541A;
-          outline-offset: 3px;
-        }
-
-        /* ── Latest post ─────────────────────────────────────────────────
-           One card, one link. The cover already carries a headline, so the
-           text title beside it is set at reading size, not display size.
-           Covers are 1200x630 and are never cropped: the box has exactly the
-           source ratio. "!important" because next/image emits inline sizing. */
-        .blogx-featured {
-          display: grid;
-          grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-          align-items: center;
-          gap: 8px;
-          padding: 12px;
-          background: #fff;
-          border: 1px solid rgba(12,12,11,0.08);
-          border-radius: 22px;
-          box-shadow: 0 1px 2px rgba(12,12,11,0.04);
-          text-decoration: none;
-          color: inherit;
-          margin-bottom: 56px;
-          transition: box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-        .blogx-featured:hover {
-          border-color: rgba(12,12,11,0.16);
-          box-shadow: 0 10px 30px rgba(12,12,11,0.08);
-        }
-        .blogx-featured-img {
-          width: 100% !important;
-          height: auto !important;
-          aspect-ratio: 1200 / 630;
-          object-fit: cover !important;
-          display: block;
-          border-radius: 12px;
-          background: #0C0C0B;
-        }
-        .blogx-featured-body {
-          min-width: 0;
-          padding: 16px 28px;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-        .blogx-kicker {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          font-size: 13px;
-          font-weight: 600;
-          color: #6E6B63;
-        }
-        .blogx-kicker-new { color: #E8541A; }
-        .blogx-featured-title {
-          font-family: Inter, sans-serif;
-          /* !important here and on the other headings: globals.css forces
-             display-size h2/h3 rules with !important below 1024px. */
-          font-size: clamp(21px, 1.9vw, 26px) !important;
-          font-weight: 800;
-          letter-spacing: -0.02em !important;
-          line-height: 1.2 !important;
-          margin: 0;
-          color: #0C0C0B;
-          text-wrap: balance;
-        }
-        .blogx-featured-excerpt {
-          font-size: 15.5px;
-          line-height: 1.6;
-          color: #55524B;
-          margin: 0;
-          display: -webkit-box;
-          -webkit-line-clamp: 3;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-        .blogx-featured-foot {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          justify-content: space-between;
-          gap: 8px 16px;
-          margin-top: 6px;
-        }
-        .blogx-read {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 14px;
-          font-weight: 700;
-          color: #E8541A;
-          white-space: nowrap;
-        }
-        .blogx-read svg { transition: transform 0.2s ease; }
-        .blogx-featured:hover .blogx-read svg { transform: translateX(3px); }
-
-        .blogx-meta {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 6px;
-          font-size: 13px;
-          font-weight: 500;
-          color: #6E6B63;
-        }
-
-        /* ── Section head ── */
-        .blogx-section-head {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: baseline;
-          gap: 4px 10px;
-          padding-bottom: 14px;
-          margin-bottom: 24px;
-          border-bottom: 1px solid rgba(12,12,11,0.1);
-        }
-        .blogx-section-title {
-          font-family: Inter, sans-serif;
-          font-size: 20px !important;
-          font-weight: 800;
-          letter-spacing: -0.02em !important;
-          line-height: 1.2 !important;
-          margin: 0;
-          color: #0C0C0B;
-        }
-        .blogx-section-count { font-size: 14px; color: #6E6B63; font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-        /* ── Grid ── */
-        .blogx-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 28px 24px;
-        }
-        .blogx-card {
-          display: flex;
-          flex-direction: column;
-          background: #fff;
-          border: 1px solid rgba(12,12,11,0.08);
-          border-radius: 16px;
-          overflow: hidden;
-          text-decoration: none;
-          color: inherit;
-          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-        .blogx-card:hover {
-          transform: translateY(-2px);
-          border-color: rgba(12,12,11,0.16);
-          box-shadow: 0 10px 28px rgba(12,12,11,0.08);
-        }
-        .blogx-card-img {
-          width: 100% !important;
-          height: auto !important;
-          aspect-ratio: 1200 / 630;
-          object-fit: cover !important;
-          display: block;
-          background: #0C0C0B;
-        }
-        .blogx-card-body {
-          padding: 18px 20px 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          flex: 1;
-        }
-        .blogx-cat {
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
-          color: #C2410C;
-        }
-        .blogx-card-title {
-          font-family: Inter, sans-serif;
-          font-size: 18px !important;
-          font-weight: 700;
-          letter-spacing: -0.015em !important;
-          line-height: 1.3 !important;
-          margin: 0;
-          color: #0C0C0B;
-          display: -webkit-box;
-          -webkit-line-clamp: 3;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-        .blogx-card-excerpt {
-          font-size: 14.5px;
-          line-height: 1.55;
-          color: #55524B;
-          margin: 0;
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-        .blogx-card-body .blogx-meta { margin-top: auto; padding-top: 8px; }
-
-        /* ── Filtered view: back to the paged list ── */
-        .blogx-filter-foot {
-          display: flex;
-          justify-content: center;
-          margin-top: 56px;
-          padding-top: 28px;
-          border-top: 1px solid rgba(12,12,11,0.1);
-        }
-        .blogx-clear {
-          height: 44px;
-          padding: 0 22px;
-          border-radius: 999px;
-          border: 1px solid #0C0C0B;
-          background: transparent;
-          color: #0C0C0B;
-          font-size: 14px;
-          font-weight: 600;
-          transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .blogx-clear:hover { background: #0C0C0B; color: #fff; }
-
-        /* The site's custom dot cursor replaces the system one on these
-           surfaces. Behind a pointer query, because on a touchscreen
-           \`cursor: none\` cannot summon a dot cursor that never mounts (see
-           Cursor.tsx, which bails on coarse pointers). */
-        @media (hover: hover) and (pointer: fine) {
-          .blogx-chip, .blogx-more, .blogx-clear, .blogx-featured, .blogx-card { cursor: none; }
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 960px) {
-          .blogx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
-          .blogx-featured-body { padding: 12px 20px; }
-        }
-        @media (max-width: 860px) {
-          .blogx-featured { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: 44px; }
-          .blogx-featured-body { padding: 20px 12px 12px; }
-          .blogx-featured-title { font-size: 22px !important; }
-          /* Touch widths: every control is at least 44px tall. */
-          .blogx-chip, .blogx-chip-sm, .blogx-more { height: 44px; }
-          .blogx-chip { font-size: 15px; }
-          .blogx-chip-sm { font-size: 14px; padding: 0 15px; }
-          .blogx-chip-sm .blogx-chip-count { font-size: 13px; }
-          .blogx-chip { padding: 0 14px; }
-          .blogx-filters { gap: 6px; }
-        }
-        @media (pointer: coarse) {
-          .blogx-chip, .blogx-chip-sm, .blogx-more { height: 44px; }
-        }
-        /* Narrow screens: one row that scrolls sideways inside the column,
-           with snap points and a fade on the right edge as the hint. Every
-           topic is in the row, so the "More" control is not needed here. */
-        @media (max-width: 860px) {
-          .blogx-filters {
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            overscroll-behavior-x: contain;
-            -webkit-overflow-scrolling: touch;
-            scroll-snap-type: x proximity;
-            scroll-padding-left: 4px;
-            scrollbar-width: none;
-            gap: 8px;
-            /* Room for the focus ring, which overflow would otherwise clip. */
-            padding: 5px 44px 5px 4px;
-            margin-left: -4px;
-            margin-top: -5px;
-            -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
-            mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
-          }
-          .blogx-filters::-webkit-scrollbar { display: none; }
-          .blogx-chip { flex: 0 0 auto; scroll-snap-align: start; }
-          .blogx-more { display: none; }
-          .blogx-tail, .blogx-tail[data-open="false"] { display: contents; }
-        }
-        @media (max-width: 640px) {
-          .blogx-filters { margin-bottom: 19px; }
-          .blogx-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-          .blogx-featured { padding: 8px; border-radius: 18px; }
-          .blogx-featured-img { border-radius: 11px; }
-          .blogx-featured-excerpt, .blogx-card-excerpt { font-size: 16px; }
-          .blogx-card-title { font-size: 19px !important; }
-          .blogx-meta { font-size: 14px; }
-          .blogx-clear { width: 100%; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .blogx-chip, .blogx-more, .blogx-clear, .blogx-featured, .blogx-card, .blogx-read svg { transition: none; }
-          .blogx-card:hover, .blogx-featured:hover .blogx-read svg { transform: none; }
-        }
-      `}</style>
-    </>
+      <style>{STYLES}</style>
+    </div>
   );
 }
+
+const STYLES = `
+/* app/globals.css pads every section and main article with !important on
+   tablets and phones, and caps every element in main at max-width 100%.
+   This page sets its own spacing. */
+.blog-main section.bi-latest, .blog-main section.bi-topics, .blog-main article.bi-lead { padding: 0 !important; }
+.blog-main .bi-tabs-wrap { max-width: none; }
+.bi-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.bi-o { color: #E8541A; }
+
+/* ── Search ── */
+.bi-search { position: relative; max-width: 520px; margin: 0 0 40px; }
+.bi-search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #6E6B63; pointer-events: none; }
+.bi-search-input {
+  width: 100%; height: 52px; padding: 0 52px 0 48px; border-radius: 999px;
+  border: 1px solid rgba(12,12,11,0.14); background: rgba(255,255,255,0.62); color: #0C0C0B;
+  font: 500 16px/1 Inter, sans-serif; outline: none; -webkit-appearance: none; appearance: none;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.bi-search-input::placeholder { color: #6E6B63; }
+.bi-search-input::-webkit-search-cancel-button { display: none; }
+.bi-search-input:hover { border-color: rgba(12,12,11,0.26); }
+.bi-search-input:focus { border-color: #0C0C0B; background: #fff; box-shadow: 0 0 0 4px rgba(232,84,26,0.14); }
+.bi-search-kbd {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  min-width: 24px; height: 24px; padding: 0 6px; border-radius: 7px; border: 1px solid rgba(12,12,11,0.16);
+  font: 600 12px/22px Inter, sans-serif; color: #6E6B63; text-align: center; background: #F2EEE7;
+}
+.bi-search-clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: #55524B;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.bi-search-clear:hover { background: rgba(12,12,11,0.06); color: #0C0C0B; }
+@media (hover: none) { .bi-search-kbd { display: none; } }
+
+/* ── Topic tabs ── text tabs on one hairline, the active one underlined in ink. */
+.bi-tabs-wrap { position: relative; border-bottom: 1px solid rgba(12,12,11,0.12); margin-bottom: 48px; }
+.bi-tabs { display: flex; gap: 28px; }
+.bi-tab {
+  position: relative; display: inline-flex; align-items: baseline; gap: 6px;
+  height: 48px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 600 15px/48px Inter, sans-serif; letter-spacing: -0.01em; color: #55524B; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent; transition: color .15s ease;
+}
+.bi-tab::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px;
+  background: #0C0C0B; transform: scaleX(0); transform-origin: left; transition: transform .25s cubic-bezier(.16,1,.3,1);
+}
+.bi-tab:hover { color: #0C0C0B; }
+.bi-tab[aria-pressed="true"] { color: #0C0C0B; }
+.bi-tab[aria-pressed="true"]::after { transform: scaleX(1); }
+.bi-tab-count { font-size: 12.5px; font-weight: 500; color: #8A867D; font-variant-numeric: tabular-nums; }
+.bi-tab:focus-visible { outline: 2px solid #E8541A; outline-offset: 2px; border-radius: 4px; }
+
+/* ── Shared ── */
+.bi-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0;
+  font: 500 14px/1.5 Inter, sans-serif; color: #6E6B63; font-variant-numeric: tabular-nums;
+}
+.bi-meta > span:first-child { color: #0C0C0B; font-weight: 600; }
+.bi-dot { color: #A8A49B; }
+.bi-h2 {
+  margin: 0; font-family: Inter, sans-serif; font-weight: 900; font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.08; letter-spacing: -0.035em; color: #0C0C0B; text-wrap: balance;
+}
+/* Whole-card links: the title's link stretches over its card. */
+.bi-stretch { color: inherit; text-decoration: none; }
+.bi-stretch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.bi-stretch:focus-visible { outline: none; }
+.bi-lead:has(.bi-stretch:focus-visible), .bi-row:has(.bi-stretch:focus-visible) {
+  outline: 2px solid #E8541A; outline-offset: 4px;
+}
+
+/* ── Lead story ── open layout, no box: the cover carries the colour. */
+.bi-lead {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 48px; align-items: center; margin: 0; border-radius: 20px;
+}
+.bi-lead-media { border-radius: 18px; overflow: hidden; background: #0C0C0B; }
+.bi-lead-img {
+  display: block; width: 100% !important; height: auto !important; aspect-ratio: 1200 / 630;
+  object-fit: cover !important; transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+.bi-lead-title {
+  margin: 0 0 14px; font-family: Inter, sans-serif; font-weight: 900; font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.1; letter-spacing: -0.03em; color: #0C0C0B; text-wrap: balance;
+}
+.bi-lead-excerpt { margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: #55524B; max-width: 52ch; }
+.bi-read {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
+  font: 700 15px/1 Inter, sans-serif; color: #0C0C0B;
+}
+.bi-read svg { color: #E8541A; transition: transform .2s ease; }
+
+/* ── Latest post ── */
+.bi-latest { margin: 0 0 96px; }
+.bi-h2-sm { font-size: clamp(22px, 2vw, 26px); margin-bottom: 24px; }
+
+/* ── Browse by topic ── open columns under an ink rule, no boxes. */
+.bi-topics { margin: 0 0 104px; }
+.bi-topics-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+.bi-topics-sub { margin: 0; font-size: 16px; line-height: 1.5; color: #55524B; }
+.bi-topics-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 44px; }
+.bi-topic { display: flex; flex-direction: column; border-top: 2px solid #0C0C0B; padding-top: 22px; }
+.bi-topic-title { margin: 0; font: 800 21px/1.25 Inter, sans-serif; letter-spacing: -0.02em; color: #0C0C0B; text-wrap: balance; }
+.bi-topic-desc { margin: 8px 0 14px; font-size: 15px; line-height: 1.55; color: #55524B; }
+.bi-topic-list { list-style: none; margin: 0 0 20px; padding: 0; }
+.bi-topic-item { padding: 13px 0; border-bottom: 1px solid rgba(12,12,11,0.10); }
+.bi-topic-item:last-child { border-bottom: 0; }
+.bi-topic-post {
+  display: block; color: #0C0C0B; text-decoration: none;
+  font: 600 16px/1.4 Inter, sans-serif; letter-spacing: -0.01em; text-wrap: pretty;
+  transition: color .15s ease;
+}
+.bi-topic-first .bi-topic-post { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; }
+.bi-topic-excerpt { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: #55524B; }
+.bi-topic-read { display: block; margin-top: 4px; font: 500 13px/1.4 Inter, sans-serif; color: #6E6B63; }
+.bi-topic-post:focus-visible { outline: 2px solid #E8541A; outline-offset: 3px; border-radius: 3px; }
+.bi-topic-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.bi-topic-all {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid rgba(12,12,11,0.18); background: transparent; color: #0C0C0B; cursor: pointer;
+  font: 700 14px/1 Inter, sans-serif; -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.bi-topic-all svg { transition: transform .2s ease; }
+.bi-topic-all:hover { background: #0C0C0B; border-color: #0C0C0B; color: #F2EEE7; }
+.bi-topic-all:focus-visible { outline: 2px solid #E8541A; outline-offset: 3px; }
+.bi-topic-svc { margin: 0; font-size: 14px; line-height: 1.5; color: #6E6B63; }
+/* Line the topics up across a row: titles, blurbs, lists and footers share
+   tracks, so a two-line title does not push one column out of step. */
+@media (min-width: 641px) {
+  .bi-topics-grid { row-gap: 0; }
+  .bi-topic { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .bi-topic-foot { align-self: end; }
+}
+@media (min-width: 1101px) { .bi-topic:nth-child(n+4) { margin-top: 64px; } }
+@media (min-width: 641px) and (max-width: 1100px) { .bi-topic:nth-child(n+3) { margin-top: 56px; } }
+
+/* ── List ── */
+.bi-list-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 8px; scroll-margin-top: 110px; }
+.bi-count { font: 500 14px/1.4 Inter, sans-serif; color: #6E6B63; white-space: nowrap; font-variant-numeric: tabular-nums; padding-bottom: 4px; }
+.bi-topic-blurb { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #55524B; max-width: 62ch; }
+.bi-topic-link { color: #0C0C0B; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(232,84,26,0.5); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.bi-topic-link:hover { text-decoration-color: #E8541A; }
+.bi-list { list-style: none; margin: 0; padding: 0; }
+.bi-row {
+  position: relative; display: grid; grid-template-columns: 148px minmax(0, 1fr) 32px;
+  grid-template-areas: "date title arrow" "date excerpt arrow" "date meta arrow";
+  column-gap: 32px; padding: 28px 0; border-bottom: 1px solid rgba(12,12,11,0.10);
+}
+.bi-list .bi-row:last-child { border-bottom: 0; }
+.bi-row-date { grid-area: date; padding-top: 5px; font: 500 14px/1.5 Inter, sans-serif; color: #6E6B63; font-variant-numeric: tabular-nums; }
+.bi-row-title {
+  grid-area: title; margin: 0 0 8px; max-width: 34em;
+  font: 800 21px/1.3 Inter, sans-serif; letter-spacing: -0.02em; color: #0C0C0B; text-wrap: pretty;
+  transition: color .15s ease;
+}
+.bi-row-excerpt { grid-area: excerpt; margin: 0 0 10px; max-width: 64ch; font-size: 16px; line-height: 1.6; color: #55524B; }
+.bi-row .bi-meta { grid-area: meta; font-size: 13.5px; }
+.bi-row-arrow {
+  grid-area: arrow; align-self: center; justify-self: end; color: #A8A49B;
+  transition: transform .2s ease, color .2s ease;
+}
+.bi-mark { background: rgba(232,84,26,0.16); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+/* Hover, only where there is a real pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .bi-lead:hover .bi-lead-img { transform: scale(1.02); }
+  .bi-lead:hover .bi-read svg { transform: translateX(3px); }
+  .bi-topic-post:hover { color: #C9440F; }
+  .bi-topic-all:hover svg { transform: translateX(3px); }
+  .bi-row:hover .bi-row-title { color: #C9440F; }
+  .bi-row:hover .bi-row-arrow { color: #E8541A; transform: translateX(4px); }
+}
+
+/* Below-the-fold reveal (useBelowFoldReveal). */
+[data-bi-state="pending"] { opacity: 0; transform: translateY(14px); }
+[data-bi-state="in"] { transition: opacity .55s ease, transform .6s cubic-bezier(.16,1,.3,1); }
+
+/* ── Filtered and empty states ── */
+.bi-empty { padding: 40px 0 8px; }
+.bi-empty-title { margin: 0 0 6px; font: 700 18px/1.4 Inter, sans-serif; color: #0C0C0B; }
+.bi-empty-text { margin: 0 0 14px; font-size: 15px; color: #55524B; }
+.bi-empty-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.bi-suggest, .bi-clear {
+  font-family: Inter, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  height: 44px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  border: 1px solid rgba(12,12,11,0.16); background: rgba(255,255,255,0.62); color: #0C0C0B;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.bi-suggest:hover { background: #fff; border-color: rgba(12,12,11,0.3); }
+.bi-filter-foot { display: flex; justify-content: center; margin-top: 48px; }
+.bi-clear { height: 52px; padding: 0 28px; font-size: 15px; font-weight: 700; border-color: #0C0C0B; background: transparent; }
+.bi-clear:hover { background: #0C0C0B; color: #F2EEE7; }
+.bi-suggest:focus-visible, .bi-clear:focus-visible { outline: 2px solid #E8541A; outline-offset: 3px; }
+
+/* ── Tablet ── */
+@media (max-width: 1100px) {
+  .bi-tabs-wrap { margin-left: -32px; margin-right: -32px; padding: 0 32px; border-bottom: 0; }
+  .bi-tabs-wrap::before { content: ''; position: absolute; left: 32px; right: 32px; bottom: 0; height: 1px; background: rgba(12,12,11,0.12); }
+  .bi-tabs {
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    padding-right: 40px; gap: 24px;
+  }
+  .bi-tabs::-webkit-scrollbar { display: none; }
+  .bi-tab { scroll-snap-align: start; }
+  .bi-topics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 36px; }
+}
+@media (max-width: 900px) {
+  .bi-lead { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .bi-row { grid-template-columns: 120px minmax(0, 1fr) 24px; column-gap: 20px; }
+}
+
+/* ── Phone ── one column, date moves into the meta line. */
+@media (max-width: 640px) {
+  .bi-search { max-width: none; margin-bottom: 28px; }
+  .bi-search-input { height: 50px; }
+  .bi-tabs-wrap { margin-left: -20px; margin-right: -20px; padding: 0 20px; margin-bottom: 36px; }
+  .bi-tabs-wrap::before { left: 20px; right: 20px; }
+  .bi-tabs { gap: 22px; }
+  .bi-lead { gap: 20px; }
+  .bi-lead-media { border-radius: 14px; }
+  .bi-lead-title { font-size: 25px; margin-bottom: 10px; }
+  .bi-lead-excerpt { font-size: 16.5px; margin-bottom: 14px; }
+  .bi-read { margin-top: 18px; }
+  .bi-latest { margin-bottom: 72px; }
+  .bi-h2-sm { margin-bottom: 18px; }
+  .bi-topics { margin-bottom: 80px; }
+  .bi-topics-head { margin-bottom: 28px; }
+  .bi-topics-sub { font-size: 15.5px; }
+  .bi-topics-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .bi-topic { padding-top: 18px; }
+  .bi-topic-title { font-size: 20px; }
+  /* Three guides per topic on a phone; the rest stay in the HTML. */
+  .bi-topic-item:nth-child(n+4) { display: none; }
+  .bi-topic-item:nth-child(3) { border-bottom: 0; }
+  .bi-topic-all { width: 100%; justify-content: center; height: 48px; }
+  .bi-topic-desc { margin-bottom: 8px; }
+  .bi-topic-item { padding: 11px 0; }
+  .bi-topic-item:not(.bi-topic-first) .bi-topic-read { display: none; }
+  .bi-topic-excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bi-topic-list { margin-bottom: 16px; }
+  .bi-list-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .bi-count { padding-bottom: 0; }
+  .bi-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "title title" "excerpt excerpt" "date meta";
+    column-gap: 8px; padding: 22px 0;
+  }
+  .bi-row-title { font-size: 19px; margin-bottom: 6px; }
+  .bi-row-excerpt {
+    font-size: 15.5px; margin-bottom: 10px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .bi-row-date { padding-top: 0; font-size: 13px; align-self: center; white-space: nowrap; }
+  .bi-row-date::after { content: '·'; color: #A8A49B; margin-left: 8px; }
+  /* One line on a phone: date, topic, read time. */
+  .bi-row .bi-meta { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; font-size: 13px; }
+  .bi-row-arrow { display: none; }
+  .bi-clear { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bi-tab::after, .bi-lead-img, .bi-read svg, .bi-topic-all svg, .bi-row-title, .bi-row-arrow { transition: none; }
+  .bi-lead:hover .bi-lead-img, .bi-row:hover .bi-row-arrow, .bi-lead:hover .bi-read svg, .bi-topic-all:hover svg { transform: none; }
+  [data-bi-state] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+`;

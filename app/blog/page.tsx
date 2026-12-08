@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ogImages } from '@/lib/ogImages';
-import BlogIndexPage from '@/components/blog/BlogIndexPage';
+import BlogIndexPage, { BLOG_INDEX_DESCRIPTION } from '@/components/blog/BlogIndexPage';
 
 // Page 1 of the index. /blog/page/2 onwards live in app/blog/page/[page]; the
 // layout, data and page maths for both are in components/blog/.
@@ -12,13 +12,14 @@ export const metadata: Metadata = {
   // section when Google shows it as a sitelink, keeps the query terms, and
   // uses the full brand name like every other key page. 57 chars.
   title: { absolute: 'Blog: Content Agency Pricing and Guides | EchoPulse Media' },
-  description:
-    'The EchoPulse Media blog: sourced guides and price comparisons on video editing, content, personal branding, SEO and AI search, written by the team.',
+  // SEO spec 8 Dec 2026 (content/blog-data/_page-audit/blog-index-seo.md):
+  // names the author and the buyers, so the hub agrees with every post's
+  // byline. Title unchanged on purpose (it changed on 7 Dec).
+  description: BLOG_INDEX_DESCRIPTION,
   alternates: { canonical: '/blog' },
   openGraph: {
     title: 'Blog: Content Agency Pricing and Guides | EchoPulse Media',
-    description:
-      'The EchoPulse Media blog: sourced guides and price comparisons on video editing, content, personal branding, SEO and AI search, written by the team.',
+    description: BLOG_INDEX_DESCRIPTION,
     url: 'https://echopulse.media/blog',
     siteName: 'EchoPulse Media',
     type: 'website',
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Blog: Content Agency Pricing and Guides | EchoPulse Media',
+    description: BLOG_INDEX_DESCRIPTION,
     images: ogImages('blog'),
   },
 };

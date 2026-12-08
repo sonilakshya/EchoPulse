@@ -49,7 +49,7 @@ export default function BlogPagination({
 }) {
   const note = (
     <p className="blogp-note">
-      Page {page} of {totalPages} · Posts {start + 1}–{end} of {total}
+      Page {page} of {totalPages} · Posts {start + 1} to {end} of {total}
     </p>
   );
   if (totalPages <= 1) return <div className="blogp-wrap">{note}{styles}</div>;
