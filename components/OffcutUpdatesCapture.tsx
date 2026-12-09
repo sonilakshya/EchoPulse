@@ -6,7 +6,10 @@ import { HONEYPOT_FIELD, HONEYPOT_STYLE, readHoneypot } from '@/lib/honeypot';
 import { getAttribution } from '@/lib/attribution';
 
 const SOURCE = 'lead_magnet_offcut';
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Same shape as the server check (isEmail in lib/apiGuard.ts), so an address
+// the API would refuse (a@b.c, a trailing comma or dot) gets the inline
+// message here instead of the generic 'did not go through' error.
+const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@(?:[^\s@<>()[\]\\,;:".]+\.)+[^\s@<>()[\]\\,;:".]{2,}$/;
 
 /**
  * Email signup on /resources/offcut: release and update notices for Offcut.

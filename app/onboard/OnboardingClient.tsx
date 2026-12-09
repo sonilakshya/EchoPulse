@@ -51,7 +51,7 @@ export default function OnboardingClient() {
 
   const set = <K extends keyof typeof form>(k: K, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
-  const canSubmit = form.fullName.trim().length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) && form.niche.trim().length > 1;
+  const canSubmit = form.fullName.trim().length > 1 && /^[^\s@<>()[\]\\,;:"]+@(?:[^\s@<>()[\]\\,;:".]+\.)+[^\s@<>()[\]\\,;:".]{2,}$/.test(form.email.trim()) && form.niche.trim().length > 1;
 
   const submit = async () => {
     setSubmitting(true);
@@ -259,7 +259,7 @@ export default function OnboardingClient() {
             </h2>
             <p style={{ fontSize: 17, opacity: 0.75, maxWidth: 480, margin: '0 auto 32px', lineHeight: 1.55 }}>
               You&rsquo;ll get an email + WhatsApp ping from me within the hour confirming everything.
-              Draft 1 lands within 48 hours. Replies happen within 3 hours during work days.
+              Draft 1 lands within 48 hours. On Presence Engine, replies happen within 3 hours during work days.
             </p>
             <Link
               href="/"

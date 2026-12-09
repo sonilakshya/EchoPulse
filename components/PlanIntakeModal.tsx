@@ -50,7 +50,10 @@ const EMPTY: Answers = { name: '', email: '', business: '', website: '', help: [
 // Survives close/reopen within a page view. Never written to storage.
 let draft: Answers = EMPTY;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Same shape as the server check (isEmail in lib/apiGuard.ts), so an address
+// the API would refuse (a@b.c, a trailing comma or dot) gets the inline
+// message here instead of the generic 'did not go through' error.
+const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@(?:[^\s@<>()[\]\\,;:".]+\.)+[^\s@<>()[\]\\,;:".]{2,}$/;
 
 function validate(a: Answers): Errors {
   const e: Errors = {};

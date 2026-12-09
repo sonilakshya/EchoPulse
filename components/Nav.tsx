@@ -169,7 +169,13 @@ export default function Nav({
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { setMobileOpen(false); return; }
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        // Focus was inside the menu that is about to unmount; without this it
+        // fell back to <body> and keyboard users started again from the top.
+        document.querySelector<HTMLElement>('.nav-hamburger')?.focus();
+        return;
+      }
       // Keep Tab inside the open menu (its links, its CTA and the toggle).
       // The menu covers the whole screen, so without this a keyboard or
       // switch-control user tabbed straight into page content hidden behind it.

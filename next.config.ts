@@ -12,12 +12,16 @@ import { BLOG_REDIRECTS } from "./lib/redirects";
 // browser console, then rename to "Content-Security-Policy".
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms",
+  // cdn.jsdelivr.net: the Twemoji script (components/EmojiNormalizer.tsx), path-scoped.
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.jsdelivr.net/npm/@twemoji/",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self' blob: https://res.cloudinary.com https://player.cloudinary.com",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com",
+  // GA4 posts page views to the bare analytics.google.com (the *. wildcard
+  // does not match the apex) and, with Google signals, to stats.g.doubleclick.net
+  // and www.google.com. Seen in the QA CSP run on 9 Dec 2026.
+  "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://*.clarity.ms https://c.bing.com",
   "frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://player.cloudinary.com",
   "worker-src 'self' blob:",
   "object-src 'none'",

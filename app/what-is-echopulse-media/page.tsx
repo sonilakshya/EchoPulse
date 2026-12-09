@@ -423,7 +423,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How do I contact EchoPulse Media?',
-    a: `Email ${CONTACT_EMAIL} or book a free 15-minute call with Lakshya from this page. Replies come within 3 hours in the workday.`,
+    a: `Email ${CONTACT_EMAIL} or book a free 15-minute call with Lakshya from this page. Presence Engine clients get replies within 3 hours in the workday.`,
   },
   {
     q: 'Do you build custom CRMs?',

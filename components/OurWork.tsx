@@ -631,6 +631,79 @@ export default function OurWork() {
           transform: translateZ(0);
         }
       `}</style>
+      {/* ── Responsive overrides ── (right after the base styles, before the markup: at the end of the section the phone rules arrived ~50 KB later than the cards, so phones painted the desktop tab bar first and then jumped, CLS 0.12) */}
+      <style>{`
+        @media(max-width:900px) {
+          #work { padding: 72px 0 64px !important; }
+        }
+        /* ── Mobile app-UI tightening ─────────────────────────────
+           Goal: section fits ~one viewport on a 375×800 phone.
+           Headline shrunk to 44px (was 72px) so the headline + paragraph
+           + tab pills + the top of the first work card all fit above the
+           fold. Cards shrunk to 180px so 2 fit horizontally pre-scroll.
+        ─────────────────────────────────────────────────────────── */
+        @media(max-width:640px) {
+          #work { padding: 56px 0 56px !important; }
+          .work-arrow { display:none !important; }
+
+          .work-tabs { padding: 0 20px !important; margin-bottom: 20px !important; }
+          /* The five tabs used to be squeezed into one row at 9.5px (8.5px
+             under 380px) with overflow hidden, which cut "Talking head" off
+             mid-word and left a 24px tap target. They now keep their natural
+             width at 12px, 44px tall, and the row scrolls sideways, the same
+             pattern the /work filter pills use. */
+          .work-tabs .tab-bar {
+            display: flex !important; flex-wrap: wrap !important;
+            width: 100% !important; max-width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 0 !important; gap: 8px !important;
+            background: none !important; border: 0 !important;
+            overflow: visible !important; border-radius: 0 !important;
+          }
+          .tab-btn {
+            flex: 0 0 auto !important;
+            padding: 0 16px !important; min-height: 44px !important;
+            font-size: 11.5px !important;
+            letter-spacing: 0.8px !important; text-align: center !important;
+            white-space: nowrap !important;
+            border-radius: 999px !important;
+            border: 1px solid rgba(242,238,231,0.2) !important;
+            background: rgba(242,238,231,0.05) !important;
+          }
+          .tab-btn.active { border-color: #F2EEE7 !important; }
+          .tab-pill-bg { border-radius: 999px !important; }
+          .tab-count   { display: none !important; }
+
+          .work-track { padding: 0 16px !important; }
+          .vid-brand { font-size: 12px !important; }
+          .vid-card                   { height: 180px !important; }
+          .vid-card:not(.vid-card-h)  { width: calc(180px * 9 / 16) !important; }
+          .vid-card-h                 { width: calc(180px * 16 / 9) !important; }
+
+          /* ── App-UI: tighter header block ─────────────────────── */
+          .work-header { padding: 0 20px !important; margin-bottom: 20px !important; }
+          .work-header > div { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
+          .work-header h2 { font-size: 32px !important; letter-spacing: -0.035em !important; line-height: 1.08 !important; }
+          .work-header p  { max-width: none !important; font-size: 15px !important; line-height: 1.5 !important; margin-top: 12px !important; }
+          .work-cta-wrap  { margin-top: 24px !important; padding: 0 20px !important; }
+
+          .work-modal       { padding: 12px !important; }
+          .work-modal-frame {
+            width: 100% !important; max-width: 100% !important;
+            aspect-ratio: auto !important;
+            height: 86vh !important; max-height: 86vh !important;
+            border-radius: 14px !important;
+          }
+        }
+        @media(max-width:380px) {
+          #work { padding: 40px 0 36px !important; }
+          .work-header h2           { font-size: 30px !important; }
+          .work-header { margin-bottom: 16px !important; }
+          .vid-card                 { height: 168px !important; }
+          .vid-card:not(.vid-card-h){ width: calc(168px * 9 / 16) !important; }
+          .vid-card-h               { width: calc(168px * 16 / 9) !important; }
+        }
+      `}</style>
 
       {/* ── Header ── */}
       {/* Transform-only on purpose. This header is cream text on near-black,
@@ -820,79 +893,6 @@ export default function OurWork() {
         </Link>
       </motion.div>
 
-      {/* ── Responsive overrides ── */}
-      <style>{`
-        @media(max-width:900px) {
-          #work { padding: 72px 0 64px !important; }
-        }
-        /* ── Mobile app-UI tightening ─────────────────────────────
-           Goal: section fits ~one viewport on a 375×800 phone.
-           Headline shrunk to 44px (was 72px) so the headline + paragraph
-           + tab pills + the top of the first work card all fit above the
-           fold. Cards shrunk to 180px so 2 fit horizontally pre-scroll.
-        ─────────────────────────────────────────────────────────── */
-        @media(max-width:640px) {
-          #work { padding: 56px 0 56px !important; }
-          .work-arrow { display:none !important; }
-
-          .work-tabs { padding: 0 20px !important; margin-bottom: 20px !important; }
-          /* The five tabs used to be squeezed into one row at 9.5px (8.5px
-             under 380px) with overflow hidden, which cut "Talking head" off
-             mid-word and left a 24px tap target. They now keep their natural
-             width at 12px, 44px tall, and the row scrolls sideways, the same
-             pattern the /work filter pills use. */
-          .work-tabs .tab-bar {
-            display: flex !important; flex-wrap: wrap !important;
-            width: 100% !important; max-width: 100% !important;
-            box-sizing: border-box !important;
-            padding: 0 !important; gap: 8px !important;
-            background: none !important; border: 0 !important;
-            overflow: visible !important; border-radius: 0 !important;
-          }
-          .tab-btn {
-            flex: 0 0 auto !important;
-            padding: 0 16px !important; min-height: 44px !important;
-            font-size: 11.5px !important;
-            letter-spacing: 0.8px !important; text-align: center !important;
-            white-space: nowrap !important;
-            border-radius: 999px !important;
-            border: 1px solid rgba(242,238,231,0.2) !important;
-            background: rgba(242,238,231,0.05) !important;
-          }
-          .tab-btn.active { border-color: #F2EEE7 !important; }
-          .tab-pill-bg { border-radius: 999px !important; }
-          .tab-count   { display: none !important; }
-
-          .work-track { padding: 0 16px !important; }
-          .vid-brand { font-size: 12px !important; }
-          .vid-card                   { height: 180px !important; }
-          .vid-card:not(.vid-card-h)  { width: calc(180px * 9 / 16) !important; }
-          .vid-card-h                 { width: calc(180px * 16 / 9) !important; }
-
-          /* ── App-UI: tighter header block ─────────────────────── */
-          .work-header { padding: 0 20px !important; margin-bottom: 20px !important; }
-          .work-header > div { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
-          .work-header h2 { font-size: 32px !important; letter-spacing: -0.035em !important; line-height: 1.08 !important; }
-          .work-header p  { max-width: none !important; font-size: 15px !important; line-height: 1.5 !important; margin-top: 12px !important; }
-          .work-cta-wrap  { margin-top: 24px !important; padding: 0 20px !important; }
-
-          .work-modal       { padding: 12px !important; }
-          .work-modal-frame {
-            width: 100% !important; max-width: 100% !important;
-            aspect-ratio: auto !important;
-            height: 86vh !important; max-height: 86vh !important;
-            border-radius: 14px !important;
-          }
-        }
-        @media(max-width:380px) {
-          #work { padding: 40px 0 36px !important; }
-          .work-header h2           { font-size: 30px !important; }
-          .work-header { margin-bottom: 16px !important; }
-          .vid-card                 { height: 168px !important; }
-          .vid-card:not(.vid-card-h){ width: calc(168px * 9 / 16) !important; }
-          .vid-card-h               { width: calc(168px * 16 / 9) !important; }
-        }
-      `}</style>
     </section>
   );
 }
