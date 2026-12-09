@@ -597,7 +597,7 @@ export default function ServicePageClient({
             <div className="svc-mid-ask">
               <p className="svc-mid-text">
                 {offersFreeEdits ? (
-                  <><strong>Judge the work first.</strong> Send footage you already have and get 2 edited videos back within 48 hours, free. No card, no call.</>
+                  <><strong>Judge the work first.</strong> Send footage you already have and get 2 edited videos back within 48 hours, free. No call needed.</>
                 ) : (
                   <><strong>Free 15-minute call.</strong> Lakshya looks at your site and your last few posts and tells you the first three things to fix, whether or not you hire us.</>
                 )}
@@ -633,7 +633,7 @@ export default function ServicePageClient({
             )}
             <p className="fn-lead">
               {offersFreeEdits
-                ? 'Send footage you already have and get 2 edited videos back within 48 hours, free. No card, no call.'
+                ? 'Send footage you already have and get 2 edited videos back within 48 hours, free. No call needed.'
                 : '15 minutes with Lakshya, the founder. You get the first three things to fix on your site and your posts, whether or not you hire us.'}
             </p>
             <div className="fn-actions">{primary('final')}</div>

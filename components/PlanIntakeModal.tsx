@@ -268,7 +268,7 @@ export default function PlanIntakeModal({
             </h2>
             <p id={id('sub')} className="pim-sub">
               {step === 1
-                ? 'A few quick questions, then you pick a time for a free 15-minute intro call. No card needed to book.'
+                ? 'A few quick questions, then you pick a time for a free 15-minute intro call.'
                 : `About: ${planSummary(plan)}. Your name, email and answers are already filled in.`}
             </p>
           </div>

@@ -107,11 +107,11 @@ export default function NichePage({ page }: { page: NichePageData }) {
                 </p>
               ) : (
                 <p className="fn-alt-ask">
-                  Want to judge our editing first? <Link href={FREE_EDITS_URL} data-track-location="niche_hero">{FREE_EDITS_LABEL}</Link>, no card needed.
+                  Want to judge our editing first? <Link href={FREE_EDITS_URL} data-track-location="niche_hero">{FREE_EDITS_LABEL}</Link>, free.
                 </p>
               )}
               <ul className="fn-proof" aria-label="On every plan">
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d={CHECK_PATH} /></svg>{videoFirst ? 'No card for the free edits' : 'Month to month, no contract'}</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d={CHECK_PATH} /></svg>{videoFirst ? 'Free edits cost nothing' : 'Month to month, no contract'}</li>
                 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d={CHECK_PATH} /></svg>{PROMISES.turnaround}</li>
               </ul>
             </div>
@@ -342,7 +342,7 @@ export default function NichePage({ page }: { page: NichePageData }) {
                 <>
                   <h2 id="cta-h" className="fn-h2">Start with two edits you can judge yourself.</h2>
                   <p className="fn-lead">
-                    Send footage you already have and get 2 edited videos back within 48 hours. No card, no call, and you keep the files.
+                    Send footage you already have and get 2 edited videos back within 48 hours. Free, no call needed, and you keep the files.
                   </p>
                   <div className="fn-actions">{freeEdits('niche_final')}</div>
                   <p className="fn-alt-ask">
@@ -362,7 +362,7 @@ export default function NichePage({ page }: { page: NichePageData }) {
                   </div>
                   <p className="fn-alt-ask">
                     Or send footage you already have and get 2 edited videos back within 48 hours:{' '}
-                    <Link href={FREE_EDITS_URL} data-track-location="niche_final">{FREE_EDITS_LABEL}</Link>. No card, no call, and you keep the files.
+                    <Link href={FREE_EDITS_URL} data-track-location="niche_final">{FREE_EDITS_LABEL}</Link>. Free, no call needed, and you keep the files.
                   </p>
                 </>
               )}

@@ -100,7 +100,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'Do I need to be on a call to get the free sample?',
-        a: 'No. You send footage you already have through the free sample form and 2 edited short videos come back within 48 hours. There is no card and no call required, and you keep the files whether or not you hire us. A call is there if you would rather talk first, and it is optional.',
+        a: 'No. You send footage you already have through the free sample form and 2 edited short videos come back within 48 hours. It is free, with no call required, and you keep the files whether or not you hire us. A call is there if you would rather talk first, and it is optional.',
         link: { href: '/free-edits', label: 'Get 2 free edits' },
       },
       {

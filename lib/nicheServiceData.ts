@@ -140,7 +140,7 @@ const RAW_PAGES: NichePageRaw[] = [
     serviceName: 'Video editing',
     metaTitle: 'Video Editing for Real Estate Agents',
     metaDescription: `Listing reels, agent clips and market updates cut from your phone footage in 48 hours. The first 2 edits are free, then ${PRES_P} a month for 8 to 9 videos.`,
-    capsule: `EchoPulse edits a real estate agent's phone footage into listing reels, agent talking-head clips and market update shorts, each back within ${T48}. The first 2 edits are free, with no card. After that, Presence Engine is ${PRES_P} a month for 8 to 9 videos, and the ${PILOT_P} Pilot is a 14-day trial first if you want one.`,
+    capsule: `EchoPulse edits a real estate agent's phone footage into listing reels, agent talking-head clips and market update shorts, each back within ${T48}. The first 2 edits are free. After that, Presence Engine is ${PRES_P} a month for 8 to 9 videos, and the ${PILOT_P} Pilot is a 14-day trial first if you want one.`,
     getHeading: 'What you get back from a listing shoot',
     deliverables: [
       {
@@ -163,7 +163,7 @@ const RAW_PAGES: NichePageRaw[] = [
     steps: [
       {
         title: 'Send a listing tour you already have',
-        body: `Drop a tour or an agent clip in the shared folder. Two short videos come back within ${T48}, free, with no card and no call. The files are yours either way.`,
+        body: `Drop a tour or an agent clip in the shared folder. Two short videos come back within ${T48}, free, with no call needed. The files are yours either way.`,
       },
       {
         title: `Try the ${PILOT_P} Pilot`,
@@ -482,7 +482,7 @@ const RAW_PAGES: NichePageRaw[] = [
     steps: [
       {
         title: 'Send a workshop or an episode',
-        body: `Put a workshop, a client call you have permission to use, or a podcast episode in the shared folder. 2 clips come back within ${T48}, free, with no card and no call.`,
+        body: `Put a workshop, a client call you have permission to use, or a podcast episode in the shared folder. 2 clips come back within ${T48}, free, with no call needed.`,
       },
       {
         title: `Do the ${PILOT_P} Pilot`,
@@ -884,7 +884,7 @@ const RAW_PAGES: NichePageRaw[] = [
     steps: [
       {
         title: 'Free sample',
-        body: `Send footage you already have. 2 edited videos come back within ${T48}, with no card and no call. You keep the files.`,
+        body: `Send footage you already have. 2 edited videos come back within ${T48}, with no call needed. You keep the files.`,
       },
       {
         title: `${PILOT_P} Pilot`,
@@ -997,7 +997,7 @@ const RAW_PAGES: NichePageRaw[] = [
     steps: [
       {
         title: 'Send a talk, a podcast or a demo',
-        body: `Two short videos come back within ${T48}. No card, no call, and you keep the files.`,
+        body: `Two short videos come back within ${T48}. Free, no call needed, and you keep the files.`,
       },
       {
         title: `${PILOT_P} Pilot`,
@@ -1302,7 +1302,7 @@ const RAW_PAGES: NichePageRaw[] = [
     steps: [
       {
         title: 'Send a clip',
-        body: `A job-site clip, a customer talk, a walk around the shop. 2 free edits come back within ${T48}, with no card and no call. You keep the files.`,
+        body: `A job-site clip, a customer talk, a walk around the shop. 2 free edits come back within ${T48}, with no call needed. You keep the files.`,
       },
       {
         title: `${PILOT_P} Pilot`,

@@ -282,7 +282,7 @@ export default function TermsPage() {
         <Section id="free-sample">
           <p>The Free Sample is offered as described on the free edits page. In short:</p>
           <List>
-            <li>We edit 2 short-form videos from footage you already have and aim to send them back within 48 hours of receiving the footage. No card and no call are required.</li>
+            <li>We edit 2 short-form videos from footage you already have and aim to send them back within 48 hours of receiving the footage. They are free and no call is required.</li>
             <li>There is no obligation on either side. You do not have to buy anything, and we do not have to accept every request.</li>
             <li>We may decline a request, for example if the footage is unusable, the content falls under <Ref id="acceptable-use" />, the request comes from a business that has already had a Free Sample, or we are at capacity. If we decline, we will tell you.</li>
             <li><strong>You keep the files whether or not you hire us.</strong> Once we send the 2 sample videos, they are yours to use, including commercially, on the same basis as a paid Deliverable under <Ref id="ownership" />, subject to any Third-Party Asset licences we tell you about.</li>

@@ -49,7 +49,7 @@ export const FREE_SAMPLE: Plan = {
   name: 'Free sample',
   priceUsd: 0,
   priceLabel: 'Free',
-  per: 'no card, no call required',
+  per: 'free, no call required',
   tagline: 'Send raw footage. Get 2 edited videos back within 48 hours.',
   badge: 'Start here',
   scope: [
@@ -102,7 +102,7 @@ export const PRESENCE: Plan = {
     'Pages, Google Business Profile and structured data so you show up on Google and ChatGPT',
     'Replies within 3 hours in the workday',
   ],
-  terms: 'No card to book. Month to month, 14 days notice to cancel.',
+  terms: 'Month to month, 14 days notice to cancel.',
   cta: 'Book a free 15-minute call',
 };
 
@@ -128,7 +128,7 @@ export const GROWTH: Plan = {
     'Ad creatives included when you run ads: 6 a month (4 static, 2 video)',
     '20% off any custom app or software build',
   ],
-  terms: 'No card to book. Month to month, 14 days notice to cancel.',
+  terms: 'Month to month, 14 days notice to cancel.',
   cta: 'Book a free 15-minute call',
   featured: true,
 };

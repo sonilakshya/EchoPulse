@@ -358,7 +358,7 @@ export default function FreeEditsForm() {
           </button>
         )}
       </div>
-      <p className="fe-hint fe-center">No card, no call. Two edited videos back within 48 hours.</p>
+      <p className="fe-hint fe-center">Free, no call needed. Two edited videos back within 48 hours.</p>
       {step === 0 && <p className="fe-hint fe-center fe-small">We save your details at this step so we can follow up if you get stuck.</p>}
       {step === 1 && (
         <button type="button" className="fe-skip" onClick={skipAndSend} disabled={status === 'submitting'}>

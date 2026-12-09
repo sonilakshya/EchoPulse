@@ -11,7 +11,7 @@ const steps = [
   {
     when: 'Within 48 hours',
     title: 'Send footage, get 2 edits back',
-    body: 'Send a talk, a podcast, a listing tour or a phone clip. You get 2 edited short-form videos back within 48 hours. No card, no call, and you keep the files.',
+    body: 'Send a talk, a podcast, a listing tour or a phone clip. You get 2 edited short-form videos back within 48 hours. Free, no call needed, and you keep the files.',
   },
   {
     when: '14 days',

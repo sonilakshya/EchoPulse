@@ -25,7 +25,7 @@ import { trackPilotClick, trackCallClick } from '@/lib/analytics';
 const BAND_STATS = [
   { value: '48h',   label: 'turnaround on short-form edits' },
   { value: '3h',    label: 'reply window every workday' },
-  { value: '2',     label: 'free edits to start, no card' },
+  { value: '2',     label: 'free edits to start' },
   { value: '$299',  label: 'Pilot, keep everything made' },
 ];
 

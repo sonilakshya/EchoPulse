@@ -67,16 +67,16 @@ export const CARD_COPY: Record<string, CardCopy> = {
     price: FROM_PRESENCE(`2 blogs a month, or 12 on ${GROWTH.name}`),
   },
   'ad-creatives': {
-    outcome: 'New ads every month, made from your own content.',
+    outcome: 'New ads every month, made from your own content and footage.',
     gets: [
       'Static and video ads for Meta, TikTok, YouTube and Google',
-      'Made from your own content and footage',
+      'Revised until you would run them, and you keep every file',
       'New versions of the ads that work, with a monthly review',
     ],
     price: { label: 'Included in', value: `${GROWTH.name}, ${G} a month`, note: 'when you run ads' },
   },
   'websites-funnels': {
-    outcome: 'A website that turns visitors into enquiries, not just page views.',
+    outcome: 'A website built to turn visitors into enquiries, not just page views.',
     gets: [
       'Copy, design and build done together, every page leading to one next step',
       'Tested on real phones, with tracking set up at launch',
@@ -85,7 +85,7 @@ export const CARD_COPY: Record<string, CardCopy> = {
     price: { label: 'Builds at a', value: 'fixed price in writing', note: `Tune-up included in ${PRESENCE.name}` },
   },
   'seo-aeo': {
-    outcome: 'Get found on Google and quoted when buyers ask AI tools.',
+    outcome: 'Be easy to find on Google and in the answers AI tools give.',
     gets: [
       'Pages, structured data and Google Business Profile fixed',
       'Sourced content that answers what your buyers ask',

@@ -329,7 +329,7 @@ const STEPS: { price: string; name: string; detail: string }[] = [
   {
     price: FREE_SAMPLE.priceLabel,
     name: FREE_SAMPLE.name,
-    detail: `${FREE_SAMPLE.tagline} No card, no call required, and you keep the files.`,
+    detail: `${FREE_SAMPLE.tagline} Free, no call required, and you keep the files.`,
   },
   {
     price: PILOT.priceLabel,
@@ -447,7 +447,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Can I see work before paying?',
-    a: 'Yes. Send footage you already have and EchoPulse returns 2 edited videos within 48 hours, with no card and no call. You keep the files. You can also book a free 15-minute call, where Lakshya tells you the first three things to fix, with no obligation. The case studies link to live client work you can open yourself.',
+    a: 'Yes. Send footage you already have and EchoPulse returns 2 edited videos within 48 hours, with no call needed. You keep the files. You can also book a free 15-minute call, where Lakshya tells you the first three things to fix, with no obligation. The case studies link to live client work you can open yourself.',
   },
   {
     q: 'Can I cancel a monthly plan?',
@@ -862,7 +862,7 @@ export default function WhatIsEchoPulseMediaPage() {
               </tr>
               <tr><th scope="row">Currency</th><td>US dollars, the same price everywhere. Your bank or card issuer converts at its own rate. Clients in India may be charged in rupees.</td></tr>
               <tr><th scope="row">Payment methods</th><td>By invoice in US dollars, sent once the scope is agreed.</td></tr>
-              <tr><th scope="row">When you pay</th><td>In advance. Work starts when payment has cleared. The 2 free edits need no card.</td></tr>
+              <tr><th scope="row">When you pay</th><td>In advance. Work starts when payment has cleared. The 2 free edits cost nothing.</td></tr>
               <tr><th scope="row">Cancelling</th><td>Month-to-month, no contract. Send written notice at least 14 days before your next billing date. Email is fine.</td></tr>
               <tr><th scope="row">Who owns the work</th><td>You do. Final deliverables are yours once delivered and paid for in full. Your raw materials are always yours. EchoPulse keeps its own tools and templates.</td></tr>
               <tr><th scope="row">Your files</th><td>EchoPulse keeps footage and project files for 90 days after final delivery, then deletes them, so download what you need within that time.</td></tr>

@@ -106,7 +106,7 @@ export default function CTABanner() {
               lineHeight: 1.7,
             }}
           >
-            Send footage you already have and get two edited videos back within 48 hours. No card, and you keep the files. Or book a free 15-minute call: we look at what you publish today and tell you the first three things to fix.
+            Send footage you already have and get two edited videos back within 48 hours. Free, and you keep the files. Or book a free 15-minute call: we look at what you publish today and tell you the first three things to fix.
           </motion.p>
         </div>
 
@@ -183,7 +183,7 @@ export default function CTABanner() {
             data-cursor-hover
             onClick={() => trackPilotClick('cta_banner_free_edits')}
           >
-            Or start with 2 free edits, no card
+            Or start with 2 free edits
           </Link>
         </motion.div>
       </motion.div>

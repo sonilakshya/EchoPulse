@@ -200,7 +200,7 @@ const CARD_COPY: Record<'pilot' | 'presence' | 'growth', {
 const ANSWER = {
   lead: `EchoPulse Media is a done-for-you content, video, website and AI search studio with four ways to start: a free sample, a ${PILOT.priceLabel} ${PILOT.name}, the ${PRESENCE.priceLabel} a month ${PRESENCE.name} and the ${GROWTH.priceLabel} a month ${GROWTH.name} plan.`,
   plans: [
-    { key: 'free', pre: 'The free sample costs ', price: 'nothing', post: `: 2 short-form videos edited from footage you already have, back within 48 hours, with no card and no call.` },
+    { key: 'free', pre: 'The free sample costs ', price: 'nothing', post: `: 2 short-form videos edited from footage you already have, back within 48 hours, with no call needed.` },
     { key: 'pilot', pre: `The ${PILOT.name} costs `, price: PILOT.priceLabel, post: `, paid once, for 14 days of work: 6 short-form video edits, 2 static or carousel posts, 1 long-form SEO blog, a content audit and a 30-day plan.` },
     { key: 'presence', pre: `${PRESENCE.name} costs `, price: `${PRESENCE.priceLabel} a month`, post: ` for 8 to 9 short-form videos, 8 photo or carousel posts and 2 SEO blogs a month, a call every week, posting and a website tune-up.` },
     { key: 'growth', pre: `${GROWTH.name} costs `, price: `${GROWTH.priceLabel} a month`, post: ` for ${GROWTH_MIX.blogs} SEO blogs, ${GROWTH_MIX.socialPosts} social posts and ${GROWTH_VIDEOS} videos a month, a call every week, a weekly audit of your numbers and plan, a website rebuilt in month one, and a month-one audit of what ChatGPT, Claude, Gemini and Perplexity say about your business. If you run ads, ${GROWTH_AD_CREATIVES} ad creatives a month are included.` },
@@ -218,7 +218,7 @@ const COMPARE_PLANS: Plan[] = [FREE_SAMPLE, PILOT, PRESENCE, GROWTH];
  * links the row label to the service page that explains that work.
  */
 const COMPARE: { label: string; href?: string; cells: [string, string, string, string] }[] = [
-  { label: 'Billing', cells: ['No card, no call', 'One-off, 14 days', 'Monthly, cancel with 14 days notice', 'Monthly, cancel with 14 days notice'] },
+  { label: 'Billing', cells: ['Free, no call needed', 'One-off, 14 days', 'Monthly, cancel with 14 days notice', 'Monthly, cancel with 14 days notice'] },
   { label: 'Strategy calls', cells: ['None', '60-minute onboarding session, recorded', '20 to 30 minutes every week', 'A call every week, plus an onboarding session and a quarterly brief refresh'] },
   { label: 'Short-form video edits', href: '/services/video-editing', cells: ['2', '6', '8 to 9 a month, plus up to 5 extra clips from existing footage', '10 edits plus 10 clips a month'] },
   { label: 'Long-form video edits', href: '/services/video-editing', cells: ['None', 'None', 'None', '2 a month (YouTube or podcast)'] },
@@ -292,7 +292,7 @@ const FAQ: { q: string; a: string; link?: { text: string; href: string } }[] = [
   },
   {
     q: 'Do I have to start with the Pilot?',
-    a: `No. The free sample is the lowest-risk way in: you send footage, we send back 2 edited videos within 48 hours, no card and no call. The ${PILOT.priceLabel} Pilot is for seeing real work across video, posts and a blog on your brand over 14 days before any monthly plan. You can also go straight to ${PRESENCE.name} or ${GROWTH.name} after a strategy call.`,
+    a: `No. The free sample is the lowest-risk way in: you send footage, we send back 2 edited videos within 48 hours, no call needed. The ${PILOT.priceLabel} Pilot is for seeing real work across video, posts and a blog on your brand over 14 days before any monthly plan. You can also go straight to ${PRESENCE.name} or ${GROWTH.name} after a strategy call.`,
   },
   {
     q: 'Is there a contract or a minimum term?',
@@ -327,7 +327,7 @@ const FAQ: { q: string; a: string; link?: { text: string; href: string } }[] = [
  * scopes and the billing terms below.
  */
 const NEXT_STEPS: { title: string; body: string }[] = [
-  { title: 'A short intake', body: 'Pick a plan and answer a few quick questions. No card is needed to book.' },
+  { title: 'A short intake', body: 'Pick a plan and answer a few quick questions.' },
   { title: 'A free 15-minute call', body: BOOK_CALL_REASSURANCE },
   { title: 'Onboarding', body: 'A strategy session sets your brief and plan. Work starts when payment clears.' },
   { title: 'First edits', body: `${PROMISES.turnaround}, counted from when we have the footage.` },
@@ -649,7 +649,7 @@ export default function PricingPage() {
               <div className="ppg-free-copy">
                 <h3 className="ppg-free-title">Not ready to pay? Start free.</h3>
                 <p className="ppg-free-text">
-                  Send footage you already have. Get 2 edited videos back in 48 hours. No card, no call.
+                  Send footage you already have. Get 2 edited videos back in 48 hours. Free, no call needed.
                 </p>
               </div>
               <Link href={FREE_EDITS_URL} data-track-location="pricing_page_free_card" className="ppg-btn-line">
