@@ -24,7 +24,9 @@
  * width so the 24px gutter lives on .fn-container alone and is not doubled.
  */
 export const FUNNEL_CSS = `
-.fn { --fn-ink: #0C0C0B; --fn-cream: #F2EEE7; --fn-paper: #F8F5EF; --fn-text: #3E3D3A; --fn-muted: #6E6B63; --fn-line: rgba(12,12,11,0.12); --fn-line-dark: rgba(242,238,231,0.14); font-family: Inter, sans-serif; color: var(--fn-ink); background: var(--fn-cream); }
+/* var(--font-inter) is "Inter", "Inter Fallback": the size-adjusted Arial that next/font
+   generates, so the hero does not reflow when Inter arrives (CLS 0.035 to 0.05 on slow 4G). */
+.fn { --fn-ink: #0C0C0B; --fn-cream: #F2EEE7; --fn-paper: #F8F5EF; --fn-text: #3E3D3A; --fn-muted: #6E6B63; --fn-line: rgba(12,12,11,0.12); --fn-line-dark: rgba(242,238,231,0.14); font-family: var(--font-inter), sans-serif; color: var(--fn-ink); background: var(--fn-cream); }
 .fn *, .fn *::before, .fn *::after { box-sizing: border-box; }
 
 .fn-container { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 56px; padding-right: 56px; }
@@ -65,7 +67,7 @@ export const FUNNEL_CSS = `
 .fn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 32px; border-radius: 999px; border: 0; background: var(--fn-accent, #E8541A); color: #fff !important; font: 700 16px/1 Inter, sans-serif; text-decoration: none !important; white-space: nowrap; cursor: pointer; touch-action: manipulation; box-shadow: 0 8px 24px rgba(12,12,11,0.16); transition: transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s; }
 .fn-btn:focus-visible, .fn-textlink:focus-visible, .fn-card-link:focus-visible { outline: 3px solid var(--fn-accent, #E8541A); outline-offset: 3px; }
 .fn-btn svg { flex-shrink: 0; }
-.fn-textlink { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: inherit !important; text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 4px; background: none; border: 0; padding: 0; cursor: pointer; font-family: Inter, sans-serif; }
+.fn-textlink { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: inherit !important; text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 4px; background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--font-inter), sans-serif; }
 .fn-alt-ask { margin: 16px 0 0; font-size: 15px; line-height: 1.5; color: var(--fn-muted); }
 .fn-ink .fn-alt-ask { color: rgba(242,238,231,0.6); }
 .fn-alt-ask a, .fn-alt-ask button { color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; padding: 0; cursor: pointer; }

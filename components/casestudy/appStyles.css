@@ -7,7 +7,7 @@
  * Motion: transform and opacity only, each plays once, and the reduced-motion
  * block at the end renders the finished state.
  */
-export const APP_CSS = `
+
 /* Phone frames for the 1:2 store screenshots, uncropped */
 .wba-phone { border-radius: 26px; padding: 6px; }
 .wba-phone .cs-phone-screen { aspect-ratio: 1 / 2; border-radius: 20px; background: #fff; }
@@ -191,4 +191,3 @@ export const APP_CSS = `
   .wba-store, .wba-part-link { transition: none; }
   .wba-store:hover, .wba-part-link:hover { transform: none; }
 }
-`;

@@ -9,7 +9,7 @@
  * plays once, and the reduced-motion block in the base sheet already turns
  * all transitions and animations off under .cs-root.
  */
-export const PRODUCT_CSS = `
+
 /* Five stat tiles */
 @media (min-width: 1001px) {
   .cs-stats[data-count="5"] { --cs-stat-gap: 40px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -460,4 +460,3 @@ a.cs-builtby-name:hover { color: var(--cs-ink-orange); }
   .cs-builtby-list { grid-template-columns: minmax(0, 1fr); }
   .wb-gets.wb-next { grid-template-columns: minmax(0, 1fr); }
 }
-`;

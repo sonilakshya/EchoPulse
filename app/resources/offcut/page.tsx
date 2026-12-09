@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from '@/components/IntentLink';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import {
   AppWindow,
   ArrowRight,

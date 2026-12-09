@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import Link from '@/components/IntentLink';
 import type { CaseStudy, CaseStudyApp, CaseStudyAppScreen } from '@/lib/caseStudyData';
 import { Rise } from './motion';

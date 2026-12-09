@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import Link from '@/components/IntentLink';
 import { AuditIcon, type AuditIconName } from './AuditIcons';
 

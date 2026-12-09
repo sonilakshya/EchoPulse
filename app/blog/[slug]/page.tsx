@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { formatPostDate } from '@/lib/formatDate';
 import { notFound } from 'next/navigation';
 import Link from '@/components/IntentLink';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';

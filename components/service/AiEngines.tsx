@@ -18,7 +18,7 @@
  * Logos: colour marks from @lobehub/icons-static-svg (MIT), saved as static
  * files in public/brand/ai/. Names and logos belong to their owners.
  */
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 
 type Engine = {
   key: string;

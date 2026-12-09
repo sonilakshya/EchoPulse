@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 
 /**
  * SmoothScroll — Lenis smooth scroll (re-enabled safely, see below) plus
@@ -49,23 +49,31 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       body.classList.contains('modal-open') ||
       body.style.overflow === 'hidden' ||
       document.documentElement.style.overflow === 'hidden';
-    const lenis = new Lenis({
-      autoRaf: true,
-      lerp: 0.11,
-      anchors: true,
-      allowNestedScroll: true,
-      prevent: (node: HTMLElement) =>
-        node.nodeName === 'IFRAME' ||
-        !!node.closest?.('[data-lenis-prevent],[aria-modal="true"],[role="dialog"]'),
-      virtualScroll: () => !locked(),
-    });
-    lenisRef.current = lenis;
+    // Lenis is loaded on demand: phones, tablets and reduced-motion visitors
+    // (returned above) never download or parse it.
+    let lenis: Lenis | null = null;
+    let cancelled = false;
+    import('lenis').then(({ default: LenisCtor }) => {
+      if (cancelled) return;
+      lenis = new LenisCtor({
+        autoRaf: true,
+        lerp: 0.11,
+        anchors: true,
+        allowNestedScroll: true,
+        prevent: (node: HTMLElement) =>
+          node.nodeName === 'IFRAME' ||
+          !!node.closest?.('[data-lenis-prevent],[aria-modal="true"],[role="dialog"]'),
+        virtualScroll: () => !locked(),
+      });
+      lenisRef.current = lenis;
+    }).catch(() => { /* chunk failed to load: native scrolling stays */ });
     const onPop = () => { popRef.current = true; };
     window.addEventListener('popstate', onPop);
     return () => {
+      cancelled = true;
       window.removeEventListener('popstate', onPop);
       lenisRef.current = null;
-      lenis.destroy();
+      lenis?.destroy();
     };
   }, []);
 

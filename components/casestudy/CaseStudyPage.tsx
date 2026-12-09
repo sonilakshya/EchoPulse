@@ -1,5 +1,5 @@
 import Link from '@/components/IntentLink';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import {
   type CaseStudy,
   CASE_STUDY_AUTHOR,
@@ -31,11 +31,15 @@ import BarChart from './BarChart';
 import WorkTimeline from './WorkTimeline';
 import CopyCitation from './CopyCitation';
 import SectionNav, { type SectionNavItem } from './SectionNav';
-import { CASE_STUDY_CSS } from './caseStudyStyles';
+// Page CSS ships as hashed, cached stylesheets instead of inline <style>
+// strings, which React wrote into the HTML twice (tag + RSC payload). The
+// rules are all scoped to .cs-*/.wb-* classes, so loading the product and app
+// sheets on every case study changes nothing on the others.
+import './caseStudyStyles.css';
 import ProductStory, { ProductHero } from './ProductStory';
-import { PRODUCT_CSS } from './productStyles';
+import './productStyles.css';
 import AppStory, { AppHero, PartOfSystem, StoreLink } from './AppStory';
-import { APP_CSS } from './appStyles';
+import './appStyles.css';
 
 /**
  * Case study detail page. A server component: the copy, the tables, the
@@ -1247,9 +1251,6 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
         </div>
       </section>
 
-      <style>{CASE_STUDY_CSS}</style>
-      {(isProduct || isApp) && <style>{PRODUCT_CSS}</style>}
-      {(isApp || study.partOf) && <style>{APP_CSS}</style>}
     </main>
   );
 }

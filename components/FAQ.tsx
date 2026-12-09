@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from '@/components/IntentLink';
 import { HOME_FAQS, type FaqItem } from '@/lib/faqData';
@@ -19,18 +19,20 @@ import { useRevealOnce } from '@/lib/revealOnce';
  *   3. No invented industry statistics (unsourced stats are a trust liability).
  */
 
-function FaqCard({
+// Memoised on isOpen, so a tap re-renders only the card that opens and the
+// one that closes, not all ten (the whole list used to re-render, and the
+// homepage FAQ tap was its slowest interaction on a throttled phone).
+const FaqCard = memo(function FaqCard({
   faq,
   index,
-  open,
+  isOpen,
   setOpen,
 }: {
   faq: FaqItem;
   index: number;
-  open: number | null;
+  isOpen: boolean;
   setOpen: (i: number | null) => void;
 }) {
-  const isOpen = open === index;
   const panelId = `faq-panel-${index}`;
   const buttonId = `faq-button-${index}`;
   // Shared reveal trigger: also fires for cards a fast scroll or #faq jump
@@ -123,7 +125,7 @@ function FaqCard({
       </motion.div>
     </motion.div>
   );
-}
+});
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
@@ -230,12 +232,12 @@ export default function FAQ() {
         <div className="faq-grid" style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
           <div className="faq-col" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {leftItems.map((faq, i) => (
-              <FaqCard key={faq.q} faq={faq} index={i} open={open} setOpen={setOpen} />
+              <FaqCard key={faq.q} faq={faq} index={i} isOpen={open === i} setOpen={setOpen} />
             ))}
           </div>
           <div className="faq-col" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {rightItems.map((faq, i) => (
-              <FaqCard key={faq.q} faq={faq} index={half + i} open={open} setOpen={setOpen} />
+              <FaqCard key={faq.q} faq={faq} index={half + i} isOpen={open === half + i} setOpen={setOpen} />
             ))}
           </div>
         </div>

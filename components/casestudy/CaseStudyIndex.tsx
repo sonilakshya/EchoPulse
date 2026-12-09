@@ -1,5 +1,5 @@
 import Link from '@/components/IntentLink';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import type { CaseStudy } from '@/lib/caseStudyData';
 import { staticBookingUrl, BOOK_CALL_LABEL, BOOK_CALL_REASSURANCE } from '@/lib/links';
 import { Rise } from './motion';

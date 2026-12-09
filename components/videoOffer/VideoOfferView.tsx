@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import Link from '@/components/IntentLink';
 import type { ReactNode } from 'react';
 import Nav from '@/components/Nav';

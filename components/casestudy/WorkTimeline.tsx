@@ -1,5 +1,5 @@
 import Link from '@/components/IntentLink';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import {
   Activity,
   BadgeCheck,

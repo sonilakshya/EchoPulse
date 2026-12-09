@@ -6,7 +6,7 @@ import { track } from '@/lib/analytics';
 import { revealOnce } from '@/lib/revealOnce';
 import { MIN_TOPIC_POSTS, TOPICS, topicByKey, type Topic, type TopicKey } from '@/components/blog/topics';
 import Link from '@/components/IntentLink';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import TopicIcon from '@/components/blog/TopicIcon';
 
 /**

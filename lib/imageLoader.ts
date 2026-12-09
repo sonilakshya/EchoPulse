@@ -9,6 +9,11 @@
  *   - Everything else (files in /public, already small WebP/JPG) is served
  *     as-is from Vercel's static CDN. Keep new images in /public small
  *     (WebP, about 1000px wide) since nothing resizes them.
+ *
+ * Render images through components/SiteImage, not next/image directly: it
+ * marks the non-Sanity ones `unoptimized`, so they get one plain src instead
+ * of a srcset of identical URLs (and no "loader does not implement width"
+ * warning).
  */
 export default function imageLoader({
   src,

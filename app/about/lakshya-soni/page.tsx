@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ogImages } from '@/lib/ogImages';
 import Link from '@/components/IntentLink';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ICPBookButton from '@/components/icp/ICPBookButton';

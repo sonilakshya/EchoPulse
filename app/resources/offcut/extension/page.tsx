@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from '@/components/IntentLink';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Clock, Globe, Puzzle, RefreshCw, Trash2 } from 'lucide-react';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';

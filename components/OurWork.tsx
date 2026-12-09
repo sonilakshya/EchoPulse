@@ -7,6 +7,7 @@ import { videos, previewMp4Src, type Orientation, type VideoEntry, videoPosterSr
 import Link from '@/components/IntentLink';
 import { trackWorkVideoOpen } from '@/lib/analytics';
 import { localMedia } from '@/lib/localMedia';
+import { prefersLowData } from '@/lib/lowData';
 
 // ─── Tab definitions ────────────────────────────────────────────────────────
 const tabs = [
@@ -102,6 +103,28 @@ function attachSrc(v: HTMLVideoElement) {
   }
 }
 
+/**
+ * Posters are rendered as data-poster and attached here, together with the
+ * clip, so a card far from the screen costs no request at all. They are the
+ * local copies in /media (lib/media-map.json), not Cloudinary.
+ */
+function attachPoster(v: HTMLVideoElement) {
+  const poster = v.dataset.poster;
+  if (poster && v.getAttribute('poster') !== poster) v.poster = poster;
+}
+
+/**
+ * Poster always; the preview clip only once the section is actually on
+ * screen (`clips`) and the visitor is not saving data. Returns true when the
+ * card needs nothing more.
+ */
+function warmVideo(v: HTMLVideoElement, clips: boolean): boolean {
+  attachPoster(v);
+  if (prefersLowData()) return true;
+  if (clips) attachSrc(v);
+  return !!v.getAttribute('src');
+}
+
 export default function OurWork() {
   const [activeTab,  setActiveTab ] = useState('all');
   // Tab-pill animation runs at high priority. The heavy carousel re-filter
@@ -168,6 +191,14 @@ export default function OurWork() {
   const innerRef  = useRef<HTMLDivElement>(null);
 
   const pauseRef    = useRef(false);
+  // True once the section is within ~1 screen of the viewport. Until then no
+  // card fetches a poster or a clip (the card observers use the TRACK as
+  // their root, so on their own they would load the cards sitting in the
+  // track's visible width even while the section is far below the fold).
+  const nearRef     = useRef(false);
+  // True while the section is on screen (300px lead-in, the same window that
+  // runs the marquee). Preview clips download only then.
+  const visibleRef  = useRef(false);
   const rafRef      = useRef<number | undefined>(undefined);
   const xOffsetRef  = useRef(0);
 
@@ -242,9 +273,9 @@ export default function OurWork() {
           entries.forEach(entry => {
             const video = entry.target.querySelector<HTMLVideoElement>('video');
             if (!video) return;
-            if (entry.isIntersecting && !pauseRef.current) {
-              attachSrc(video);
-              video.play().catch(() => { /* autoplay blocked — silent */ });
+            if (entry.isIntersecting && !pauseRef.current && nearRef.current) {
+              warmVideo(video, visibleRef.current);
+              if (video.getAttribute('src')) video.play().catch(() => { /* autoplay blocked — silent */ });
             } else {
               video.pause();
             }
@@ -267,10 +298,12 @@ export default function OurWork() {
       // on load. Also gated on the whole carousel being near the viewport.
       const warm = new IntersectionObserver(
         (entries) => entries.forEach(e => {
-          if (!e.isIntersecting) return;
+          // Not near yet: keep watching; the near observer re-checks later.
+          if (!e.isIntersecting || !nearRef.current) return;
           const v = e.target.querySelector<HTMLVideoElement>('video');
-          if (v) attachSrc(v);
-          warm.unobserve(e.target);
+          // Keep watching a card whose clip still waits for the section to
+          // come on screen; resumeVideos() re-checks it then.
+          if (!v || warmVideo(v, visibleRef.current)) warm.unobserve(e.target);
         }),
         { root, rootMargin: '0px 320px', threshold: 0 },
       );
@@ -305,7 +338,10 @@ export default function OurWork() {
             entries.forEach(entry => {
               const video = entry.target.querySelector<HTMLVideoElement>('video');
               if (!video) return;
-              if (entry.isIntersecting) { attachSrc(video); video.play().catch(() => {}); }
+              if (entry.isIntersecting && nearRef.current) {
+                warmVideo(video, visibleRef.current);
+                if (video.getAttribute('src')) video.play().catch(() => {});
+              }
               else video.pause();
             });
           },
@@ -377,11 +413,16 @@ export default function OurWork() {
     // a fresh initial notification for each one, which restores exactly the
     // play/pause pattern that observer would have chosen on its own.
     const resumeVideos = () => {
-      const root = trackRef.current;
-      const obs = (root as (HTMLElement & { _vidObserver?: IntersectionObserver }) | null)?._vidObserver;
-      if (!root || !obs) return;
-      obs.disconnect();
-      root.querySelectorAll<HTMLElement>('.vid-card').forEach(card => obs.observe(card));
+      const root = trackRef.current as (HTMLElement & { _vidObserver?: IntersectionObserver; _warmObserver?: IntersectionObserver }) | null;
+      if (!root) return;
+      const cards = root.querySelectorAll<HTMLElement>('.vid-card');
+      // The warm-up observer too, so the cards next to the visible ones get
+      // their clips now that the section is on screen.
+      for (const obs of [root._vidObserver, root._warmObserver]) {
+        if (!obs) continue;
+        obs.disconnect();
+        cards.forEach(card => obs.observe(card));
+      }
     };
 
     let onScreen = false;
@@ -393,7 +434,7 @@ export default function OurWork() {
     // 300px of lead-in so the carousel is already moving by the time it
     // scrolls into view, so the visitor never sees it start from a standstill.
     const io = new IntersectionObserver(
-      ([entry]) => { onScreen = entry.isIntersecting; sync(); },
+      ([entry]) => { onScreen = entry.isIntersecting; visibleRef.current = onScreen; sync(); },
       { rootMargin: '300px 0px' },
     );
     io.observe(el);
@@ -407,6 +448,32 @@ export default function OurWork() {
       stopRAF();
     };
   }, [startRAF, stopRAF]);
+
+  // Near the viewport (about one screen away): let the card observers load
+  // posters and clips. Re-observing makes both observers report the current
+  // state again, since nothing changed inside the track while we waited.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || nearRef.current) return;
+        nearRef.current = true;
+        io.disconnect();
+        const root = trackRef.current as (HTMLElement & { _vidObserver?: IntersectionObserver; _warmObserver?: IntersectionObserver }) | null;
+        if (!root) return;
+        const cards = root.querySelectorAll<HTMLElement>('.vid-card');
+        for (const obs of [root._warmObserver, root._vidObserver]) {
+          if (!obs) continue;
+          obs.disconnect();
+          cards.forEach(card => obs.observe(card));
+        }
+      },
+      { rootMargin: '900px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // When the card set changes (tab switch), just refresh the loop bounds.
   // No reset, no pause — visual continuity. xOffsetRef is clamped against
@@ -685,7 +752,7 @@ export default function OurWork() {
                         data-src={previewSrc}
                         // A still frame until the clip is near the screen, so
                         // an unloaded card shows a picture, not a black box.
-                        poster={videoPosterSrc(video.url, caps.isPhone ? 320 : 400) ?? undefined}
+                        data-poster={localMedia(videoPosterSrc(video.url, 400)) ?? undefined}
                         muted
                         loop
                         playsInline

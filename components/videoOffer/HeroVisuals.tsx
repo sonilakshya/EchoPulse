@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import Link from '@/components/IntentLink';
 import { CHANNEL, COURSE_SPRINT } from '@/lib/pricing';
 import { HERO_LONG, HERO_THUMBS, LESSON_THUMBS, RAW_STRIP, RAW_TAKES, SHORTS } from '@/lib/videoOfferMedia';

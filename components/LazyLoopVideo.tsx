@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { prefersLowData } from '@/lib/lowData';
 
 /**
  * A muted looping preview that costs nothing until it is near the screen.
@@ -31,9 +32,32 @@ export default function LazyLoopVideo({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
+  // The poster is a network request too (one per card, mostly to
+  // Cloudinary), so it is attached only when the card comes within ~1.5
+  // screens. `scrollMargin` extends that reach inside the rail's own
+  // overflow box, so a card about to slide in already has its frame. Where
+  // the browser lacks scrollMargin the poster is set straight away, as before.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !poster) return;
+    const setPoster = () => { if (el.getAttribute('poster') !== poster) el.poster = poster; };
+    if (typeof IntersectionObserver === 'undefined' || !('scrollMargin' in IntersectionObserver.prototype)) {
+      setPoster();
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setPoster(); io.disconnect(); } },
+      { rootMargin: '1200px 600px', scrollMargin: '600px' } as IntersectionObserverInit,
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [poster]);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Data saver or a slow connection: keep the poster, skip the clip.
+    if (prefersLowData()) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (typeof IntersectionObserver === 'undefined') {
       el.src = src;
@@ -42,6 +66,7 @@ export default function LazyLoopVideo({
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          if (poster && el.getAttribute('poster') !== poster) el.poster = poster;
           if (!el.getAttribute('src')) {
             el.preload = 'auto';
             el.src = src;
@@ -55,13 +80,12 @@ export default function LazyLoopVideo({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [src]);
+  }, [src, poster]);
 
   return (
     <video
       ref={ref}
       className={className}
-      poster={poster ?? undefined}
       width={width}
       height={height}
       muted

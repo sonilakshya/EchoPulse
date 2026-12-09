@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 
 /**
  * A REAL Offcut screenshot shown inside a skeleton context, drawn in HTML/CSS.

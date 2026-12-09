@@ -27,7 +27,7 @@
  *   Cards      large 32px padding / 24px radius, small 24px / 16px; phones
  *              24px and 20px. Card grids gap 16, text splits gap 64.
  */
-export const CASE_STUDY_CSS = `
+
 .cs-root { --cs-ink-orange: #B23A0C; --cs-paper: #F8F5EF; --cs-card: #FFFFFF; --cs-line: rgba(12,12,11,0.1); --cs-dline: rgba(242,238,231,0.14); --cs-ease: cubic-bezier(0.16,1,0.3,1); --cs-max: 1100px; --cs-gutter: 100px; --cs-section: 96px; --cs-pad-lg: 32px; --cs-pad-sm: 24px; --cs-r-lg: 24px; --cs-r-sm: 16px; background: var(--cream); color: var(--black); overflow-x: clip; }
 @media (max-width: 900px) { .cs-root { --cs-gutter: 32px; } }
 @media (max-width: 760px) { .cs-root { --cs-gutter: 24px; --cs-section: 64px; --cs-pad-lg: 24px; --cs-pad-sm: 20px; --cs-r-lg: 20px; } }
@@ -709,4 +709,3 @@ export const CASE_STUDY_CSS = `
   .cs-pg-view:hover .cs-pg-img, .cs-pg-view:focus-visible .cs-pg-img { transform: none !important; }
   .cs-btn-primary:hover, .cs-cmp-handle:hover, .cs-pg-old:hover { transform: none; }
 }
-`;

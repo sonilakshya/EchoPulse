@@ -4,6 +4,9 @@ import Link from '@/components/IntentLink';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { wallClips, type WallClip } from '@/lib/videos';
 import { localMedia } from '@/lib/localMedia';
+import { prefersLowData } from '@/lib/lowData';
+
+const noopSubscribe = () => () => {};
 
 /**
  * Hero visual: the studio's own edits, cutting fast, in the two shapes the
@@ -113,6 +116,8 @@ function ReelFrame({
 }) {
   const [index, setIndex] = useState(0);
   const first = useRef(true);
+  // Data saver or a slow connection: the frames show their posters only.
+  const lowData = useSyncExternalStore(noopSubscribe, prefersLowData, () => false);
   const count = clips.length;
   const rotate = count > 1 && !reduced;
 
@@ -148,7 +153,7 @@ function ReelFrame({
           return (
             <video
               key={clip.id}
-              src={localMedia(clip.preview)}
+              src={lowData ? undefined : localMedia(clip.preview)}
               poster={localMedia(clip.poster)}
               muted
               loop

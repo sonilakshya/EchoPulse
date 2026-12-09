@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import { Sparkles } from 'lucide-react';
 import type { CaseStudy, CaseStudyCreative, CaseStudyProduct, CaseStudyScreen } from '@/lib/caseStudyData';
 import { Rise } from './motion';

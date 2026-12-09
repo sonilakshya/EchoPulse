@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import type { CaseStudyMedia } from '@/lib/caseStudyData';
 
 export type RailPair = {

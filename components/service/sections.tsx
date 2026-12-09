@@ -7,7 +7,7 @@
  * printed once by the route. The `fn-` classes come from the shared funnel
  * layer (components/icp/funnelStyles.ts) that ServicePageClient prints.
  */
-import Image from 'next/image';
+import Image from '@/components/SiteImage';
 import Link from '@/components/IntentLink';
 import type { ReactNode } from 'react';
 import PlanButton from '@/components/PlanButton';
