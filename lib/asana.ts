@@ -168,6 +168,47 @@ export async function addAsanaSubtask(parentTaskId: string, name: string, notes?
  *
  * Title format: "Name · Company · Service · Source"
  */
+/**
+ * The open (not completed) Sales Pipeline card for this email, if one exists.
+ * Cards carry "Email: x" in their notes (createLead), so a repeat form submit
+ * or a booking after a form submit lands on the same card instead of a second
+ * one. Reads up to 500 open cards; returns null on any error so the caller
+ * just creates a new card as before.
+ */
+async function findOpenLeadByEmail(projectId: string, email: string): Promise<AsanaTask | null> {
+  const token = process.env.ASANA_TOKEN;
+  const needle = `email: ${email.trim().toLowerCase()}`;
+  if (!token || !projectId || !email.includes('@')) return null;
+  let url: string | null = `${ASANA_API}/projects/${projectId}/tasks?completed_since=now&limit=100&opt_fields=name,notes,permalink_url`;
+  try {
+    for (let page = 0; url && page < 5; page++) {
+      const res: Response = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });
+      if (!res.ok) return null;
+      const json = (await res.json()) as { data: Array<AsanaTask & { notes?: string }>; next_page?: { uri?: string } | null };
+      const hit = json.data.find((t) => (t.notes ?? '').toLowerCase().split('\n').some((l) => l.trim() === needle));
+      if (hit) return hit;
+      url = json.next_page?.uri ?? null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+/** Add a comment to a task, and set (or with null, clear) its due date. Best effort. */
+async function noteOnExistingLead(taskGid: string, text: string, dueOn?: string | null): Promise<void> {
+  const token = process.env.ASANA_TOKEN;
+  if (!token) return;
+  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'application/json' };
+  try {
+    await fetch(`${ASANA_API}/tasks/${taskGid}/stories`, { method: 'POST', headers, body: JSON.stringify({ data: { text: text.slice(0, 60000) } }) });
+    if (dueOn !== undefined) await fetch(`${ASANA_API}/tasks/${taskGid}`, { method: 'PUT', headers, body: JSON.stringify({ data: { due_on: dueOn } }) });
+  } catch {
+    // eslint-disable-next-line no-console
+    console.warn('[asana] could not add the repeat-contact note');
+  }
+}
+
 export async function createLead(args: {
   fullName: string;
   email: string;
@@ -208,8 +249,23 @@ export async function createLead(args: {
     args.notes ?? '',
   ].filter(Boolean).join('\n') + (args.originNotes ? `\n\n${args.originNotes}` : '');
 
+  const projectId = gid('ASANA_SALES_PROJECT_GID') ?? '';
+
+  // Same person again (second form, or a booking after a form): one card.
+  const existing = await findOpenLeadByEmail(projectId, args.email);
+  if (existing) {
+    // A booking clears the "send the booking reminder" due date: they booked.
+    const booked = args.source === 'Cal.com';
+    await noteOnExistingLead(
+      existing.gid,
+      `${booked ? 'Booked a call' : 'Contacted again'}: ${titleParts.join(' · ')}\n\n${notesBody}`,
+      booked ? null : args.dueOn,
+    );
+    return existing;
+  }
+
   return createAsanaTask({
-    projectId: gid('ASANA_SALES_PROJECT_GID') ?? '',
+    projectId,
     sectionId: gid('ASANA_SEC_SALES_NEW_LEAD') ?? undefined,
     name: args.titleOverride ?? titleParts.join(' · '),
     notes: notesBody,

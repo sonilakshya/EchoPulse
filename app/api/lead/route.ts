@@ -80,8 +80,9 @@ export async function POST(req: Request) {
     });
 
     // 2. Slack ping (#leads channel — falls back to firehose)
-    await postToSlack(
-      buildLeadMessage({
+    await postToSlack({
+      channel: 'leads',
+      ...buildLeadMessage({
         fullName, email, source,
         notes: leadNotes ?? `${serviceInterest ? `Interest: ${serviceInterest}` : ''}${company ? ` · Company: ${company}` : ''}`,
         cameFrom,
@@ -89,7 +90,7 @@ export async function POST(req: Request) {
         followUp,
         title: started ? '🟡 Free edits started (not finished)' : source === 'free_edits_form' ? '🎬 Free edits request' : source === 'plan_intake' ? '📦 Plan request' : source === 'free_audit' ? '🔎 Free audit request' : undefined,
       }),
-    );
+    });
 
     // 3. Email copy to the owner (no-op until RESEND_API_KEY is set)
     const kind = started ? 'Free edits started (not finished)' : source === 'free_edits_form' ? 'Free edits request' : source === 'plan_intake' ? 'Plan request' : source === 'free_audit' ? 'Free audit request' : 'New lead';
