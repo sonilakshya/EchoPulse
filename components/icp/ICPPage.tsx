@@ -8,7 +8,7 @@ import VideoHero, { type HeroClip } from '@/components/service-visuals/VideoHero
 import type { Guide } from '@/lib/blogLinks';
 import { type IcpData, icpFaq, icpPriceSentence } from '@/lib/icpData';
 import { type VideoEntry } from '@/lib/videos';
-import { BOOK_CALL_LABEL_LONG, FREE_EDITS_URL } from '@/lib/links';
+import { BOOK_CALL_LABEL_LONG } from '@/lib/links';
 import { PILOT } from '@/lib/pricing';
 import Reveal from './Reveal';
 import ICPBookButton from './ICPBookButton';
@@ -29,7 +29,7 @@ const ICP_NAV_LINKS: NavLink[] = [
 const ICP_SECTION_IDS = ['work', 'how', 'pricing', 'faq'];
 
 // Three short facts under the hero ask, each promised in lib/pricing.ts.
-const HERO_PROOF = ['48-hour turnaround', 'Month to month', 'Founder reviews every piece'];
+const HERO_PROOF = ['48-hour turnaround', 'Month to month', 'Lakshya reviews every piece'];
 
 
 /** Four reasons, each one a fact a buyer can check. */
@@ -150,13 +150,16 @@ export default function ICPPage({
              can quote, with the price line from lib/pricing.ts ── */}
         <section className="fn-cream icp-answer" aria-labelledby="icp-answer-h">
           <div className="fn-container icp-answer-in">
-            <h2 id="icp-answer-h" className="icp-answer-h">What EchoPulse Media does for {audience}</h2>
+            <h2 id="icp-answer-h" className="icp-answer-h">What does EchoPulse Media do for {audience}?</h2>
             <div>
               <p className="icp-answer-p">{data.answer} {icpPriceSentence()}</p>
               <p className="icp-answer-links">
-                <Link href={`/services/${core.slug}`} className="fn-textlink">How {core.name.toLowerCase()} works</Link>
+                <Link href={`/services/${core.slug}`} className="fn-textlink">How {core.name.toLowerCase().replace(/linkedin/g, 'LinkedIn').replace(/\bseo\b/g, 'SEO').replace(/\bai\b/g, 'AI')} works</Link>
                 <Link href="/pricing" className="fn-textlink">See every plan</Link>
                 <Link href="/case-studies" className="fn-textlink">Case studies</Link>
+                {core.slug !== 'seo-aeo' && (
+                  <Link href="/services/seo-aeo" className="fn-textlink">How we get you found on Google and AI</Link>
+                )}
               </p>
             </div>
           </div>
@@ -166,7 +169,7 @@ export default function ICPPage({
         <section className="fn-section fn-paper icp-get" aria-labelledby="icp-get-h">
           <div className="fn-container">
             <Reveal className="fn-head">
-              <h2 id="icp-get-h" className="fn-h2">What you get, <span style={{ color: accent }}>and what it is for.</span></h2>
+              <h2 id="icp-get-h" className="fn-h2">What {audience} get, <span style={{ color: accent }}>and what it does.</span></h2>
             </Reveal>
             <ul className="icp-get-grid">
               {data.deliverables.map((d) => (
@@ -193,7 +196,7 @@ export default function ICPPage({
         <section id="how" className="fn-section fn-ink" data-dark-bg="true" aria-labelledby="icp-how-h">
           <div className="fn-container">
             <Reveal className="fn-head">
-              <h2 id="icp-how-h" className="fn-h2">How it works, <span style={{ color: accent }}>start to first post.</span></h2>
+              <h2 id="icp-how-h" className="fn-h2">How it works for {audience}, <span style={{ color: accent }}>start to first post.</span></h2>
             </Reveal>
             <ol className="icp-steps">
               {steps.map((s, i) => (
@@ -206,7 +209,7 @@ export default function ICPPage({
             </ol>
             <div className="icp-mid-ask">
               <p className="icp-mid-ask-text">
-                <strong>Want this running for you?</strong> 15 minutes with Lakshya, who names the first three things to fix.
+                <strong>Want this running for you?</strong> 15 minutes with Lakshya. You get the first three things to fix on your site and posts, whether or not you hire us.
               </p>
               <ICPBookButton label={BOOK_CALL_LABEL_LONG} location="icp_mid" accent={accent} className="fn-btn" />
             </div>
@@ -240,45 +243,8 @@ export default function ICPPage({
           )}
         </section>
 
-        {/* ── 6. EDUCATION (paper): the case for this audience, sourced ── */}
-        <ICPAuthority
-          data={data.authority}
-          accent={accent}
-          footer={
-            data.founderStory ? (
-              <div className="icp-founder">
-                <h3 className="fn-h3 icp-founder-h">{data.founderStory.heading}</h3>
-                <div>
-                  <p className="fn-body icp-founder-p">{data.founderStory.body}</p>
-                  <Link href={data.founderStory.href} className="fn-textlink">
-                    {data.founderStory.linkLabel}
-                  </Link>
-                </div>
-              </div>
-            ) : null
-          }
-        />
-
-        {/* ── 7. WHY ECHOPULSE (cream): four checkable reasons ── */}
-        <section className="fn-section fn-cream" aria-labelledby="icp-why-h">
-          <div className="fn-container">
-            <Reveal className="fn-head">
-              <h2 id="icp-why-h" className="fn-h2">Why {audience} pick <span style={{ color: accent }}>EchoPulse Media.</span></h2>
-            </Reveal>
-            <ul className="icp-why">
-              {WHY.map((w) => (
-                <li key={w.t} className="icp-why-card">
-                  <span className="icp-why-mark" aria-hidden="true"><Icon d={CHECK_PATH} size={14} /></span>
-                  <h3 className="icp-why-t">{w.t}</h3>
-                  <p className="icp-why-d">{w.d}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ── 8. PROOF (paper): the two clients we can name ── */}
-        <section className="fn-section fn-paper" aria-labelledby="icp-proof-h">
+        {/* ── 6. PROOF (cream): the two clients we can name, right after the work ── */}
+        <section className="fn-section fn-cream" aria-labelledby="icp-proof-h">
           <div className="fn-container">
             <Reveal className="fn-head">
               <h2 id="icp-proof-h" className="fn-h2">What we built <span style={{ color: accent }}>for real clients.</span></h2>
@@ -299,6 +265,43 @@ export default function ICPPage({
           </div>
         </section>
 
+        {/* ── 7. EDUCATION (paper): the case for this audience, sourced ── */}
+        <ICPAuthority
+          data={data.authority}
+          accent={accent}
+          footer={
+            data.founderStory ? (
+              <div className="icp-founder">
+                <h3 className="fn-h3 icp-founder-h">{data.founderStory.heading}</h3>
+                <div>
+                  <p className="fn-body icp-founder-p">{data.founderStory.body}</p>
+                  <Link href={data.founderStory.href} className="fn-textlink">
+                    {data.founderStory.linkLabel}
+                  </Link>
+                </div>
+              </div>
+            ) : null
+          }
+        />
+
+        {/* ── 8. WHY ECHOPULSE (cream): four checkable reasons ── */}
+        <section className="fn-section fn-cream" aria-labelledby="icp-why-h">
+          <div className="fn-container">
+            <Reveal className="fn-head">
+              <h2 id="icp-why-h" className="fn-h2">Why {audience} pick <span style={{ color: accent }}>EchoPulse Media.</span></h2>
+            </Reveal>
+            <ul className="icp-why">
+              {WHY.map((w) => (
+                <li key={w.t} className="icp-why-card">
+                  <span className="icp-why-mark" aria-hidden="true"><Icon d={CHECK_PATH} size={14} /></span>
+                  <h3 className="icp-why-t">{w.t}</h3>
+                  <p className="icp-why-d">{w.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* ── 9. PRICING: compact cards; the full scope is on /pricing ── */}
         <section id="pricing" className="icp-pricing-wrap">
           <ICPPricing cards={data.planCards} />
@@ -315,18 +318,7 @@ export default function ICPPage({
           </div>
         </section>
 
-        {/* ── 11. GUIDES (ink) ── */}
-        <GuidesSection
-          dark
-          heading={`Guides for ${audience}`}
-          intro="Pricing guides, comparisons and how-tos we wrote for this audience."
-          guides={guides}
-        />
-
-        {/* ── 12. BY SERVICE ── */}
-        <NicheLinks mode="icp" value={data.key} />
-
-        {/* ── 13. FINAL ASK (ink) ── */}
+        {/* ── 11. FINAL ASK (ink): one button ── */}
         <section className="fn-section fn-ink icp-final" data-dark-bg="true">
           <div aria-hidden="true" className="icp-hero-wash" style={{ background: `radial-gradient(ellipse 55% 60% at 50% 45%, ${accent}12 0%, ${accent}00 70%)` }} />
           <div className="fn-container fn-final">
@@ -338,9 +330,6 @@ export default function ICPPage({
               <div className="fn-actions">
                 <ICPBookButton label={BOOK_CALL_LABEL_LONG} location="icp_final" accent={accent} className="fn-btn" />
               </div>
-              <p className="fn-alt-ask">
-                Or start with <Link href={FREE_EDITS_URL}>2 free edited videos</Link>, then a {PILOT.priceLabel} 14-day Pilot.
-              </p>
               <p className="fn-byline">
                 Written and reviewed by <Link href="/about/lakshya-soni">Lakshya Soni</Link>, founder. Last updated{' '}
                 <time dateTime={PAGES_UPDATED_ISO}>{PAGES_UPDATED_LABEL}</time>.
@@ -348,6 +337,16 @@ export default function ICPPage({
             </Reveal>
           </div>
         </section>
+        {/* ── 12. GUIDES (cream, light so it does not run into the ink final ask) ── */}
+        <GuidesSection
+          heading={`Guides for ${audience}`}
+          intro="Pricing guides, comparisons and how-tos we wrote for this audience."
+          guides={guides}
+        />
+
+        {/* ── 13. BY SERVICE ── */}
+        <NicheLinks mode="icp" value={data.key} />
+
       </main>
 
       <Footer />
@@ -372,18 +371,20 @@ export default function ICPPage({
 
         /* What you get */
         .icp-get-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-        .icp-get-card { padding: 26px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--fn-line); }
+        /* Subgrid: titles and descriptions share rows across a row of cards,
+           so the descriptions start on the same line. */
+        .icp-get-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 8px; align-content: start; padding: 28px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--fn-line); }
         .icp-get-t { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 800; letter-spacing: -0.015em; }
-        .icp-get-d { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--fn-text); }
+        .icp-get-d { margin: 0; font-size: 15px; line-height: 1.6; color: var(--fn-text); }
         .icp-svc { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
         .icp-svc-label { margin: 0; font-size: 15px; font-weight: 700; color: var(--fn-ink); }
         .icp-svc-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-        .icp-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--fn-line); background: #fff; font-size: 14px; font-weight: 600; color: var(--fn-ink); text-decoration: none; transition: border-color .2s ease; }
+        .icp-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--fn-line); background: #fff; font-size: 14px; font-weight: 600; color: var(--fn-ink); text-decoration: none; transition: border-color .2s ease, transform .2s cubic-bezier(.16,1,.3,1); }
         .icp-chip:focus-visible { outline: 3px solid var(--fn-accent); outline-offset: 2px; }
 
         /* How it works */
         .icp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-        .icp-step { padding: 24px; border-radius: 18px; border: 1px solid var(--fn-line-dark); background: rgba(255,255,255,0.035); }
+        .icp-step { padding: 28px 24px; border-radius: 18px; border: 1px solid var(--fn-line-dark); background: rgba(255,255,255,0.035); }
         .icp-step-n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--fn-accent); color: #0C0C0B; font-size: 14px; font-weight: 800; }
         .icp-step-t { margin: 16px 0 0; font-size: 18px; line-height: 1.3; font-weight: 800; letter-spacing: -0.015em; color: #F2EEE7; }
         .icp-step-d { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(242,238,231,0.68); }
@@ -406,33 +407,65 @@ export default function ICPPage({
 
         /* Why EchoPulse */
         .icp-why { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-        .icp-why-card { padding: 24px; border-radius: 18px; background: #fff; border: 1px solid var(--fn-line); }
+        .icp-why-card { padding: 28px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--fn-line); }
         .icp-why-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--fn-accent) 16%, transparent); color: var(--fn-accent); }
-        .icp-why-t { margin: 14px 0 0; font-size: 17px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; }
+        .icp-why-t { margin: 14px 0 0; font-size: 18px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; }
         .icp-why-d { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--fn-text); }
 
         /* Proof */
         .icp-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .icp-proof-card { display: flex; flex-direction: column; padding: 28px; border-radius: 20px; background: #fff; border: 1px solid var(--fn-line); }
+        .icp-proof-card { display: flex; flex-direction: column; padding: 28px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--fn-line); }
         .icp-proof-client { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
         .icp-proof-what { margin: 4px 0 0; font-size: 14px; color: var(--fn-muted); }
         .icp-proof-did { margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: var(--fn-text); }
         .icp-proof-result { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--fn-accent) 8%, transparent); font-size: 15px; line-height: 1.55; color: var(--fn-ink); font-weight: 600; }
         .icp-proof-link { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--fn-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fn-accent) 60%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
-        .icp-proof-link svg { color: var(--fn-accent); }
-        .icp-proof-link:focus-visible { outline: 3px solid var(--fn-accent); outline-offset: 3px; border-radius: 4px; }
+        .icp-proof-link svg { color: var(--fn-accent); transition: transform .25s cubic-bezier(.16,1,.3,1); }
+        /* The link stretches over its card, so the whole card is clickable;
+           the focus ring moves to the card. */
+        .icp-proof-link::before { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+        .icp-proof-link:focus-visible { outline: none; }
+        .icp-proof-card:has(.icp-proof-link:focus-visible) { outline: 3px solid var(--fn-accent); outline-offset: 3px; }
 
         .icp-pricing-wrap { scroll-margin-top: 96px; background: #F2EEE7; }
         .icp-final { overflow: hidden; }
         .icp-final .fn-container { position: relative; z-index: 1; }
 
-        @media (hover: hover) {
-          .icp-chip:hover { border-color: var(--fn-accent); }
+        /* One hover system for every card on the page: a ::after layer with
+           the accent border and a soft shadow fades in, and the card lifts.
+           Only transform, opacity and border-color animate. Hover is off
+           while Lenis is scrolling so cards do not flicker under a
+           stationary pointer. */
+        .icp-get-card, .icp-why-card, .icp-step, .icp-proof-card { position: relative; transition: transform .25s cubic-bezier(.16,1,.3,1); }
+        .icp-get-card::after, .icp-why-card::after, .icp-step::after, .icp-proof-card::after {
+          content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+          border: 1px solid color-mix(in srgb, var(--fn-accent) 45%, transparent);
+          box-shadow: 0 20px 40px -24px rgba(12,12,11,.30);
+          opacity: 0; transition: opacity .25s ease;
         }
+        .icp-step::after { border-color: rgba(242,238,231,.30); box-shadow: 0 20px 40px -20px rgba(0,0,0,.65); }
         /* The site swaps the system cursor for a custom dot only on a fine
            pointer; touch keeps its affordance. */
         @media (hover: hover) and (pointer: fine) {
-          .icp-book-btn, .icp-faq-card { cursor: none; }
+          .icp-book-btn, .icp-faq-card, .icp-proof-card, .icp-proof-link { cursor: none; }
+          :root:not(.lenis-scrolling) .icp-get-card:hover::after,
+          :root:not(.lenis-scrolling) .icp-why-card:hover::after,
+          :root:not(.lenis-scrolling) .icp-step:hover::after,
+          :root:not(.lenis-scrolling) .icp-proof-card:hover::after { opacity: 1; }
+          :root:not(.lenis-scrolling) .icp-chip:hover { border-color: var(--fn-accent); }
+        }
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+          :root:not(.lenis-scrolling) .icp-get-card:hover,
+          :root:not(.lenis-scrolling) .icp-why-card:hover,
+          :root:not(.lenis-scrolling) .icp-step:hover { transform: translateY(-3px); }
+          :root:not(.lenis-scrolling) .icp-proof-card:hover { transform: translateY(-4px); }
+          :root:not(.lenis-scrolling) .icp-proof-card:hover .icp-proof-link svg { transform: translateX(3px); }
+          :root:not(.lenis-scrolling) .icp-chip:hover { transform: translateY(-1px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .icp-get-card, .icp-why-card, .icp-step, .icp-proof-card,
+          .icp-get-card::after, .icp-why-card::after, .icp-step::after, .icp-proof-card::after,
+          .icp-chip, .icp-proof-link svg { transition: none; }
         }
 
         @media (max-width: 1024px) {
@@ -458,8 +491,7 @@ export default function ICPPage({
           .icp-answer-h { font-size: 21px; }
           .icp-answer-p { font-size: 17px; }
           .icp-get-grid, .icp-why, .icp-steps, .icp-proof { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-          .icp-get-card, .icp-why-card, .icp-step { padding: 20px; }
-          .icp-proof-card { padding: 22px 20px; }
+          .icp-get-card, .icp-why-card, .icp-step, .icp-proof-card { padding: 20px; }
           .icp-work { padding: 0 0 64px !important; }
           .icp-work .icp-rail { padding-left: 20px !important; padding-right: 20px !important; }
           .icp-founder { margin-top: 48px; padding-top: 32px; }

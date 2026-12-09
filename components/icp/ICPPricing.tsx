@@ -112,16 +112,24 @@ export default function ICPPricing({ cards }: { cards: IcpPlanCards }) {
            lists and buttons line up and every card is the same height. */
         .icpp-card {
           position: relative; grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0;
-          padding: 30px 26px 26px; border-radius: 20px; background: #fff; border: 1px solid var(--fn-line);
+          padding: 30px 26px 26px; border-radius: 18px; background: #fff; border: 1px solid var(--fn-line);
           cursor: pointer;
-          transition: transform .3s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .3s ease;
+          transition: transform .25s cubic-bezier(.16,1,.3,1), border-color .2s ease;
         }
         .icpp-card-feat {
           background: #0C0C0B; color: #F2EEE7; border-color: #0C0C0B;
-          box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--fn-accent, #E8541A) 70%, transparent);
+          box-shadow: 0 24px 48px -28px rgba(12,12,11,.45);
+        }
+        /* Hover layer, same as the page's other cards: accent border and a
+           soft shadow fade in on a ::after, so only opacity animates. */
+        .icpp-card::after {
+          content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+          border: 1px solid color-mix(in srgb, var(--fn-accent, #E8541A) 45%, transparent);
+          box-shadow: 0 20px 40px -24px rgba(12,12,11,.30);
+          opacity: 0; transition: opacity .25s ease;
         }
         .icpp-badge {
-          position: absolute; top: -13px; left: 26px; display: inline-flex; align-items: center; min-height: 26px; padding: 0 12px;
+          position: absolute; z-index: 1; top: -13px; left: 26px; display: inline-flex; align-items: center; min-height: 26px; padding: 0 12px;
           border-radius: 999px; background: var(--fn-accent, #E8541A); color: #0C0C0B; font-size: 13px; font-weight: 800; letter-spacing: -0.005em;
         }
         .icpp-name { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; }
@@ -142,13 +150,13 @@ export default function ICPPricing({ cards }: { cards: IcpPlanCards }) {
         .icpp-check { margin-top: 3px; color: var(--fn-accent, #E8541A); }
         .icpp-cta { margin-top: 24px; align-self: stretch; width: 100%; }
         .icpp-cta .plan-btn, .icpp-band-cta .plan-btn { position: static; min-height: 48px; width: 100%; padding: 0 16px; white-space: nowrap; }
-        .icpp-cta .plan-btn::after, .icpp-band-cta .plan-btn::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
+        .icpp-cta .plan-btn::after, .icpp-band-cta .plan-btn::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
         .icpp-card:has(.plan-btn:focus-visible), .icpp-band:has(.plan-btn:focus-visible) { outline: 3px solid var(--fn-accent, #E8541A); outline-offset: 3px; }
         .icpp-card .plan-btn:focus-visible, .icpp-band .plan-btn:focus-visible { outline: none; }
 
         .icpp-band {
           position: relative; margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-          gap: 16px 32px; padding: 22px 26px; border-radius: 20px; border: 1px dashed rgba(12,12,11,0.22);
+          gap: 16px 32px; padding: 22px 26px; border-radius: 18px; border: 1px dashed rgba(12,12,11,0.22);
           background: rgba(255,255,255,0.55); cursor: pointer; transition: border-color .2s ease, background-color .2s ease;
         }
         .icpp-band-copy { flex: 1 1 380px; min-width: 0; }
@@ -165,17 +173,18 @@ export default function ICPPricing({ cards }: { cards: IcpPlanCards }) {
         .icpp-link svg { color: var(--fn-accent, #E8541A); transition: transform .25s cubic-bezier(.16,1,.3,1); }
         .icpp-link:focus-visible { outline: 3px solid var(--fn-accent, #E8541A); outline-offset: 3px; border-radius: 4px; }
 
-        @media (hover: hover) {
-          .icpp-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--fn-accent, #E8541A) 45%, transparent); box-shadow: 0 24px 44px -28px rgba(12,12,11,0.35); }
-          .icpp-card-feat:hover { border-color: #0C0C0B; box-shadow: 0 36px 70px -30px color-mix(in srgb, var(--fn-accent, #E8541A) 80%, transparent); }
-          .icpp-card:hover .plan-btn:not(.plan-btn-primary), .icpp-band:hover .plan-btn:not(.plan-btn-primary) { background: #0C0C0B; border-color: #0C0C0B; color: #F2EEE7; }
-          .icpp-card:hover .plan-btn-arrow, .icpp-band:hover .plan-btn-arrow { transform: translateX(3px); }
-          .icpp-band:hover { border-color: color-mix(in srgb, var(--fn-accent, #E8541A) 55%, transparent); background: #fff; }
-          .icpp-link:hover svg { transform: translateX(3px); }
+        @media (hover: hover) and (pointer: fine) {
+          :root:not(.lenis-scrolling) .icpp-card:hover::after { opacity: 1; }
+          :root:not(.lenis-scrolling) .icpp-card:hover .plan-btn:not(.plan-btn-primary), :root:not(.lenis-scrolling) .icpp-band:hover .plan-btn:not(.plan-btn-primary) { background: #0C0C0B; border-color: #0C0C0B; color: #F2EEE7; }
+          :root:not(.lenis-scrolling) .icpp-band:hover { border-color: color-mix(in srgb, var(--fn-accent, #E8541A) 55%, transparent); background: #fff; }
+        }
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+          :root:not(.lenis-scrolling) .icpp-card:hover { transform: translateY(-3px); }
+          :root:not(.lenis-scrolling) .icpp-card:hover .plan-btn-arrow, :root:not(.lenis-scrolling) .icpp-band:hover .plan-btn-arrow { transform: translateX(3px); }
+          :root:not(.lenis-scrolling) .icpp-link:hover svg { transform: translateX(3px); }
         }
         @media (prefers-reduced-motion: reduce) {
-          .icpp-card, .icpp-band, .icpp-link svg { transition: none; }
-          .icpp-card:hover { transform: none; }
+          .icpp-card, .icpp-card::after, .icpp-band, .icpp-link svg { transition: none; }
         }
 
         @media (max-width: 1024px) {

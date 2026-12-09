@@ -8,8 +8,13 @@ import type { HeroClip } from '@/components/service-visuals/VideoHero';
 import ICPPage from '@/components/icp/ICPPage';
 import { getGuidesFor } from '@/lib/blogLinks';
 import { AREA_SERVED } from '@/lib/schema';
+import { PAGES_UPDATED_ISO } from '@/lib/siteMeta';
 
 const SITE_URL = 'https://echopulse.media';
+// Nodes defined once in the root layout's graph (app/layout.tsx), referenced
+// here by @id only. The offer ids come from pricingOffers() in lib/pricing.ts.
+const PERSON_ID = `${SITE_URL}/about/lakshya-soni#person`;
+const OFFER_KEYS = ['pilot', 'presence', 'growth'] as const;
 
 // Only the 5 ICP slugs are valid here. dynamicParams=false makes every other
 // path under this dynamic segment 404 instead of rendering an empty page, so
@@ -102,13 +107,30 @@ export default async function IcpLandingPage({ params }: { params: Promise<{ icp
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${url}#service`,
-    name: data.metaTitle,
+    name: `Done-for-you content for ${data.name}`,
     description: data.metaDescription,
-    serviceType: `Content & marketing for ${data.name}`,
+    serviceType: 'Done-for-you content marketing',
     url,
     provider: { '@id': `${SITE_URL}/#organization` },
     audience: { '@type': 'Audience', audienceType: data.name },
     areaServed: AREA_SERVED,
+    offers: OFFER_KEYS.map((k) => ({ '@id': `${SITE_URL}/pricing#offer-${k}` })),
+  };
+
+  // The page itself: who reviewed it and when it last changed (the same date
+  // as the visible byline).
+  const webPageLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: `${data.metaTitle} | EchoPulse Media`,
+    description: data.metaDescription,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': `${url}#service` },
+    reviewedBy: { '@id': PERSON_ID },
+    dateModified: PAGES_UPDATED_ISO,
+    inLanguage: 'en',
   };
 
   const faqLd = {
@@ -132,6 +154,7 @@ export default async function IcpLandingPage({ params }: { params: Promise<{ icp
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />

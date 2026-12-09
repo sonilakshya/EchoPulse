@@ -165,7 +165,7 @@ export const icps: IcpData[] = [
     accentColor: '#f59e0b',
     metaTitle: 'Real Estate Video Editing & Listing Reels',
     metaDescription:
-      'Real estate video editing for agents: listing reels, walkthroughs and agent clips from your phone footage, plus your site. 2 free edits, then $399 a month.',
+      `Real estate video editing for agents: listing reels, walkthroughs and agent clips from your phone footage, plus your site. 2 free edits, then ${PRESENCE.priceLabel} a month.`,
     eyebrow: 'For Real Estate Agents & Brokerages',
     // Hero rewrite: the old version led with an industry stat ("nine in ten
     // agents skip video"), which is interesting but not about them. This leads
@@ -336,7 +336,7 @@ export const icps: IcpData[] = [
     name: 'Founders & Operators',
     icon: 'rocket',
     accentColor: '#E8541A',
-    metaTitle: 'Done-For-You Content for Founders',
+    metaTitle: 'Done-For-You Content Agency for Founders',
     metaDescription:
       `Done-for-you content for SaaS, agency and consulting founders: LinkedIn posts, short-form video and 2 SEO blogs a month from ${PRESENCE.priceLabel}, all from one team.`,
     eyebrow: 'For SaaS, Agency & Consulting Founders',
@@ -391,10 +391,10 @@ export const icps: IcpData[] = [
         'And the window where that trust gets built has moved. Buyers now do the majority of their evaluation before they ever raise a hand, which means the content published months before a deal is what shapes the shortlist. You are either present in that window or you are being compared to someone who was.',
       ],
       stats: [
-        { value: '73%', label: 'say thought leadership is a more trustworthy basis for judging a company than its marketing materials', source: 'Edelman-LinkedIn B2B Thought Leadership Report, 2024' },
-        { value: '75%', label: 'say a piece of thought leadership led them to research a product they were not considering', source: 'Edelman-LinkedIn, 2024' },
-        { value: '60%', label: 'say they would pay a premium to work with an organisation that publishes valuable thought leadership', source: 'Edelman-LinkedIn, 2024' },
-        { value: '90%', label: 'of decision-makers are more receptive to outreach from companies producing quality thought leadership', source: 'Edelman-LinkedIn, 2024' },
+        { value: '73%', label: 'of B2B decision-makers say a company’s thought leadership is a more trustworthy basis for judging it than its marketing materials', source: 'Edelman-LinkedIn B2B Thought Leadership Report, 2024' },
+        { value: '75%', label: 'of B2B decision-makers say a piece of thought leadership led them to research a product they were not considering', source: 'Edelman-LinkedIn, 2024' },
+        { value: '60%', label: 'of B2B decision-makers say they would pay a premium to work with an organisation that publishes valuable thought leadership', source: 'Edelman-LinkedIn, 2024' },
+        { value: '90%', label: 'of B2B decision-makers are more receptive to outreach from companies producing quality thought leadership', source: 'Edelman-LinkedIn, 2024' },
       ],
       split: {
         left: {
@@ -410,8 +410,8 @@ export const icps: IcpData[] = [
           tag: 'If you sell B2C or creator-led',
           title: 'Attention, speed, and proof',
           points: [
-            'Consumer buying is impulsive and social. The founder on camera is the single fastest trust signal you have.',
-            'Founder-led short-form consistently out-distributes brand accounts, because platforms push people over logos.',
+            'Consumer buying is impulsive and social. The founder on camera is a fast way to earn trust.',
+            'People follow people more readily than logos.',
             'Your audience becomes an owned distribution channel, so every future launch does not start by renting attention from ads.',
           ],
         },
@@ -420,12 +420,14 @@ export const icps: IcpData[] = [
         'Founder-led content still works. Being the founder who personally produces all of it does not scale, and that is the only part we take off you.',
     },
     deliverables: [
-      { title: 'Show up in your buyers’ research window', desc: 'LinkedIn posts written from a recorded interview, in your actual voice, shipped on cadence. When a buyer quietly evaluates you weeks before reaching out, there is a body of thinking for them to find.' },
-      { title: 'Build trust before the first call', desc: 'Face-to-camera short-form cut for retention. Buyers who have watched you talk for weeks arrive at the first call already half-convinced, which is how long B2B cycles get shorter.' },
-      { title: 'Get found when they Google you', desc: 'Researched articles written to rank for your category: 2 a month on Presence Engine, 12 on Growth. Mid-cycle, every serious buyer searches your name and your space; this is what they land on.' },
-      { title: 'Scale what already works', desc: 'Your best-performing organic posts get recut into static and video ads. You only pay to amplify content that proved itself, so ad spend stops being a guess.' },
-      { title: 'Never leak an inbound lead', desc: 'DM and CRM automations route every reply and profile visit to a follow-up while you are heads-down running the company. Interest that used to evaporate becomes booked calls.' },
-      { title: 'Spend 2-3 hours a month, not 20', desc: 'The weekly call and batched approvals are your entire involvement. You review, we produce, and the machine runs whether you posted that day or not.' },
+      // Each card restates a line of a plan in lib/pricing.ts. DM and CRM
+      // automations and organic-to-ad recuts were cut: no plan includes them.
+      { title: 'Be there when buyers check you', desc: 'LinkedIn posts written from what you say on our weekly call, in your voice, every week. When a buyer quietly looks you up before reaching out, they find your thinking.' },
+      { title: 'Build trust before the first call', desc: 'Short videos of you talking, edited to hold attention. Buyers who have watched you for weeks show up to the first call already warm.' },
+      { title: 'Get found when they Google you', desc: `Researched blogs on your category: 2 a month on ${PRESENCE.name}, 12 on ${GROWTH.name}. When a buyer searches your name or your space, this is what they find.` },
+      { title: 'Show up when buyers ask AI', desc: `Your pages, Google profile and structured data set up so ChatGPT, Perplexity and Google can find and quote you. On ${GROWTH.name}, a month-one audit of what AI tools say about you.` },
+      { title: 'Turn profile visits into calls', desc: `A free website tune-up in month one on ${PRESENCE.name}, or a full rebuild on ${GROWTH.name}, so people who check you out can book a call.` },
+      { title: 'About 2 to 3 hours a month', desc: 'One weekly call and batched approvals. You review, we make it, and it goes out even on weeks you are buried.' },
     ],
     transformFrom: 'You are the content team, editor, ghostwriter, blogger, and ad guy, and you are burnt out.',
     transformTo:
@@ -433,6 +435,7 @@ export const icps: IcpData[] = [
     services: [
       { slug: 'linkedin-ghostwriting', name: 'LinkedIn Ghostwriting',  why: 'The engine. LinkedIn pushes personal profiles far harder than company pages, so founder-led content is where pipeline starts.', weight: 'Core' },
       { slug: 'video-editing',         name: 'Short-Form Video',   why: 'Face-to-camera clips build the trust that closes long B2B cycles, and video out-pulls text on the feed.',                weight: 'High' },
+      { slug: 'seo-aeo',               name: 'SEO and AI Search',  why: 'Pages, structured data and sourced blogs so Google and AI tools can find and quote you.',                                weight: 'High' },
       { slug: 'blog-production',       name: 'Blog Production',     why: 'The SEO layer buyers hit when they research you mid-cycle. Ranks, compounds, feeds the pre-call research habit.',          weight: 'High' },
       { slug: 'automations',           name: 'Automations',        why: 'DM flows and CRM glue so inbound interest gets routed and nothing leaks.',                                              weight: 'High' },
       { slug: 'ad-creatives',          name: 'Ad Creatives',       why: 'Amplify the winners once organic proves what resonates.',                                                               weight: 'Medium' },
@@ -479,7 +482,7 @@ export const icps: IcpData[] = [
       { q: 'Can a small team actually handle a full content pipeline?', a: 'The studio is owner-operated. Lakshya Soni runs it, Shaurya leads design, and every deliverable gets senior review before it reaches you. The volume in Growth is scoped to what the team ships on a 48-hour cycle, not stretched past what it can actually review.' },
       { q: 'I already work with a freelancer or two. Can you slot in?', a: 'Yes. You can start by handing us the channel that eats the most of your time, often LinkedIn or video, and add more once you have seen the work. You do not have to fire anyone to start.' },
       { q: 'How much of my time does this take each month?', a: 'After onboarding, plan on 2 to 3 hours a month with us: the weekly call, batched approvals, and sending raw footage for video. The heavy lift is the onboarding interview up front. After that, you approve, we produce.' },
-      { q: 'Do you lock me into a contract?', a: 'No. After the $299 14-day Pilot, plans are month to month. We would rather earn the next month than trap you in it.' },
+      { q: 'Do you lock me into a contract?', a: `No. After the ${PILOT.priceLabel} 14-day ${PILOT.name}, plans are month to month. We would rather earn the next month than trap you in it.` },
     ],
   },
 
@@ -496,7 +499,7 @@ export const icps: IcpData[] = [
     // the sub now names all three models outright.
     metaTitle: 'Content & Funnels for Coaches',
     metaDescription:
-      'Content and funnels for coaches and course creators running cohorts, ongoing programs or memberships: video and posts from $399 a month, funnels on Growth.',
+      `Content and funnels for coaches and course creators running cohorts, ongoing programs or memberships: video and posts from ${PRESENCE.priceLabel} a month, funnels on ${GROWTH.name}.`,
     eyebrow: 'For Coaches & Course Creators',
     heroHeadline: 'Content for coaches,',
     heroHeadlineAccent: 'cut from your sessions.',
@@ -526,7 +529,7 @@ export const icps: IcpData[] = [
       { value: 'Own it', label: 'an email list is yours, the algorithm is not' },
       { value: 'Evergreen', label: 'content fills the top of funnel without you filming daily' },
       { value: '48 hr', label: 'turnaround on short-form edits' },
-      { value: '$299', label: 'Pilot, and you keep everything we make' },
+      { value: PILOT.priceLabel, label: 'Pilot, and you keep everything we make' },
     ],
     pipeline: {
       input: { label: 'You teach one session', detail: 'A workshop, client call, or 30 min to camera' },
@@ -576,11 +579,11 @@ export const icps: IcpData[] = [
         'Your energy should go into teaching. Ours goes into making sure a full room is watching when you do.',
     },
     deliverables: [
-      { title: 'Own your audience, not rent it', desc: 'A complete lead-magnet funnel: magnet, opt-in page, and booking or sales page pouring warm leads into the platform you already use. How many people hear your offer stops depending on what the algorithm felt like that week.' },
+      { title: 'Own your audience, not rent it', desc: `On ${GROWTH.name}, your funnel and site rebuilt in month one, with conversion tracking: a lead magnet, opt-in page and booking or sales page feeding the platform you already use. How many people hear your offer stops depending on the algorithm.` },
       { title: 'Stay visible without filming daily', desc: 'One workshop or session becomes weeks of evergreen clips. Discovery keeps running on your worst weeks, which is exactly when it used to stop.' },
-      { title: 'Follow up with every lead, even in a full week', desc: 'Email and DM nurture sequences move a lead from curious to committed over a series of touches. They keep sending while you coach, and you see who replies and who signs up.' },
-      { title: 'Make the program feel worth the price', desc: 'Polished session and module editing (lecture cuts, chapters, branded intros), including Kajabi, Teachable, Thinkific and Skool if you run a course or membership. Production quality is what clients screenshot, share, and refer.' },
-      { title: 'Scale cold traffic safely', desc: 'Ad creative that drives strangers into the lead magnet instead of straight at your offer, so paid spend feeds the funnel that converts instead of burning on a cold pitch.' },
+      { title: 'Get found when clients search', desc: `SEO blogs on the problems your clients search for: 2 a month on ${PRESENCE.name}, 12 on ${GROWTH.name}. Plus pages and structured data so Google and AI tools like ChatGPT can find and quote you.` },
+      { title: 'Make the program feel worth the price', desc: `The ${COURSE_SPRINT.name} (${COURSE_SPRINT.priceLabel}, fixed) turns your recordings into finished lessons with captions, chapter titles and a workbook, uploaded into Kajabi, Teachable, Thinkific or Skool. Production quality is what clients share and refer.` },
+      { title: 'Scale cold traffic safely', desc: `When you run ads on ${GROWTH.name}: 6 ad creatives a month that send strangers to the lead magnet instead of straight at your offer, so paid spend feeds the funnel.` },
     ],
     transformFrom: 'Filling the roster is a manual sprint, heads-down filming or heads-down selling, never both, and revenue swings with your energy.',
     transformTo:
@@ -655,7 +658,7 @@ export const icps: IcpData[] = [
     accentColor: '#10b981',
     metaTitle: 'DTC Ad Creative on Subscription',
     metaDescription:
-      'Ad creative for DTC and e-commerce brands: 6 static and video ads a month on the $1,997 Growth plan, plus short-form edits and landing pages.',
+      `Ad creative for DTC and e-commerce brands: 6 static and video ads a month on the ${GROWTH.priceLabel} ${GROWTH.name} plan, plus short-form edits and landing pages.`,
     eyebrow: 'For DTC & E-Commerce Brands',
     heroHeadline: 'DTC content and ad creative,',
     heroHeadlineAccent: 'made every month.',
@@ -742,11 +745,11 @@ export const icps: IcpData[] = [
         'You cannot out-bid creative fatigue. You can only out-produce it, and that is a production problem. Our side of the table.',
     },
     deliverables: [
-      { title: 'Stop CPA creep before it starts', desc: 'Fresh static and video variants ship weekly, so a replacement is live before the current winner fatigues. The account never coasts on decaying creative again.' },
+      { title: 'Stop CPA creep before it starts', desc: `On ${GROWTH.name}, when you run ads: 6 fresh ad creatives a month (4 static, 2 video), so a replacement is ready before the current winner fatigues.` },
       { title: 'Convert colder audiences', desc: 'UGC-style and creator-format edits that read as a person, not an ad, mixed with product and offer creative so you test genuinely different ideas.' },
       { title: 'Give the algorithm enough to optimise', desc: 'Multiple hooks, captions, and platform-correct ratios per concept. Testing needs volume; one or two ads in-market is not a test, it is a coin flip.' },
-      { title: 'Protect the click you paid for', desc: 'Landing pages and store sections built to convert the traffic your ads earn, so a rising ad budget stops leaking at the last step.' },
-      { title: 'Recover the revenue you already earned', desc: 'Abandoned-cart and post-purchase email and SMS flows. This is the highest-margin revenue in DTC because the acquisition cost is already paid.' },
+      { title: 'Protect the click you paid for', desc: `On ${GROWTH.name}, your site rebuilt in month one with conversion tracking, then tuned every month, so the traffic your ads earn stops leaking at the last step.` },
+      { title: 'Get found when shoppers search', desc: `SEO blogs on what your buyers search for: 2 a month on ${PRESENCE.name}, 12 on ${GROWTH.name}. Plus pages and structured data so Google and AI tools can find and quote your brand.` },
     ],
     transformFrom: 'You burn through creative every two weeks and scramble, and by the time you brief a new batch the current CPA has already spiked.',
     transformTo:
@@ -890,9 +893,9 @@ export const icps: IcpData[] = [
         'Every month you buy leads, the meter resets. Every month you build content, the asset grows. We build the asset.',
     },
     deliverables: [
-      { title: 'Get found by people ready to buy', desc: 'Researched articles that rank for what your customers actually type into Google. Content-sourced leads close at multiples of cold ones, and every piece keeps working next year.' },
-      { title: 'Turn visits into booked work', desc: 'A fast, conversion-built site so the traffic your content earns actually becomes enquiries, instead of bouncing off a slow page that undersells you.' },
-      { title: 'Never miss another lead', desc: 'Every form fill, DM, and call gets captured and routed automatically. The lead that used to slip while you were on a job now gets a same-day follow-up.' },
+      { title: 'Get found by people ready to buy', desc: `Researched blogs on what your customers actually type into Google: 2 a month on ${PRESENCE.name}, 12 on ${GROWTH.name}. Every piece keeps working long after it goes live.` },
+      { title: 'Turn visits into booked work', desc: `A free website tune-up in month one on ${PRESENCE.name}, or a full rebuild with conversion tracking on ${GROWTH.name}, so the traffic your content earns becomes enquiries.` },
+      { title: 'Show up on Google and in AI answers', desc: 'Your pages, Google Business Profile and structured data kept current, so customers find you on Google and when they ask AI tools like ChatGPT.' },
       // The meta tags were de-localised so a national consultancy would not
       // bounce, but this card and the Social service line below still said
       // "your area", which put the geography back three sections later. A
@@ -907,6 +910,7 @@ export const icps: IcpData[] = [
     services: [
       { slug: 'blog-production',       name: 'Blog Production (SEO)', why: 'The inbound engine. Ranks, compounds, and is the highest-ROI channel for this segment.',          weight: 'Core' },
       { slug: 'websites-funnels',      name: 'Websites & Funnels',    why: 'A fast, conversion-built site that turns the traffic content earns into actual leads.',            weight: 'High' },
+      { slug: 'seo-aeo',               name: 'SEO and AI Search',     why: 'Pages, structured data and sourced blogs so Google and AI tools can find and quote you.',          weight: 'High' },
       { slug: 'automations',           name: 'Automations',           why: 'Capture and route every inbound lead so nothing slips while you are running the business.',         weight: 'High' },
       { slug: 'linkedin-ghostwriting', name: 'Social & Credibility',  why: 'Visibility in your market and the credibility that makes the phone ring with warm prospects.',      weight: 'Medium' },
       { slug: 'video-editing',         name: 'Short-Form Video',      why: 'Trust-building short-form to feed social and put a face to the business.',                          weight: 'Medium' },
