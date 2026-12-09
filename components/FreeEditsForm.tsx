@@ -454,7 +454,9 @@ const styles = `
   .fe-next { display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px solid rgba(242,238,231,0.12); }
   .fe-next-h { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: #F2EEE7; }
   .fe-next-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .fe-next-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; }
+  /* Buttons grow to fill the row: side by side when they fit, each full
+     width when they wrap. Never a half-empty row beside the orange button. */
+  .fe-next-btn { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; box-sizing: border-box; }
   @media (max-width: 520px) { .fe-next-actions { flex-direction: column; } .fe-next-btn { width: 100%; } }
   @media (max-width: 480px) { .fe-card { padding: 24px 16px; } }
 `;

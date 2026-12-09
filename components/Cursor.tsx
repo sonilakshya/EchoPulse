@@ -239,10 +239,10 @@ export default function Cursor() {
   return (
     <>
       <style>{`
-        .ep-cur-d, .ep-cur-r { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; border-radius: 50%; will-change: transform; contain: layout style paint; }
+        .ep-cur-d, .ep-cur-r { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 2147483647; border-radius: 50%; will-change: transform; contain: layout style paint; }
         .ep-cur-d { width: 8px; height: 8px; background: #fff; mix-blend-mode: difference; }
         .ep-cur-d.on-dark { background: #fff; }
-        .ep-cur-r { width: 44px; height: 44px; border: 2.4px solid #fff; mix-blend-mode: difference; z-index: 9998; }
+        .ep-cur-r { width: 44px; height: 44px; border: 2.4px solid #fff; mix-blend-mode: difference; z-index: 2147483646; }
         .ep-cur-r.on-dark { border-color: #fff; }
         .ep-cur-r.hovered { border-color: #fff; }
         @media (max-width: 768px), (pointer: coarse) { .ep-cur-d, .ep-cur-r { display: none !important; } }

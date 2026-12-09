@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { BOOK_CALL_URL, bookingUrl, staticBookingUrl } from '@/lib/links';
+import { BOOK_CALL_URL, bookingUrl, isBookingUrl } from '@/lib/links';
 import { lastBookingClick } from '@/lib/attribution';
 import { track } from '@/lib/analytics';
 import { readCalMessage, toInlineEmbed } from '@/lib/calEmbed';
@@ -85,8 +85,11 @@ export default function BookCallModal() {
       // calendar. A different button or page gets its own URL, so Cal.com's
       // booking record names the button that was actually used; the iframe
       // reloads once for that, behind the same loading state as a first open.
+      // Speed first: if the calendar is already loaded or loading (preloaded
+      // on hover or at idle), keep it instead of reloading for a new URL.
+      // The click itself is still tracked by trackCallClick in analytics.
       const next = bookingUrl({ location: `${location}_modal`, embed: true });
-      if (next !== urlRef.current) {
+      if (!urlRef.current) {
         urlRef.current = next;
         loadedRef.current = false;
         setLoaded(false);
@@ -146,25 +149,48 @@ export default function BookCallModal() {
     return () => window.clearTimeout(t);
   }, [open, loaded]);
 
-  // Idle-time prefetch — warms the browser cache 3s after first paint so
-  // the iframe boots fast when the user actually clicks.
+  // Preload the real calendar before the click, so the modal opens with the
+  // slots already drawn instead of a spinner:
+  //  - on hover or touch of any booking button or link (every device), and
+  //  - a few seconds after the page settles on desktop (fine pointer only,
+  //    so phones on mobile data never download it unasked).
+  // The iframe loads hidden inside the closed modal and is reused on open.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
-    const run = () => {
-      try {
-        const link = document.createElement('link');
-        link.rel = 'prefetch';
-        // Warms the connection and the HTML only; the real URL is built on open.
-        link.href = staticBookingUrl('prefetch', `${BOOK_CALL_URL}?duration=15&theme=light&layout=month_view`);
-        link.as = 'document';
-        document.head.appendChild(link);
-      } catch { /* noop */ }
+    const preload = () => {
+      if (urlRef.current || window.location.pathname === '/book') return;
+      const u = bookingUrl({ location: 'preload_modal', embed: true });
+      urlRef.current = u;
+      loadedRef.current = false;
+      setUrl(u);
+      setMounted(true);
     };
-    const id = idle ? idle(run, { timeout: 5000 }) : window.setTimeout(run, 3000);
+    const intent = (e: Event) => {
+      const t = e.target as Element | null;
+      if (!t?.closest) return;
+      const a = t.closest('a') as HTMLAnchorElement | null;
+      if (a && isBookingUrl(a.href) && !a.closest('[data-no-modal]')) { preload(); return; }
+      const btn = t.closest('button, [role="button"]');
+      if (btn && /book|call/i.test(btn.textContent || '')) preload();
+    };
+    document.addEventListener('pointerover', intent, { passive: true });
+    document.addEventListener('touchstart', intent, { passive: true });
+    document.addEventListener('focusin', intent);
+    let id: number | undefined;
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const start = () => { id = window.setTimeout(preload, 3500); };
+      if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+    }
+    // Warm the connection to Cal.com right away (cheap: DNS + TLS only).
+    try {
+      const host = new URL(BOOK_CALL_URL).origin;
+      const l = document.createElement('link'); l.rel = 'preconnect'; l.href = host; document.head.appendChild(l);
+    } catch { /* noop */ }
     return () => {
-      if (idle) (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id as number);
-      else window.clearTimeout(id as number);
+      document.removeEventListener('pointerover', intent);
+      document.removeEventListener('touchstart', intent);
+      document.removeEventListener('focusin', intent);
+      if (id) window.clearTimeout(id);
     };
   }, []);
 
@@ -206,7 +232,6 @@ export default function BookCallModal() {
         style={{
           width: 'min(1040px, 100%)',
           maxHeight: 'min(94vh, 860px)',
-          height: '100%',
           background: '#F2EEE7',
           borderRadius: '24px',
           overflow: 'hidden',
@@ -246,7 +271,7 @@ export default function BookCallModal() {
           >×</button>
         </header>
 
-        <div style={{ flex: 1, minHeight: 0, background: '#F2EEE7', position: 'relative', overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch' }}>
+        <div style={{ flex: '1 1 auto', minHeight: 0, background: '#F2EEE7', position: 'relative', overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch' }}>
           {!loaded && (
             <div role="status" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px', padding: '24px', textAlign: 'center', background: '#F2EEE7', zIndex: 1 }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '50%', border: '3px solid rgba(12,12,11,0.1)', borderTop: '3px solid #E8541A', animation: 'bcm-spin 0.8s linear infinite' }} />
@@ -270,12 +295,13 @@ export default function BookCallModal() {
             title="Book a call · EchoPulse"
             src={url ? toInlineEmbed(url) : undefined}
             onLoad={() => {
-              if (!loaded) track('book_call_calendar_loaded', { seconds: Math.round((Date.now() - openedAt.current) / 1000) });
+              // Preloaded before any open: report 0 seconds of waiting.
+              if (!loaded) track('book_call_calendar_loaded', { seconds: openedAt.current ? Math.max(0, Math.round((Date.now() - openedAt.current) / 1000)) : 0 });
               loadedRef.current = true;
               setLoaded(true);
             }}
             scrolling={frameHeight ? 'no' : undefined}
-            style={{ width: '100%', height: frameHeight ? `${frameHeight}px` : '100%', minHeight: '100%', border: 0, display: 'block', colorScheme: 'light', opacity: loaded ? 1 : 0, transition: 'opacity 0.3s ease' }}
+            style={{ width: '100%', height: frameHeight ? `${frameHeight}px` : '600px', border: 0, display: 'block', colorScheme: 'light', opacity: loaded ? 1 : 0, transition: 'opacity 0.3s ease' }}
             allow="autoplay; fullscreen; clipboard-write"
             loading="eager"
           />
