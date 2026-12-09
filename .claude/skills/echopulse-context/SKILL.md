@@ -27,7 +27,7 @@ Last updated: 4 December 2026 (prices last changed 4 December 2026).
 | Step | What it is | Link |
 |---|---|---|
 | Free 15-minute call | 15 minutes with Lakshya. You get the first three things to fix on your site and posts, whether or not you hire us. | https://echopulse.media/book (Cal: https://cal.com/lakshya-soni-jvwfee/meeting-with-echopulse-team) |
-| 2 free edits | Send footage you already have, get 2 edited short videos back within 48 hours. No card, no call. You keep the files. | https://echopulse.media/free-edits |
+| 2 free edits | Send footage you already have, get 2 edited short videos back within 48 hours. Free, no call needed. You keep the files. | https://echopulse.media/free-edits |
 | Pilot, $299 | One-off, 14 days of real work before any monthly plan. | https://echopulse.media/pilot |
 
 ## Plans and prices (USD, same worldwide)
@@ -113,7 +113,7 @@ These two live in `lib/pricing.ts` as `CHANNEL` and `COURSE_SPRINT`, outside the
 Bigger scopes (podcast or YouTube at volume, launches, software builds) are scoped in writing on a call. No published price. Link https://echopulse.media/book.
 
 ### Terms
-- No card to book a call.
+- Booking the free call costs nothing. (Never write "no card" in copy.)
 - Monthly plans: month to month, 14 days notice to cancel (keep this wording on /pricing and /terms only; never put notice periods in blog posts).
 - Terms: https://echopulse.media/terms
 
