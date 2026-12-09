@@ -24,7 +24,7 @@ export interface NicheIndexEntry {
 
 export const NICHE_INDEX: NicheIndexEntry[] = [
   { icp: 'real-estate', service: 'video-editing', h1: 'Video editing for real estate agents' },
-  { icp: 'real-estate', service: 'websites-funnels', h1: 'Websites and lead pages for real estate agents' },
+  { icp: 'real-estate', service: 'websites-funnels', h1: 'Websites for real estate agents' },
   { icp: 'real-estate', service: 'ad-creatives', h1: 'Ad creatives for real estate agents' },
   { icp: 'coaches', service: 'video-editing', h1: 'Video editing for coaches' },
   // A static route (app/coaches/course-video-editing), not a NICHE_PAGES entry.
@@ -35,9 +35,9 @@ export const NICHE_INDEX: NicheIndexEntry[] = [
   { icp: 'founders', service: 'personal-branding', h1: 'Personal branding for founders' },
   { icp: 'founders', service: 'video-editing', h1: 'Video editing for founders' },
   { icp: 'dtc', service: 'ad-creatives', h1: 'Ad creatives for DTC brands' },
-  { icp: 'dtc', service: 'video-editing', h1: 'Video editing for DTC and e-commerce brands' },
+  { icp: 'dtc', service: 'video-editing', h1: 'Video editing for DTC brands' },
   { icp: 'business-owners', service: 'video-editing', h1: 'Video editing for business owners' },
-  { icp: 'business-owners', service: 'websites-funnels', h1: 'Websites and funnels for business owners' },
+  { icp: 'business-owners', service: 'websites-funnels', h1: 'Websites for business owners' },
 ];
 
 export function nicheH1(icp: string, service: string): string {

@@ -306,7 +306,7 @@ export const services: ServiceData[] = [
       role: 'Founder, EchoPulse',
     },
     faq: [
-      { q: 'What platforms do you produce ads for?', a: 'Meta (Facebook + Instagram), TikTok, Google Display, LinkedIn, and Pinterest. Each ad is exported in the right specs and aspect ratios for the target platform.' },
+      { q: 'What platforms do you produce ads for?', a: 'Meta (Facebook and Instagram), TikTok, YouTube and Google. Each ad is exported in the right specs and aspect ratios for the target platform.' },
       { q: 'Do I need to send you raw footage?', a: 'For video ads, yes. Though we can also use stock footage or existing UGC if you have it. For static and motion graphic ads, we work from your existing brand assets.' },
       // Replaces the two entries removed here in Sept 2026. Both restated the
       // "Our Promise" grid on the same page word for word (unlimited

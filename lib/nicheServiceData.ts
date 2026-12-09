@@ -1,6 +1,6 @@
 import type { IcpKey } from './videos';
 import { nicheH1, type NicheServiceSlug } from './nicheIndex';
-import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH, FULL_SYSTEM, PROMISES, type Plan } from './pricing';
+import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH, FULL_SYSTEM, COURSE_SPRINT, PROMISES, type Plan } from './pricing';
 
 /**
  * Niche-plus-service landing pages: /[icp]/[service].
@@ -139,9 +139,9 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'real estate agents',
     serviceName: 'Video editing',
     metaTitle: 'Video Editing for Real Estate Agents',
-    metaDescription: `Listing reels, agent clips and market updates cut from your phone footage in 48 hours. The first 2 edits are free, then ${PRES_P} a month for 8 to 9 videos.`,
-    capsule: `EchoPulse edits a real estate agent's phone footage into listing reels, agent talking-head clips and market update shorts, each back within ${T48}. The first 2 edits are free. After that, Presence Engine is ${PRES_P} a month for 8 to 9 videos, and the ${PILOT_P} Pilot is a 14-day trial first if you want one.`,
-    getHeading: 'What you get back from a listing shoot',
+    metaDescription: `Video editing for real estate agents: listing tour reels, agent clips and market updates cut from phone footage in 48 hours. 2 free edits, then ${PRES_P} a month.`,
+    capsule: `EchoPulse Media edits a real estate agent's phone footage into listing tour reels, agent intro clips and market update shorts, each back within ${T48} and ready to post. The first 2 edits are free, the ${PILOT_P} Pilot is a 14-day trial with 6 edits, and Presence Engine is ${PRES_P} a month for 8 to 9 videos. You work with the founder, Lakshya Soni, directly, and every edit is redone until you would post it under your own name.`,
+    getHeading: `What does video editing for real estate agents include?`,
     deliverables: [
       {
         title: 'Listing tour reels',
@@ -205,23 +205,23 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'Do I have to film the listing myself?',
-        a: 'You or a videographer you hire. With a phone and a steady hand, shoot the walkthrough from the shot list we send. We do the edit, captions, music and exports.',
+        q: `Do real estate agents have to film their own listing videos?`,
+        a: `Yes, you or a videographer you hire films it, and EchoPulse does the edit. With a phone and a steady hand, shoot the walkthrough from the shot list we send, and we handle the cut, captions, music and exports.`,
       },
       {
-        q: 'How much does video editing cost for a real estate agent?',
-        a: `The first 2 edits are free. The Pilot is ${PILOT_P} once, for 14 days. Presence Engine is ${PRES_P} a month for 8 to 9 videos, month-to-month. Our guide to real estate video editing cost lists what other editors charge per video.`,
+        q: `How much does video editing cost for a real estate agent?`,
+        a: `The first 2 edits are free, the Pilot is ${PILOT_P} once for 14 days, and Presence Engine is ${PRES_P} a month for 8 to 9 videos, month-to-month. Our guide to real estate video editing cost lists what other editors charge per video.`,
       },
       {
-        q: 'How fast do I get a listing reel back?',
+        q: `How fast does EchoPulse edit a real estate listing reel?`,
         a: `Within ${T48} for short-form edits. If the listing goes live on a Saturday, say so when you send the footage and we will tell you whether 24 hours is possible that week. A rush adds 30 percent.`,
       },
       {
-        q: 'What file formats do you deliver?',
+        q: `What formats do real estate listing videos come back in?`,
         a: 'Vertical for Instagram Reels, TikTok and YouTube Shorts, horizontal for YouTube and your site, and MP4s sized for MLS and portal uploads. Portals differ on limits, so name yours at the start.',
       },
       {
-        q: 'How much of my time does this take?',
+        q: `How much time does listing video editing take an agent each month?`,
         a: 'About 2 to 3 hours a month after onboarding. You film on walkthroughs you already do, we send a short shot list, and the rest is approving edits in batches.',
       },
     ],
@@ -231,6 +231,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'listing-video-shot-list-room-by-room', title: 'Listing Video Shot List: 42 Shots, Room by Room' },
       { slug: 'real-estate-video-specs-mls-zillow-instagram', title: 'Real Estate Video Specs for MLS, Zillow and Instagram' },
     ],
+    extraLinks: [{ href: '/free-edits', label: `Get 2 free edits of a listing tour` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -241,11 +242,10 @@ const RAW_PAGES: NichePageRaw[] = [
     service: 'websites-funnels',
     buyer: 'real estate agents',
     serviceName: 'Websites and funnels',
-    metaTitle: 'Real Estate Agent Websites and Lead Pages',
-    metaDescription:
-      'Agent websites, listing pages and lead pages with copy written by a person. Landing pages take 1 to 2 weeks, brand sites 3 to 4. Start with 2 free video edits.',
-    capsule: `EchoPulse builds agent websites, listing pages and lead pages that book showings, with the copy written by a person. A landing page takes 1 to 2 weeks and a brand site 3 to 4. The first 2 video edits are free, back within ${T48}, and Presence Engine at ${PRES_P} a month includes a free website tune-up in month one.`,
-    getHeading: 'What gets built for an agent',
+    metaTitle: `Websites for Real Estate Agents`,
+    metaDescription: `Websites for real estate agents: agent sites, listing pages and lead pages written by a person, with one way to book. Landing pages in 1 to 2 weeks.`,
+    capsule: `EchoPulse Media builds websites, listing pages and lead pages for real estate agents, written by a person, so a buyer or seller can book a showing or a call in one step. A landing page takes 1 to 2 weeks and a brand site 3 to 4, at a fixed price agreed in writing on a call. Presence Engine at ${PRES_P} a month includes a free website tune-up in month one, and on the free 15-minute call Lakshya Soni, the founder, names the first three things to fix on your current site.`,
+    getHeading: `What does a real estate agent website include?`,
     deliverables: [
       {
         title: 'An agent site about you',
@@ -295,7 +295,7 @@ const RAW_PAGES: NichePageRaw[] = [
     },
     ladderNote: 'A stand-alone site is quoted on a call. The plans above suit agents who also want video and posts every month.',
     proof: {
-      heading: 'What we can and cannot show',
+      heading: 'Proof: the site rebuilds we can show',
       paragraphs: [
         'EchoPulse has no published agent-site result, so none appears here. The founder, Lakshya Soni, edited listing tours for more than 200 Canadian agents at a previous company. That was video, not websites, and those agents were that company\'s clients, not ours.',
         'There are two published site rebuilds, neither for an agent. MagicBNB, a software company, put its new site live on 5 May 2026. On 4 May it earned 13 Google impressions and on 5 May, 209. Daily impressions averaged 5.8 in April and 4,803 in early November, but that covers 227 articles and ads too, so the site alone does not explain it. Working With God, an executive coaching practice, moved off a shared GoDaddy site to its own, and its monthly platform bill went from $50 to $60 down to $0 for a one-time $599. No traffic result is claimed for it.',
@@ -315,23 +315,23 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'How long does an agent website take?',
+        q: `How long does it take to build a real estate agent website?`,
         a: 'A landing page takes 1 to 2 weeks and a brand website 3 to 4. A custom Next.js build takes 4 to 6. The scope and the date go in writing before you pay.',
       },
       {
-        q: 'Do you write the copy?',
+        q: `Does EchoPulse write the copy for an agent website?`,
         a: 'Yes. A person writes every page, and the design is built around that copy. We do not design around placeholder text.',
       },
       {
-        q: 'Who owns the site?',
+        q: `Who owns a real estate website EchoPulse builds?`,
         a: 'You do. The domain is always yours, and the code is yours once paid.',
       },
       {
-        q: 'What does a real estate agent website cost?',
-        a: `A stand-alone build is quoted on a call, with a fixed price in writing. Presence Engine at ${PRES_P} a month includes a free website tune-up in month one, and Growth at ${GROW_P} a month rebuilds the site in month one. Our agent website cost guide lists 10 prices from other providers.`,
+        q: `How much does a real estate agent website cost?`,
+        a: `A stand-alone agent website is quoted on a call, with a fixed price in writing before you pay. Presence Engine at ${PRES_P} a month includes a free website tune-up in month one, and Growth at ${GROW_P} a month rebuilds the site in month one. Our agent website cost guide lists 10 prices from other providers.`,
       },
       {
-        q: 'Can you redo the site I have now?',
+        q: `Can EchoPulse redesign the agent website I already have?`,
         a: 'Yes. We check what is producing enquiries first, keep that and replace the rest.',
       },
     ],
@@ -340,6 +340,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'real-estate-marketing-budget-2026', title: 'Real Estate Marketing Budget: What Agents Actually Spend in 2026' },
       { slug: 'google-business-profile-setup-checklist', title: 'Google Business Profile Setup Checklist (Official Rules)' },
     ],
+    extraLinks: [{ href: '/free-audit', label: `Get a free audit of your site and what Google and ChatGPT say about you` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -351,9 +352,9 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'real estate agents',
     serviceName: 'Ad creatives',
     metaTitle: 'Ad Creatives for Real Estate Agents',
-    metaDescription: `Meta and Instagram listing ads cut from your reels, with a hook in the first 2 seconds. 6 a month on Growth, back in 48 hours. Start with 2 free edits.`,
-    capsule: `EchoPulse cuts an agent's listing reels into Meta and Instagram ads with a hook in the first two seconds and one call to action. Growth at ${GROW_P} a month includes 6 ad creatives, 4 static and 2 video, each back within ${T48}. The first 2 edits are free, and Presence Engine at ${PRES_P} a month gives you 8 to 9 edited videos you can run as ads yourself.`,
-    getHeading: 'What an agent gets for ads',
+    metaDescription: `Ad creatives for real estate agents: Meta, TikTok, YouTube and Google ads cut from listing tours and photos. 6 a month on Growth. Start with 2 free edits.`,
+    capsule: `EchoPulse Media turns a real estate agent's listing tours and photos into Meta, TikTok, YouTube and Google ads with one clear call to action, such as booking a showing. Each video ad opens on a hook in the first two seconds. Growth at ${GROW_P} a month includes 6 ad creatives a month when you run ads, 4 static and 2 video, and video ads follow the ${T48} turnaround on short-form edits. You or your media buyer run the account, and you can test the editing first with 2 free edits of a listing tour.`,
+    getHeading: `What do real estate ad creatives include?`,
     deliverables: [
       {
         title: 'Video ads from listing footage',
@@ -399,7 +400,7 @@ const RAW_PAGES: NichePageRaw[] = [
     },
     ladderNote: 'Static ads are only in Growth. Below that, your ads are video.',
     proof: {
-      heading: 'What we can and cannot show',
+      heading: 'Why there is no cost-per-lead figure here',
       paragraphs: [
         'EchoPulse has no ad results for agents, so there is no cost-per-lead figure on this page.',
         'The founder, Lakshya Soni, cut listing tours, agent brand videos and UGC-style ads for more than 200 Canadian agents at a previous company. Those were that company\'s clients, not ours.',
@@ -417,24 +418,24 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'Which platforms do you make ads for?',
-        a: 'Meta (Facebook and Instagram), TikTok, Google Display, LinkedIn and Pinterest, each exported in the right specs and ratios. Most agents start with Meta.',
+        q: `Which platforms are real estate ad creatives made for?`,
+        a: `Meta (Facebook and Instagram), TikTok, YouTube and Google, each exported in the specs and ratios that platform asks for. Most agents start with Meta.`,
       },
       {
-        q: 'Do you run my ads?',
+        q: `Does EchoPulse run a real estate agent's ad account?`,
         a: 'No. We make the creative and work from the numbers you share. The ad account, the budget and the targeting stay with you or your media buyer.',
       },
       {
-        q: 'How many ads do I get, and is that enough?',
+        q: `How many ad creatives does a real estate agent get a month?`,
         a: 'Growth includes 6 a month, 4 static and 2 video. Performance campaigns often run 15 to 25 live variants, so 6 will not match that. For one listing campaign at a time it is a workable batch.',
       },
       {
-        q: 'Can I get ad creative without Growth?',
-        a: `Not as a separate line. Presence Engine at ${PRES_P} a month gives you 8 to 9 edited videos to upload as video ads yourself. Static ads come with Growth at ${GROW_P} a month.`,
+        q: `How much do real estate ad creatives cost?`,
+        a: `Ad creatives come with Growth at ${GROW_P} a month: 6 a month when you run ads, 4 static and 2 video. There is no separate ad line below that. Presence Engine at ${PRES_P} a month gives you 8 to 9 edited videos you can upload as video ads yourself, and the first 2 edits are free.`,
       },
       {
-        q: 'How fast does each ad come back?',
-        a: `Within ${T48} per ad. The monthly kickoff picks the angles first, so the batch is not waiting on a brief.`,
+        q: `How fast are real estate video ads edited?`,
+        a: `Video ads follow the ${T48} turnaround on short-form edits. The monthly kickoff picks the angles first, so the batch is not waiting on a brief.`,
       },
     ],
     posts: [
@@ -443,6 +444,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'fair-housing-words-to-avoid-listing-videos', title: 'Fair Housing Words to Avoid in Listing Videos' },
       { slug: 'real-estate-marketing-budget-2026', title: 'Real Estate Marketing Budget: What Agents Actually Spend in 2026' },
     ],
+    extraLinks: [{ href: '/free-edits', label: `Get 2 free edits of a listing tour` }, { href: '/compare/ad-creative-agencies', label: `How ad creative agencies compare` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -454,9 +456,9 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'coaches',
     serviceName: 'Video editing',
     metaTitle: 'Video Editing for Coaches: Clips, Reels and Podcasts',
-    metaDescription: `Clips and Reels from your sessions and workshops, and podcast episodes with highlight clips, in 48 hours. 2 free edits, then ${PRES_P} a month.`,
-    capsule: `Coaches and course creators send EchoPulse a recorded session, workshop or podcast episode and get captioned clips or a finished edit back within ${T48}. The first 2 edits are free. After that, Presence Engine is ${PRES_P} a month for 8 to 9 short-form videos, and the ${PILOT_P} Pilot is a 14-day trial first.`,
-    getHeading: 'What a coach gets back',
+    metaDescription: `Video editing for coaches: workshop clips, session Reels and podcast episodes with highlight clips, back in 48 hours. 2 free edits, then ${PRES_P} a month.`,
+    capsule: `EchoPulse Media turns a coach's sessions, workshops and podcast episodes into captioned Reels, Shorts and TikToks within ${T48}, so the teaching you already do gets seen. The first 2 edits are free, the ${PILOT_P} Pilot is a 14-day trial with 6 edits, and Presence Engine is ${PRES_P} a month for 8 to 9 short-form videos. You work with the founder, Lakshya Soni, directly, and course builds are the fixed-price Course Sprint.`,
+    getHeading: `What does video editing for coaches include?`,
     deliverables: [
       {
         title: 'Clips from sessions and workshops',
@@ -505,7 +507,7 @@ const RAW_PAGES: NichePageRaw[] = [
       custom: 'Webinar replays and masterclass cuts at volume, with a written scope and fixed price before you pay. Courses are the fixed-price Course Sprint on the course video editing page.',
     },
     proof: {
-      heading: 'What the free sample is for',
+      heading: 'How to judge the editing before you pay',
       paragraphs: [
         `EchoPulse has no coach case study and no client list, so there are no enrolment numbers here. Results depend on the offer and the audience, and we have no number we could attach a name to.`,
         'The clips below are podcast and talking-head edits from our work. Send two of your own and compare them with what you post now.',
@@ -521,16 +523,24 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'How many clips come from one podcast episode?',
+        q: `How much does video editing cost for coaches?`,
+        a: `The first 2 edits are free, the ${PILOT_P} Pilot is a 14-day trial with 6 short-form edits, and Presence Engine is ${PRES_P} a month for 8 to 9 short-form videos, month-to-month. Editing a whole course is the Course Sprint at ${COURSE_SPRINT.priceLabel} fixed, on the course video editing page.`,
+      },
+      {
+        q: `How many clips does a coach get from one podcast episode?`,
         a: 'A full episode edit includes 8 to 12 short highlight clips. On Presence Engine you also get up to 5 extra clips a month cut free from footage you already have.',
       },
       {
-        q: 'How do I send long recordings?',
+        q: `How do coaches send long workshop or session recordings?`,
         a: 'We set up a shared Google Drive or Dropbox folder. Upload the raw files with a two-line note on the goal, and we take it from there.',
       },
       {
-        q: 'I run a rolling-enrolment program, not launches. Does this fit?',
+        q: `Does video editing work for a coach with rolling enrolment, not launches?`,
         a: 'Yes. Clips and episode edits do not depend on a cart-open date, so the same plan works for a program that enrols all year.',
+      },
+      {
+        q: `Can a coach use recorded client calls in short videos?`,
+        a: `Only with the client's permission. Most coaches start with workshops, group sessions or podcast episodes they own, and send a client call only once that client has agreed.`,
       },
     ],
     posts: [
@@ -538,6 +548,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'course-editor-handoff-brief-template', title: 'Course Editor Handoff Brief: A Fill-In Template' },
       { slug: 'how-to-film-an-online-course-at-home', title: 'How to Film an Online Course at Home Without a Studio' },
     ],
+    extraLinks: [{ href: '/free-edits', label: `Get 2 free edits from a session or episode` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -549,9 +560,9 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'coaches',
     serviceName: 'LinkedIn ghostwriting',
     metaTitle: 'LinkedIn Ghostwriting for Coaches',
-    metaDescription: `LinkedIn posts and carousels in your voice, written from a recorded interview. You approve every post. Drafts in 48 hours, from a ${PILOT_P} Pilot.`,
-    capsule: `EchoPulse writes LinkedIn posts and carousels for coaches from a recorded onboarding interview, with each draft back within ${T48} and nothing posted until you approve it. Presence Engine is ${PRES_P} a month for 8 photo or carousel posts, and the ${PILOT_P} Pilot lets you test the writing first with 2 posts. The 2 free edits are for video, not writing.`,
-    getHeading: 'What a coach gets written',
+    metaDescription: `LinkedIn ghostwriting for coaches: posts and carousels in your voice, written from a recorded interview. You approve every post. Test it with the ${PILOT_P} Pilot.`,
+    capsule: `EchoPulse Media writes LinkedIn posts and carousels for coaches in their own voice, built from a recorded interview, so your feed sounds like your discovery calls. The ${PILOT_P} Pilot tests the writing with 2 posts, Presence Engine is ${PRES_P} a month for 8 photo or carousel posts, and Growth is ${GROW_P} a month for 20 social posts. You work with the founder, Lakshya Soni, directly, and nothing goes out until you approve it.`,
+    getHeading: `What does LinkedIn ghostwriting for coaches include?`,
     deliverables: [
       {
         title: 'Authority posts in your voice',
@@ -596,7 +607,7 @@ const RAW_PAGES: NichePageRaw[] = [
       custom: 'A higher volume of posts alongside long-form, podcast or course work, with a written scope and fixed price before you pay.',
     },
     proof: {
-      heading: 'What we can and cannot show',
+      heading: 'Why there are no coach LinkedIn results here',
       paragraphs: [
         'EchoPulse has no published LinkedIn result for a coach, and this page has no client quotes or logos.',
         'The only case study is MagicBNB, a software company, where LinkedIn is one workstream next to a site rebuild, 227 articles and ads. It prints no LinkedIn figures, so it cannot tell you what posts alone would do for a coach.',
@@ -612,23 +623,23 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'Will the posts sound like me?',
-        a: 'They are built from a recorded interview about your offer, your clients and how you already talk about your work, then checked by a human editor against that brief. You approve each draft, and revisions run until you are satisfied.',
+        q: `Will LinkedIn posts from a ghostwriter sound like the coach?`,
+        a: `Yes, because they are built from a recorded interview about your offer, your clients and how you already talk about your work. A human editor checks each draft against that brief, you approve every draft, and revisions run until you are satisfied.`,
       },
       {
-        q: 'How many posts do I get?',
-        a: `The ${PILOT_P} Pilot has 2 posts or carousels. Presence Engine at ${PRES_P} a month has 8 photo or carousel posts. Growth at ${GROW_P} a month has 20 social posts.`,
+        q: `How much does LinkedIn ghostwriting cost for coaches?`,
+        a: `The ${PILOT_P} Pilot includes 2 posts or carousels, Presence Engine is ${PRES_P} a month for 8 photo or carousel posts, and Growth is ${GROW_P} a month for 20 social posts. Our LinkedIn ghostwriting pricing guide shows what other writers charge.`,
       },
       {
-        q: 'Do you use AI to write them?',
-        a: 'AI helps with research, transcription and first-pass outlines. A person writes and reviews the final voice of every post against your brief. We do not sell AI-generated content as finished work.',
+        q: `Does EchoPulse use AI to write coaches' LinkedIn posts?`,
+        a: `Not for the finished post. AI helps with research, transcription and first-pass outlines, and a person writes and reviews the final voice of every post against your brief. We do not sell AI-generated content as finished work.`,
       },
       {
-        q: 'Will you reply to comments and DMs for me?',
+        q: `Does a LinkedIn ghostwriter reply to comments and DMs for the coach?`,
         a: 'No. We write posts and do not reply as you. DM flows are a separate automations service, and personal replies to clients stay with you.',
       },
       {
-        q: 'How is this different from a cheap writer or an AI tool?',
+        q: `How is EchoPulse different from a cheap LinkedIn writer or an AI tool?`,
         a: 'A cheap writer works from a template. We work from a brief built from your own words. Our guide to AI LinkedIn tools against a ghostwriter compares what each costs.',
       },
     ],
@@ -638,6 +649,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'content-ideas-for-coaches-not-quotes', title: '20 Content Ideas for Coaches That Are Not Quotes' },
       { slug: 'ai-linkedin-tools-vs-ghostwriter-cost', title: 'AI LinkedIn Tools vs a Ghostwriter: 2026 Cost Compared' },
     ],
+    extraLinks: [{ href: '/pilot', label: `The ${PILOT_P} Pilot in detail` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -649,10 +661,9 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'coaches',
     serviceName: 'Websites and funnels',
     metaTitle: 'Websites and Funnels for Coaches',
-    metaDescription:
-      'A lead magnet, opt-in page and booking or sales page that feed Kajabi, Teachable or Skool, with copy by a person. A funnel takes 1 to 2 weeks.',
-    capsule: `A coach's content needs somewhere to send people, and EchoPulse builds it: a lead magnet, an opt-in page and a booking or sales page that feed the platform you already use, with the copy written by a person. A funnel takes 1 to 2 weeks. The first 2 video edits are free, back within ${T48}, and Presence Engine at ${PRES_P} a month includes a free website tune-up in month one.`,
-    getHeading: 'What a coach gets built',
+    metaDescription: `Websites and funnels for coaches: lead magnet, opt-in and booking pages that feed Kajabi, Teachable or Skool, with copy by a person. Live in 1 to 2 weeks.`,
+    capsule: `EchoPulse Media builds a coach's lead magnet, opt-in page and booking or sales page, connected to the platform you already use, so people who watch your clips join your email list. A funnel takes 1 to 2 weeks, with the scope and a fixed price in writing before you pay. Presence Engine at ${PRES_P} a month includes a free website tune-up in month one, and Growth at ${GROW_P} a month rebuilds the funnel and site in month one.`,
+    getHeading: `What does a coaching website and funnel include?`,
     deliverables: [
       {
         title: 'A lead magnet funnel',
@@ -699,7 +710,7 @@ const RAW_PAGES: NichePageRaw[] = [
     },
     ladderNote: 'The email nurture that runs after the opt-in is our automations service, separate from this page.',
     proof: {
-      heading: 'What we can and cannot show',
+      heading: 'The closest published builds',
       paragraphs: [
         'EchoPulse has no published coach funnel result, so there is no opt-in rate here.',
         'The closest published build is Working With God, an executive coaching practice. Its site was split off a shared GoDaddy site into its own, and the monthly platform bill went from $50 to $60 down to $0 for a one-time $599. No traffic or conversion result is claimed, because no baseline carried over.',
@@ -718,23 +729,23 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'I already use Kajabi, Teachable or Skool. Do you replace it?',
+        q: `Does EchoPulse replace Kajabi, Teachable or Skool for coaches?`,
         a: 'No. We build the lead magnet, opt-in and booking or sales pages that feed the platform you already run on, whether it holds a cohort, an ongoing program or a membership.',
       },
       {
-        q: 'Do you write the page copy?',
+        q: `Does EchoPulse write the copy for a coaching funnel?`,
         a: 'Yes. A person writes every page alongside the design. You never get a designed page with placeholder text.',
       },
       {
-        q: 'How long does a funnel take?',
+        q: `How long does a coaching funnel take to build?`,
         a: 'A funnel or landing page takes 1 to 2 weeks and a full brand website 3 to 4. The date goes in writing before you pay.',
       },
       {
-        q: 'What does a coaching website and funnel cost?',
+        q: `How much does a coaching website and funnel cost?`,
         a: `A stand-alone build is quoted on a call, with a fixed price in writing. Presence Engine at ${PRES_P} a month includes a free website tune-up in month one. Our guide to coaching website cost lists what other providers charge.`,
       },
       {
-        q: 'Who owns the pages?',
+        q: `Who owns a coaching funnel EchoPulse builds?`,
         a: 'You do. The domain is always yours, and the code is yours once paid.',
       },
     ],
@@ -744,6 +755,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'mistakes-coaches-make-with-their-website-2026', title: '8 Mistakes Coaches Make With Their Website in 2026' },
       { slug: 'every-sales-funnel-explained-2026-coaching-edition', title: 'Sales Funnels for Coaches: How to Pick the Right One' },
     ],
+    extraLinks: [{ href: '/free-audit', label: `Get a free audit of your site and what Google and ChatGPT say about you` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -755,9 +767,9 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'founders',
     serviceName: 'LinkedIn ghostwriting',
     metaTitle: 'LinkedIn Ghostwriting for Founders',
-    metaDescription: `LinkedIn posts and carousels for SaaS, agency and consulting founders, written from a recorded voice interview. You approve each draft. From a ${PILOT_P} Pilot.`,
-    capsule: `EchoPulse writes a founder's LinkedIn posts and carousels from a recorded voice interview and a brand brief every writer reads, with each draft back within ${T48} and nothing posted until you approve it. Presence Engine is ${PRES_P} a month for 8 photo or carousel posts, and Growth is ${GROW_P} a month for 20 social posts. The 2 free edits are video, so to test the writing start with the ${PILOT_P} Pilot, which includes 2 posts.`,
-    getHeading: 'What a founder gets written',
+    metaDescription: `LinkedIn ghostwriting for founders: posts and carousels from a recorded voice interview, approved by you. ${PILOT_P} Pilot, then ${PRES_P} a month for 8 posts.`,
+    capsule: `EchoPulse Media writes a founder's LinkedIn posts and carousels from a recorded voice interview, so the buyers, candidates and investors who look you up find a person with a view. The ${PILOT_P} Pilot tests the writing with 2 posts, Presence Engine is ${PRES_P} a month for 8 photo or carousel posts, and Growth is ${GROW_P} a month for 20 social posts. You work with the founder, Lakshya Soni, directly, and nothing goes out until you approve it.`,
+    getHeading: `What does LinkedIn ghostwriting for founders include?`,
     deliverables: [
       {
         title: 'Posts in your voice',
@@ -802,7 +814,7 @@ const RAW_PAGES: NichePageRaw[] = [
       custom: 'Higher volume, podcast or YouTube editing at scale, or a site or app build alongside, scoped in writing with a fixed price.',
     },
     proof: {
-      heading: 'What we can and cannot show',
+      heading: 'What the MagicBNB numbers show, and what they do not',
       paragraphs: [
         'EchoPulse runs marketing for MagicBNB, a software company, including the founder brand on Instagram and LinkedIn. Its published result is Google search impressions, which averaged 5.8 a day in April 2026 and 4,803 in the first 16 days of November.',
         'That comes from the whole system, 227 articles and a rebuilt site included. The case study prints no LinkedIn numbers, so we claim none, and it lists what is still not working.',
@@ -817,23 +829,27 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'Will the posts sound like me and not a generic ghostwriter?',
-        a: 'They start from a recorded voice interview that pulls out your words, opinions and hot takes. Every writer reads the brief built from it before a draft. If the first batch does not sound like you, we redo it at no charge.',
+        q: `How much does LinkedIn ghostwriting cost for founders?`,
+        a: `The ${PILOT_P} Pilot includes 2 posts or carousels over 14 days, Presence Engine is ${PRES_P} a month for 8 photo or carousel posts, and Growth is ${GROW_P} a month for 20 social posts plus 12 SEO blogs. Our LinkedIn ghostwriting pricing guide lists what other writers charge.`,
       },
       {
-        q: 'How much of my time does it take?',
+        q: `Will a LinkedIn ghostwriter make a founder's posts sound like them?`,
+        a: `Yes, because every post starts from a recorded voice interview that pulls out your words, opinions and hot takes. Every writer reads the brief built from it before a draft, and if the first batch does not sound like you, we redo it at no charge.`,
+      },
+      {
+        q: `How much time does LinkedIn ghostwriting take a founder each month?`,
         a: 'Plan on 2 to 3 hours a month after onboarding. That is the weekly call, batched approvals, and raw footage if you add video.',
       },
       {
-        q: 'Is the writing done by AI?',
-        a: 'AI helps with research, transcription and first-pass outlines. A person writes and reviews the final voice of every post against your brief. We do not sell AI-generated content as finished work.',
+        q: `Is founder LinkedIn ghostwriting done by AI?`,
+        a: `No, a person writes it. AI helps with research, transcription and first-pass outlines, and a person writes and reviews the final voice of every post against your brief. We do not sell AI-generated content as finished work.`,
       },
       {
-        q: 'I already have a freelancer. Can I add you for one channel?',
+        q: `Can a founder add EchoPulse next to an existing freelancer?`,
         a: 'Yes. Hand us the channel that eats the most time, such as LinkedIn or video, and expand once you have seen the work. You do not have to drop anyone to start.',
       },
       {
-        q: 'Am I locked in?',
+        q: `Is founder LinkedIn ghostwriting a long contract?`,
         a: `No. After the ${PILOT_P} Pilot, plans are month-to-month and you cancel with 14 days notice.`,
       },
     ],
@@ -843,6 +859,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'personal-branding-agency-vs-ghostwriter', title: 'Personal Branding Agency vs Ghostwriter: Which to Hire' },
       { slug: 'linkedin-personal-profile-vs-company-page-2026', title: 'LinkedIn Personal Profile vs Company Page: Profiles Win' },
     ],
+    extraLinks: [{ href: '/pilot', label: `The ${PILOT_P} Pilot in detail` }, { href: '/services/personal-branding', label: `Personal branding for founders` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -857,8 +874,8 @@ const RAW_PAGES: NichePageRaw[] = [
     serviceName: 'Personal branding',
     metaTitle: 'Personal Branding for Founders',
     metaDescription: `Personal branding for founders: LinkedIn posts, short videos and a tuned website, run by Lakshya Soni. Free 2-edit sample, ${PILOT_P} Pilot, from ${PRES_P} a month.`,
-    capsule: `EchoPulse builds a founder's personal brand by writing LinkedIn posts and carousels from a recorded interview and editing short videos from footage you already have. Lakshya Soni, the founder, runs it with Shaurya on design and a small delivery team. Start with a free sample of 2 edits, then the ${PILOT_P} Pilot (14 days), ${PRES_P} a month for Presence Engine, or ${GROW_P} a month for Growth. Plans are month-to-month.`,
-    getHeading: 'What you get',
+    capsule: `EchoPulse Media builds a founder's personal brand with LinkedIn posts written from a recorded interview, short videos edited from footage you already have, and a website that says the same thing. Lakshya Soni, the founder, runs it with Shaurya on design and a small delivery team. Start with a free sample of 2 edits, then the ${PILOT_P} Pilot (14 days), ${PRES_P} a month for Presence Engine, or ${GROW_P} a month for Growth, all month-to-month.`,
+    getHeading: `What does personal branding for founders include?`,
     deliverables: [
       {
         title: 'Posts and carousels in your voice',
@@ -908,7 +925,7 @@ const RAW_PAGES: NichePageRaw[] = [
     },
     ladderNote: 'Prices are per month and you can cancel with 14 days notice after the Pilot.',
     proof: {
-      heading: 'What we can and cannot show',
+      heading: 'Why this page shows no results',
       paragraphs: [
         'We have no personal-branding case study yet, so this page claims no results and shows no testimonials. We do not guarantee followers, leads or revenue.',
         'What you can check yourself is the free sample: send footage, get 2 edited videos back, and judge the standard before you spend anything.',
@@ -924,27 +941,27 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'What do you mean by personal branding?',
+        q: `What is personal branding for founders?`,
         a: 'Content that comes from you and reaches the people who look you up: LinkedIn posts and carousels, short videos, and a website that matches. We make it from a recorded interview and footage you already have.',
       },
       {
-        q: 'Who does the work?',
+        q: `Who does the personal branding work at EchoPulse?`,
         a: 'Lakshya Soni, the founder, leads it. Shaurya handles design. AI helps with transcription and first outlines, and a person writes and reviews the final version against your brief.',
       },
       {
-        q: 'What does it cost?',
+        q: `How much does personal branding for founders cost?`,
         a: `The sample of 2 edited videos is free. The Pilot is ${PILOT_P} for 14 days, Presence Engine is ${PRES_P} a month and Growth is ${GROW_P} a month. Bigger scopes are quoted in writing first.`,
       },
       {
-        q: 'Do I have to be on camera?',
+        q: `Does a founder have to be on camera for personal branding?`,
         a: 'No. The posts come from a voice interview. Video is optional and cut from footage you already have, such as a talk, a call or a podcast.',
       },
       {
-        q: 'Do you guarantee followers or leads?',
+        q: `Does EchoPulse guarantee followers or leads from personal branding?`,
         a: 'No. We guarantee what we control: the number of deliverables, a 48 hour turnaround on short-form edits and re-dos until you would post it under your own name.',
       },
       {
-        q: 'Am I locked in?',
+        q: `Is personal branding with EchoPulse a long contract?`,
         a: `No. After the ${PILOT_P} Pilot, plans are month-to-month and you cancel with 14 days notice.`,
       },
     ],
@@ -972,9 +989,9 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'founders',
     serviceName: 'Video editing',
     metaTitle: 'Video Editing for Founders',
-    metaDescription: `Talking-head clips, product demos and podcast highlights cut into captioned short-form video in 48 hours. 2 free edits, then ${PRES_P} a month for 8 to 9 videos.`,
-    capsule: `EchoPulse edits a founder's talking-head clips, product demos and podcast highlights into short-form video with captions, hooks, pacing and music, each back within ${T48}. The first 2 edits are free, cut from footage you already have. After that, Presence Engine is ${PRES_P} a month for 8 to 9 videos, and the ${PILOT_P} Pilot adds 6 founder edits as a 14-day trial.`,
-    getHeading: 'What a founder gets back',
+    metaDescription: `Video editing for founders: talking-head clips, product demos and podcast highlights, captioned and back in 48 hours. 2 free edits, then ${PRES_P} a month.`,
+    capsule: `EchoPulse Media edits a founder's talking-head takes, product demos and podcast appearances into captioned short videos within ${T48}, so what you already say gets seen. The first 2 edits are free, the ${PILOT_P} Pilot is a 14-day trial with 6 founder edits, and Presence Engine is ${PRES_P} a month for 8 to 9 videos. You work with the founder, Lakshya Soni, directly, and you keep every file.`,
+    getHeading: `What does video editing for founders include?`,
     deliverables: [
       {
         title: 'Talking-head clips',
@@ -1036,24 +1053,24 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'How do I send footage?',
+        q: `How does a founder send footage for editing?`,
         a: 'We set up a shared Google Drive or Dropbox folder. Upload the raw files with a two-line note on the goal and we handle the rest.',
       },
       {
-        q: 'Which formats do you deliver?',
+        q: `Which formats does founder video editing cover?`,
         a: 'Reels, TikTok, YouTube Shorts, YouTube long-form, LinkedIn video and podcast video. Each export is sized for the place it will run.',
       },
       {
-        q: 'How much of my time does it take?',
+        q: `How much time does video editing take a founder each month?`,
         a: 'Plan on 2 to 3 hours a month after onboarding. You record, we edit, and you approve in batches.',
       },
       {
-        q: 'I already work with an editor. Can you take part of it?',
+        q: `Can a founder use EchoPulse next to an existing editor?`,
         a: 'Yes. Hand us the channel that eats the most time and expand once you have seen the work. You do not have to drop anyone to start.',
       },
       {
-        q: 'What does a short-form editor cost me?',
-        a: `The first 2 edits are free. The Pilot is ${PILOT_P} once. Presence Engine is ${PRES_P} a month for 8 to 9 videos. Our guide to short-form editing cost per video shows what other editors charge.`,
+        q: `How much does video editing cost for founders?`,
+        a: `The first 2 edits are free, the Pilot is ${PILOT_P} once for 14 days, and Presence Engine is ${PRES_P} a month for 8 to 9 videos. Our guide to short-form editing cost per video shows what other editors charge.`,
       },
     ],
     posts: [
@@ -1062,6 +1079,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'short-form-video-hooks-for-founders', title: '25 Short Form Video Hooks for Founders (No Questions)' },
       { slug: 'b-roll-shot-list-talking-head-video', title: 'B-Roll Shot List for a Founder Talking Head Video' },
     ],
+    extraLinks: [{ href: '/free-edits', label: `Get 2 free edits from a talk, demo or podcast` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -1073,9 +1091,9 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'DTC brands',
     serviceName: 'Ad creatives',
     metaTitle: 'Ad Creatives for DTC and E-Commerce Brands',
-    metaDescription: `6 ad creatives a month on Growth, 4 static and 2 video, each in 48 hours, with UGC-style cuts from your creator footage. Start with 2 free edits.`,
-    capsule: `DTC brands fighting creative fatigue can get static and video ad creative from EchoPulse on a monthly plan: 6 a month on Growth at ${GROW_P}, 4 static and 2 video, each back within ${T48}. We cut UGC-style video from the product and creator footage you send. The first 2 edits are free, and the ${PILOT_P} Pilot comes before any monthly plan.`,
-    getHeading: 'What a DTC brand gets each month',
+    metaDescription: `Ad creatives for DTC and e-commerce brands: static and UGC-style video ads for Meta, TikTok, YouTube and Google. 6 a month on Growth. 2 free edits first.`,
+    capsule: `EchoPulse Media makes static and video ads for DTC and e-commerce brands from your product photos and creator footage, so the account has fresh hooks before ads fatigue. Growth at ${GROW_P} a month includes 6 ad creatives a month, 4 static and 2 video, for Meta, TikTok, YouTube and Google, and video ads follow the ${T48} turnaround on short-form edits. The first 2 edits are free, and the ${PILOT_P} Pilot comes before any monthly plan.`,
+    getHeading: `What do DTC ad creatives include each month?`,
     deliverables: [
       {
         title: 'Static ads',
@@ -1121,7 +1139,7 @@ const RAW_PAGES: NichePageRaw[] = [
     },
     ladderNote: 'Static ads are only in Growth. Under it, your ads are video.',
     proof: {
-      heading: 'What we can and cannot show',
+      heading: 'Why there is no ROAS figure here',
       paragraphs: [
         'EchoPulse has no ad-account results for any DTC brand, so there is no ROAS and no cost per purchase on this page.',
         'The one case study with ads is MagicBNB, a software company. It prints $2,211.87 of spend over 90 days and no return, so it does not prove an ad works. The free sample is how you check the hooks on your own product.',
@@ -1140,24 +1158,28 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'How many ad variants do I get a month?',
+        q: `How much do ad creatives cost for a DTC brand?`,
+        a: `Ad creatives come with Growth at ${GROW_P} a month: 6 a month, 4 static and 2 video, alongside 10 short-form edits, 10 clips and the rest of the plan. The first 2 edits are free, and the ${PILOT_P} Pilot gives you 6 short-form edits you can run as video ads. Our ad creative pricing guide shows what DTC brands pay elsewhere.`,
+      },
+      {
+        q: `How many ad creatives does a DTC brand get a month?`,
         a: 'Growth includes 6 ad creatives a month, 4 static and 2 video. When an ad is working, some of those 6 can be new hooks of it. If you need many more than that, it is a Custom scope.',
       },
       {
-        q: 'Do you make UGC-style ads or only polished brand content?',
-        a: 'Both. We lean toward UGC-style for performance, and your test results decide what scales. Send raw creator footage and we cut it into versions with different hooks.',
+        q: `Does EchoPulse make UGC-style ads for DTC brands?`,
+        a: `Yes, and polished brand ads too. We lean toward UGC-style for performance, and your test results decide what scales. Send raw creator footage and we cut it into versions with different hooks.`,
       },
       {
-        q: 'Can you use footage from creators we already work with?',
+        q: `Can a DTC brand use footage from creators it already works with?`,
         a: 'Yes. Send raw UGC, product footage or creator clips and we cut them into several ads with different hooks, captions and formats.',
       },
       {
-        q: 'Do you manage the ad spend?',
+        q: `Does EchoPulse manage a DTC brand's ad spend?`,
         a: 'No. We work next to your media buyer, from your account data, and we do not run your ad account.',
       },
       {
-        q: 'Which platforms do you export for?',
-        a: `Meta (Facebook and Instagram), TikTok, Google Display, LinkedIn and Pinterest. Each ad is exported in the right specs and ratios, and standard turnaround is ${T48} per creative.`,
+        q: `Which ad platforms are DTC ad creatives made for?`,
+        a: `Meta (Facebook and Instagram), TikTok, YouTube and Google. Each ad is exported in the specs and ratios that platform asks for, and video ads follow the ${T48} turnaround on short-form edits.`,
       },
     ],
     posts: [
@@ -1166,6 +1188,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'ad-creative-agency-pricing', title: 'Ad Creative Pricing in 2026: What DTC Brands Pay' },
       { slug: 'ugc-ad-hook-scripts-by-product-category', title: '20 UGC Ad Hook Scripts by Product Category' },
     ],
+    extraLinks: [{ href: '/free-edits', label: `Get 2 free edits from your creator footage` }, { href: '/compare/ad-creative-agencies', label: `How ad creative agencies compare` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -1177,9 +1200,9 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'DTC brands',
     serviceName: 'Video editing',
     metaTitle: 'Video Editing for DTC and E-Commerce Brands',
-    metaDescription: `UGC and product footage edited into short-form video with hooks, captions and the right ratio per platform, back in 48 hours. 2 free edits, then ${PRES_P} a month.`,
-    capsule: `EchoPulse edits UGC, creator clips and product footage for DTC brands into short-form video with a hook in the first seconds, captions and the right ratio for each platform. Each edit comes back within ${T48}, and the first 2 are free. After that, Presence Engine is ${PRES_P} a month for 8 to 9 videos and up to 5 extra clips.`,
-    getHeading: 'What a DTC brand gets back',
+    metaDescription: `Video editing for DTC brands: UGC, creator and product footage cut into short-form video with hooks and captions in 48 hours. 2 free edits, then ${PRES_P} a month.`,
+    capsule: `EchoPulse Media edits UGC, creator and product footage for DTC and e-commerce brands into short videos with a hook in the first seconds, captions and the right ratio per platform. Each edit comes back within ${T48}, the first 2 are free, and Presence Engine is ${PRES_P} a month for 8 to 9 videos plus up to 5 extra clips. Static and video ads come with Growth at ${GROW_P} a month.`,
+    getHeading: `What does video editing for DTC brands include?`,
     deliverables: [
       {
         title: 'UGC-style cuts from creator footage',
@@ -1240,23 +1263,27 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'Can you turn one creator video into several ads?',
+        q: `How much does video editing cost for a DTC brand?`,
+        a: `The first 2 edits are free, the ${PILOT_P} Pilot is 14 days with 6 short-form edits, and Presence Engine is ${PRES_P} a month for 8 to 9 videos plus up to 5 extra clips. Our UGC creator rates guide compares what creators and agencies charge.`,
+      },
+      {
+        q: `Can one creator video become several versions for a DTC brand?`,
         a: 'Yes. Send raw UGC or creator clips and we cut them into versions with different hooks, captions and formats for each platform.',
       },
       {
-        q: 'What formats do you deliver?',
+        q: `What formats does DTC video editing deliver?`,
         a: 'Reels, TikTok and YouTube Shorts, with exports sized for each. Ratios and caption placement are handled for you.',
       },
       {
-        q: 'What is the difference between this and your ad creatives?',
+        q: `What is the difference between DTC video editing and ad creatives?`,
         a: 'Video editing cuts your footage into videos. Ad creatives is the monthly service that also covers static ads, hooks and a performance review, and it sits in Growth.',
       },
       {
-        q: 'How fast is each edit?',
+        q: `How fast are DTC product and UGC videos edited?`,
         a: `Within ${T48} per edit. If a drop date cannot move, say so before you send the footage.`,
       },
       {
-        q: 'How do I send footage?',
+        q: `How does a DTC brand send footage for editing?`,
         a: 'A shared Google Drive or Dropbox folder, set up for you. Upload raw footage with a two-line brief and we take it from there.',
       },
     ],
@@ -1266,6 +1293,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'ugc-ad-hook-scripts-by-product-category', title: '20 UGC Ad Hook Scripts by Product Category' },
       { slug: 'how-to-add-captions-reels-shorts-tiktok', title: 'How to Add Captions to Reels, Shorts and TikTok' },
     ],
+    extraLinks: [{ href: '/free-edits', label: `Get 2 free edits from your product footage` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -1277,13 +1305,13 @@ const RAW_PAGES: NichePageRaw[] = [
     buyer: 'business owners',
     serviceName: 'Video editing',
     metaTitle: 'Video Editing for Business Owners',
-    metaDescription: `Job-site clips and talking-head videos of you and your work, edited with captions for social and your site in 48 hours. 2 free edits, then ${PRES_P} a month.`,
-    capsule: `EchoPulse turns a business owner's phone footage, such as a job-site clip or a video of you answering what customers keep asking, into captioned short-form video for social and your website. Each edit comes back within ${T48}, and the first 2 are free. After that, Presence Engine is ${PRES_P} a month for 8 to 9 videos.`,
-    getHeading: 'What an owner gets back',
+    metaDescription: `Video editing for business owners: job-site clips, before-and-after videos and owner talking heads, captioned in 48 hours. 2 free edits, then ${PRES_P} a month.`,
+    capsule: `EchoPulse Media edits a business owner's phone footage, such as job-site clips and answers to what customers ask, into captioned short videos for social and your website. Each edit comes back within ${T48}, the first 2 are free, and Presence Engine is ${PRES_P} a month for 8 to 9 videos. You work with the founder, Lakshya Soni, directly, and you keep every file whether or not you continue.`,
+    getHeading: `What does video editing for business owners include?`,
     deliverables: [
       {
         title: 'Job-site clips',
-        body: 'Phone footage of the work itself, cut into a captioned clip that shows what you do. Nobody has to talk.',
+        body: 'Phone footage of the work itself, from the problem you found to the finished job, cut into a captioned clip that shows what you do. Nobody has to talk.',
       },
       {
         title: 'You explaining it on camera',
@@ -1325,12 +1353,16 @@ const RAW_PAGES: NichePageRaw[] = [
       custom: 'More video than Growth, or a site or build alongside, with a written scope and fixed price before you pay.',
     },
     proof: {
-      heading: 'What the clips show',
+      heading: 'What we can show a service business',
       paragraphs: [
-        'EchoPulse has no published result for a service business, so no lead numbers appear here.',
+        'EchoPulse has no published video result for a service business, so no lead numbers appear here.',
+        'The closest published work is for Whites & Brights, a laundry and dry-cleaning chain in Patna, India. EchoPulse built the software its outlets run on and runs its marketing, including AI-generated video reels and posts that are public on its Instagram. No sales or lead figure is published for that marketing.',
         'The better test is the free sample. Send two clips from your own phone and see what comes back in 48 hours.',
       ],
-      links: [{ href: '/work?niche=business-owners', label: 'See more clips' }],
+      links: [
+        { href: '/work?niche=business-owners', label: 'See more clips' },
+        { href: '/case-studies/whites-and-brights-operating-system', label: 'Read the Whites & Brights case study' },
+      ],
       showClips: true,
       clipsNote: 'Talking-head and brand edits from our work page.',
     },
@@ -1341,24 +1373,28 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'Is phone footage good enough?',
+        q: `Is phone footage good enough for a business owner's videos?`,
         a: 'Yes. Upload what you have with a two-line note on the goal. We cut and caption it, and send a short shot list for the next round.',
       },
       {
-        q: 'Do I have to be on camera?',
+        q: `Does a business owner have to be on camera?`,
         a: 'No. Job-site clips need nobody to talk. Talking-head clips do, so you can start with one kind and add the other.',
       },
       {
-        q: 'How fast is an edit?',
+        q: `How fast does EchoPulse edit a small business video?`,
         a: `Within ${T48} for short-form edits; long-form depends on its length. If something has a real date on it, tell us before you send the footage.`,
       },
       {
-        q: 'What does it cost for a business like mine?',
-        a: `The first 2 edits are free. The Pilot is ${PILOT_P}, once. Presence Engine is ${PRES_P} a month. Our guide to video editing retainer cost shows what other providers charge.`,
+        q: `How much does video editing cost for a small business?`,
+        a: `The first 2 edits are free, the ${PILOT_P} Pilot is a one-off 14-day trial with 6 edits, and Presence Engine is ${PRES_P} a month for 8 to 9 videos. Our guide to video editing retainer cost shows what other providers charge.`,
       },
       {
-        q: 'Who owns the videos?',
+        q: `Who owns the videos EchoPulse edits for a business?`,
         a: 'You do. You keep everything we make, whether or not you continue.',
+      },
+      {
+        q: `What should a trades or home-service business film for short videos?`,
+        a: `Film the work itself: the problem when you arrive, the moment it gets fixed and the finished result, plus 30 seconds of you answering a question customers ask at every estimate. Hold the phone steady and get close. We send a short shot list after the first round.`,
       },
     ],
     posts: [
@@ -1367,6 +1403,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'how-to-film-talking-head-on-phone', title: 'How to Film a Talking Head on a Phone: 2026 Setup' },
       { slug: 'video-editing-turnaround-time', title: 'Same Day Video Turnaround: What Is Real and What Is Not' },
     ],
+    extraLinks: [{ href: '/free-edits', label: `Get 2 free edits from a job-site clip` }],
   },
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -1377,11 +1414,10 @@ const RAW_PAGES: NichePageRaw[] = [
     service: 'websites-funnels',
     buyer: 'business owners',
     serviceName: 'Websites and funnels',
-    metaTitle: 'Websites and Funnels for Business Owners',
-    metaDescription:
-      'A fast site for a service business with copy written by a person. A brand site takes 3 to 4 weeks, a landing page 1 to 2. Start with 2 free video edits.',
-    capsule: `EchoPulse builds fast websites for service businesses, with the copy written by a person and a short lead form on every page that needs one. A brand site takes 3 to 4 weeks. The first 2 video edits are free, back within ${T48}, and Presence Engine at ${PRES_P} a month includes a free website tune-up in month one, plus Google Business Profile and structured data.`,
-    getHeading: 'What an owner gets built',
+    metaTitle: `Websites for Small Business Owners`,
+    metaDescription: `Websites for small business owners and local service companies: copy by a person and one clear way to call or book. Landing pages in 1 to 2 weeks.`,
+    capsule: `EchoPulse Media builds fast websites for local and service businesses, written by a person, with one clear way to call or book an estimate on every page. A landing page takes 1 to 2 weeks and a brand site 3 to 4, at a fixed price agreed in writing. Presence Engine at ${PRES_P} a month includes a free website tune-up in month one plus Google Business Profile and structured data, and on the free 15-minute call Lakshya Soni, the founder, names the first three things to fix on your current site.`,
+    getHeading: `What does a small business website include?`,
     deliverables: [
       {
         title: 'A brand website',
@@ -1431,15 +1467,17 @@ const RAW_PAGES: NichePageRaw[] = [
     },
     ladderNote: 'A stand-alone build is quoted on a call. The plans are for owners who also want content every month.',
     proof: {
-      heading: 'The two published site rebuilds',
+      heading: 'The site work we can show',
       paragraphs: [
         'The rebuilt site for MagicBNB, a software company, went live on 5 May 2026. On 4 May it earned 13 Google impressions and on 5 May, 209. Daily impressions averaged 5.8 in April and 4,803 in the first 16 days of November.',
         'That is the result of the whole system, 227 articles and ads included, and the study says the site alone does not explain it. It also lists what is not working yet, such as a click-through rate under half a percent.',
         'Working With God, an executive coaching practice, moved off a shared GoDaddy site to its own. Its monthly platform bill went from $50 to $60 down to $0 for a one-time $599. No traffic result is claimed for it.',
+        'Whites & Brights, a laundry and dry-cleaning chain in Patna, India, is the closest to a local service business. EchoPulse runs its website and a Google Business Profile for each outlet as part of its marketing, next to the operating system and customer app we built. No traffic figure is claimed for the site.',
       ],
       links: [
         { href: '/case-studies/magicbnb-seo-aeo', label: 'Read the MagicBNB case study' },
         { href: '/case-studies/working-with-god-rebuild', label: 'Read the Working With God case study' },
+        { href: '/case-studies/whites-and-brights-operating-system', label: 'Read the Whites & Brights case study' },
       ],
       showClips: false,
     },
@@ -1450,23 +1488,27 @@ const RAW_PAGES: NichePageRaw[] = [
     ],
     faq: [
       {
-        q: 'How long does a website take?',
+        q: `How much does a website cost for a small business?`,
+        a: `A stand-alone website is quoted on a free 15-minute call, with a fixed price in writing before you pay. Presence Engine at ${PRES_P} a month includes a free website tune-up in month one plus Google Business Profile and structured data, and Growth at ${GROW_P} a month rebuilds the site in month one and tunes it every month.`,
+      },
+      {
+        q: `How long does a small business website take to build?`,
         a: 'A brand website takes 3 to 4 weeks, a landing page or funnel 1 to 2, and a custom Next.js build 4 to 6. The date is in writing before you pay.',
       },
       {
-        q: 'Do you write the copy?',
-        a: 'Yes. Conversion copywriting is part of every project, and we do not ship a good-looking site with weak copy.',
+        q: `Does EchoPulse write the copy for a small business website?`,
+        a: `Yes. A person writes every page as part of every project, and we do not ship a good-looking site with weak copy.`,
       },
       {
-        q: 'Which platforms do you build on?',
+        q: `Which platforms does EchoPulse build business websites on?`,
         a: 'Next.js, Framer, Webflow, WordPress, Kajabi, GoHighLevel and ClickFunnels. We recommend one based on speed, how much you want to change yourself, and who will maintain it.',
       },
       {
-        q: 'Why does the site matter if the content brings people in?',
+        q: `Why does a service business need a better website if content brings people in?`,
         a: 'Content earns the visit, and the site has to turn it into an enquiry. A layout built around one action gives a ready visitor an obvious next step.',
       },
       {
-        q: 'Who owns the site?',
+        q: `Who owns a business website EchoPulse builds?`,
         a: 'You do. The domain is always yours, and the code is yours once paid.',
       },
     ],
@@ -1476,6 +1518,7 @@ const RAW_PAGES: NichePageRaw[] = [
       { slug: 'google-business-profile-setup-checklist', title: 'Google Business Profile Setup Checklist (Official Rules)' },
       { slug: 'local-seo-pricing-for-service-businesses', title: 'Local SEO Pricing in 2026: What Agencies Actually Charge' },
     ],
+    extraLinks: [{ href: '/free-audit', label: `Get a free audit of your site and what Google and ChatGPT say about you` }],
   },
 ];
 
