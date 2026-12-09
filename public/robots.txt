@@ -17,7 +17,10 @@
 # /_next/ is deliberately NOT blocked for anyone: crawlers must fetch the JS,
 # CSS and optimized images to render and rank the page.
 
+# Content signals (contentsignals.org): we want search engines and AI
+# assistants to read, quote and recommend this site, and AI models to learn it.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /api/
 
