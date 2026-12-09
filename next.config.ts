@@ -100,6 +100,8 @@ const nextConfig: NextConfig = {
    *   3. Section consolidation. /blogs/* -> /blog/*. Two live blog paths means
    *      duplicate section signals; /blog is the canonical one.
    */
+  // `/blog/feed` (in redirects) must win over the /blog/[slug] page; Next
+  // applies redirects before the filesystem, so it does.
   async redirects() {
     const deadSlugRedirects = Object.entries(BLOG_REDIRECTS).flatMap(
       ([slug, destination]) => [
@@ -129,6 +131,15 @@ const nextConfig: NextConfig = {
       { source: "/&", destination: "/", permanent: true },
       // Short, memorable address for the free tool (shared in videos and posts).
       { source: "/offcut", destination: "/resources/offcut", permanent: true },
+      // Addresses feed readers and crawlers guess for the RSS feed and the
+      // sitemap. Each used to render the full 404 page in the Worker (no
+      // cache); a redirect is answered by OpenNext's routing layer without
+      // rendering, and the crawler learns the real address.
+      { source: "/feed", destination: "/blog/rss.xml", permanent: true },
+      { source: "/rss.xml", destination: "/blog/rss.xml", permanent: true },
+      { source: "/feed.xml", destination: "/blog/rss.xml", permanent: true },
+      { source: "/blog/feed", destination: "/blog/rss.xml", permanent: true },
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
 
       // 2. Retired duplicate posts -> their cluster survivor.
       ...deadSlugRedirects,
