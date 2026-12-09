@@ -149,10 +149,12 @@ Write for business owners and growing businesses in general, not only founders, 
 
 Niche pages follow `/{buyer}/{service}`, for example https://echopulse.media/real-estate/video-editing, https://echopulse.media/coaches/linkedin-ghostwriting, https://echopulse.media/dtc/ad-creatives, https://echopulse.media/business-owners/websites-funnels, https://echopulse.media/founders/personal-branding. Check `public/llms.txt` for the full list before linking one.
 
-## Proof (only these, never anything else)
+## Proof (all five case studies on /case-studies are real and may be cited)
 
 - **MagicBNB** (magicbnb.io, short-term rental analytics software). We rebuilt the site, planned and wrote the article library, ran the founder videos and the ads, and set up the tracking. Average daily Google impressions went from 5.8 (April 2026) to 4,803 (1 to 16 November 2026), source Google Search Console. One client, not a typical result. https://echopulse.media/case-studies/magicbnb-seo-aeo
 - **Whites & Brights** (whitesandbrights.com, laundry and dry-cleaning chain in Patna, India). We designed and built the operating system the outlets run on and the Android app customers order from, and run AI-driven marketing. https://echopulse.media/case-studies/whites-and-brights-operating-system and https://echopulse.media/case-studies/whites-and-brights-customer-app
+- **Working With God** (website rebuild): https://echopulse.media/case-studies/working-with-god-rebuild. Use only the facts on that page.
+- **Founder and 200 real estate agents** (Lakshya's work history before EchoPulse; the agents were clients of the company Lakshya worked for, not EchoPulse clients, and no client result is claimed): https://echopulse.media/case-studies/founder-200-real-estate-agents. Always keep that caveat.
 - All case studies: https://echopulse.media/case-studies. Work samples: https://echopulse.media/work
 
 ## Key pages
@@ -190,7 +192,7 @@ Niche pages follow `/{buyer}/{service}`, for example https://echopulse.media/rea
 - No em dashes or en dashes. Use commas, full stops or "to".
 - Never write: 500+ videos, 10M+ views, 98% retention or satisfaction, Century 21, RE/MAX, "Best Value", or any invented client, testimonial, review or result.
 - Never name Aiman in public or client-facing copy.
-- Proof is only MagicBNB and Whites & Brights.
+- Proof is only the five case studies on /case-studies (MagicBNB, Whites & Brights x2, Working With God, founder-200 work history with its caveat), using only the facts on those pages.
 - No orange uppercase eyebrow labels above headings, no "No pitch" style lines, no AI-slop phrasing ("unlock", "elevate", "in today's fast-paced world", "game-changer").
 - Short sentences, plain words a business owner reads in seconds. Lead with the outcome, then what they get.
 - Prices only from `lib/pricing.ts`.
@@ -208,3 +210,7 @@ Problem-led and personal, never volume. Day 0 names one visible problem you foun
 - Do not chase herd triggers (a company that just raised money gets every agency the same week). Pick reasons only you would notice.
 - If nobody replies, fix the message, the person or the problem picked. Never blame the channel.
 
+## Hosting (as of 9 December 2026)
+
+- Site runs on Cloudflare Workers (OpenNext), Workers Paid plan ($5 a month), hard spending cap $10 a month, usage alerts at 50% and 80%.
+- Official profiles: LinkedIn company page, YouTube https://www.youtube.com/@echopulsemedia, Lakshya on LinkedIn and X. Directory profiles (Clutch, GoodFirms, DesignRush, Sortlist, Crunchbase) are set up by Lakshya; add each to the site's sameAs once its URL is confirmed.

@@ -199,8 +199,11 @@ const structuredData = {
         "Answer engine optimization",
         "Structured data",
       ],
-      // sameAs: only company profiles the owner controls and has checked. Add Clutch once its city is fixed, and Instagram / Google Business Profile when live.
-      sameAs: ["https://www.linkedin.com/company/echopulse-media/"],
+      // sameAs: only company profiles the owner controls and has checked. Add Clutch, GoodFirms, DesignRush, Sortlist and Crunchbase once their URLs are confirmed.
+      sameAs: [
+        "https://www.linkedin.com/company/echopulse-media/",
+        "https://www.youtube.com/@echopulsemedia",
+      ],
       mainEntityOfPage: "https://echopulse.media/what-is-echopulse-media",
       makesOffer: pricingOffers(),
       // The full price list lives on /pricing as an OfferCatalog. Pointing at
@@ -345,8 +348,11 @@ export default function RootLayout({
         </noscript>
         <link rel="dns-prefetch" href="https://cal.com" />
         <link rel="dns-prefetch" href="https://app.cal.com" />
-        {/* The hero reel and work cards stream from Cloudinary on first paint. */}
-        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
+        {/* No Cloudinary preconnect: the hero reel and the homepage work cards
+            now load from /media, Cloudinary is only reached lazily (posters
+            near the viewport, full videos on tap), and the old preconnect was
+            crossOrigin, so the no-cors image and video requests could not
+            reuse it anyway. It was an idle TLS handshake on every page. */}
         {/* NOTE: the unpkg preconnect and the Shery.css <link> used to live
             here. A stylesheet with a non-matching `media` is still DOWNLOADED
             by every browser (just at low priority and without blocking

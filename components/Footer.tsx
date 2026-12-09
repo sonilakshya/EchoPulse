@@ -86,6 +86,7 @@ export default function Footer() {
             // (Organization sameAs) and the founder's X (Person sameAs, and the
             // twitter:site handle). The founder's own LinkedIn is in Contact.
             { label: 'in', name: 'EchoPulse Media on LinkedIn', href: 'https://www.linkedin.com/company/echopulse-media/' },
+            { label: 'YT', name: 'EchoPulse Media on YouTube', href: 'https://www.youtube.com/@echopulsemedia' },
             { label: 'X', name: 'Lakshya Soni on X', href: 'https://x.com/Lakshya_Creates' },
           ].map((s) => (
             <a
