@@ -42,7 +42,12 @@ export const SERVICE_SECTIONS_CSS = `
 @media (max-width: 768px) {
   .svc .sp-qa-band { padding: 0 0 56px !important; }
   .sp-qa-def { font-size: 17px; margin-bottom: 24px; }
-  .sp-fact { padding: 20px; text-align: center; justify-items: center; }
+  /* Phones: one quiet card with three ruled rows, left aligned, instead of three stacked boxes */
+  .sp-facts { gap: 0; border: 1px solid rgba(242,238,231,0.1); border-radius: 16px; background: rgba(255,255,255,0.03); }
+  .sp-fact { padding: 18px 20px; text-align: left; justify-items: start; gap: 6px; border: 0; border-radius: 0; background: none; }
+  .sp-fact + .sp-fact { border-top: 1px solid rgba(242,238,231,0.08); }
+  .sp-fact-big { font-size: 22px; }
+  .sp-fact-text { font-size: 15.5px; }
   .sp-fact-big { font-size: 24px; }
 }
 
