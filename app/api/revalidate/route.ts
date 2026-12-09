@@ -28,9 +28,12 @@ import { SANITY_TAG } from '@/lib/sanity';
  *   2. Pings IndexNow so Bing recrawls the post within minutes.
  *
  * SETUP (one-time, both values must match):
- *   1. Vercel > Project > Settings > Environment Variables:
- *        REVALIDATE_SECRET = a long random string you generate
- *      then redeploy.
+ *   1. Cloudflare Worker secret (production runs on Workers since 2026-12-09):
+ *        npx wrangler secret put REVALIDATE_SECRET   (a long random string,
+ *        e.g. `openssl rand -hex 32`), or Workers > echopulse-site >
+ *        Settings > Variables and Secrets. Secrets apply without a rebuild.
+ *      On-demand revalidation works there because open-next.config.ts sets an
+ *      R2 incremental cache plus the D1 tag cache.
  *   2. sanity.io/manage > project qkz53g2a > API > Webhooks > Create:
  *        URL:        https://echopulse.media/api/revalidate
  *        Dataset:    production
@@ -49,9 +52,12 @@ function authorised(req: Request): boolean {
   if (!secret) return false;
   const header = req.headers.get('authorization') ?? '';
   const given = header.startsWith('Bearer ') ? header.slice(7) : '';
-  const a = Buffer.from(given);
-  const b = Buffer.from(secret);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+  if (!given) return false;
+  // Compare fixed-length digests so neither the content nor the length of
+  // the secret leaks through timing.
+  const a = crypto.createHash('sha256').update(given).digest();
+  const b = crypto.createHash('sha256').update(secret).digest();
+  return crypto.timingSafeEqual(a, b);
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

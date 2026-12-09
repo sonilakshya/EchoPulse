@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { testRouteGate } from '@/lib/apiGuard';
 import { postToSlack, buildOrderMessage, buildLeadMessage } from '@/lib/slack';
 import { createOrder, createLead, createRetainerClient } from '@/lib/asana';
 
@@ -22,17 +23,12 @@ import { createOrder, createLead, createRetainerClient } from '@/lib/asana';
  */
 export async function GET(req: Request) {
   // ── Production gate ──────────────────────────────────────────────
-  // This route writes to Asana + Slack on every call. Without a gate,
-  // anyone could curl it from production and spam your CRM + flood
-  // #all-echopulse-media. Two layers of defence:
-  //   1. Block any production hit without a matching CRM_TEST_TOKEN
-  //   2. Even in dev, optionally require the token if it's set
-  if (process.env.NODE_ENV === 'production') {
-    const token = new URL(req.url).searchParams.get('token');
-    if (!process.env.CRM_TEST_TOKEN || token !== process.env.CRM_TEST_TOKEN) {
-      return NextResponse.json({ ok: false, error: 'not_found' }, { status: 404 });
-    }
-  }
+  // Writes to Slack/Asana on every call. In production this answers a plain
+  // 404 unless CRM_TEST_TOKEN is set (16+ chars) and the request sends it in the
+  // `x-test-token` header (or ?token=), compared in constant time. With the
+  // env var unset (the normal state) the route does not exist in prod.
+  const blocked = testRouteGate(req, 'CRM_TEST_TOKEN');
+  if (blocked) return blocked;
 
   const url = new URL(req.url);
   const type = url.searchParams.get('type') ?? 'lead';

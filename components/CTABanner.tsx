@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useRevealOnce } from '@/lib/revealOnce';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { BOOK_CALL_LABEL, BOOK_CALL_REASSURANCE, FREE_EDITS_URL } from '@/lib/links';
 import { trackCallClick, trackPilotClick } from '@/lib/analytics';
 
@@ -190,7 +190,7 @@ export default function CTABanner() {
 
       <style>{`
         .cta-banner-btn { cursor: pointer; }
-        .cta-banner-alt { display: inline-flex; align-items: center; justify-content: center; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; color: rgba(242,238,231,0.72); text-decoration: underline; text-decoration-color: rgba(242,238,231,0.3); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
+        .cta-banner-alt { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; color: rgba(242,238,231,0.72); text-decoration: underline; text-decoration-color: rgba(242,238,231,0.3); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
         .cta-banner-alt:hover { color: #F2EEE7; text-decoration-color: #E8541A; }
         /* The native cursor is only worth hiding where the custom one runs. */
         @media (hover: hover) and (pointer: fine) {

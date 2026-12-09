@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 import { trackLeadMagnetSubmit } from '@/lib/analytics';
+import { HONEYPOT_FIELD, HONEYPOT_STYLE, readHoneypot } from '@/lib/honeypot';
 import { getAttribution } from '@/lib/attribution';
 
 const SOURCE = 'lead_magnet_offcut';
@@ -21,6 +22,7 @@ export default function OffcutUpdatesCapture({ ready }: { ready: boolean }) {
 
   const onSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
+    const hp = readHoneypot(ev.currentTarget as HTMLFormElement);
     if (status === 'submitting') return;
     const v = email.trim();
     if (!EMAIL_RE.test(v)) {
@@ -36,6 +38,7 @@ export default function OffcutUpdatesCapture({ ready }: { ready: boolean }) {
         body: JSON.stringify({
           fullName: 'Offcut signup',
           email: v,
+          [HONEYPOT_FIELD]: hp || undefined,
           source: SOURCE,
           serviceInterest: 'Offcut (free Windows tool)',
           notes: ready ? 'Asked for Offcut update emails.' : 'Asked to be told when Offcut is available to download.',
@@ -81,6 +84,7 @@ export default function OffcutUpdatesCapture({ ready }: { ready: boolean }) {
           <button type="submit" disabled={status === 'submitting'}>
             {status === 'submitting' ? 'Sending...' : 'Keep me posted'}
           </button>
+          <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" aria-hidden="true" style={HONEYPOT_STYLE} defaultValue="" />
         </form>
       )}
       {error && <p className="slc-err" id={errId}>{error}</p>}

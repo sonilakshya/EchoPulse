@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { formatPostDate } from '@/lib/formatDate';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
@@ -17,11 +17,11 @@ import { askHref, audienceFor, blogAskFor, nicheLinkLabel, nichePageFor } from '
 import TableOfContents from '@/components/TableOfContents';
 import { getPostBySlug, getAllPostSlugs, getRelatedPosts, resolveCategory, resolveAuthor, type BlogPostSummary } from '@/lib/blog';
 import { BLOG_SEO } from '@/lib/seoOverrides';
-import { withVanityName } from '@/lib/imageSeo';
-import { SLUG_ALIASES } from '@/lib/redirects';
-import { sanityClient, SANITY_FETCH_OPTIONS, urlFor } from '@/lib/sanity';
+import { BRAND_LOGO, withVanityName } from '@/lib/imageSeo';
+import { urlFor } from '@/lib/sanity';
 import { extractHeadings } from '@/lib/toc';
 import { extractFaqPairs, buildFaqPageLd } from '@/lib/faqSchema';
+import { ldJson } from '@/components/service/schema';
 
 const SITE_URL = 'https://echopulse.media';
 
@@ -133,14 +133,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   // Which ICP + service page this article should send readers to. The `icp`
   // and `service` the publisher stored on the document decide it; the keyword
   // guess from the slug and title is only the fallback for older posts that
-  // have neither. A failed read falls back the same way, never a 500.
-  const stored = await sanityClient
-    .fetch<{ icp?: string | null; service?: string | null; lastChecked?: string | null } | null>(
-      `*[_type == "blog" && slug.current in $slugs] | order(select(slug.current == $slug => 0, 1) asc)[0]{ icp, service, lastChecked }`,
-      { slug, slugs: SLUG_ALIASES[slug] ? [slug, SLUG_ALIASES[slug]] : [slug] },
-      SANITY_FETCH_OPTIONS,
-    )
-    .catch(() => null);
+  // have neither. These fields now come back with the post itself
+  // (getPostBySlug), which saves one Sanity request per render.
+  const stored = { icp: post.icp, service: post.service, lastChecked: post.lastChecked };
   const audience = audienceFor(post, stored);
   // What the post asks for (free sample or the call), keyed off its service.
   const ask = blogAskFor(audience.service, audience.icp);
@@ -235,7 +230,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       '@id': `${SITE_URL}/#organization`,
       name: 'EchoPulse Media',
       url: SITE_URL,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-512.png` },
+      // Same logo file as the Organization node in app/layout.tsx. A second
+      // file here gave the one @id two different logos once the nodes merged.
+      logo: { '@type': 'ImageObject', url: BRAND_LOGO.url },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${slug}` },
     // Full ImageObject rather than a bare URL string: gives the cover image a
@@ -293,16 +290,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        dangerouslySetInnerHTML={{ __html: ldJson(articleLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd) }}
       />
       {faqLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+          dangerouslySetInnerHTML={{ __html: ldJson(faqLd) }}
         />
       )}
       <Nav />
@@ -536,18 +533,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 });
                 const introEnd = firstPara >= 0 ? firstPara + 1 : Math.min(1, blocks.length);
                 const midIdx = h2s.length >= 4 ? h2s[Math.floor(h2s.length * 0.66)] : -1;
-                const parts: Array<{ key: string; value: typeof blocks; after?: 'intro' | 'mid' }> = [];
+                // `start` lets each part count the headings before it, so
+                // heading ids stay unique across parts and match the TOC.
+                const parts: Array<{ key: string; value: typeof blocks; start: number; after?: 'intro' | 'mid' }> = [];
                 if (midIdx > introEnd) {
-                  parts.push({ key: 'a', value: blocks.slice(0, introEnd), after: 'intro' });
-                  parts.push({ key: 'b', value: blocks.slice(introEnd, midIdx), after: 'mid' });
-                  parts.push({ key: 'c', value: blocks.slice(midIdx) });
+                  parts.push({ key: 'a', value: blocks.slice(0, introEnd), start: 0, after: 'intro' });
+                  parts.push({ key: 'b', value: blocks.slice(introEnd, midIdx), start: introEnd, after: 'mid' });
+                  parts.push({ key: 'c', value: blocks.slice(midIdx), start: midIdx });
                 } else {
-                  parts.push({ key: 'a', value: blocks.slice(0, introEnd), after: 'intro' });
-                  parts.push({ key: 'b', value: blocks.slice(introEnd) });
+                  parts.push({ key: 'a', value: blocks.slice(0, introEnd), start: 0, after: 'intro' });
+                  parts.push({ key: 'b', value: blocks.slice(introEnd), start: introEnd });
                 }
                 return parts.map((part) => (
                   <div key={part.key}>
-                    {part.value.length > 0 ? <BlogContent value={part.value} /> : null}
+                    {part.value.length > 0 ? <BlogContent value={part.value} before={blocks.slice(0, part.start)} /> : null}
                     {part.after === 'intro' ? <BlogInlineCTA icp={audience.icp} service={audience.service} variant="intro" slug={slug} /> : null}
                     {/* Under 1280px the side card has no rail, so the same
                         card sits here in the flow instead (hidden at 1280+

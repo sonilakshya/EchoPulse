@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import Script from 'next/script';
 import { useSyncExternalStore } from 'react';
 import { GoogleAnalytics } from '@next/third-parties/google';

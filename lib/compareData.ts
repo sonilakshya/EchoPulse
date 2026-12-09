@@ -22,7 +22,6 @@ import { PRESENCE, GROWTH, PILOT } from '@/lib/pricing';
  */
 
 export const READ_DATE = '3 December 2026';
-export const READ_DATE_SHORT = '3 Dec 2026';
 export const READ_DATE_ISO = '2026-12-03';
 
 export type ProviderType = {

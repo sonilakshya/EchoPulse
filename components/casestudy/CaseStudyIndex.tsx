@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import Image from 'next/image';
 import type { CaseStudy } from '@/lib/caseStudyData';
 import { staticBookingUrl, BOOK_CALL_LABEL, BOOK_CALL_REASSURANCE } from '@/lib/links';

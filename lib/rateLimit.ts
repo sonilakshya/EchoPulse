@@ -29,6 +29,12 @@ const HARD_CAP_KEYS = 5000; // prevent unbounded Map growth from DDoS
  */
 function ipFromRequest(req: Request): string {
   const headers = req.headers;
+  // Cloudflare (production since Dec 2026) sets cf-connecting-ip itself and a
+  // client cannot override it. It must be read first: Cloudflare APPENDS to a
+  // client-sent x-forwarded-for, so its first entry can be forged, which let a
+  // bot dodge the limit by sending a new fake IP on every request.
+  const cf = headers.get('cf-connecting-ip');
+  if (cf) return cf.trim();
   // Vercel + most proxies forward the real IP here, comma-separated chain
   // with the closest client first.
   const xff = headers.get('x-forwarded-for');

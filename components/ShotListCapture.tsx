@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 import { trackLeadMagnetSubmit } from '@/lib/analytics';
+import { HONEYPOT_FIELD, HONEYPOT_STYLE, readHoneypot } from '@/lib/honeypot';
 import { getAttribution } from '@/lib/attribution';
 
 const SOURCE = 'lead_magnet_listing_shot_list';
@@ -20,6 +21,7 @@ export default function ShotListCapture() {
 
   const onSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
+    const hp = readHoneypot(ev.currentTarget as HTMLFormElement);
     if (status === 'submitting') return;
     const v = email.trim();
     if (!EMAIL_RE.test(v)) {
@@ -35,6 +37,7 @@ export default function ShotListCapture() {
         body: JSON.stringify({
           fullName: 'Shot list download',
           email: v,
+          [HONEYPOT_FIELD]: hp || undefined,
           source: SOURCE,
           serviceInterest: 'Listing video shot list',
           notes: 'Asked for the printable PDF of the listing video shot list. Send it by hand.',
@@ -78,6 +81,7 @@ export default function ShotListCapture() {
           <button type="submit" disabled={status === 'submitting'}>
             {status === 'submitting' ? 'Sending...' : 'Email me the PDF'}
           </button>
+          <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" aria-hidden="true" style={HONEYPOT_STYLE} defaultValue="" />
         </form>
       )}
       {error && <p className="slc-err" id={errId}>{error}</p>}

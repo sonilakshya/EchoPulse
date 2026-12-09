@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { track, trackCallClick, trackFreeEditsSubmit } from '@/lib/analytics';
 import { BOOK_CALL_LABEL } from '@/lib/links';
 import { getAttribution } from '@/lib/attribution';

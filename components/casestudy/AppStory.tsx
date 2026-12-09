@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import type { CaseStudy, CaseStudyApp, CaseStudyAppScreen } from '@/lib/caseStudyData';
 import { Rise } from './motion';
 import { PhoneFrame } from './Frames';

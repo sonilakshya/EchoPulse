@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import type { WallClip, IcpKey } from '@/lib/videos';
 import { staticBookingUrl, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
 import { trackWorkVideoOpen } from '@/lib/analytics';
@@ -890,7 +890,7 @@ export default function WorkWall({ clips }: { clips: WallClip[] }) {
           .ww-lightbox-video { max-height: calc(100dvh - 190px); }
           .ww-cta-text span { display: none; }
           .ww-cta .ww-h1 { font-size: 13px; }
-          .ww-book { padding: 0 16px; min-height: 42px; }
+          .ww-book { padding: 0 16px; min-height: 44px; }
           .ww-hint { bottom: 80px; }
           .ww-in { border-radius: 12px; }
           .ww-hint { font-size: 12px; }

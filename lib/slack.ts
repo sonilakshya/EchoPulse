@@ -76,6 +76,18 @@ function resolveWebhookUrl(channel: SlackChannel = 'default', override?: string)
 }
 
 /**
+ * Escape text that came from a visitor (form fields, Cal.com answers) before
+ * it goes into a Slack mrkdwn string. Slack treats `<...>` as a control
+ * sequence: unescaped, a visitor could post `<!channel>` pings or a disguised
+ * link such as `<https://evil.example|Open in Asana>` into #leads. Escaping
+ * &, < and > is exactly what Slack documents for this.
+ * https://api.slack.com/reference/surfaces/formatting#escaping
+ */
+export function slackEscape(v: unknown): string {
+  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/**
  * Post a message to Slack. Returns true on success, false on any error.
  * Never throws — callers can safely fire-and-forget.
  */
@@ -127,18 +139,19 @@ export function buildOrderMessage(args: {
 }): SlackPostOptions {
   const hours = args.deliveryHours && args.deliveryHours > 0 ? args.deliveryHours : 48;
   const deliveryLabel = hours < 72 ? `${hours}-hour` : `${Math.round(hours / 24)}-day`;
+  const e = slackEscape;
 
   const lines = [
-    `*Client:* ${args.fullName}  (${args.email})`,
-    args.phone ? `*Phone:* ${args.phone}` : null,
-    `*Service:* ${args.service}${args.tier ? ` — ${args.tier}` : ''}`,
-    `*Total:* ${args.total}`,
+    `*Client:* ${e(args.fullName)}  (${e(args.email)})`,
+    args.phone ? `*Phone:* ${e(args.phone)}` : null,
+    `*Service:* ${e(args.service)}${args.tier ? ` — ${e(args.tier)}` : ''}`,
+    `*Total:* ${e(args.total)}`,
     `*Delivery promise:* ${deliveryLabel}`,
-    args.fileLink ? `*Footage:* ${args.fileLink}` : null,
+    args.fileLink ? `*Footage:* ${e(args.fileLink)}` : null,
   ].filter(Boolean).join('\n');
 
   return {
-    text: `🆕 New order from ${args.fullName} — ${args.total}`,
+    text: `🆕 New order from ${e(args.fullName)} — ${e(args.total)}`,
     channel: 'orders',
     blocks: [
       { type: 'header', text: { type: 'plain_text', text: '🆕 New Order', emoji: true } },
@@ -173,25 +186,29 @@ export function buildLeadMessage(args: {
   followUp?: { flag: string; mailto: string; dueOn?: string };
 }): SlackPostOptions {
   const title = args.title ?? '🔥 New Lead';
-  // Slack mrkdwn: escape the three control characters inside the link URL.
-  const slackUrl = (u: string) => u.replace(/&/g, '&amp;').replace(/</g, '%3C').replace(/>/g, '%3E');
+  // Slack mrkdwn: escape the three control characters inside the link URL,
+  // and `|`, which would otherwise end the URL and start the link label.
+  const slackUrl = (u: string) => u.replace(/&/g, '&amp;').replace(/</g, '%3C').replace(/>/g, '%3E').replace(/\|/g, '%7C');
+  // Every visitor-supplied value is escaped (see slackEscape).
+  const e = slackEscape;
+  const notes = args.notes ? e(args.notes) : '';
   return {
-    text: `${title}: ${args.fullName} (${args.source})`,
+    text: `${title}: ${e(args.fullName)} (${e(args.source)})`,
     channel: 'leads',
     blocks: [
-      { type: 'header', text: { type: 'plain_text', text: title, emoji: true } },
+      { type: 'header', text: { type: 'plain_text', text: title.slice(0, 150), emoji: true } },
       {
         type: 'section',
         text: {
           type: 'mrkdwn',
-          text: `*${args.fullName}*  ·  ${args.email}\n*Source:* ${args.source}${args.cameFrom ? `\n*Came from:* ${args.cameFrom.slice(0, 700)}` : ''}${args.notes ? `\n${args.notes.includes('\n') ? args.notes.split('\n').map((l) => l.replace(/^([^:]{1,40}):/, '*$1:*')).join('\n') : `*Notes:* ${args.notes}`}` : ''}`.slice(0, 2900),
+          text: `*${e(args.fullName)}*  ·  ${e(args.email)}\n*Source:* ${e(args.source)}${args.cameFrom ? `\n*Came from:* ${e(args.cameFrom.slice(0, 700))}` : ''}${notes ? `\n${notes.includes('\n') ? notes.split('\n').map((l) => l.replace(/^([^:]{1,40}):/, '*$1:*')).join('\n') : `*Notes:* ${notes}`}` : ''}`.slice(0, 2900),
         },
       },
       ...(args.followUp ? [{
         type: 'section' as const,
         text: {
           type: 'mrkdwn' as const,
-          text: `⏰ *${args.followUp.flag}*${args.followUp.dueOn ? `\nDue: ${args.followUp.dueOn}` : ''}\n<${slackUrl(args.followUp.mailto)}|✉️ Send the booking reminder (opens a ready email)>`.slice(0, 2990),
+          text: `⏰ *${e(args.followUp.flag)}*${args.followUp.dueOn ? `\nDue: ${e(args.followUp.dueOn)}` : ''}\n<${slackUrl(args.followUp.mailto)}|✉️ Send the booking reminder (opens a ready email)>`.slice(0, 2990),
         },
       }] : []),
       ...(args.asanaTaskUrl ? [{

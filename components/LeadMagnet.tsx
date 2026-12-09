@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { trackLeadMagnetSubmit } from '@/lib/analytics';
+import { HONEYPOT_FIELD, HONEYPOT_STYLE, readHoneypot } from '@/lib/honeypot';
 
 /**
  * Lead magnet — email capture for the LinkedIn Playbook PDF.
@@ -15,13 +16,14 @@ export default function LeadMagnet() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const hp = readHoneypot(e.currentTarget as HTMLFormElement);
     if (!email || status === 'submitting') return;
     setStatus('submitting');
     try {
       const res = await fetch('/api/lead-magnet', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source: 'homepage_lead_magnet' }),
+        body: JSON.stringify({ email, source: 'homepage_lead_magnet', [HONEYPOT_FIELD]: hp || undefined }),
       });
       if (!res.ok) throw new Error('submit failed');
       trackLeadMagnetSubmit('homepage_lead_magnet');
@@ -215,6 +217,7 @@ export default function LeadMagnet() {
           >
             {status === 'sent' ? 'Sent ✓' : status === 'submitting' ? 'Sending…' : 'Send me the playbook'}
           </button>
+          <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" aria-hidden="true" style={HONEYPOT_STYLE} defaultValue="" />
         </motion.form>
 
         {status === 'error' && (

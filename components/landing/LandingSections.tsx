@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import ICPBookButton from '@/components/icp/ICPBookButton';
 import PlanButton from '@/components/PlanButton';
 import type { BookablePlanKey } from '@/lib/links';

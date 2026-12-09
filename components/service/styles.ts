@@ -8,29 +8,14 @@
 export const SERVICE_SECTIONS_CSS = `
 .sp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .sp-acc { color: var(--fn-accent, #E8541A); }
-.sp-eyebrow { color: var(--fn-accent, #E8541A) !important; }
-
-/* Breadcrumb in the hero */
-.sp-crumbs { margin: 0 0 24px; }
-.sp-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: rgba(242,238,231,0.5); }
-.sp-crumbs li { display: inline-flex; align-items: center; gap: 8px; }
-.sp-crumbs li + li::before { content: '/'; color: rgba(242,238,231,0.3); }
-.sp-crumbs a { color: rgba(242,238,231,0.7); text-decoration: none; padding: 6px 0; }
-.sp-crumbs a:hover { color: #F2EEE7; text-decoration: underline; text-underline-offset: 3px; }
-.sp-crumbs [aria-current] { color: rgba(242,238,231,0.88); }
 
 /* H1 from serviceContent is a plain sentence, not a three-word slogan */
 .svc-hero .sp-h1 { max-width: 19ch; font-size: clamp(36px, 3.6vw, 50px); }
 @media (max-width: 768px) { .svc-hero .sp-h1 { font-size: 34px; } }
 @media (max-width: 374px) { .svc-hero .sp-h1 { font-size: 30px; } }
 
-/* Hero sub-line: one short sentence under the H1 */
-.sp-hero-sub { margin: 20px 0 36px; max-width: 30em; font-size: 19px; line-height: 1.5; color: rgba(242,238,231,0.72); }
-@media (max-width: 768px) { .sp-hero-sub { font-size: 17px; margin: 16px 0 28px; } }
-
 /* At a glance band: one plain definition, then three fact tiles */
 .svc .sp-qa-band { padding: 0 0 80px !important; }
-.sp-qa-def { margin: 0 0 32px; max-width: 46em; font-size: 20px; line-height: 1.55; font-weight: 500; color: rgba(242,238,231,0.92); letter-spacing: -0.005em; }
 .sp-facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .sp-fact { padding: 22px 24px; border-radius: 16px; border: 1px solid rgba(242,238,231,0.1); background: rgba(255,255,255,0.03); display: grid; align-content: start; gap: 10px; }
 .sp-fact dt { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fn-accent, #E8541A); }
@@ -41,7 +26,6 @@ export const SERVICE_SECTIONS_CSS = `
 @media (max-width: 960px) { .sp-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 @media (max-width: 768px) {
   .svc .sp-qa-band { padding: 0 0 56px !important; }
-  .sp-qa-def { font-size: 17px; margin-bottom: 24px; }
   /* Phones: one quiet card with three ruled rows, left aligned, instead of three stacked boxes */
   .sp-facts { gap: 0; border: 1px solid rgba(242,238,231,0.1); border-radius: 16px; background: rgba(255,255,255,0.03); }
   .sp-fact { padding: 18px 20px; text-align: left; justify-items: start; gap: 6px; border: 0; border-radius: 0; background: none; }
@@ -76,15 +60,6 @@ export const SERVICE_SECTIONS_CSS = `
 .sp-tl-title { margin: 0 0 8px !important; }
 .sp-tl-body { margin: 0; font-size: 16px; line-height: 1.65; color: rgba(242,238,231,0.66); max-width: 58ch; }
 
-/* Price table */
-.sp-table-wrap { border-radius: 16px; border: 1px solid var(--fn-line); background: #fff; overflow: hidden; }
-.sp-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
-.sp-table th, .sp-table td { padding: 18px 24px; text-align: left; vertical-align: top; border-top: 1px solid var(--fn-line); }
-.sp-table thead th { border-top: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fn-muted); background: rgba(12,12,11,0.03); }
-.sp-table tbody th { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--fn-ink); white-space: nowrap; width: 1%; }
-.sp-table tbody th a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fn-accent, #E8541A) 60%, transparent); text-underline-offset: 4px; }
-.sp-table-price { font-weight: 800; color: var(--fn-ink); white-space: nowrap; width: 1%; font-variant-numeric: tabular-nums; }
-.sp-table td { color: var(--fn-text); }
 .sp-plans { list-style: none; margin: 0; padding: 14px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: stretch; }
 .sp-plans-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sp-plans-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -218,8 +193,6 @@ export const SERVICE_SECTIONS_CSS = `
   .sp-fit-grid, .sp-proof-grid-2 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 768px) {
-  .sp-qa-text { font-size: 17px; }
-  .sp-lede { margin-bottom: 32px !important; }
   .sp-fit-col { padding: 24px; }
   .sp-proof-grid:not(.sp-proof-grid-2) .sp-proof-card { display: flex; }
   .sp-proof-grid:not(.sp-proof-grid-2) .sp-proof-shot { aspect-ratio: 16 / 9; height: auto; min-height: 0; border-right: 0; border-bottom: 1px solid var(--fn-line); }
@@ -227,15 +200,6 @@ export const SERVICE_SECTIONS_CSS = `
   .sp-proof-metrics { grid-template-columns: minmax(0, 1fr); }
   .sp-proof-metric { flex-direction: column; }
   .sp-tl-item { padding-left: 40px; padding-bottom: 32px; }
-  .sp-table-wrap { border: 0; background: none; border-radius: 0; overflow: visible; }
-  .sp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .sp-table, .sp-table tbody, .sp-table tr, .sp-table th, .sp-table td { display: block; width: 100%; box-sizing: border-box; }
-  .sp-table tr { margin-bottom: 12px; border: 1px solid var(--fn-line); border-radius: 16px; background: #fff; padding: 8px 0; }
-  .sp-table th, .sp-table td { border-top: 0; padding: 8px 20px; }
-  .sp-table tbody th { width: auto; white-space: normal; padding-top: 12px; font-size: 17px; }
-  .sp-table-price { width: auto; }
-  .sp-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fn-muted); }
-  .sp-table td:last-child { padding-bottom: 14px; }
   .sp-proof-value { font-size: 22px; }
 }
 `;

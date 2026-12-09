@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { CHANNEL, COURSE_SPRINT } from '@/lib/pricing';
 import { HERO_LONG, HERO_THUMBS, LESSON_THUMBS, RAW_STRIP, RAW_TAKES, SHORTS } from '@/lib/videoOfferMedia';
 import { HeroTube, ShortTile } from './Players';

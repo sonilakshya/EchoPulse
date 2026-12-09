@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { formatPostDate } from '@/lib/formatDate';
 import Image from 'next/image';
 import { getAllPosts } from '@/lib/blog';

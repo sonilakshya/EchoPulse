@@ -7,12 +7,12 @@ import { BLOG_REDIRECTS, DEAD_SLUGS, SLUG_ALIASES } from '@/lib/redirects';
 import { BRAND_LOGO, FOUNDER_PHOTO, withVanityName } from '@/lib/imageSeo';
 import { caseStudies, heroImageFor } from '@/lib/caseStudyData';
 import { NICHE_PAGES } from '@/lib/nicheServiceData';
-import { NICHE_PAGES_UPDATED_ISO, VIDEO_OFFER_PAGES_UPDATED_ISO } from '@/lib/siteMeta';
+import { NICHE_PAGES_UPDATED_ISO, PAGES_UPDATED_ISO, VIDEO_OFFER_PAGES_UPDATED_ISO } from '@/lib/siteMeta';
 import { READ_DATE_ISO as COMPARE_READ_ISO } from '@/lib/compareData';
 import { getIndexPosts, pageCount, pageHref, pageRange } from '@/components/blog/blogIndex';
 
 /**
- * Sitemap — generated at build time. Lists the homepage + every service
+ * Sitemap, generated at build time. Lists the homepage + every service
  * detail page + every published blog post so search engines and AI crawlers
  * can discover the full site without crawling JS-rendered links.
  */
@@ -45,8 +45,14 @@ const PRICING_UPDATED = new Date(PRICES_UPDATED_ISO);
  * else gets this date, bumped when a release touches those pages, so the
  * sitemap stops claiming a change on every fetch.
  */
-const STATIC_PAGES_UPDATED = new Date('2026-11-10');
-const BRAND_PAGE_UPDATED = new Date('2026-11-10');
+const STATIC_PAGES_UPDATED = new Date('2026-12-08');
+/** /what-is-echopulse-media, /faq and /about/lakshya-soni: entity facts and FAQ copy. */
+const BRAND_PAGE_UPDATED = new Date('2026-12-09');
+/**
+ * The nine service pages and the /services hub: the same "Last updated" date
+ * the service pages print (PAGES_UPDATED_ISO in lib/siteMeta.ts).
+ */
+const SERVICE_PAGES_UPDATED = new Date(PAGES_UPDATED_ISO);
 /** Bump when a release changes the homepage itself. */
 const HOME_UPDATED = new Date('2026-12-08');
 
@@ -92,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   };
 
-  // /about — the founder entity page. High priority: it's the #2 page on the
+  // /about, the founder entity page. High priority: it's the #2 page on the
   // domain by impressions and it anchors the Person/Organization schema chain
   // that both Google's raters and AI assistants use to decide we're a real firm.
   const about: MetadataRoute.Sitemap[number] = {
@@ -241,16 +247,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
     url: `${SITE_URL}/services/${service.slug}`,
-    lastModified: STATIC_PAGES_UPDATED,
+    lastModified: SERVICE_PAGES_UPDATED,
     changeFrequency: 'monthly',
     priority: 0.8,
   }));
 
-  // ICP / audience landing pages (/real-estate, /founders, etc.) — high
+  // ICP / audience landing pages (/real-estate, /founders, etc.), high
   // priority since they're the primary outbound conversion destinations.
   const icpRoutes: MetadataRoute.Sitemap = icps.map((icp) => ({
     url: `${SITE_URL}/${icp.key}`,
-    lastModified: STATIC_PAGES_UPDATED,
+    // Same date the pages show and emit as dateModified (lib/siteMeta.ts).
+    lastModified: new Date(PAGES_UPDATED_ISO),
     changeFrequency: 'monthly',
     priority: 0.9,
   }));
@@ -266,23 +273,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  // Blog posts from Sanity — wrapped in try so a Sanity outage never breaks
+  // Blog posts from Sanity, wrapped in try so a Sanity outage never breaks
   // the build. If Sanity is down, the sitemap drops the post URLs gracefully.
   //
   // Each entry also carries `images`, which makes this an image sitemap for
   // the blog: Google indexes the cover separately for Image Search instead of
   // only discovering it as an <img> inside the crawled page. Same source the
-  // OG image and the blog index card use — no separate asset, just declaring
+  // OG image and the blog index card use, no separate asset, just declaring
   // the one that already exists.
   //
   // A sitemap must list only canonical, indexable URLs. Any slug carrying a
   // BLOG_REDIRECTS entry 301s away, so listing it would advertise a URL that
-  // never returns 200 — wasted crawl budget and a contradictory signal (the
+  // never returns 200, wasted crawl budget and a contradictory signal (the
   // sitemap says "index this", the response says "go elsewhere").
   //
   // As verified Sept 2026 this filter removes nothing: all 65 redirected slugs
   // are unpublished in Sanity, so getAllPosts() does not return them. It is
-  // here because that is a property of the DATA, not of the code — the moment
+  // here because that is a property of the DATA, not of the code, the moment
   // anyone re-publishes one of those posts without removing its redirect entry,
   // the redirect shadows the page and the sitemap starts advertising a 301.
   // Cheap guard against a failure mode that is invisible until Search Console
@@ -329,7 +336,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         };
       });
   } catch {
-    // Sanity unreachable — sitemap continues without blog posts.
+    // Sanity unreachable, sitemap continues without blog posts.
   }
 
   // The index changes exactly when a post is published or edited.
@@ -412,7 +419,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const servicesIndex: MetadataRoute.Sitemap[number] = {
     url: `${SITE_URL}/services`,
-    lastModified: new Date('2026-11-25'),
+    lastModified: SERVICE_PAGES_UPDATED,
     changeFrequency: 'monthly',
     priority: 0.85,
   };

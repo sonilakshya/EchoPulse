@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import BookPageEmbed from '@/components/BookPageEmbed';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { BOOK_CALL_LABEL, BOOK_CALL_URL } from '@/lib/links';
 import { ogImages } from '@/lib/ogImages';
 

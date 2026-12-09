@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { FREE_AUDIT_LABEL, freeAuditUrl } from '@/lib/links';
 import type { ServiceSlug } from '@/lib/blogLinks';
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Clock, Globe, Puzzle, RefreshCw, Trash2 } from 'lucide-react';
 import Nav from '@/components/Nav';

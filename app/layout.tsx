@@ -73,9 +73,11 @@ export const metadata: Metadata = {
   // ignored it since 2009, and the same stuffed 18-term list was rendering on
   // every single page — which is a low-quality signal to human raters, not a
   // ranking input. Nothing to gain, something to lose.
-  alternates: {
-    canonical: "/",
-  },
+  // No default canonical here on purpose. A layout-level canonical of "/" is
+  // inherited by every route that forgets its own, which tells Google that
+  // page is a duplicate of the homepage (it was on the 404 page and on the
+  // three private pages until they set their own). Every indexable page sets
+  // its own self-referencing canonical; the homepage sets "/" in app/page.tsx.
   // Trustpilot domain-ownership verification (one-time check, but harmless to
   // keep — removing it can un-verify the domain if Trustpilot re-checks).
   // Renders as: <meta name="trustpilot-one-time-domain-verification-id" content="…">

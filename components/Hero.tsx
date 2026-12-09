@@ -218,11 +218,6 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
         @media (hover: hover) and (pointer: fine) {
           .btn-p, .btn-o { cursor: none; }
         }
-        .scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#A8A49B;font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:600;}
-        .scroll-line{width:1px;height:28px;background:linear-gradient(to bottom,#E8541A,transparent);animation:sline 1.8s ease-in-out infinite;}
-        @keyframes sline{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-        /* Mobile-only elements are hidden on desktop by default */
-        .hero-mobile-only { display: none; }
         /* Tablet: stack vertically — text on top, orbital graphic below, both centered */
         @media(max-width:860px){
           .hero-inner{flex-direction:column!important;gap:36px!important;align-items:stretch!important;}
@@ -258,26 +253,6 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
             align-items: center !important;
             text-align: center !important;
             width: 100% !important;
-          }
-          .hero-eyebrow-m{
-            display:inline-flex !important;
-            align-items:center;
-            gap:8px;
-            padding:6px 14px 6px 10px;
-            background:rgba(12,12,11,0.05);
-            border:1px solid rgba(12,12,11,0.10);
-            border-radius:100px;
-            font-family:Inter,sans-serif;
-            font-size:11px;
-            font-weight:600;
-            letter-spacing:0.2px;
-            color:rgba(12,12,11,0.65);
-            margin: 0 auto 24px !important;
-          }
-          .hero-eyebrow-m .ep-pulse{
-            width:6px;height:6px;border-radius:50%;background:#10b981;
-            box-shadow:0 0 8px rgba(16,185,129,0.6);
-            animation:bdot 2s ease-in-out infinite;
           }
           /* Phone styling of the one h1: centered, one sentence per line. */
           .hero-h1-desktop{
@@ -366,123 +341,8 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
             justify-content:center !important;
             gap:6px !important;
           }
-          .scroll-hint{ display:none !important; }
-          /* Hide the orbital entirely — replaced by mobile service grid below */
+          /* Hide the orbital entirely on phones */
           .hero-right{ display:none !important; }
-
-          /* Mobile-only blocks: service chips + trust strip */
-          .hero-mobile-only{ display:block; }
-
-          .hero-trust-strip{
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            gap:8px;
-            margin-top:24px;
-            padding:14px 14px;
-            background:rgba(255,255,255,0.55);
-            backdrop-filter: blur(14px) saturate(180%);
-            -webkit-backdrop-filter: blur(14px) saturate(180%);
-            border:1px solid rgba(12,12,11,0.08);
-            border-radius:14px;
-            box-shadow:0 4px 18px rgba(12,12,11,0.04), inset 0 1px 0 rgba(255,255,255,0.9);
-          }
-          .hero-trust-item{
-            display:flex; flex-direction:column; align-items:center; gap:2px;
-            flex:1 1 0;
-            min-width:0;
-            text-align:center;
-          }
-          .hero-trust-item .v{
-            font-family:Inter,sans-serif;
-            font-size:15px;
-            font-weight:900;
-            letter-spacing:-0.4px;
-            color:#0C0C0B;
-          }
-          .hero-trust-item .v.accent{ color:#E8541A; }
-          .hero-trust-item .k{
-            font-size:9.5px;
-            font-weight:700;
-            letter-spacing:0.8px;
-            text-transform:uppercase;
-            color:#8A857B;
-            white-space:nowrap;
-          }
-          .hero-trust-sep{
-            width:1px;
-            height:28px;
-            background:rgba(12,12,11,0.08);
-            flex-shrink:0;
-          }
-
-          /* Service grid — 2 columns × 3 rows of premium-feeling chips */
-          .hero-services-label{
-            display:flex;
-            align-items:center;
-            gap:10px;
-            margin: 28px 0 12px;
-            font-family:Inter,sans-serif;
-            font-size:10px;
-            font-weight:800;
-            letter-spacing:2.5px;
-            text-transform:uppercase;
-            color:#8A857B;
-          }
-          .hero-services-label::before{
-            content:'';
-            width:18px; height:1px; background:#E8541A;
-            display:block;
-          }
-          .hero-services-grid{
-            display:grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap:10px;
-          }
-          .hero-svc-chip{
-            display:flex;
-            align-items:center;
-            gap:10px;
-            padding:13px 12px;
-            background:rgba(255,255,255,0.5);
-            border:1px solid rgba(12,12,11,0.08);
-            border-radius:14px;
-            transition: transform 0.2s, border-color 0.2s, background 0.2s;
-          }
-          .hero-svc-chip:active{
-            transform: scale(0.98);
-            background:rgba(255,255,255,0.75);
-            border-color: rgba(232,84,26,0.30);
-          }
-          .hero-svc-chip .svc-ico{
-            width:34px; height:34px; border-radius:10px;
-            display:flex; align-items:center; justify-content:center;
-            flex-shrink:0;
-          }
-          .hero-svc-chip .svc-text{
-            display:flex; flex-direction:column; gap:1px;
-            min-width:0; flex:1;
-          }
-          .hero-svc-chip .svc-name{
-            font-family:Inter,sans-serif;
-            font-size:12.5px;
-            font-weight:800;
-            color:#0C0C0B;
-            letter-spacing:-0.2px;
-            line-height:1.1;
-            white-space:nowrap;
-            overflow:hidden;
-            text-overflow:ellipsis;
-          }
-          .hero-svc-chip .svc-tag{
-            font-size:10px;
-            color:#8A857B;
-            font-weight:500;
-            line-height:1.2;
-            white-space:nowrap;
-            overflow:hidden;
-            text-overflow:ellipsis;
-          }
         }
         @media(max-width:380px){
           /* Top padding must clear the fixed nav pill, which sits at top:20px
@@ -504,13 +364,6 @@ export default function Hero({ copy }: { copy?: HeroCopy } = {}) {
              below 14px was making the primary CTA read as secondary. */
           .hero-actions .btn-p{ padding: 13px 22px !important; font-size: 14px !important; min-height: 48px !important; }
           .hero-actions .btn-o{ padding: 13px 18px !important; font-size: 14px !important; min-height: 48px !important; }
-          .hero-trust-item .v{ font-size:13.5px !important; }
-          .hero-trust-item .k{ font-size:8.5px !important; letter-spacing:0.6px !important; }
-          .hero-services-grid{ gap:8px !important; }
-          .hero-svc-chip{ padding:11px 10px !important; }
-          .hero-svc-chip .svc-ico{ width:30px; height:30px; }
-          .hero-svc-chip .svc-name{ font-size:11.5px !important; }
-          .hero-svc-chip .svc-tag{ font-size:9.5px !important; }
         }
       `}</style>
 

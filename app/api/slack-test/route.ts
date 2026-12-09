@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { testRouteGate } from '@/lib/apiGuard';
 import { postToSlack, buildOrderMessage, buildLeadMessage } from '@/lib/slack';
 
 /**
@@ -12,15 +13,12 @@ import { postToSlack, buildOrderMessage, buildLeadMessage } from '@/lib/slack';
  */
 export async function GET(req: Request) {
   // ── Production gate ──────────────────────────────────────────────
-  // Posts to Slack on every call. Without this, anyone can curl the
-  // route from production and flood #all-echopulse-media. In prod the
-  // token must match SLACK_TEST_TOKEN env var; otherwise return 404.
-  if (process.env.NODE_ENV === 'production') {
-    const token = new URL(req.url).searchParams.get('token');
-    if (!process.env.SLACK_TEST_TOKEN || token !== process.env.SLACK_TEST_TOKEN) {
-      return NextResponse.json({ ok: false, error: 'not_found' }, { status: 404 });
-    }
-  }
+  // Writes to Slack/Asana on every call. In production this answers a plain
+  // 404 unless SLACK_TEST_TOKEN is set (16+ chars) and the request sends it in the
+  // `x-test-token` header (or ?token=), compared in constant time. With the
+  // env var unset (the normal state) the route does not exist in prod.
+  const blocked = testRouteGate(req, 'SLACK_TEST_TOKEN');
+  if (blocked) return blocked;
 
   const url = new URL(req.url);
   const type = url.searchParams.get('type');

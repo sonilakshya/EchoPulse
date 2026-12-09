@@ -1,6 +1,6 @@
 "use client";
 
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { wallClips, type WallClip } from '@/lib/videos';
 import { localMedia } from '@/lib/localMedia';

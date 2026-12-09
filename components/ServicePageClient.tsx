@@ -7,7 +7,7 @@ import NicheLinks from '@/components/niche/NicheLinks';
 import Reveal from '@/components/icp/Reveal';
 import { FUNNEL_CSS, ARROW_PATH } from '@/components/icp/funnelStyles';
 import type { Guide } from '@/lib/blogLinks';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { type ServiceData, services as ALL_SERVICES } from '@/lib/serviceData';
 import { useGeoPrice } from '@/lib/useGeoPrice';
 import Nav from './Nav';

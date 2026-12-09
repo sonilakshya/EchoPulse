@@ -35,18 +35,6 @@ export const BOOK_CALL_URL = 'https://cal.com/lakshya-soni-jvwfee/meeting-with-e
 export const BOOK_CALL_LABEL = 'Book a free 15-minute call';
 /** Same action, used where the button has room for a possessive. */
 export const BOOK_CALL_LABEL_LONG = 'Book your free 15-minute call';
-/** Secondary. Scrolls or links to explanatory content, never to booking. */
-export const SECONDARY_CTA_LABEL = 'See how it works';
-/**
- * Paid step ONLY. Never use for a booking link.
- *
- * Safe to hard-code the price because Pilot pricing is flat USD worldwide as
- * of Oct 2026 (see the FLAT_USD note in lib/useGeoPrice.ts). While regional
- * pricing was live this had to be a function, or a UK visitor got "Start the
- * $299 Pilot" under a card reading £239.
- */
-export const PILOT_CTA_LABEL = 'Start the $299 Pilot';
-
 /**
  * Kept for the day regional pricing comes back. Pass the same localized string
  * the pricing card is rendering, and the label follows it instead of

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
 import { PILOT, PRESENCE } from '@/lib/pricing';
 

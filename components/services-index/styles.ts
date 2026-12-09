@@ -24,21 +24,6 @@ export const SERVICES_INDEX_CSS = `
   .sx-hero-grid > .hx { animation: sx-enter .9s cubic-bezier(.16,1,.3,1) 220ms both; }
   @keyframes sx-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 }
-.sx-reassure { margin: 0; font-size: 15px; line-height: 1.5; color: #6E6B63; }
-
-/* Start panel: a plain price anchor, no links. */
-.sx-start { padding: 28px 28px 24px; border-radius: 18px; background: #FBF9F5; border: 1px solid rgba(12,12,11,0.1); box-shadow: 0 30px 60px -44px rgba(12,12,11,0.45); }
-.sx-start-h { margin: 0 0 6px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; color: #0C0C0B; }
-.sx-steps { list-style: none; margin: 0; padding: 0; }
-.sx-steps > li + li { border-top: 1px solid rgba(12,12,11,0.1); }
-.sx-step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; padding: 18px 2px; color: #0C0C0B; }
-.sx-step-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #0C0C0B; color: #F2EEE7; font-size: 13px; font-weight: 800; margin-top: -2px; }
-.sx-step-body { display: block; min-width: 0; }
-.sx-step-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
-.sx-step-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
-.sx-step-price { font-size: 15px; font-weight: 800; color: #C9440F; white-space: nowrap; }
-.sx-step-line { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: #55524B; }
-.sx-start-foot { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid rgba(12,12,11,0.1); font-size: 15px; line-height: 1.5; color: #6E6B63; }
 
 /* Answer band: the quotable "what we do" paragraph. */
 .sx-answer { padding: 0 0 24px !important; }
@@ -118,7 +103,6 @@ export const SERVICES_INDEX_CSS = `
   .sx-hero { padding: 144px 0 80px !important; }
   .sx-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .sx-h1 { max-width: 18ch; }
-  .sx-start { max-width: 600px; }
   .sx-answer-grid { grid-template-columns: minmax(0, 1fr); }
   .sx-group { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 48px 0 !important; }
   .sx-group-head { position: static; }
@@ -130,8 +114,6 @@ export const SERVICES_INDEX_CSS = `
   .sx-lede { margin-top: 18px; font-size: 17px; line-height: 1.55; }
   .sx-asks { margin-top: 28px; align-items: stretch; }
   .sx-asks .fn-btn { width: 100%; white-space: normal; text-align: center; line-height: 1.25; }
-  .sx-start { padding: 22px 20px 18px; }
-  .sx-step { padding: 16px 0; gap: 12px; }
   .sx-answer-grid { padding-top: 40px; }
   .sx-answer-p { font-size: 17px; line-height: 1.6; }
   .sx-services { padding: 0 0 48px; }
@@ -144,7 +126,6 @@ export const SERVICES_INDEX_CSS = `
   .sx-outcome { margin-bottom: 16px; font-size: 16px; }
   .sx-go { width: 36px; height: 36px; }
   .sh .sx-name { font-size: 21px !important; line-height: 1.2 !important; }
-  .sh .sx-start-h { font-size: 18px !important; line-height: 1.3 !important; }
   .sh .sx-answer-h { font-size: 24px !important; }
   /* Proof metrics: two columns, the headline figure across both. */
   .sh .sp-proof-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -156,6 +137,5 @@ export const SERVICES_INDEX_CSS = `
 }
 @media (max-width: 360px) {
   .sh .fn-container { padding-left: 16px; padding-right: 16px; }
-  .sx-step-row { flex-direction: column; align-items: flex-start; }
 }
 `;

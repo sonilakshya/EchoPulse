@@ -20,10 +20,6 @@ export const AUDIENCES = [
 
 export type AudienceKey = (typeof AUDIENCES)[number]['key'];
 
-export function audienceLabel(key: AudienceKey): string {
-  return AUDIENCES.find((a) => a.key === key)?.label ?? key;
-}
-
 export type LiveResource = {
   id: string;
   href: string;

@@ -18,7 +18,7 @@
 import { getAllPosts, type BlogPostSummary } from '@/lib/blog';
 import { urlFor } from '@/lib/sanity';
 import { NICHE_INDEX } from '@/lib/nicheIndex';
-import { BOOK_CALL_URL, FREE_AUDIT_LABEL, FREE_AUDIT_URL, FREE_EDITS_URL, freeAuditUrl } from '@/lib/links';
+import { FREE_AUDIT_LABEL, FREE_AUDIT_URL, FREE_EDITS_URL, freeAuditUrl } from '@/lib/links';
 import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH } from '@/lib/pricing';
 
 export type IcpKey = 'real-estate' | 'founders' | 'coaches' | 'dtc' | 'business-owners';
@@ -170,14 +170,6 @@ export function nicheLinkLabel(icp: IcpKey, service: string, slug?: string): str
 
 /** The 14-day Pilot page (app/pilot). */
 export const PILOT_URL = '/pilot';
-export const BLOG_CALL_LABEL = 'Book a free 15-minute call';
-export const BLOG_SAMPLE_LABEL = 'Get my 2 free edits';
-
-/** Booking link tagged with where in the post it was clicked and which post. */
-export function blogBookUrl(medium: string, slug: string): string {
-  const sep = BOOK_CALL_URL.includes('?') ? '&' : '?';
-  return `${BOOK_CALL_URL}${sep}utm_source=blog&utm_medium=${medium}&utm_campaign=${encodeURIComponent(slug)}`;
-}
 
 /**
  * What a blog post asks the reader to do, keyed off the post's service and

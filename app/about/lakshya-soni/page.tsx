@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ogImages } from '@/lib/ogImages';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import Image from 'next/image';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -211,12 +211,17 @@ export default function LakshyaSoniPage() {
         primaryImageOfPage: { '@id': `${PAGE_URL}#photo` },
         inLanguage: 'en',
         about: { '@id': PERSON_ID },
+        // Same @id as the Person node in app/layout.tsx, so the two merge into
+        // one entity. Only fields that agree with (or add to) that node: a
+        // second description and a shorter knowsAbout list gave the one
+        // person two conflicting bios. The bio and the full knowsAbout list
+        // live in the layout node; the page's own definition is on the
+        // ProfilePage above.
         mainEntity: {
           '@id': PERSON_ID,
           '@type': 'Person',
           name: 'Lakshya Soni',
           jobTitle: 'Founder',
-          description: DEFINITION,
           url: PAGE_URL,
           image: { '@id': `${PAGE_URL}#photo` },
           email: `mailto:${EMAIL}`,
@@ -226,15 +231,6 @@ export default function LakshyaSoniPage() {
             name: 'Bhopal, Madhya Pradesh, India',
             address: { '@type': 'PostalAddress', addressLocality: 'Bhopal', addressRegion: 'Madhya Pradesh', addressCountry: 'IN' },
           },
-          knowsAbout: [
-            'Search engine optimization',
-            'Answer engine optimization',
-            'Content marketing',
-            'Video editing',
-            'Web development',
-            'Social media marketing',
-            'Real estate marketing',
-          ],
           sameAs: [LINKEDIN, X_PROFILE],
         },
       },

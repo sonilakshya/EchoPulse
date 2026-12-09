@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { icps } from '@/lib/icpData';
 import { wallClips, type WallClip } from '@/lib/videos';
 import { localMedia } from '@/lib/localMedia';

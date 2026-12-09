@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { getService } from '@/lib/serviceData';
 import { hasBlogOffer } from '@/components/BlogOfferNote';
 

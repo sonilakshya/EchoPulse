@@ -85,7 +85,7 @@ Hub: https://echopulse.media/services. Every service page has a price table, a p
 
 ## Promises
 
-- Replies within 3 hours in the workday (India working hours, which overlap UK and Western European mornings and US East Coast mornings).
+- On Presence Engine: replies within 3 hours in the workday (India working hours, which overlap UK and Western European mornings and US East Coast mornings).
 - 48-hour turnaround on short-form edits.
 - Every piece is re-done until the client would publish it under their own name.
 - The client keeps everything made, whether or not they continue.

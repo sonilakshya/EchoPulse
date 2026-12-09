@@ -1527,15 +1527,3 @@ export const NICHE_PAGES: NichePage[] = RAW_PAGES.map((p) => ({ ...p, h1: nicheH
 export function getNichePage(icp: string, service: string): NichePage | undefined {
   return NICHE_PAGES.find((p) => p.icp === icp && p.service === service);
 }
-
-export function nichePagesForIcp(icp: string): NichePage[] {
-  return NICHE_PAGES.filter((p) => p.icp === icp);
-}
-
-export function nichePagesForService(service: string): NichePage[] {
-  return NICHE_PAGES.filter((p) => p.service === service);
-}
-
-export function nichePath(p: Pick<NichePage, 'icp' | 'service'>): string {
-  return `/${p.icp}/${p.service}`;
-}

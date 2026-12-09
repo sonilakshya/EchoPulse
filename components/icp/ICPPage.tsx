@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import Nav, { type NavLink } from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ICPPricing from './ICPPricing';

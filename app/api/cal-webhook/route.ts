@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { createLead, addAsanaSubtask, noteLeadEvent } from '@/lib/asana';
-import { postToSlack } from '@/lib/slack';
+import { postToSlack, slackEscape } from '@/lib/slack';
+import { readBodyText } from '@/lib/apiGuard';
 import { notifyOwner } from '@/lib/email';
 import { formatBookingOrigin } from '@/lib/attribution';
 
@@ -60,8 +61,15 @@ function verifySignature(rawBody: string, signature: string | null, secret: stri
   }
 }
 
+/** Signed events older than this are acknowledged but not acted on (replay guard). */
+const MAX_EVENT_AGE_MS = 72 * 60 * 60 * 1000;
+
 export async function POST(req: Request) {
-  const rawBody = await req.text();
+  // Raw body, capped at 256 KB, read once: the HMAC is computed over exactly
+  // these bytes, so it must never be re-serialised before verification.
+  const read = await readBodyText(req, 256 * 1024);
+  if (!read.ok) return read.res;
+  const rawBody = read.text;
   const signature = req.headers.get('x-cal-signature-256');
   const secret = process.env.CAL_WEBHOOK_SECRET;
 
@@ -83,6 +91,18 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: 'invalid json' }, { status: 400 });
   }
+  if (!event || typeof event !== 'object' || Array.isArray(event)) {
+    return NextResponse.json({ ok: false, error: 'invalid json' }, { status: 400 });
+  }
+
+  // Replay guard. Cal.com sends no signed timestamp header, but createdAt is
+  // inside the signed body: a captured request replayed days later is
+  // acknowledged (so Cal.com does not retry) and ignored. Full dedupe by
+  // booking uid needs storage (Workers KV); see the Dec 2026 audit.
+  const createdMs = Date.parse(event?.createdAt ?? '');
+  if (Number.isFinite(createdMs) && (Date.now() - createdMs > MAX_EVENT_AGE_MS || createdMs - Date.now() > 10 * 60 * 1000)) {
+    return NextResponse.json({ ok: true, ignored: 'stale_event' });
+  }
 
   const p = event.payload ?? {};
   const attendee = p.attendees?.[0] ?? {};
@@ -99,14 +119,20 @@ export async function POST(req: Request) {
   // company, budget, whatever the event type asks), minus the fields
   // already shown above.
   const skip = new Set(['name', 'email', 'notes', 'guests', 'location', 'rescheduleReason']);
-  const answers = Object.entries(p.responses ?? {})
+  const answerPairs = Object.entries(p.responses ?? {})
     .filter(([k, r]) => !skip.has(k) && r && r.value !== undefined && r.value !== null && r.value !== '')
+    .slice(0, 30)
     .map(([k, r]) => {
       const v = r.value;
       const text = Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? JSON.stringify(v) : String(v);
-      return `*${(r.label || k).slice(0, 60)}:* ${text.slice(0, 300)}`;
-    })
-    .join('\n');
+      return { label: String(r.label || k).slice(0, 60), text: text.slice(0, 300) };
+    });
+  // Plain text for Asana and email; escaped mrkdwn for Slack. Every value
+  // here was typed by whoever booked, so Slack gets slackEscape() (no
+  // <!channel> pings, no disguised links).
+  const answers = answerPairs.map((a) => `${a.label}: ${a.text}`).join('\n');
+  const answersSlack = answerPairs.map((a) => `*${slackEscape(a.label)}:* ${slackEscape(a.text)}`).join('\n');
+  const e = slackEscape;
 
   // ── BOOKING_CREATED — the meaty path ─────────────────────────────────
   if (event.triggerEvent === 'BOOKING_CREATED') {
@@ -114,7 +140,7 @@ export async function POST(req: Request) {
       fullName, email,
       source: 'Cal.com',
       serviceInterest: eventTypeName,
-      notes: `Meeting: ${eventTypeName}\nWhen: ${startStr}\n${notes ? `Notes from attendee: ${notes}` : ''}${answers ? `\n${answers.replace(/\*/g, '')}` : ''}`,
+      notes: `Meeting: ${eventTypeName}\nWhen: ${startStr}\n${notes ? `Notes from attendee: ${notes}` : ''}${answers ? `\n${answers}` : ''}`,
       originNotes: cameFrom ? `Where this booking came from\n${cameFrom.split(' · ').join('\n')}` : undefined,
     });
 
@@ -132,7 +158,7 @@ export async function POST(req: Request) {
     }
 
     await postToSlack({
-      text: `📞 Meeting booked: ${fullName} — ${startStr}`,
+      text: `📞 Meeting booked: ${e(fullName)} — ${startStr}`,
       channel: 'leads',
       blocks: [
         { type: 'header', text: { type: 'plain_text', text: '📞 Meeting Booked', emoji: true } },
@@ -140,7 +166,7 @@ export async function POST(req: Request) {
           type: 'section',
           text: {
             type: 'mrkdwn',
-            text: `*${fullName}*  ·  ${email}\n*When:* ${startStr} (IST)\n*Type:* ${eventTypeName}${cameFrom ? `\n*Came from:* ${cameFrom}` : ''}${notes ? `\n*Notes:* ${notes}` : ''}${answers ? `\n${answers}` : ''}`,
+            text: `*${e(fullName)}*  ·  ${e(email)}\n*When:* ${startStr} (IST)\n*Type:* ${e(eventTypeName)}${cameFrom ? `\n*Came from:* ${e(cameFrom)}` : ''}${notes ? `\n*Notes:* ${e(notes.slice(0, 1500))}` : ''}${answersSlack ? `\n${answersSlack}` : ''}`.slice(0, 2990),
           },
         },
         ...(asanaTask ? [{
@@ -163,12 +189,12 @@ export async function POST(req: Request) {
         `Type: ${eventTypeName}`,
         cameFrom && `Came from: ${cameFrom}`,
         notes && `Notes: ${notes}`,
-        answers && `\n${answers.replace(/\*/g, '')}`,
+        answers && `\n${answers}`,
         asanaTask?.permalink_url && `\nAsana: ${asanaTask.permalink_url}`,
       ],
     });
 
-    return NextResponse.json({ ok: true, asanaUrl: asanaTask?.permalink_url ?? null });
+    return NextResponse.json({ ok: true });
   }
 
   // ── CANCELLED — don't show up to a dead meeting ──────────────────────
@@ -182,10 +208,10 @@ export async function POST(req: Request) {
       followUpOn,
     );
     await postToSlack({
-      text: `🚫 Meeting cancelled: ${fullName} (${startStr})`,
+      text: `🚫 Meeting cancelled: ${e(fullName)} (${startStr})`,
       channel: 'leads',
       blocks: [
-        { type: 'section', text: { type: 'mrkdwn', text: `🚫 *Cancelled:* ${fullName} — ${startStr}\nOne follow-up in 7 days, only with something new. No "just checking in".${card ? ' Due date set on the card.' : ''}` } },
+        { type: 'section', text: { type: 'mrkdwn', text: `🚫 *Cancelled:* ${e(fullName)} — ${startStr}\nOne follow-up in 7 days, only with something new. No "just checking in".${card ? ' Due date set on the card.' : ''}` } },
         ...(card ? [{ type: 'actions' as const, elements: [{ type: 'button' as const, text: { type: 'plain_text' as const, text: 'Open Pipeline Card' }, url: card.permalink_url }] }] : []),
       ],
     });
@@ -196,12 +222,12 @@ export async function POST(req: Request) {
   if (event.triggerEvent === 'BOOKING_RESCHEDULED') {
     await noteLeadEvent(email, `Booking rescheduled: ${eventTypeName}, now ${startStr} (IST).${p.rescheduleReason ? `\nReason: ${p.rescheduleReason}` : ''}`);
     await postToSlack({
-      text: `📅 Meeting rescheduled: ${fullName} → ${startStr}`,
+      text: `📅 Meeting rescheduled: ${e(fullName)} → ${startStr}`,
       channel: 'leads',
     });
     return NextResponse.json({ ok: true });
   }
 
   // Unknown event — accept it so Cal.com doesn't retry forever.
-  return NextResponse.json({ ok: true, ignored: event.triggerEvent });
+  return NextResponse.json({ ok: true, ignored: String(event.triggerEvent ?? '').slice(0, 40) });
 }

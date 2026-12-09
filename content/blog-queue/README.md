@@ -1,6 +1,6 @@
 # Blog queue
 
-Drop a markdown file in this folder, push to the branch GitHub Actions watches, and the
+Drop a markdown file in this folder, merge it to `main` (scheduled runs only use the default branch), and the
 post goes live on echopulse.media one per day. No Sanity Studio clicks needed.
 
 ```
@@ -191,11 +191,13 @@ update that post (above).
 2. **Deploy the schema** once so Studio knows the new `table` block: in `blog-for-echopulse/`
    run `npx sanity schema deploy` (or just redeploy the Studio). The publisher writes tables
    regardless, but Studio shows "unknown type" until the schema is deployed.
-3. **Optional `DEPLOY_HOOK_URL`** secret: the blog pages use ISR (`revalidate = 60`), so new
-   posts appear within a minute without a deploy. The sitemap and RSS refresh within 10
-   minutes. If you ever switch the blog to fully static, or want a guaranteed full rebuild,
-   add a Vercel/Netlify deploy hook URL as this secret and the workflow will call it after
-   each publish.
+3. **Optional `REVALIDATE_SECRET`** secret (same value as the Cloudflare Worker's
+   `REVALIDATE_SECRET`): after each publish the workflow POSTs the slug to
+   `https://echopulse.media/api/revalidate`, so the post shows at once. Without it (and
+   without the Sanity webhook) a new post appears within an hour (`revalidate = 3600`).
+   The old Vercel `DEPLOY_HOOK_URL` step was removed on 2026-12-09: the site runs on
+   Cloudflare Workers now and a Vercel deploy hook would only rebuild the retired project.
+   Optional `SLACK_WEBHOOK_OPS` secret: a Slack message when a run fails.
 4. The workflow commits with the built-in `GITHUB_TOKEN`. If the branch has protection rules
    that block it, allow the bot or use a PAT.
 

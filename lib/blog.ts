@@ -229,6 +229,9 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     readTime,
     mainImage,
     mainImageUrl,
+    icp,
+    service,
+    lastChecked,
     content
   }`;
   let post: BlogPost | null;

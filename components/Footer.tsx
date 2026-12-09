@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 
 import { services } from '@/lib/serviceData';
 import { icps } from '@/lib/icpData';

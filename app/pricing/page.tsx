@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ogImages } from '@/lib/ogImages';
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import PlanButton from '@/components/PlanButton';

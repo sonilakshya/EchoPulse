@@ -8,7 +8,9 @@ import type { SanityImageSource } from '@sanity/image-url';
  * Project + dataset are set in the Sanity Studio (blog-for-echopulse/sanity.config.ts).
  * We mirror them here so the main Next.js app can query the same content.
  *
- * Env vars (set in .env.local for dev, in Vercel/Netlify dashboard for prod):
+ * Env vars (set in .env.local for dev; in prod they are `vars` in wrangler.jsonc
+ * on the Cloudflare Worker). Read-only and public by design: never put a
+ * Sanity token in a NEXT_PUBLIC_* variable.
  *   NEXT_PUBLIC_SANITY_PROJECT_ID=qkz53g2a
  *   NEXT_PUBLIC_SANITY_DATASET=production
  *

@@ -14,7 +14,6 @@
  */
 
 import { useEffect, useRef } from 'react';
-import Script from 'next/script';
 import { trackBookingConfirmed, trackScrollDepth } from '@/lib/analytics';
 import AttributionTracker from './AttributionTracker';
 import { readCalMessage, isCalBookingSuccess } from '@/lib/calEmbed';

@@ -42,26 +42,6 @@ export interface IcpDeliverable {
   desc: string;
 }
 
-// EchoPulse vs a generic marketing agency. Shared across every ICP page — the
-// honest structural difference, not a strawman. Framed as "here's the real
-// difference", never "agencies are evil".
-export interface ComparisonRow {
-  feature: string;
-  us: string;
-  them: string;
-}
-
-export const AGENCY_COMPARISON: ComparisonRow[] = [
-  { feature: 'What you are buying', us: 'A full content pipeline, handled by one team', them: 'One channel, then upsells for the rest' },
-  { feature: 'Who does the work',   us: 'The founder plus a small senior team',          them: 'Junior staff behind an account manager' },
-  { feature: 'Who you talk to',     us: 'The person actually building it',                them: 'An account manager relaying messages' },
-  { feature: 'Turnaround',          us: '48 hours on short-form edits',                   them: 'Stuck in queues and approval chains' },
-  { feature: 'Revisions',           us: "Redone until you would post it under your own name", them: 'Limited rounds, extra rounds cost more' },
-  { feature: 'Pricing',             us: 'Flat and predictable',                           them: 'Retainer plus scope creep and hidden fees' },
-  { feature: 'Commitment',          us: 'Month to month, no lock-in',                     them: 'Long contracts' },
-  { feature: 'Fit',                 us: 'Built around your specific world',               them: 'Generic templates reused across clients' },
-];
-
 /**
  * The "why a personal brand matters" education block. Optional per ICP.
  * Founders get the full, data-backed version; other segments can add their own

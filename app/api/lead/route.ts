@@ -1,10 +1,10 @@
-import { NextResponse } from 'next/server';
 import { createLead } from '@/lib/asana';
 import { postToSlack, buildLeadMessage } from '@/lib/slack';
 import { notifyOwner, sendLeadConfirmation } from '@/lib/email';
 import { asanaFollowUpNotes, leadConfirmationEmail, needsBookingReminder, nextDayIso, reminderFlag, reminderMailto } from '@/lib/leadFollowUp';
 import { rateLimit } from '@/lib/rateLimit';
 import { countryFromHeaders, formatCameFromLine, formatOriginNotes, sanitizeAttribution } from '@/lib/attribution';
+import { cleanLine, cleanText, containsLink, honeypotTripped, isEmail, jsonNoStore, readJsonObject } from '@/lib/apiGuard';
 
 /**
  * Generic lead-capture endpoint.
@@ -13,7 +13,7 @@ import { countryFromHeaders, formatCameFromLine, formatOriginNotes, sanitizeAttr
  * the site to POST here. The handler:
  *   1. Creates a card in Asana → Sales Pipeline · New Lead
  *   2. Pings Slack → #leads (with Asana deep-link in the message)
- *   3. Returns { ok: true, asanaUrl } so the client can show success state
+ *   3. Returns { ok: true } (the internal Asana link is no longer exposed)
  *
  * Required body fields:  fullName, email, source
  * Optional body fields:  phone, company, serviceInterest, notes, attribution
@@ -39,21 +39,41 @@ import { countryFromHeaders, formatCameFromLine, formatOriginNotes, sanitizeAttr
  */
 export async function POST(req: Request) {
   if (!rateLimit(req, 'lead', 6, 60_000)) {
-    return NextResponse.json({ ok: false, error: 'too_many_requests' }, { status: 429 });
+    return jsonNoStore({ ok: false, error: 'too_many_requests' }, 429);
   }
   try {
-    const body = await req.json();
-    const { fullName, email, phone, company, serviceInterest, source, notes } = body ?? {};
-    const attribution = sanitizeAttribution(body?.attribution);
+    // Validation (security audit, 9 Dec 2026): JSON only, 32 KB cap, every
+    // field a capped string with control characters removed, a real email,
+    // no links in the name (it is echoed into the confirmation email), and
+    // the honeypot. Bots that fill the honeypot get a normal-looking reply.
+    const read = await readJsonObject(req, 32 * 1024);
+    if (!read.ok) return read.res;
+    const body = read.data;
+    if (honeypotTripped(body)) return jsonNoStore({ ok: true });
+
+    const fullName = cleanLine(body.fullName, 120);
+    const email = cleanLine(body.email, 254);
+    const source = cleanLine(body.source, 60);
+    const phone = cleanLine(body.phone, 40) || undefined;
+    const company = cleanLine(body.company, 160) || undefined;
+    const serviceInterest = cleanLine(body.serviceInterest, 200) || undefined;
+    const notes = cleanText(body.notes, 6000) || undefined;
+    const attribution = sanitizeAttribution(body.attribution);
     const country = countryFromHeaders(req.headers);
     const cameFrom = formatCameFromLine(attribution, country);
     const originNotes = formatOriginNotes(attribution, country);
 
     if (!fullName || !email || !source) {
-      return NextResponse.json(
-        { ok: false, error: 'fullName, email and source are required' },
-        { status: 400 },
-      );
+      return jsonNoStore({ ok: false, error: 'fullName, email and source are required' }, 400);
+    }
+    if (!isEmail(email)) {
+      return jsonNoStore({ ok: false, error: 'invalid_email' }, 400);
+    }
+    if (!/^[A-Za-z0-9][A-Za-z0-9 _.:/-]*$/.test(source)) {
+      return jsonNoStore({ ok: false, error: 'invalid_source' }, 400);
+    }
+    if (containsLink(fullName)) {
+      return jsonNoStore({ ok: false, error: 'invalid_name' }, 400);
     }
 
     const started = source === 'free_edits_started';
@@ -119,13 +139,11 @@ export async function POST(req: Request) {
       await sendLeadConfirmation({ to: String(email).trim(), ...confirmation });
     }
 
-    return NextResponse.json({
-      ok: true,
-      asanaUrl: asanaTask?.permalink_url ?? null,
-    });
+    // The Asana link is internal; no form reads it, so it is not returned.
+    return jsonNoStore({ ok: true });
   } catch (err) {
     // eslint-disable-next-line no-console
-    console.error('[/api/lead] failed:', err);
-    return NextResponse.json({ ok: false, error: 'internal' }, { status: 500 });
+    console.error('[/api/lead] failed:', err instanceof Error ? err.message : 'unknown error');
+    return jsonNoStore({ ok: false, error: 'internal' }, 500);
   }
 }

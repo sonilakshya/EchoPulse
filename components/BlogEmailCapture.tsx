@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackLeadMagnetSubmit } from '@/lib/analytics';
+import { HONEYPOT_FIELD, HONEYPOT_STYLE, readHoneypot } from '@/lib/honeypot';
 import { getAttribution } from '@/lib/attribution';
 
 const SOURCE = 'blog_newsletter';
@@ -17,6 +18,7 @@ export default function BlogEmailCapture() {
 
   const onSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
+    const hp = readHoneypot(ev.currentTarget as HTMLFormElement);
     if (status === 'submitting') return;
     const v = email.trim();
     if (!EMAIL_RE.test(v)) {
@@ -32,6 +34,7 @@ export default function BlogEmailCapture() {
         body: JSON.stringify({
           fullName: 'Blog subscriber',
           email: v,
+          [HONEYPOT_FIELD]: hp || undefined,
           source: SOURCE,
           serviceInterest: 'Weekly email',
           notes: `Signed up on ${pathname}`,
@@ -75,6 +78,7 @@ export default function BlogEmailCapture() {
           <button type="submit" disabled={status === 'submitting'}>
             {status === 'submitting' ? 'Sending...' : 'Send me the note'}
           </button>
+          <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" aria-hidden="true" style={HONEYPOT_STYLE} defaultValue="" />
         </form>
       )}
       {error && <p className="bec-err" id={errId}>{error}</p>}

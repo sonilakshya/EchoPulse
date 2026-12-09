@@ -34,6 +34,7 @@ export default function BookCallModal() {
   const loadedRef = useRef(false);
   const urlRef = useRef('');
   const closeRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   // The calendar loads Cal.com's inline embed (toInlineEmbed), which reports
   // its height and, after a booking, CAL::bookingSuccessful (counted site-wide
   // in AnalyticsProvider, so bookings register on Cal.com's free plan, which
@@ -126,6 +127,16 @@ export default function BookCallModal() {
     }
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     document.addEventListener('keydown', onKey);
+    // Focus trap: Tab past the calendar (or Shift+Tab before the close button)
+    // used to land on the page hidden behind the overlay. Any focus that lands
+    // outside the dialog goes back to the close button.
+    const onFocusIn = (e: FocusEvent) => {
+      const overlay = overlayRef.current;
+      if (overlay && e.target instanceof Node && !overlay.contains(e.target)) {
+        closeRef.current?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('focusin', onFocusIn);
     // Keep keyboard focus in this document, on the close button, so Escape
     // reaches the listener above. Once someone clicks inside the calendar,
     // focus is in Cal.com's cross-origin iframe and its key presses can never
@@ -136,6 +147,7 @@ export default function BookCallModal() {
     document.documentElement.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('focusin', onFocusIn);
       // Hand focus back to the button that opened the modal.
       if (opener?.isConnected) opener.focus({ preventScroll: true });
       document.body.style.overflow = '';
@@ -198,6 +210,7 @@ export default function BookCallModal() {
 
   return (
     <div
+      ref={overlayRef}
       className="bcm-overlay"
       onClick={() => setOpen(false)}
       role="dialog"

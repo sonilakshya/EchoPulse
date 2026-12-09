@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
 import { PROMISES } from '@/lib/pricing';
 import { trackPilotClick } from '@/lib/analytics';

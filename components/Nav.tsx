@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { trackCallClick } from '@/lib/analytics';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import dynamic from 'next/dynamic';
 import { BOOK_CALL_LABEL } from '@/lib/links';
 

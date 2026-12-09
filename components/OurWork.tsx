@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback, useMemo, useTransition } from
 import { useRevealOnce } from '@/lib/revealOnce';
 import { motion } from 'framer-motion';
 import { videos, previewMp4Src, type Orientation, type VideoEntry, videoPosterSrc } from '@/lib/videos';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { trackWorkVideoOpen } from '@/lib/analytics';
 import { localMedia } from '@/lib/localMedia';
 
@@ -784,7 +784,7 @@ export default function OurWork() {
           }
           .tab-btn {
             flex: 0 0 auto !important;
-            padding: 0 16px !important; min-height: 40px !important;
+            padding: 0 16px !important; min-height: 44px !important;
             font-size: 11.5px !important;
             letter-spacing: 0.8px !important; text-align: center !important;
             white-space: nowrap !important;

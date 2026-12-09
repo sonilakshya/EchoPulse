@@ -175,7 +175,7 @@ function VideoEmbed({ url, caption }: { url: string; caption?: string }) {
  * with lib/toc.ts extractHeadings — both walk the same blocks in order and
  * apply the same slug + numeric-suffix rule, so sidebar links resolve.
  */
-function buildComponents(): PortableTextComponents {
+function buildComponents(before: PortableTextBlock[] = []): PortableTextComponents {
   const headingSeen = new Map<string, number>();
   const headingId = (text: string): string => {
     let id = slugifyHeading(text);
@@ -184,6 +184,16 @@ function buildComponents(): PortableTextComponents {
     if (count > 0) id = `${id}-${count + 1}`;
     return id;
   };
+  // The post page renders one body in several BlogContent parts (with CTAs
+  // between them). Each part used to start its own counter, so a heading that
+  // repeats across parts ("How it works" in every section) got the same id
+  // twice, and the table of contents, which counts across the whole post,
+  // linked to "-7" ids that did not exist. Counting the headings of the
+  // earlier parts first keeps this in lockstep with lib/toc.ts.
+  for (const b of before) {
+    const style = b._type === 'block' ? b.style : undefined;
+    if (style === 'h1' || style === 'h2' || style === 'h3') headingId(blockToPlainText(b));
+  }
 
   const components: PortableTextComponents = {
   types: {
@@ -472,10 +482,17 @@ function foldPipeTables(blocks: PortableTextBlock[]): PortableTextBlock[] {
   return out;
 }
 
-export default function BlogContent({ value }: { value: PortableTextBlock[] }) {
+export default function BlogContent({
+  value,
+  before,
+}: {
+  value: PortableTextBlock[];
+  /** Blocks of the same post rendered earlier on the page, for heading ids. */
+  before?: PortableTextBlock[];
+}) {
   return (
     <div className="blog-prose">
-      <PortableText value={foldPipeTables(value)} components={buildComponents()} />
+      <PortableText value={foldPipeTables(value)} components={buildComponents(before)} />
       <style>{`
         /* Anything wide that an author can put in a post has to scroll inside
            its own box rather than widen the article. On a phone a single

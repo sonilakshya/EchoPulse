@@ -75,7 +75,21 @@ const FROM_NAME_DEFAULT = 'Lakshya · EchoPulse';
  *   });
  *   return res.ok;
  */
-export async function sendEmail(opts: SendEmailOptions): Promise<boolean> {
+export async function sendEmail(input: SendEmailOptions): Promise<boolean> {
+  // Header-injection guard (audit 9 Dec 2026). Subject, sender name and
+  // addresses become email headers at the provider. A visitor's name lands in
+  // the subject (notifyOwner), so strip CR/LF and other control characters,
+  // and refuse addresses that are not one plain address.
+    const oneLine = (s: string | undefined) => (s ?? '').replace(/[\u0000-\u001F\u007F]+/g, ' ').trim();
+  const plainAddress = (s: string | undefined) => !!s && s.length <= 254 && /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(s);
+  if (!plainAddress(input.to)) return false;
+  const opts: SendEmailOptions = {
+    ...input,
+    subject: oneLine(input.subject).slice(0, 180),
+    fromName: input.fromName ? oneLine(input.fromName).replace(/[<>"]/g, '').slice(0, 60) : undefined,
+    replyTo: plainAddress(input.replyTo) ? input.replyTo : undefined,
+  };
+
   // Provider not wired yet — stub mode.
   if (!process.env.RESEND_API_KEY && !process.env.POSTMARK_API_KEY && !process.env.MAILGUN_API_KEY) {
     // eslint-disable-next-line no-console
@@ -134,7 +148,7 @@ export async function notifyOwner(args: { subject: string; lines: Array<string |
   const valid = args.replyTo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(args.replyTo) ? args.replyTo : undefined;
   return sendEmail({
     to: OWNER_EMAIL,
-    subject: args.subject.slice(0, 180),
+        subject: args.subject.replace(/[\u0000-\u001F\u007F]+/g, ' ').slice(0, 180),
     text: `${body}\n\nSent by echopulse.media`,
     fromName: 'EchoPulse Site',
     replyTo: valid,

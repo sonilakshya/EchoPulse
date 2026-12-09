@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ogImages } from '@/lib/ogImages';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { ArrowLeft } from 'lucide-react';
 import Nav from '@/components/Nav';
 

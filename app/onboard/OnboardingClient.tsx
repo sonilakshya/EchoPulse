@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 
 /**
  * Post-checkout kickoff page.
@@ -41,7 +41,12 @@ export default function OnboardingClient() {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const asana = params.get('asana');
-    if (asana) setAsanaUrl(decodeURIComponent(asana));
+    // Only a real Asana link: otherwise ?asana=https://evil.example would put
+    // an attacker's link on our page under "open in Asana" (phishing).
+    try {
+      const u = asana ? new URL(asana) : null;
+      if (u && u.protocol === 'https:' && u.hostname === 'app.asana.com') setAsanaUrl(u.href);
+    } catch { /* not a URL: show nothing */ }
   }, []);
 
   const set = <K extends keyof typeof form>(k: K, v: string) => setForm((f) => ({ ...f, [k]: v }));

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import type { ReactNode } from 'react';
 import { track } from '@/lib/analytics';
 import { stagger, DUR, RISE, EASE_CSS } from '@/lib/motion';

@@ -81,10 +81,6 @@ interface RegionPricing {
 // /pricing-matrix still renders the table. If that ever happens, the Pilot CTA
 // has to go back to lib/links.ts `pilotCtaLabel(localizedPrice)`, which is
 // still exported for that reason.
-//
-// SEPARATE SYSTEM, DELIBERATELY UNCHANGED: the a la carte / order-flow prices
-// from lib/orderData.ts are still localized by the multiplier helper further
-// down this file. That was not part of this decision.
 const FLAT_USD = {
   currency: '$',
   currencyCode: 'USD' as CurrencyCode,
@@ -105,78 +101,6 @@ const PRICING_BY_REGION: Record<Region, RegionPricing> = {
 };
 // Export for the /pricing-matrix admin page — single source of truth.
 export const ALL_REGION_PRICING = PRICING_BY_REGION;
-
-/**
- * Localize a USD-anchored à la carte / order-flow price to the user's region
- * with sales-friendly rounding ("99-ending", round numbers that read as deals).
- *
- * Different from PRICING_BY_REGION above — that one is the hand-tuned matrix
- * for Pilot/Growth/Full RETAINER tiers. This helper handles the per-service
- * USD prices in lib/orderData.ts (Reels $15-$100, Longform $49-$749, etc.)
- * plus any other USD-anchored numbers across the site (the "From $X" banner,
- * comparison tables, ad-hoc promo prices).
- *
- * Region multipliers + rounding:
- *   UK  → ×0.78, round to 9-ending in GBP    ($15 → £14, $80 → £69)
- *   EU  → ×0.92, round to 9-ending in EUR    ($15 → €14, $80 → €74)
- *   CA  → ×1.30, round to 9-ending in CAD    ($15 → CA$19, $80 → CA$99)
- *   US  → as-is                              ($15 → $15)
- *
- * India used to have its own piecewise INR curve here (a PPP ramp, not a flat
- * ×80). Removed 2026-07 along with the INR rate card — IN now falls through to
- * the USD default like any other unlisted market.
- *
- * High-PPP markets get a +15% premium on top of the regional multiplier:
- *   CH (Switzerland) → ×0.92 ×1.15 = ×1.06, displayed as CHF (not €)
- *   NO (Norway)      → ×0.92 ×1.15
- *   DK (Denmark)     → ×0.92 ×1.15
- *   LU (Luxembourg)  → ×0.92 ×1.15
- *
- * The "no-brainer deal" math: every number reads as a sales-friendly round.
- * Never a raw FX figure like €13.80 — always €14 or €74.
- */
-export function localizeOrderPrice(
-  usd: number,
-  region: Region,
-  country?: string | null,
-): { display: string; raw: number; currency: string; currencyCode: CurrencyCode | 'CHF' } {
-  const upperCountry = (country || '').toUpperCase();
-  const isHighPPP = ['CH', 'NO', 'DK', 'LU', 'IS'].includes(upperCountry);
-
-  // Round to the nearest sales-friendly tier (99-ending for premium feel)
-  // small (< local 50): round to nearest 5 then subtract 1 → "9-ending"
-  // medium (50–500):    round to nearest 10 then subtract 1 → "X9-ending"
-  // large (500+):       round to nearest 100 then subtract 1 → "X99-ending"
-  const salesRound = (n: number): number => {
-    if (n < 50) return Math.max(9, Math.round(n / 5) * 5 - 1);
-    if (n < 500) return Math.max(49, Math.round(n / 10) * 10 - 1);
-    return Math.max(499, Math.round(n / 100) * 100 - 1);
-  };
-  switch (region) {
-    case 'UK': {
-      const rounded = salesRound(usd * 0.78);
-      return { display: `£${rounded}`, raw: rounded, currency: '£', currencyCode: 'GBP' };
-    }
-    case 'EU': {
-      const baseMultiplier = isHighPPP ? 0.92 * 1.15 : 0.92;
-      const rounded = salesRound(usd * baseMultiplier);
-      // Switzerland uses CHF, not Euro
-      if (upperCountry === 'CH') {
-        return { display: `CHF ${rounded}`, raw: rounded, currency: 'CHF ', currencyCode: 'CHF' };
-      }
-      // Norway uses NOK technically but EUR is acceptable for digital cross-border invoicing
-      return { display: `€${rounded}`, raw: rounded, currency: '€', currencyCode: 'EUR' };
-    }
-    case 'CA': {
-      const rounded = salesRound(usd * 1.3);
-      return { display: `CA$${rounded}`, raw: rounded, currency: 'CA$', currencyCode: 'CAD' };
-    }
-    case 'US':
-    case 'OTHER':
-    default:
-      return { display: `$${usd}`, raw: usd, currency: '$', currencyCode: 'USD' };
-  }
-}
 
 const EU_TZ = new Set([
   'Europe/Amsterdam','Europe/Andorra','Europe/Athens','Europe/Belgrade','Europe/Berlin',

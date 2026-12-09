@@ -1,34 +1,8 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { CaseStudyChart } from '@/lib/caseStudyData';
-
-const REDUCE_QUERY = '(prefers-reduced-motion: reduce)';
-
-/**
- * prefers-reduced-motion as an external store rather than as state written
- * from inside an effect.
- *
- * The obvious version of this reads matchMedia in a useEffect and calls
- * setState, which is what components/icp/Reveal.tsx does and what the
- * react-hooks/set-state-in-effect rule flags: it forces a second render pass on
- * every mount, and it also misses the case where someone changes the setting
- * while the page is open. useSyncExternalStore subscribes to the query
- * properly, and its third argument is the server snapshot, which has to be
- * false so the markup React renders on the server matches the first client
- * render and hydration does not warn.
- */
-function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    (onChange) => {
-      const mq = window.matchMedia(REDUCE_QUERY);
-      mq.addEventListener('change', onChange);
-      return () => mq.removeEventListener('change', onChange);
-    },
-    () => window.matchMedia(REDUCE_QUERY).matches,
-    () => false,
-  );
-}
+import { usePrefersReducedMotion } from './motion';
 
 /**
  * The daily impressions chart.

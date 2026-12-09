@@ -111,7 +111,6 @@ export const trackPilotClick = (location: string) =>
 /** Any booking button or Cal.com link. Also remembers the click for /booked. */
 export const trackCallClick = (location: string) =>
   track('book_call_click', { location, page: pagePath() });
-export const trackBookCallClick = trackCallClick;
 
 export const trackFreeEditsClick = (location: string) =>
   track('free_edits_click', { location, page: pagePath() });
@@ -176,12 +175,6 @@ export function trackLeadMagnetSubmit(source: string) {
   track('lead_magnet_submit', { source, page: pagePath(), ...firstTouchParams() });
 }
 
-export const trackCaseStudyCta = (location: string, cta: 'book_call' | 'free_edits') =>
-  track('case_study_cta_click', { location, cta, page: pagePath() });
-
-export const trackWorkWallCta = (location: string, cta: 'book_call' | 'free_edits') =>
-  track('work_wall_cta_click', { location, cta, page: pagePath() });
-
 export const trackWorkVideoOpen = (video: string, brand: string) =>
   track('work_video_open', { video: video.slice(0, 80), brand: brand.slice(0, 60), page: pagePath() });
 
@@ -214,9 +207,6 @@ export function trackBookingConfirmed(via: 'modal' | 'new_tab' | 'embed', fallba
     ...firstTouchParams(),
   });
 }
-
-export const trackDemoOpen = (location: string) =>
-  track('demo_open', { location });
 
 export const trackScrollDepth = (percent: 25 | 50 | 75 | 100) =>
   track('scroll_depth', { percent });

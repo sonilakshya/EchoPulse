@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { HOME_FAQS, type FaqItem } from '@/lib/faqData';
 import { useRevealOnce } from '@/lib/revealOnce';
 

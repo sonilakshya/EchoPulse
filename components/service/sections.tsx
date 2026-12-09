@@ -8,7 +8,7 @@
  * layer (components/icp/funnelStyles.ts) that ServicePageClient prints.
  */
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import type { ReactNode } from 'react';
 import PlanButton from '@/components/PlanButton';
 import type { BookablePlanKey } from '@/lib/links';

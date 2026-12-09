@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { DUR, EASE } from '@/lib/motion';
 
