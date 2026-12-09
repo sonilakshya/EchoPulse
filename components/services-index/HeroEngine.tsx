@@ -5,7 +5,7 @@ import { AiLogo } from '@/components/freeAudit/AiLogos';
 import { PILOT, PRESENCE } from '@/lib/pricing';
 
 /**
- * /services hero graphic: Lakshya in the middle, echo pulses going out to the
+ * /services hero graphic: the EchoPulse mark in the middle, echo pulses going out to the
  * six things EchoPulse runs. One node lights at a time (auto tour while on
  * screen, hover or tap to pick), a dot travels its line, and the caption says
  * what that part is. Under it, the one real result (MagicBNB, Search Console)
@@ -17,11 +17,11 @@ type NodeKey = 'video' | 'linkedin' | 'blogs' | 'website' | 'google' | 'ai';
 
 const NODES: Array<{ key: NodeKey; label: string; line: string; x: number; y: number }> = [
   { key: 'video', label: 'Videos', line: 'Short-form and YouTube edits, captioned and sized for every feed.', x: 50, y: 9 },
-  { key: 'linkedin', label: 'LinkedIn', line: 'Posts written in your voice from your own words, approved by you.', x: 88, y: 30 },
-  { key: 'blogs', label: 'Blogs', line: 'Articles that answer the questions your buyers type into Google.', x: 88, y: 72 },
+  { key: 'linkedin', label: 'LinkedIn', line: 'Posts written in your voice from your own words, approved by you.', x: 83, y: 30 },
+  { key: 'blogs', label: 'Blogs', line: 'Articles that answer the questions your buyers type into Google.', x: 83, y: 72 },
   { key: 'website', label: 'Website', line: 'A fast site that turns visitors into booked calls, built at a fixed price.', x: 50, y: 92 },
-  { key: 'google', label: 'Google', line: 'Search and Google Business Profile work so buyers find you first.', x: 12, y: 72 },
-  { key: 'ai', label: 'AI answers', line: 'Getting your business named by ChatGPT, Perplexity, Gemini and AI Overviews.', x: 12, y: 30 },
+  { key: 'google', label: 'Google', line: 'Search and Google Business Profile work so buyers find you first.', x: 17, y: 72 },
+  { key: 'ai', label: 'AI answers', line: 'Getting your business named by ChatGPT, Perplexity, Gemini and AI Overviews.', x: 17, y: 30 },
 ];
 
 function NodeIcon({ k }: { k: NodeKey }) {
@@ -90,7 +90,8 @@ export default function HeroEngine() {
           <div className="hx-core" aria-hidden="true">
             <span className="hx-ring" /><span className="hx-ring" /><span className="hx-ring" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/founder-avatar.jpg" alt="" width={72} height={72} />
+            <img src="/logo-128.png" alt="" width={72} height={72} />
+            <span className="hx-brand">Echo<b>Pulse</b></span>
           </div>
 
           <ul className="hx-nodes" aria-label="What EchoPulse runs for you">
@@ -155,8 +156,10 @@ const CSS = `
 .hx-travel { position: absolute; left: 50%; top: 51%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #F2EEE7; box-shadow: 0 0 0 4px rgba(232,84,26,0.35), 0 0 18px #E8541A; opacity: 0; pointer-events: none; }
 
 .hx-core { position: absolute; left: 50%; top: 51%; width: 84px; height: 84px; transform: translate(-50%, -50%); display: grid; place-items: center; }
-.hx-core img { position: relative; z-index: 1; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid #E8541A; background: #1A1A18; }
-.hx-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #E8541A; opacity: 0; }
+.hx-core img { position: relative; z-index: 1; width: 76px; height: 76px; border-radius: 22px; object-fit: cover; border: 1px solid rgba(232,84,26,0.55); background: #0C0C0B; box-shadow: 0 0 0 6px rgba(232,84,26,0.08), 0 12px 40px -8px rgba(232,84,26,0.55); }
+.hx-brand { position: absolute; z-index: 1; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 3px 9px; border-radius: 999px; background: #0C0C0B; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; color: #F2EEE7; white-space: nowrap; }
+.hx-brand b { color: #E8541A; font-weight: 800; }
+.hx-ring { position: absolute; inset: 0; border-radius: 26px; border: 2px solid #E8541A; opacity: 0; }
 
 .hx-nodes { list-style: none; margin: 0; padding: 0; }
 .hx-nodes li { position: absolute; transform: translate(-50%, -50%); }
@@ -206,11 +209,12 @@ const CSS = `
 
 @media (max-width: 1024px) { .hx { justify-self: stretch; max-width: 600px; } }
 @media (max-width: 560px) {
-  .hx-stage { height: 290px; margin: 4px 8px 0; }
+  .hx-stage { height: 320px; margin: 4px 8px 0; }
   .hx-node { gap: 0; padding: 0 5px; min-height: 40px; }
   .hx-lb { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 11.5px; color: rgba(242,238,231,0.8); }
   .hx-node.is-on .hx-lb { color: #F2EEE7; }
-  .hx-core img { width: 64px; height: 64px; }
+  .hx-core img { width: 62px; height: 62px; border-radius: 18px; }
+  .hx-brand { font-size: 11px; }
   .hx-bar, .hx-price { padding-left: 18px; padding-right: 18px; }
   .hx-title { font-size: 13px; }
   .hx-say { margin: 18px 18px 0; }
