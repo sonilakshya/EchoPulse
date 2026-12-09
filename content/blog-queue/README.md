@@ -1,7 +1,8 @@
 # Blog queue
 
-Drop a markdown file in this folder, merge it to `main` (scheduled runs only use the default branch), and the
-post goes live on echopulse.media one per day. No Sanity Studio clicks needed.
+Drop a markdown file in this folder and run the publisher (Lakshya's scheduled Claude task does this).
+The post goes live on echopulse.media. No Sanity Studio clicks needed. There is no GitHub Action:
+it was removed on 2026-12-09 because publishing runs from the Claude schedule.
 
 ```
 content/blog-queue/        <- posts waiting to be published (you write here)
@@ -16,16 +17,15 @@ scripts/publish-blog.mjs   <- the publisher
    the format only: the engine follows `content/BLOG-ENGINE.md`, not the example's content.
 2. Fill in the frontmatter (below) and write the post in normal markdown.
 3. Run `npm run blog:validate` locally if you want a check first (it runs on every PR too).
-4. Push. Every day at 06:30 UTC (12:00 IST) the workflow publishes the **oldest due** file:
+4. Run `npm run blog:publish` (or let the scheduled Claude task run it). It publishes the **oldest due** file:
    files with a `publishAt` date are ordered by that date and wait until it has passed;
    files without one are published in filename order. Put a date prefix on filenames to
    control the order.
-5. The bot moves the file to `content/blog-published/<date>-<slug>.md`, appends a line to
+5. The publisher moves the file to `content/blog-published/<date>-<slug>.md`, appends a line to
    `content/blog-published/LOG.md`, and commits that back. The live URL is
    `https://echopulse.media/blog/<slug>`; the site re-reads Sanity every 60 seconds.
 
-To publish immediately: GitHub > Actions > "Publish blog post" > Run workflow (set `max` to
-publish more than one, tick `dry_run` to rehearse). Or locally:
+Commands:
 
 ```
 SANITY_WRITE_TOKEN=sk... npm run blog:publish                       # oldest due post
@@ -180,26 +180,22 @@ For each post: validate frontmatter -> convert markdown to Portable Text -> rend
 thumbnail (dark brand card with the title and category) -> upload it to Sanity as an image
 asset -> `createOrReplace` the published document `blog-<slug>` (never a draft) -> verify it
 exists -> move the file + append to LOG.md. If any step fails the file stays in the queue and
-the workflow fails loudly. A slug that already exists in Sanity is refused: use `--refresh` to
+the script exits with an error. A slug that already exists in Sanity is refused: use `--refresh` to
 update that post (above).
 
 ## One-time setup
 
 1. **Sanity token**: sanity.io/manage > project `qkz53g2a` > API > Tokens > Add token, role
-   **Editor**. Add it to the GitHub repo as a secret named `SANITY_WRITE_TOKEN`
-   (Settings > Secrets and variables > Actions).
+   **Editor**. Make it available as `SANITY_WRITE_TOKEN` wherever the publisher runs (the Claude
+   environment's secrets). Never commit it.
 2. **Deploy the schema** once so Studio knows the new `table` block: in `blog-for-echopulse/`
    run `npx sanity schema deploy` (or just redeploy the Studio). The publisher writes tables
    regardless, but Studio shows "unknown type" until the schema is deployed.
-3. **Optional `REVALIDATE_SECRET`** secret (same value as the Cloudflare Worker's
-   `REVALIDATE_SECRET`): after each publish the workflow POSTs the slug to
-   `https://echopulse.media/api/revalidate`, so the post shows at once. Without it (and
-   without the Sanity webhook) a new post appears within an hour (`revalidate = 3600`).
+3. **Instant refresh**: create a Sanity webhook to `https://echopulse.media/api/revalidate`
+   with the Worker's `REVALIDATE_SECRET`. Without it a new post appears within an hour
+   (`revalidate = 3600`).
    The old Vercel `DEPLOY_HOOK_URL` step was removed on 2026-12-09: the site runs on
    Cloudflare Workers now and a Vercel deploy hook would only rebuild the retired project.
-   Optional `SLACK_WEBHOOK_OPS` secret: a Slack message when a run fails.
-4. The workflow commits with the built-in `GITHUB_TOKEN`. If the branch has protection rules
-   that block it, allow the bot or use a PAT.
 
 ## IndexNow ping
 
