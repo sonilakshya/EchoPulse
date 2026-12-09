@@ -109,6 +109,10 @@ export default function VideoHero({
       style={{ ['--vh-acc' as string]: accent } as CSSProperties}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); setIdx((i) => (i + 1) % n); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setIdx((i) => (i - 1 + n) % n); }
+      }}
     >
       <div className="vh-frame">
         <div className="vh-card">
@@ -170,11 +174,13 @@ export default function VideoHero({
             <ol className="vh-steps">
               {steps.slice(0, 3).map((s, i) => (
                 <li key={s.label} className={i === idx % Math.min(3, steps.length) ? 'on' : undefined}>
-                  <span className="vh-num" aria-hidden="true">{i + 1}</span>
-                  <span className="vh-step-text">
-                    <b>{s.label}</b>
-                    <span>{s.detail}</span>
-                  </span>
+                  <button type="button" className="vh-step" onClick={() => setIdx(i % n)} data-cursor-hover>
+                    <span className="vh-num" aria-hidden="true">{i + 1}</span>
+                    <span className="vh-step-text">
+                      <b>{s.label}</b>
+                      <span>{s.detail}</span>
+                    </span>
+                  </button>
                 </li>
               ))}
             </ol>
@@ -208,7 +214,18 @@ const CSS = `
 .vh-r { transform: translate(28%, -48%) scale(.74) rotate(7deg); z-index: 2; opacity: .55; filter: saturate(.7); }
 .vh-next, .vh-off { transform: translate(-50%, -46%) scale(.6); z-index: 1; opacity: 0; pointer-events: none; }
 .vh-pick { position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; }
-.vh-l:hover, .vh-r:hover { opacity: .8; }
+.vh-pick:focus-visible, .vh-step:focus-visible, .vh-sound:focus-visible { outline: 2px solid var(--vh-acc); outline-offset: 2px; }
+.vh-step { all: unset; box-sizing: border-box; display: grid; gap: 6px; width: 100%; height: 100%; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  .vh-pick, .vh-step, .vh-sound { cursor: none; }
+  :root:not(.lenis-scrolling) .vh-l:hover { opacity: .95; filter: none; transform: translate(-122%, -50%) scale(.78) rotate(-4deg); }
+  :root:not(.lenis-scrolling) .vh-r:hover { opacity: .95; filter: none; transform: translate(22%, -50%) scale(.78) rotate(4deg); }
+  :root:not(.lenis-scrolling) .vh-c:hover { transform: translate(-50%, -51.5%) scale(1.03); box-shadow: 0 26px 60px rgba(0,0,0,.6), 0 0 0 2px color-mix(in srgb, var(--vh-acc) 60%, transparent); }
+  :root:not(.lenis-scrolling) .vh-steps li:not(.on):hover { border-color: color-mix(in srgb, var(--vh-acc) 40%, transparent); transform: translateY(-2px); }
+  :root:not(.lenis-scrolling) .vh-chips li:hover { border-color: var(--vh-acc); color: #F2EEE7; transform: translateY(-1px); }
+  :root:not(.lenis-scrolling) .vh-sound:hover { transform: scale(1.08); }
+}
+.vh-chips li, .vh-sound { transition: border-color .25s ease, color .25s ease, transform .3s cubic-bezier(.16,1,.3,1), background-color .25s ease; }
 .vh-tag { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 1px; padding: 28px 12px 12px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.75)); font-size: 11px; color: rgba(242,238,231,.8); }
 .vh-tag b { font-size: 12.5px; color: #fff; }
 .vh-prog { position: absolute; left: 10px; right: 10px; top: 10px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.25); overflow: hidden; z-index: 2; }
@@ -219,7 +236,7 @@ const CSS = `
 .vh-sound[aria-pressed="true"] { background: var(--vh-acc); }
 .vh-foot { padding: 14px 20px 18px; border-top: 1px solid rgba(242,238,231,0.08); display: grid; gap: 12px; }
 .vh-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.vh-steps li { display: grid; gap: 6px; padding: 10px; border-radius: 12px; border: 1px solid rgba(242,238,231,0.08); transition: border-color .4s ease, background-color .4s ease; }
+.vh-steps li { display: grid; padding: 10px; border-radius: 12px; border: 1px solid rgba(242,238,231,0.08); transition: border-color .4s ease, background-color .4s ease, transform .3s cubic-bezier(.16,1,.3,1); }
 .vh-steps li.on { border-color: color-mix(in srgb, var(--vh-acc) 45%, transparent); background: color-mix(in srgb, var(--vh-acc) 9%, transparent); }
 .vh-num { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: rgba(242,238,231,0.08); }
 .vh-steps li.on .vh-num { background: var(--vh-acc); color: #0C0C0B; }
@@ -234,7 +251,7 @@ const CSS = `
   .vh-frame { background: conic-gradient(from var(--vh-a), rgba(242,238,231,0.08) 0deg, rgba(242,238,231,0.08) 250deg, var(--vh-acc) 320deg, #F2EEE7 340deg, rgba(242,238,231,0.08) 360deg); animation: vh-spin 6s linear infinite; }
   @keyframes vh-spin { to { --vh-a: 360deg; } }
 }
-@media (prefers-reduced-motion: reduce) { .vh-phone { transition: none; } .vh-prog { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vh-phone, .vh-steps li, .vh-chips li { transition: none; } .vh-prog { display: none; } }
 @media (max-width: 768px) {
   .vh { max-width: none; }
   .vh-bar { padding: 12px 16px; }
@@ -242,6 +259,7 @@ const CSS = `
   .vh-phone { width: 168px; }
   .vh-foot { padding: 12px 16px 16px; }
   .vh-steps { grid-template-columns: 1fr; }
-  .vh-steps li { grid-template-columns: 20px 1fr; align-items: start; gap: 10px; padding: 8px 10px; }
+  .vh-steps li { padding: 8px 10px; }
+  .vh-step { grid-template-columns: 20px 1fr; align-items: start; gap: 10px; }
 }
 `;

@@ -67,6 +67,9 @@ export default function ICPPipelineAnimation({
   // Starts true so the very first frames animate identically to before even
   // if the observer has not reported yet.
   const [inView, setInView] = useState(true);
+  // Hover or tap pauses the loop with everything shown; one deliverable can be picked.
+  const [paused, setPaused] = useState(false);
+  const [focus, setFocus] = useState<number | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
 
   /**
@@ -92,18 +95,26 @@ export default function ICPPipelineAnimation({
   }, []);
 
   useEffect(() => {
-    if (reduced || !inView) return;
+    if (reduced || !inView || paused) return;
     const id = setInterval(() => setStage((s) => (s + 1) % STAGES), STAGE_MS);
     return () => clearInterval(id);
-  }, [inView, reduced]);
+  }, [inView, reduced, paused]);
 
-  const on = (from: number) => reduced || stage >= from;
-  const shownOutputs = reduced ? 4 : Math.max(0, Math.min(4, stage - 1));
-  const producing = !reduced && stage >= 1 && stage <= 5;
-  const resultLevel = reduced ? 1 : stage >= 7 ? 1 : stage >= 6 ? 0.62 : 0;
+  const full = reduced || paused;
+  const on = (from: number) => full || stage >= from;
+  const shownOutputs = full ? 4 : Math.max(0, Math.min(4, stage - 1));
+  const producing = !full && stage >= 1 && stage <= 5;
+  const resultLevel = full ? 1 : stage >= 7 ? 1 : stage >= 6 ? 0.62 : 0;
 
   return (
-    <div className="pa-frame" ref={frameRef} role="img" aria-label={alt}>
+    <div
+      className={paused ? 'pa-frame is-paused' : 'pa-frame'}
+      ref={frameRef}
+      role="group"
+      aria-label={alt}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setPaused(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') { setPaused(false); setFocus(null); } }}
+    >
       {/* soft ambient glow that breathes with production */}
       <motion.div
         className="pa-glow"
@@ -162,14 +173,25 @@ export default function ICPPipelineAnimation({
       <div className="pa-outputs">
         {config.outputs.map((o, i) => {
           const live = i < shownOutputs;
+          const picked = focus === i;
+          const dimmed = focus !== null && !picked;
           return (
             <motion.div
               key={o.label}
-              className="pa-out"
+              role="button"
+              tabIndex={0}
+              aria-pressed={picked}
+              data-cursor-hover
+              onMouseEnter={() => setFocus(i)}
+              onFocus={() => { setPaused(true); setFocus(i); }}
+              onBlur={() => { setPaused(false); setFocus(null); }}
+              onClick={() => { setPaused(true); setFocus(picked ? null : i); }}
+              className={picked ? 'pa-out is-picked' : dimmed ? 'pa-out is-dim' : 'pa-out'}
+              style={picked ? { borderColor: `${accent}AA`, boxShadow: `0 0 0 3px ${accent}22, 0 10px 30px -12px ${accent}88` } : undefined}
               initial={false}
               animate={{
-                opacity: live ? 1 : 0,
-                x: live ? 0 : -10,
+                opacity: live ? (dimmed ? 0.45 : 1) : 0,
+                x: live ? (picked ? 4 : 0) : -10,
                 borderColor: live ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0)',
               }}
               transition={{ duration: 0.5, ease: EASE }}
@@ -258,7 +280,19 @@ export default function ICPPipelineAnimation({
           border: 1px solid rgba(255,255,255,0.09);
           border-radius: 12px;
           min-height: 54px;
+          cursor: pointer;
+          transition: box-shadow .25s ease;
         }
+        .pa-out:focus-visible { outline: 2px solid #E8541A; outline-offset: 2px; }
+        .pa-out.is-picked .pa-art { transform: scale(1.08); }
+        .pa-art { transition: transform .35s cubic-bezier(.16,1,.3,1); }
+        .pa-frame { transition: transform .5s cubic-bezier(.16,1,.3,1), border-color .3s ease; }
+        .pa-frame.is-paused { border-color: rgba(255,255,255,0.16); }
+        @media (hover: hover) and (pointer: fine) {
+          .pa-out { cursor: none; }
+          :root:not(.lenis-scrolling) .pa-frame.is-paused { transform: translateY(-4px); }
+        }
+        @media (prefers-reduced-motion: reduce) { .pa-frame, .pa-art { transition: none; } .pa-frame.is-paused { transform: none; } }
         .pa-out-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
         .pa-out-copy strong {
           font-size: 12.5px; font-weight: 650; color: #F5F2ED;
