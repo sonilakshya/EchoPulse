@@ -530,7 +530,7 @@
   .ppg > section { padding-left: 0 !important; padding-right: 0 !important; }
 }
 @media (max-width: 768px) {
-  .ppg > .ppg-hero { padding-top: 104px !important; padding-bottom: 0 !important; }
+  .ppg > .ppg-hero { padding-top: 132px !important; padding-bottom: 0 !important; }
   .ppg > .ppg-sec { padding-top: 64px !important; padding-bottom: 64px !important; }
   .ppg > .ppg-sec-plans { padding-top: 48px !important; }
   .ppg > .ppg-sec-proof { padding-top: 0 !important; }

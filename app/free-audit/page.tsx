@@ -988,7 +988,7 @@ const PAGE_CSS = `
     .fa-faq-wrap { gap: 32px 48px; }
   }
   @media (max-width: 900px) {
-    .fa-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "form" "parts" "by"; padding-top: 108px; padding-bottom: 72px; row-gap: 28px; }
+    .fa-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "form" "parts" "by"; padding-top: 132px; padding-bottom: 72px; row-gap: 28px; }
     .fah-parts .fv-parts { margin-top: 0; }
     .fah .fn-h1 { font-size: 38px; }
     .fa-split, .fa-feat, .fa-proof, .fa-faq-wrap, .fa-geo { grid-template-columns: minmax(0, 1fr); }

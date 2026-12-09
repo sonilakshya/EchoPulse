@@ -480,13 +480,15 @@ export default function ICPPage({
         }
         @media (max-width: 768px) {
           /* globals.css forces section padding on phones; the hero states its own. */
-          .icp-hero { padding: 108px 0 48px !important; }
+          .icp-hero { padding: 136px 0 56px !important; }
           .icp .fn-container { padding-left: 20px; padding-right: 20px; }
-          .icp-h1 { font-size: 36px; letter-spacing: -0.03em !important; line-height: 1.05 !important; }
-          .icp-hero-sub { font-size: 17px; margin-top: 16px; margin-bottom: 24px; }
-          .icp-hero-actions .fn-btn { width: 100%; }
+          .icp-h1 { font-size: 36px; letter-spacing: -0.03em !important; line-height: 1.06 !important; }
+          .icp-hero-sub { font-size: 17px; line-height: 1.6; margin-top: 20px; margin-bottom: 32px; color: rgba(242,238,231,0.72); }
+          .icp-hero-actions .fn-btn { width: 100%; min-height: 56px; }
+          .icp-hero-grid { gap: 56px; }
           .icp-hero-visual { justify-self: stretch; max-width: none; }
-          .fn-proof { margin-top: 20px; gap: 8px 20px; }
+          /* Phones: the tick row is the clutter; the facts live in the sections below. */
+          .icp-hero .fn-proof { display: none; }
           .icp-answer { padding: 48px 0; }
           .icp-answer-h { font-size: 21px; }
           .icp-answer-p { font-size: 17px; }
