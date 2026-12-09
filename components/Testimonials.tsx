@@ -24,7 +24,7 @@ import { trackPilotClick } from '@/lib/analytics';
  * same thing.
  */
 export default function Testimonials() {
-  const promises = [PROMISES.replies, PROMISES.turnaround, PROMISES.noContract];
+  const promises = [PROMISES.turnaround, PROMISES.ownership, PROMISES.noContract];
 
   return (
     <section className="fl-section" aria-labelledby="fl-heading">

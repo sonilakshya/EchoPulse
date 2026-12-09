@@ -157,7 +157,7 @@ export default function Manifesto() {
             <div className="mf-card">
               <div className="mf-vis" aria-hidden="true">
                 <div className="mf-clock">
-                  <span className="mf-reply"><i />Reply in under 3 hours</span>
+                  <span className="mf-reply"><i />Presence: reply in 3h</span>
                   <div className="mf-track"><i /></div>
                   <div className="mf-ends"><span>Footage in</span><b>Edit back, 48h</b></div>
                 </div>
@@ -166,7 +166,7 @@ export default function Manifesto() {
                 <p className="mf-num">03</p>
                 <h3 className="mf-title">When</h3>
                 <p className="mf-line"><b>Short-form edits back in 48 hours.</b> Long-form depends on the length of the video.</p>
-                <p className="mf-line">{PROMISES.replies}.</p>
+                <p className="mf-line">{PROMISES.replies} on Presence Engine.</p>
               </div>
             </div>
           </li>

@@ -24,7 +24,7 @@ import { trackPilotClick, trackCallClick } from '@/lib/analytics';
 // correct and stays: lib/serviceData.ts defines seven.
 const BAND_STATS = [
   { value: '48h',   label: 'turnaround on short-form edits' },
-  { value: '3h',    label: 'reply window every workday' },
+  { value: '3h',    label: 'reply window on Presence Engine' },
   { value: '2',     label: 'free edits to start' },
   { value: '$299',  label: 'Pilot, keep everything made' },
 ];

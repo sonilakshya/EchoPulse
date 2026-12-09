@@ -42,7 +42,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How fast is each deliverable, and what if I do not like it?',
-    a: `${PROMISES.turnaround}. ${PROMISES.revisions}. ${PROMISES.replies}.`,
+    a: `${PROMISES.turnaround}. ${PROMISES.revisions}.`,
   },
   {
     q: 'Can I try something before paying?',

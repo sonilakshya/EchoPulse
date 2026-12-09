@@ -69,7 +69,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         home: 1,
         q: 'Is it cheaper to hire a freelance video editor or an agency?',
-        a: "A freelancer is cheaper per edit. An agency is cheaper per outcome, and the gap widens as volume grows. One freelancer gives you one skill, one timezone, and one point of failure: when they take a holiday, your content stops. You also stay the project manager, writing briefs, chasing revisions, and stitching together an editor, a writer, and a designer who have never spoken. If you publish two videos a month and enjoy managing it, hire a freelancer. That is an honest answer, not a pitch.",
+        a: "A freelancer is cheaper per edit. An agency is cheaper per outcome, and the gap widens as volume grows. One freelancer gives you one skill, one timezone, and one point of failure: when they take a holiday, your content stops. You also stay the project manager, writing briefs, chasing revisions, and stitching together an editor, a writer, and a designer who have never spoken. If you publish two videos a month and enjoy managing it, hire a freelancer. That is the honest answer.",
       },
       {
         q: 'How much does a LinkedIn ghostwriter for coaches cost?',
@@ -90,7 +90,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         home: 8,
         q: 'Is the free sample really free?',
-        a: `Yes. Send 1 or 2 pieces of footage you already have (a talk, a podcast episode, a listing tour, a job-site clip) and you get 2 edited short videos back within 48 hours. ${FREE_SAMPLE.per.charAt(0).toUpperCase() + FREE_SAMPLE.per.slice(1)}, and you keep the files whether or not you hire us. It is the fastest way to judge the quality, so we would rather start there than with a pitch.`,
+        a: `Yes. Send 1 or 2 pieces of footage you already have (a talk, a podcast episode, a listing tour, a job-site clip) and you get 2 edited short videos back within 48 hours. ${FREE_SAMPLE.per.charAt(0).toUpperCase() + FREE_SAMPLE.per.slice(1)}, and you keep the files whether or not you hire us. It is the fastest way to judge the quality, so we would rather start there than with a sales call.`,
         link: { href: '/free-edits', label: 'Get 2 free edits' },
       },
       {

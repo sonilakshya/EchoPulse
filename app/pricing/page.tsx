@@ -300,7 +300,7 @@ const FAQ: { q: string; a: string; link?: { text: string; href: string } }[] = [
   },
   {
     q: 'What currency are prices in, and do they change by country?',
-    a: 'All prices are in US dollars and are the same everywhere. Clients in the UK, Canada, Australia and Western Europe pay the USD amount; your card issuer converts it at its rate. Prices shown do not include any sales tax or VAT that your country requires you to self-account for.',
+    a: 'All prices are in US dollars and are the same everywhere. Clients in the UK, Canada, Australia and Western Europe pay the USD amount; your bank converts it at its own rate. Prices shown do not include any sales tax or VAT that your country requires you to self-account for.',
   },
   {
     q: 'How do I pay?',

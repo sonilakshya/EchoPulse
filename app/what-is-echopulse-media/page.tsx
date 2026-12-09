@@ -851,7 +851,7 @@ export default function WhatIsEchoPulseMediaPage() {
           <table className="wi-table">
             <tbody>
               <tr><th scope="row">Time zones</th><td>EchoPulse works India working hours, which overlap UK and Western European mornings and US East Coast mornings. Clients are in the United States, the United Kingdom, Canada, Australia, Western Europe and India.</td></tr>
-              <tr><th scope="row">Reply time</th><td>{PROMISES.replies}.</td></tr>
+              <tr><th scope="row">Reply time</th><td>{PROMISES.replies} on Presence Engine.</td></tr>
               <tr>
                 <th scope="row">Channels</th>
                 <td>
@@ -860,7 +860,7 @@ export default function WhatIsEchoPulseMediaPage() {
                   On Presence Engine, a 20 to 30 minute call every week. On Growth, a call every week too. You share footage by Google Drive, Dropbox or WeTransfer link.
                 </td>
               </tr>
-              <tr><th scope="row">Currency</th><td>US dollars, the same price everywhere. Your bank or card issuer converts at its own rate. Clients in India may be charged in rupees.</td></tr>
+              <tr><th scope="row">Currency</th><td>US dollars, the same price everywhere. Your bank converts at its own rate. Clients in India may be charged in rupees.</td></tr>
               <tr><th scope="row">Payment methods</th><td>By invoice in US dollars, sent once the scope is agreed.</td></tr>
               <tr><th scope="row">When you pay</th><td>In advance. Work starts when payment has cleared. The 2 free edits cost nothing.</td></tr>
               <tr><th scope="row">Cancelling</th><td>Month-to-month, no contract. Send written notice at least 14 days before your next billing date. Email is fine.</td></tr>
