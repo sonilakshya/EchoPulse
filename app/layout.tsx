@@ -128,6 +128,9 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
+    // 180x180, opaque. iOS also finds /apple-touch-icon.png by name, but the
+    // link tag lets Android, Slack and link-preview crawlers pick it up too.
+    apple: '/apple-touch-icon.png',
   },
 };
 
@@ -199,10 +202,11 @@ const structuredData = {
         "Answer engine optimization",
         "Structured data",
       ],
-      // sameAs: only company profiles the owner controls and has checked. Add Clutch, GoodFirms, DesignRush, Sortlist and Crunchbase once their URLs are confirmed.
+      // sameAs: only company profiles the owner controls and has checked. Add GoodFirms, Sortlist and Crunchbase once each URL is verified live (DesignRush profile not created yet).
       sameAs: [
         "https://www.linkedin.com/company/echopulse-media/",
         "https://www.youtube.com/@echopulsemedia",
+        "https://clutch.co/profile/echopulse-media",
       ],
       mainEntityOfPage: "https://echopulse.media/what-is-echopulse-media",
       makesOffer: pricingOffers(),
