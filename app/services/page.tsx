@@ -218,7 +218,7 @@ export default function ServicesPage() {
                 {H1_REST ? <>{H1_LEAD} <span className="sp-acc">{H1_REST}</span></> : H1}
               </h1>
               <p className="sx-lede">
-                For founders, business owners, coaches and real estate agents. We make your videos, posts and blogs, run your website, and get you found on Google and in AI answers. You work directly with Lakshya.
+                We make your videos, posts and blogs, run your website, and get you found on Google and in AI answers. You work directly with Lakshya, the founder.
               </p>
               <div className="sx-asks">
                 <ICPBookButton label={BOOK_CALL_LABEL} location="services_hero_book" accent="#E8541A" className="fn-btn" />

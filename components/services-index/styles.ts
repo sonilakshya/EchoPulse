@@ -16,6 +16,14 @@ export const SERVICES_INDEX_CSS = `
 .sx-h1 { margin: 0; max-width: 16ch; }
 .sx-lede { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #3E3D3A; max-width: 52ch; text-wrap: pretty; }
 .sx-asks { margin-top: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.sx-hero-grid > div:first-child > * { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .sx-hero-grid > div:first-child > * { animation: sx-enter .7s cubic-bezier(.16,1,.3,1) both; }
+  .sx-hero-grid > div:first-child > *:nth-child(2) { animation-delay: 90ms; }
+  .sx-hero-grid > div:first-child > *:nth-child(3) { animation-delay: 180ms; }
+  .sx-hero-grid > .hx { animation: sx-enter .9s cubic-bezier(.16,1,.3,1) 220ms both; }
+  @keyframes sx-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
 .sx-reassure { margin: 0; font-size: 15px; line-height: 1.5; color: #6E6B63; }
 
 /* Start panel: a plain price anchor, no links. */
@@ -117,7 +125,7 @@ export const SERVICES_INDEX_CSS = `
   .sx-group-intro { max-width: 60ch; }
 }
 @media (max-width: 768px) {
-  .sx-hero { padding: 120px 0 56px !important; }
+  .sx-hero { padding: 136px 0 56px !important; }
   .sx-answer { padding: 0 0 8px !important; }
   .sx-lede { margin-top: 18px; font-size: 17px; line-height: 1.55; }
   .sx-asks { margin-top: 28px; align-items: stretch; }

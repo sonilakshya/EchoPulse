@@ -668,6 +668,14 @@ export default function ServicePageClient({
         .svc-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
         .svc-h1 { max-width: 15ch; }
         .svc-lede + .fn-actions { margin-top: 32px; }
+        /* Hero enters once on load (headline, lede, button), never on scroll */
+        @media (prefers-reduced-motion: no-preference) {
+          .svc-hero-copy > * { animation: svc-enter .7s cubic-bezier(.16,1,.3,1) both; }
+          .svc-hero-copy > *:nth-child(2) { animation-delay: 90ms; }
+          .svc-hero-copy > *:nth-child(3) { animation-delay: 180ms; }
+          .svc-hero-copy > *:nth-child(4) { animation-delay: 260ms; }
+          @keyframes svc-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        }
         .svc-lede { margin: 22px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.6; color: rgba(242,238,231,0.74); text-wrap: pretty; }
         @media (max-width: 768px) { .svc-lede { font-size: 16.5px; margin-top: 16px; } }
         .svc-hero-copy .sp-qa:last-child, .svc-hero-copy .sp-qa:has(+ .fn-actions) { margin-bottom: 40px; }

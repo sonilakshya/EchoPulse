@@ -212,6 +212,7 @@ const CSS = `
   .hx-node.is-on .hx-lb { color: #F2EEE7; }
   .hx-core img { width: 64px; height: 64px; }
   .hx-bar, .hx-price { padding-left: 18px; padding-right: 18px; }
+  .hx-title { font-size: 13px; }
   .hx-say { margin: 18px 18px 0; }
   .hx-proof { margin: 16px 18px 0; padding: 14px; }
   .hx-num { font-size: 26px; }
