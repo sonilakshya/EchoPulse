@@ -96,7 +96,7 @@ const rowOneOff = (name: string, includes: string): PlanRow => ({ plan: name, pr
 /* Shared answers, so the same question gets the same answer on every page. */
 const FAQ_CANCEL = {
   q: 'Am I locked into a contract?',
-  a: 'No. The free sample and the Pilot carry no commitment, and nothing recurs after the Pilot. Presence Engine and Growth are month to month with no minimum term and no exit fee. To cancel, send written notice, by email is fine, at least 14 days before your next billing date. You keep everything we made for you.',
+  a: 'No. The free sample and the Pilot carry no commitment, and nothing recurs after the Pilot. Presence Engine and Growth are month to month with no minimum term. The cancellation terms are on the pricing page. You keep everything we made for you.',
 };
 const FAQ_CALL = {
   q: 'What happens on the free call?',

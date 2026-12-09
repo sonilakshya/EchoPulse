@@ -35,7 +35,7 @@ export default function LeadMagnet() {
   const teaserHooks = [
     'Most agencies can\'t name your last 10 wins, your top 3 buyers, or what makes you different.',
     'Property reels are 90% formula. Three patterns most editors miss:',
-    'A coaching offer earns 4x more replies when the content names the buyer\'s real problem.',
+    'A coaching offer earns more replies when the content names the buyer\'s real problem.',
   ];
 
   return (

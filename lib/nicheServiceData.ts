@@ -369,7 +369,7 @@ const RAW_PAGES: NichePageRaw[] = [
       },
       {
         title: 'New openings on the ads that work',
-        body: 'When an ad earns clicks, we cut new hooks of it so you are not running one version until it wears out.',
+        body: 'When an ad earns clicks, some of the month\'s 6 creatives can be new hooks of it, so you are not running one version until it wears out.',
       },
     ],
     steps: [
@@ -694,7 +694,7 @@ const RAW_PAGES: NichePageRaw[] = [
       free: 'Not a funnel. The free sample is 2 video edits, which can become the clips that feed your opt-in page.',
       pilot: 'No funnel build. 6 short-form edits, 2 posts, 1 blog that feeds your funnel, a content audit and a 30-day plan.',
       presence: 'A free website tune-up in month one, then ongoing upgrades. Program and topic pages plus structured data, with 8 to 9 videos a month.',
-      growth: 'Funnel and site rebuilt in month one and tuned every month, with nurture funnel optimization, conversion tracking, and a call and an audit every week.',
+      growth: 'Funnel and site rebuilt in month one and tuned every month, with funnel optimization, conversion tracking, and a call and an audit every week.',
       custom: 'A stand-alone funnel or membership site build, with a written scope and fixed price before you pay. No published price for a stand-alone build.',
     },
     ladderNote: 'The email nurture that runs after the opt-in is our automations service, separate from this page.',
@@ -1141,7 +1141,7 @@ const RAW_PAGES: NichePageRaw[] = [
     faq: [
       {
         q: 'How many ad variants do I get a month?',
-        a: 'Growth includes 6 ad creatives a month, 4 static and 2 video. We also make new hook variations of ads that are working. If you need many more than that, it is a Custom scope.',
+        a: 'Growth includes 6 ad creatives a month, 4 static and 2 video. When an ad is working, some of those 6 can be new hooks of it. If you need many more than that, it is a Custom scope.',
       },
       {
         q: 'Do you make UGC-style ads or only polished brand content?',

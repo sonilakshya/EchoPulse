@@ -515,7 +515,7 @@ export const icps: IcpData[] = [
       body: [
         'The money was never in pointing an ad straight at your offer. It is in the warm middle: a lead magnet that earns the email, a nurture sequence that builds trust, then the offer to someone who already wants it. A lead who has had a few useful emails from you is an easier sale than a stranger landing on a sales page.',
         'The problem is that running that machine takes content volume and funnel plumbing most coaches do not have time to build. So the default becomes manual: pushes that drain you, DMs you answer one by one, revenue that swings with how much energy you had that month. You are either heads-down filming or heads-down selling, never both.',
-        'Evergreen content and an automated funnel change the shape of the business. The top of funnel fills without you filming daily, the nurture sequence does the selling while you coach, and signing someone becomes an offer to a primed list instead of starting from zero.',
+        'Evergreen content and a funnel built to convert change the shape of the business. The top of funnel fills without you filming daily, your site turns viewers into booked calls while you coach, and signing someone becomes an offer to a warm audience instead of starting from zero.',
       ],
     },
     // "~2x qualified leads" and "Multiples higher conversion" were removed.
@@ -562,7 +562,7 @@ export const icps: IcpData[] = [
           points: [
             'Evergreen short-form keeps discovery running daily without you filming daily. One workshop becomes weeks of clips.',
             'A lead magnet converts viewers into an email list you own, so the algorithm stops deciding how many people hear your offer.',
-            'Nurture sequences build the trust that a cold sales page cannot, before the cart ever opens.',
+            'Posts and SEO blogs that answer real client questions build the trust a cold sales page cannot, before anyone books a call.',
           ],
         },
         right: {
@@ -587,9 +587,9 @@ export const icps: IcpData[] = [
     ],
     transformFrom: 'Filling the roster is a manual sprint, heads-down filming or heads-down selling, never both, and revenue swings with your energy.',
     transformTo:
-      'Evergreen content fills the funnel, the nurture sequence does the selling, and your roster fills without you in the DMs.',
+      'Evergreen content fills the funnel, your site turns viewers into booked calls, and filling the roster stops depending on how much energy you had that month.',
     services: [
-      { slug: 'websites-funnels',      name: 'Funnels & Lead Pages', why: 'The core. Lead magnet to opt-in to nurture to booking page. This is what turns scattered content into signed clients.', weight: 'Core' },
+      { slug: 'websites-funnels',      name: 'Funnels & Lead Pages', why: 'The core. Lead magnet, opt-in and booking page. This is what turns scattered content into signed clients.', weight: 'Core' },
       { slug: 'video-editing',         name: 'Short-Form Video',     why: 'Evergreen clips that fill the top of funnel daily, without you filming daily.',                                       weight: 'High' },
       { slug: 'automations',           name: 'Automations',          why: 'Email nurture and DM flows that keep following up with leads while you coach.',                                        weight: 'High' },
       { slug: 'ad-creatives',          name: 'Ad Creatives',         why: 'Drive cold traffic into the lead magnet, not straight at the offer.',                                                 weight: 'Medium' },
@@ -634,19 +634,19 @@ export const icps: IcpData[] = [
     },
     faq: [
       { q: 'Can you edit my course or my YouTube channel too?', a: `Yes. The Course Sprint is ${COURSE_SPRINT.priceLabel}, fixed: we turn your recordings or YouTube videos into 4 to 6 lessons plus a welcome lesson, with a workbook, uploaded into Kajabi, Skool, Thinkific or Teachable (see course video editing for coaches). The YouTube Channel plan is ${CHANNEL.priceLabel} a month for 5 long-form edits and 20 Shorts (see YouTube video editing).` },
-      { q: 'I already have a course or coaching platform. Do you replace it?', a: 'No, we build the funnel that feeds it. Lead magnet, opt-in, nurture sequence, and booking or sales page that pour warm leads into whatever you already run on, whether that is a cohort platform, an ongoing coaching program, or a membership (Kajabi, Teachable, Thinkific, Skool, and the rest).' },
+      { q: 'I already have a course or coaching platform. Do you replace it?', a: 'No, we build the funnel that feeds it. On Growth, your site and funnel are rebuilt in month one with conversion tracking: lead magnet, opt-in, and booking or sales page, sending leads into whatever you already run on, whether that is a cohort platform, an ongoing coaching program, or a membership (Kajabi, Teachable, Thinkific, Skool, and the rest).' },
       { q: 'Can you edit my course modules too, not just marketing content?', a: 'Yes. Module editing, including lecture cuts, lower thirds, chapter markers, and branded intros, is part of our video service, alongside the evergreen short-form that fills your funnel.' },
-      { q: 'How does the nurture actually sell without me?', a: 'We map an email and DM sequence that warms a lead from the lead magnet to the offer over a series of touches. A lead who has had a few useful emails from you is an easier sale than a stranger on a sales page, and the sequence keeps running while you teach. You approve every message first.' },
+      { q: 'Do you write email or DM nurture sequences too?', a: 'Not inside a monthly plan. The plans cover the content that warms people up (short videos, posts and SEO blogs) and, on Growth, the funnel pages and conversion tracking. An email or DM sequence that follows up with leads is an Automations build, scoped and priced in writing on a call before you pay.' },
       // Reframed from "I launch live a few times a year" so it answers the
       // coach running rolling enrollment first, then covers launches second.
       // A fitness coach with an ongoing program read this page and concluded
       // none of it was his business, because every question assumed a cart
       // that opens and closes.
-      { q: 'I run an ongoing program rather than launching a few times a year. Does this fit?', a: 'Yes. Evergreen content and a nurture sequence keep new leads warming toward your program on rolling enrollment, with no cart-open date required. If you do run the occasional live launch as well, the same warmed audience is already primed for it instead of starting from zero.' },
+      { q: 'I run an ongoing program rather than launching a few times a year. Does this fit?', a: 'Yes. Evergreen content keeps new people finding you and warming toward your program on rolling enrollment, with no cart-open date required. If you do run the occasional live launch as well, the same warmed audience is already primed for it instead of starting from zero.' },
       // Answers the objection a hype-literate coach raises but rarely says out
       // loud: that automated nurture will feel manipulative to an audience
       // built on trust.
-      { q: 'Will the nurture automation feel fake or manipulative to my audience?', a: 'Only if a stranger writes it. We build the sequence from your own voice and the way you already talk to clients, so a message triggered by an email open reads like a personal follow-up rather than a drip campaign. You approve the sequence before it goes live and can pull any message that does not sound like you.' },
+      { q: 'Will the content feel fake or manipulative to my audience?', a: 'Only if a stranger writes it. Your videos are cut from your own talks and sessions, and posts and blogs are written from the way you already talk to clients. You approve every piece before it is posted and can pull anything that does not sound like you. Automated email or DM follow-up is not part of a plan; if you add it later as a separately quoted Automations build, you approve every message the same way.' },
     ],
   },
 
@@ -674,7 +674,7 @@ export const icps: IcpData[] = [
       body: [
         'You are not asking whether ads work. You are bleeding because creative dies faster than you can replace it. Ad performance decays in days, not weeks, and by the time you have briefed a new batch, the current one has already spiked your CPA. The account is not broken. The creative pipeline is.',
         'Traditional production cannot keep up with that clock. Brief, shoot, edit, wait a week or two, pay hundreds per asset, and you get two or three pieces right as the last batch fatigues. Meanwhile the teams winning on paid social are running fifteen to twenty-five active variants per campaign and refreshing constantly. Volume is the moat.',
-        'A subscription is the literal fix. Fresh hooks and variants land on a cadence, you test, the winners scale, and CPA stays sane instead of climbing every two weeks. The brands that treat creative as a steady pipeline instead of a periodic project are the ones whose numbers hold.',
+        'A subscription is the literal fix. Fresh creatives land every month, you test, the winners scale, and CPA stays sane instead of climbing every two weeks. The brands that treat creative as a steady pipeline instead of a periodic project are the ones whose numbers hold.',
       ],
     },
     stats: [
@@ -682,8 +682,8 @@ export const icps: IcpData[] = [
       // lifespan, frequency ceiling, variant counts, UGC vs polished CPM), the
       // same ones already removed from the authority block below for that
       // reason. Replaced with facts from lib/pricing.ts a buyer can check.
-      { value: '6/mo', label: 'ad creatives on Growth, 4 static and 2 video' },
-      { value: '3-5', label: 'hook variations cut from each ad that is working' },
+      { value: '4/mo', label: 'static ad creatives on Growth, when you run ads' },
+      { value: '2/mo', label: 'video ad creatives on Growth, when you run ads' },
       { value: '48 hr', label: 'turnaround on short-form edits' },
       { value: '2', label: 'free edits to start' },
     ],
@@ -735,9 +735,9 @@ export const icps: IcpData[] = [
           tag: 'The refill system',
           title: 'What changes with us',
           points: [
-            'Fresh statics and video variants on a fixed weekly cadence, so replacements exist before fatigue hits.',
-            'Multiple hooks and formats per concept, sized per platform, enough volume to actually test.',
-            'The winner gets recut into new angles while it is still winning, not after it dies.',
+            'Fresh statics and video ads every month, so replacements exist before fatigue hits.',
+            'Each creative sized for the platform it runs on, with the next batch shaped by what your tests show.',
+            'When an ad is working, the next creatives build on its angle while it is still winning, not after it dies.',
           ],
         },
       },
@@ -747,7 +747,7 @@ export const icps: IcpData[] = [
     deliverables: [
       { title: 'Stop CPA creep before it starts', desc: `On ${GROWTH.name}, when you run ads: 6 fresh ad creatives a month (4 static, 2 video), so a replacement is ready before the current winner fatigues.` },
       { title: 'Convert colder audiences', desc: 'UGC-style and creator-format edits that read as a person, not an ad, mixed with product and offer creative so you test genuinely different ideas.' },
-      { title: 'Give the algorithm enough to optimise', desc: 'Multiple hooks, captions, and platform-correct ratios per concept. Testing needs volume; one or two ads in-market is not a test, it is a coin flip.' },
+      { title: 'Give the algorithm something new to test', desc: 'Different concepts, captions, and platform-correct ratios across the 6 creatives each month. One or two ads in-market is not a test, it is a coin flip.' },
       { title: 'Protect the click you paid for', desc: `On ${GROWTH.name}, your site rebuilt in month one with conversion tracking, then tuned every month, so the traffic your ads earn stops leaking at the last step.` },
       { title: 'Get found when shoppers search', desc: `SEO blogs on what your buyers search for: 2 a month on ${PRESENCE.name}, 12 on ${GROWTH.name}. Plus pages and structured data so Google and AI tools can find and quote your brand.` },
     ],
@@ -758,11 +758,11 @@ export const icps: IcpData[] = [
       { slug: 'ad-creatives',     name: 'Ad Creatives (Subscription)', why: 'The core. Fresh hooks shipped before fatigue kills CPA. This segment exists for this service.', weight: 'Core' },
       { slug: 'video-editing',    name: 'UGC & Short-Form Video',      why: 'UGC-style variants that out-perform polished brand content on cost and conversion.',             weight: 'High' },
       { slug: 'websites-funnels', name: 'Store & Landing Pages',       why: "Post-click experience that does not waste the click you paid for.",                              weight: 'High' },
-      { slug: 'automations',      name: 'Email & SMS Flows',           why: 'Abandoned cart and post-purchase flows where the real margin lives.',                            weight: 'Medium' },
+      { slug: 'automations',      name: 'Email Automations',           why: 'Post-purchase and follow-up email flows, scoped and quoted on a call.',                           weight: 'Medium' },
       { slug: 'linkedin-ghostwriting', name: 'Brand & Social',         why: 'Organic presence and founder/brand story for brands that want it.',                              weight: 'Medium' },
       { slug: 'blog-production',  name: 'SEO Content',                 why: 'Product and education content for brands playing the organic long game.',                        weight: 'Medium' },
     ],
-    starterStack: 'Start with the Ad Creatives subscription + Video Editing. Add Email/SMS automations to lift LTV.',
+    starterStack: 'Start with the Ad Creatives subscription + Video Editing. Add email automations, quoted on a call, to lift LTV.',
     // Pricing card copy: one who-line and 4 to 5 highlights per plan, each a
     // restatement of the plan's scope in lib/pricing.ts. Prices come from
     // lib/pricing.ts; the full scope is on /pricing.
@@ -799,9 +799,9 @@ export const icps: IcpData[] = [
       },
     },
     faq: [
-      { q: 'How many ad variants do I get per month?', a: 'On Growth, 6 a month: 4 static and 2 video, plus 3 to 5 hook variations cut from whichever ad is working. Ads are not in the Presence Engine. If you need more volume than that, it is a Custom scope, agreed in writing on a call before you pay.' },
+      { q: 'How many ad variants do I get per month?', a: 'On Growth, 6 a month when you run ads: 4 static and 2 video. Ads are not in the Presence Engine. If you need more volume than that, it is a Custom scope, agreed in writing on a call before you pay.' },
       { q: 'Do you do UGC-style ads or only polished brand content?', a: 'Both. UGC-style is quicker and cheaper to make in volume, so we use it to test more ideas, and we keep polished work for the concepts that prove themselves. We mix formats and let your own results decide what scales.' },
-      { q: 'Can you edit the footage we already have from creators?', a: 'Yes. Send us raw UGC, product footage, or creator clips and we cut them into multiple ad variants with different hooks, captions, and formats for each platform.' },
+      { q: 'Can you edit the footage we already have from creators?', a: 'Yes. Send us raw UGC, product footage, or creator clips and we cut them into your ad creatives, with captions and formats for each platform. On Growth that is 6 a month (4 static, 2 video) when you run ads.' },
       { q: 'Do you actually understand performance marketing, or are you just editors?', a: 'We are not media buyers and we do not run your ad account. That stays with you or your buyer. What we own is the creative pipeline: the hooks, formats and variants built around what performs on Meta and TikTok rather than what looks good in a portfolio. We work from your account data and test results, not guesses.' },
       { q: 'Do you manage the ad spend too?', a: 'Our core is the creative engine, the assets that beat fatigue. We work alongside your media buyer (or can advise on structure), but the subscription is built to keep your creative pipeline full, not to run your ad account.' },
     ],
@@ -841,10 +841,12 @@ export const icps: IcpData[] = [
       ],
     },
     stats: [
-      { value: '~60%', label: 'lower cost per lead from inbound vs outbound' },
-      { value: '~3x', label: 'the leads from content marketing, at a fraction of the cost (CMI)' },
-      { value: '14.6%', label: 'close rate on SEO leads vs 1-2% for cold outbound' },
-      { value: '<2 sec', label: 'site load, where conversion meaningfully climbs' },
+      // The four figures here (~60%, ~3x, 14.6%, <2 sec) carried loose or no
+      // sources ("HubSpot research", "CMI"), with no named report or year.
+      // Replaced with facts from lib/pricing.ts a buyer can check.
+      { value: '2/mo', label: `SEO blogs on ${PRESENCE.name}, 12 on ${GROWTH.name}` },
+      { value: '48 hr', label: 'turnaround on short-form edits' },
+      { value: PILOT.priceLabel, label: 'Pilot, and you keep everything we make' },
     ],
     pipeline: {
       input: { label: 'You answer our questions', detail: 'A weekly call of 20 to 30 minutes' },
@@ -862,13 +864,11 @@ export const icps: IcpData[] = [
       headlineAccent: 'who found you first.',
       intro: [
         'Think about the last client who came to you by referral: no price haggling, no convincing, already sold before the first conversation. Inbound content produces that same buyer at scale. Someone who reads your article or watches your video and then calls has pre-sold themselves. You are the expert they found, not a vendor they are comparing.',
-        'Cold outreach does the opposite. It starts every relationship with you asking, which is why those leads negotiate hardest and churn fastest. The math backs the feeling: content-sourced leads close at multiples of cold ones and cost less each month, because content compounds while ads and cold lists reset to zero.',
+        'Cold outreach does the opposite. It starts every relationship with you asking, which is why those leads negotiate hardest and churn fastest. And content compounds, while ads and cold lists reset to zero.',
       ],
-      stats: [
-        { value: '14.6%', label: 'close rate on SEO-sourced leads vs 1-2% for cold outreach', source: 'HubSpot research' },
-        { value: '~3x', label: 'the leads from content marketing per dollar vs paid acquisition', source: 'Content Marketing Institute' },
-        { value: '~60%', label: 'lower cost per lead from inbound vs outbound over time', source: 'HubSpot research' },
-      ],
+      // `stats` deliberately omitted. The three figures that sat here were
+      // sourced to "HubSpot research" and "Content Marketing Institute" with
+      // no named report or year, so a reader cannot check them.
       split: {
         left: {
           tag: 'Chasing',
@@ -906,7 +906,7 @@ export const icps: IcpData[] = [
     ],
     transformFrom: 'You chase leads with cold outreach and a site that does not convert the few who show up.',
     transformTo:
-      'Content brings them in already warm, the site turns them into enquiries, and every enquiry gets a same-day follow-up.',
+      'Content brings them in already warm, and the site turns them into enquiries.',
     services: [
       { slug: 'blog-production',       name: 'Blog Production (SEO)', why: 'The inbound engine. Ranks, compounds, and is the highest-ROI channel for this segment.',          weight: 'Core' },
       { slug: 'websites-funnels',      name: 'Websites & Funnels',    why: 'A fast, conversion-built site that turns the traffic content earns into actual leads.',            weight: 'High' },
@@ -954,10 +954,10 @@ export const icps: IcpData[] = [
     },
     faq: [
       { q: 'How long until SEO content actually brings in leads?', a: 'Honest answer: SEO and blogging typically take 3 to 6 months before meaningful organic traffic. That is industry standard, not something anyone can compress. The upside is it compounds: once it ranks, it brings leads month after month at a fraction of outbound cost. We set these timelines in writing before month one.' },
-      { q: 'Will this work with the CRM and tools I already use?', a: 'Usually yes. Automations route leads into the CRM, calendar or job-management tool you already run on rather than forcing you onto new software. Tell us your stack on the onboarding call. If a direct integration does not exist we build a bridge with Zapier, Make or a webhook so leads still land where your team actually works.' },
-      { q: 'Why does the website matter so much?', a: 'Because content earns the click and the site has to convert it. Sites loading under two seconds convert meaningfully better, and a conversion-built layout turns the traffic your content earns into actual booked leads instead of bounces.' },
-      { q: 'What does the automation actually do for me?', a: 'It catches and routes every inbound lead, whether a form fill, DM, or call, so nothing slips while you are busy running the business. Lead comes in, gets tagged and routed, you (or your team) get notified, and follow-up happens even when you are heads-down.' },
-      { q: 'I am sick of paying for leads that do not close. How is this different?', a: 'Inbound leads close far better than cold ones. SEO leads close near 14.6 percent versus 1 to 2 percent for cold outbound, because they found you and already trust you before they reach out. We build the system that produces those warm leads instead of buying cold ones.' },
+      { q: 'Will this work with the CRM and tools I already use?', a: 'Yes. We work around the tools you already run on rather than moving you onto new software. The monthly plans cover your content, site and search; they do not include CRM or lead-routing automations. Those are an Automations build, scoped and quoted in writing on a call before you pay, using Zapier, Make or a webhook where no direct integration exists.' },
+      { q: 'Why does the website matter so much?', a: 'Because content earns the click and the site has to convert it. A slow or confusing site loses the visitors your content earned, and a fast, conversion-built layout turns the traffic your content earns into actual booked leads instead of bounces.' },
+      { q: 'Is lead follow-up automation included?', a: 'Not in the monthly plans. The plans make the content that brings enquiries in and keep your site and Google profile current so customers can reach you. Catching and routing every form fill, DM or call to you or your team is an Automations build, scoped and quoted in writing on a call before you pay.' },
+      { q: 'I am sick of paying for leads that do not close. How is this different?', a: 'Inbound leads found you and already trust you before they reach out, so you are not starting from a cold ask. We make the content and keep the site and Google profile current that bring those people in, instead of you buying cold ones.' },
     ],
   },
 ];

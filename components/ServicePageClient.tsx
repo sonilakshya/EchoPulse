@@ -154,7 +154,7 @@ const promiseCancel: Promise = {
   stat: '14d',
   statLabel: 'Cancel notice',
   headline: 'Month to month. No lock-in.',
-  body: 'No 12-month minimums, no exit fees. We retain you on output, not contracts. If we are not delivering value you can see, you should walk.',
+  body: 'No 12-month minimums. We retain you on output, not contracts. If we are not delivering value you can see, you should walk.',
 };
 
 const promiseFixedPrice: Promise = {
