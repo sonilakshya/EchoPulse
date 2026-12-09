@@ -3,9 +3,12 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ICPBookButton from '@/components/icp/ICPBookButton';
 import ICPHeroDevice from '@/components/icp/ICPHeroDevice';
+import ServiceDiagram from '@/components/service-visuals/ServiceDiagram';
+import { diagramFor } from '@/components/service-visuals/diagrams';
+import { getService } from '@/lib/serviceData';
 import Reveal from '@/components/icp/Reveal';
 import Prose, { sentences } from '@/components/icp/Prose';
-import { FUNNEL_CSS, CHECK_PATH, ARROW_PATH } from '@/components/icp/funnelStyles';
+import { FUNNEL_CSS, ARROW_PATH } from '@/components/icp/funnelStyles';
 import { getIcp } from '@/lib/icpData';
 import { wallClips } from '@/lib/videos';
 import {
@@ -14,7 +17,6 @@ import {
   FREE_EDITS_LABEL,
   FREE_EDITS_URL,
 } from '@/lib/links';
-import { PROMISES } from '@/lib/pricing';
 import { NICHE_PAGES, NICHE_PLAN_ROWS, NICHE_PROMISES, type NichePage as NichePageData } from '@/lib/nicheServiceData';
 import { NICHE_PAGES_UPDATED_LABEL, NICHE_PAGES_UPDATED_ISO } from '@/lib/siteMeta';
 import { localMedia } from '@/lib/localMedia';
@@ -74,6 +76,7 @@ export default function NichePage({ page }: { page: NichePageData }) {
   const heroSub = capsule[0];
   const capsuleRest = capsule.slice(1).join(' ');
 
+  const serviceData = getService(page.service);
   const deviceAlt = icp
     ? `How EchoPulse works for ${icp.name.toLowerCase()}: ${icp.pipeline.input.label.toLowerCase()}, and EchoPulse produces ${icp.pipeline.outputs
         .map((o) => o.label.toLowerCase())
@@ -89,14 +92,6 @@ export default function NichePage({ page }: { page: NichePageData }) {
         <section className="np-hero fn-ink" data-dark-bg="true">
           <div className="fn-container np-hero-grid">
             <div>
-              <nav aria-label="Breadcrumb" className="np-crumb">
-                <Link href="/">Home</Link>
-                <span aria-hidden="true">/</span>
-                <Link href={`/${page.icp}`}>{icpName}</Link>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">{page.serviceName}</span>
-              </nav>
-              <p className="fn-eyebrow" style={{ color: ACCENT }}>{page.serviceName} for {page.buyer}</p>
               <h1 className="fn-h1 np-h1">{page.h1}</h1>
               <p className="fn-lead np-sub">{heroSub}</p>
               <div className="fn-actions">{primary('hero')}</div>
@@ -110,12 +105,12 @@ export default function NichePage({ page }: { page: NichePageData }) {
                   Want to judge our editing first? <Link href={FREE_EDITS_URL} data-track-location="niche_hero">{FREE_EDITS_LABEL}</Link>, free.
                 </p>
               )}
-              <ul className="fn-proof" aria-label="On every plan">
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d={CHECK_PATH} /></svg>{videoFirst ? 'Free edits cost nothing' : 'Month to month, no contract'}</li>
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d={CHECK_PATH} /></svg>{PROMISES.turnaround}</li>
-              </ul>
             </div>
-            {icp ? (
+            {serviceData ? (
+              <div className="np-hero-visual">
+                <ServiceDiagram diagram={diagramFor(serviceData)} accent={ACCENT} id={`${page.icp}-${page.service}`} />
+              </div>
+            ) : icp ? (
               <div className="np-hero-visual">
                 <ICPHeroDevice accent={ACCENT} alt={deviceAlt} pipeline={icp.pipeline} />
               </div>
@@ -387,7 +382,7 @@ export default function NichePage({ page }: { page: NichePageData }) {
         /* Hero */
         .np-hero { padding: 144px 0 80px; position: relative; }
         .np-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
-        .np-hero-visual { width: 100%; max-width: 380px; justify-self: end; }
+        .np-hero-visual { width: 100%; max-width: 480px; justify-self: end; }
         .np-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 14px; color: rgba(242,238,231,0.5); margin-bottom: 32px; }
         .np .np-crumb a { color: rgba(242,238,231,0.66); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; min-height: 32px; }
         .np .np-crumb a:hover { color: #F2EEE7; }
@@ -450,7 +445,7 @@ export default function NichePage({ page }: { page: NichePageData }) {
           .np-clips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         @media (max-width: 768px) {
-          .np-hero { padding: 112px 0 48px !important; }
+          .np-hero { padding: 132px 0 48px !important; }
           .np-h1 { font-size: 36px; }
           .np-sub { margin-bottom: 32px; }
           .np-crumb { margin-bottom: 16px; }
