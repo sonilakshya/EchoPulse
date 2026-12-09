@@ -181,6 +181,7 @@ const structuredData = {
       address: BUSINESS_ADDRESS,
       areaServed: AREA_SERVED,
       knowsAbout: [
+        "Content marketing",
         "Short-form video editing",
         "LinkedIn ghostwriting",
         "Personal branding",

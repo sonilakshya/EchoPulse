@@ -9,6 +9,7 @@
  */
 import Image from 'next/image';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import PlanButton from '@/components/PlanButton';
 import type { BookablePlanKey } from '@/lib/links';
 import type { ServiceView } from './resolve';
@@ -144,15 +145,15 @@ export function FitSection({ view }: { view: ServiceView }) {
 
 /* ── Process timeline with day counts ──────────────────────────────────── */
 
-export function ProcessTimeline({ view }: { view: ServiceView }) {
+export function ProcessTimeline({ view, heading, intro }: { view: ServiceView; heading?: ReactNode; intro?: string }) {
   if (!view.process.length) return null;
   return (
     <section data-dark-bg="true" className="fn-section fn-ink sp-process" aria-labelledby="sp-process-h">
       <div className="fn-container fn-split">
         <div className="fn-split-sticky">
-          <h2 id="sp-process-h" className="fn-h2">From first call to <span className="sp-acc">shipped.</span></h2>
+          <h2 id="sp-process-h" className="fn-h2">{heading ?? <>From first call to <span className="sp-acc">shipped.</span></>}</h2>
           <p className="fn-body sp-process-intro">
-            What happens, in order, and when. You see work at every step and nothing ships without your sign-off.
+            {intro ?? 'What happens, in order, and when. You see work at every step and nothing ships without your sign-off.'}
           </p>
         </div>
         <ol className="sp-tl">

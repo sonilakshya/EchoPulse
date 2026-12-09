@@ -16,7 +16,7 @@
  * Working With God (a website rebuild, so it stands behind websites-funnels).
  */
 
-import { FREE_SAMPLE, PILOT, PRESENCE, GROWTH, FULL_SYSTEM } from './pricing';
+import { CHANNEL, COURSE_SPRINT, FREE_SAMPLE, PILOT, PRESENCE, GROWTH, FULL_SYSTEM } from './pricing';
 
 export type ProofKey = 'magicbnb' | 'whites-and-brights' | 'working-with-god';
 
@@ -108,9 +108,10 @@ export const serviceContent: Record<string, ServiceContent> = {
   // HUB: /services
   // ─────────────────────────────────────────────────────────────────────────
   hub: {
-    title: 'Done-for-You Marketing Services for Founders | EchoPulse',
-    metaDescription: `Video editing, LinkedIn posts, websites, SEO and custom software for founders, run 1:1 by founder Lakshya Soni. 2 free edits, then from ${PI}.`,
-    h1: 'Marketing and software for founders',
+    // Read by app/services/page.tsx for the <title>, description and H1.
+    title: 'Content Marketing Agency for Founders | EchoPulse Media',
+    metaDescription: 'Done-for-you content marketing for founders and business owners: video editing, LinkedIn ghostwriting, SEO blogs, websites and AI search. Run by Lakshya Soni.',
+    h1: 'Done-for-you content marketing for founders and business owners',
     quickAnswer: [
       'EchoPulse is a small studio that helps founders and their businesses look credible and get found online, through short videos, LinkedIn posts, websites, search visibility, automations and custom software.',
       `It is for founders, coaches and business owners who want one partner for the long run, and it starts with 2 free edited videos, then a ${PI} 14-day Pilot or ${P} a month.`,
@@ -143,11 +144,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'Why work with EchoPulse instead of a bigger agency?',
-        a: 'Because you work with the founder. Lakshya Soni takes the calls and, on Presence Engine, speaks with you every week. Prices are published and scope is in writing. The goal is a presence that keeps building trust in you and your business for years, so the work is planned around what your buyers need to see, month after month.',
-      },
-      {
-        q: 'Who is on the team?',
-        a: 'Lakshya Soni, the founder, leads every account and takes the calls. Shaurya, our design lead, runs design. A small team edits, writes and builds alongside them. You are not handed to an account manager you have never met, and the person on your weekly call is the person who answers for the work.',
+        a: 'Because you work with the founder. Lakshya Soni takes the calls and, on Presence Engine, speaks with you every week. Prices are published and scope is in writing. The goal is a presence that keeps building trust in you and your business for years, so the work is planned around what your buyers need to see, month after month. You talk to the person doing the work, not an account manager.',
       },
       {
         q: 'Where should I start?',
@@ -155,19 +152,15 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'Can I buy one service on its own?',
-        a: `Yes. Websites, automations and software are quoted as standalone builds, and automations and software can start with the ${AUTOMATION_AUDIT.name} or the ${BUILD_BLUEPRINT.name}, each a one-off at the Pilot price. Content services sit inside the plans: Presence Engine covers short videos, posts, posting and your website, and Growth includes blogs, long-form edits, a weekly audit and ad creatives if you run ads. Each service page shows what every plan includes.`,
+        a: `Yes. Websites, automations and software are quoted as standalone builds, and automations and software can start with the ${AUTOMATION_AUDIT.name} or the ${BUILD_BLUEPRINT.name}, each a one-off at the Pilot price. Content services sit inside the plans: Presence Engine covers short videos, posts, 2 SEO blogs a month, posting and your website, and Growth raises that to 12 SEO blogs a month and adds long-form edits, a weekly audit and ad creatives if you run ads. Each service page shows what every plan includes.`,
+      },
+      {
+        q: 'Do you edit YouTube videos and online courses?',
+        a: `Yes. The ${CHANNEL.name} plan is ${CHANNEL.priceLabel} a month, month to month: 5 long-form YouTube edits, 20 Shorts cut from them and a thumbnail for every long-form video. The ${COURSE_SPRINT.name} is ${COURSE_SPRINT.priceLabel} fixed, about 3 weeks, and turns your recordings or YouTube videos into a finished mini course of 4 to 6 lessons plus a welcome lesson. Both have their own pages, linked from the content services above.`,
       },
       {
         q: 'Am I locked into a contract?',
-        a: 'No. The free sample and the Pilot carry no commitment, and nothing recurs after the Pilot. Presence Engine and Growth are month to month, with no minimum term and no exit fee. You keep everything we made for you.',
-      },
-      {
-        q: 'What results can you show?',
-        a: 'Two published case studies. MagicBNB: daily Google impressions went from 5.8 in April 2026 to 4,803 in 1 to 16 November 2026, one client and not a typical result. Whites & Brights: one operating system for every outlet, with more than US$3,400 saved in running costs and losses, by our estimate with the client.',
-      },
-      {
-        q: 'Do you work with clients outside the US?',
-        a: 'Yes. Prices are in US dollars and the same worldwide, and everything runs remotely: calls, shared folders for footage, and approvals. Your bank may convert at its own rate. Clients in India may be charged in Indian rupees. The weekly call on Presence Engine is booked at a time that works for you.',
+        a: 'No. The free sample and the Pilot carry no commitment, and nothing recurs after the Pilot. Presence Engine and Growth are month to month with no minimum term. The cancellation terms are on the pricing page. You keep everything we made for you.',
       },
       {
         q: 'Who owns the work?',
@@ -207,7 +200,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       'You want someone to invent your opinions. We sharpen what you think. We do not supply a point of view.',
     ],
     process: [
-      { days: 'Within 48 hours', title: 'See the work first', body: 'Send footage you already have. Get 2 edited videos back, free. No card, no call, and you keep the files.' },
+      { days: 'Within 48 hours', title: 'See the work first', body: 'Send footage you already have. Get 2 edited videos back, free, and you keep the files.' },
       { days: 'Days 1 to 14', title: 'Pilot, $299 one-off', body: 'A recorded 60-minute strategy session and brand brief, then 6 short-form edits, 2 posts, 1 sourced blog, a content audit and a 30-day plan.' },
       { days: 'Month 1', title: 'Foundations', body: 'On Presence Engine: a content calendar, a weekly shot list, help filming, and a free website tune-up so your site says what your posts say.' },
       { days: 'Every week', title: 'The weekly call', body: 'On Presence Engine, 20 to 30 minutes with Lakshya to plan the week, go over the numbers and decide what to improve. We schedule and post every piece you approve.' },
@@ -347,7 +340,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: 'Can I try it before paying anything?',
-        a: 'Yes. Send footage you already have, such as a talk, a podcast, a listing tour or a phone clip, and get 2 edited short videos back within 48 hours. No card and no call needed, and you keep the files whether or not you hire us afterwards.',
+        a: 'Yes. Send footage you already have, such as a talk, a podcast, a listing tour or a phone clip, and get 2 edited short videos back within 48 hours. There is nothing to pay, and you keep the files whether or not you hire us afterwards.',
       },
       {
         q: 'Who will I actually be working with?',
