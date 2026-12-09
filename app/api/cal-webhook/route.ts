@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
-import { createLead, addAsanaSubtask } from '@/lib/asana';
+import { createLead, addAsanaSubtask, noteLeadEvent } from '@/lib/asana';
 import { postToSlack } from '@/lib/slack';
 import { notifyOwner } from '@/lib/email';
 import { formatBookingOrigin } from '@/lib/attribution';
@@ -43,6 +43,8 @@ interface CalWebhookPayload {
     uid?: string;
     location?: string;
     additionalNotes?: string;
+    cancellationReason?: string;
+    rescheduleReason?: string;
     /** metadata[...] URL parameters from the booking link (see bookingUrl in lib/links.ts). */
     metadata?: Record<string, unknown>;
   };
@@ -171,11 +173,20 @@ export async function POST(req: Request) {
 
   // ── CANCELLED — don't show up to a dead meeting ──────────────────────
   if (event.triggerEvent === 'BOOKING_CANCELLED') {
+    // The same card the booking made (or the earlier form card): comment, and
+    // due in 7 days for the "still interested?" check-in.
+    const followUpOn = new Date(Date.now() + 7 * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    const card = await noteLeadEvent(
+      email,
+      `Booking cancelled: ${eventTypeName} on ${startStr} (IST).${p.cancellationReason ? `\nReason: ${p.cancellationReason}` : ''}\nFollow up on ${followUpOn} with a "still interested?" check-in.`,
+      followUpOn,
+    );
     await postToSlack({
       text: `🚫 Meeting cancelled: ${fullName} (${startStr})`,
       channel: 'leads',
       blocks: [
-        { type: 'section', text: { type: 'mrkdwn', text: `🚫 *Cancelled:* ${fullName} — ${startStr}\nFollow up in 7 days with a "still interested?" check-in.` } },
+        { type: 'section', text: { type: 'mrkdwn', text: `🚫 *Cancelled:* ${fullName} — ${startStr}\nFollow up in 7 days with a "still interested?" check-in.${card ? ' Due date set on the card.' : ''}` } },
+        ...(card ? [{ type: 'actions' as const, elements: [{ type: 'button' as const, text: { type: 'plain_text' as const, text: 'Open Pipeline Card' }, url: card.permalink_url }] }] : []),
       ],
     });
     return NextResponse.json({ ok: true });
@@ -183,6 +194,7 @@ export async function POST(req: Request) {
 
   // ── RESCHEDULED — quietly update Slack ───────────────────────────────
   if (event.triggerEvent === 'BOOKING_RESCHEDULED') {
+    await noteLeadEvent(email, `Booking rescheduled: ${eventTypeName}, now ${startStr} (IST).${p.rescheduleReason ? `\nReason: ${p.rescheduleReason}` : ''}`);
     await postToSlack({
       text: `📅 Meeting rescheduled: ${fullName} → ${startStr}`,
       channel: 'leads',

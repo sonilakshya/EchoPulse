@@ -209,6 +209,17 @@ async function noteOnExistingLead(taskGid: string, text: string, dueOn?: string 
   }
 }
 
+/**
+ * Log a booking change (cancelled, rescheduled) on the person's open Sales
+ * Pipeline card, found by email. Sets the due date when given (null clears).
+ * Returns the card, or null when there is no open card for that email.
+ */
+export async function noteLeadEvent(email: string, text: string, dueOn?: string | null): Promise<AsanaTask | null> {
+  const card = await findOpenLeadByEmail(gid('ASANA_SALES_PROJECT_GID') ?? '', email);
+  if (card) await noteOnExistingLead(card.gid, text, dueOn);
+  return card;
+}
+
 export async function createLead(args: {
   fullName: string;
   email: string;
