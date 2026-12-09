@@ -518,6 +518,7 @@ export default function Nav({
            it is also never downloaded on phones, where it is not shown. */}
         <Link
           href="/"
+          prefetch={null}
           aria-label="EchoPulse Media, home"
           style={{
             display: 'flex',
@@ -555,7 +556,10 @@ export default function Nav({
                   href={link.href}
                   className={`nav-link ${isActive ? 'is-active' : ''}`}
                   aria-current={isActive ? 'page' : undefined}
-                  scroll={true}
+                  // Main nav: load the page as soon as the nav shows (7 links,
+                  // cheap on Workers Paid) so a click opens it instantly.
+                  // Scroll stays with components/SmoothScroll.tsx.
+                  prefetch={null}
                 >
                   {link.label}
                 </Link>

@@ -20,13 +20,18 @@ type Props = ComponentProps<typeof NextLink>;
  *
  * An explicit `prefetch` prop from the caller is always respected.
  */
-export default function IntentLink({ prefetch, onMouseEnter, onFocus, onTouchStart, ...rest }: Props) {
+// scroll defaults to false: Next 16.4 scrolls a new page into view by calling
+// scrollIntoView on every top-level element of the page, and the last ones
+// (style tags after the footer) sent visitors to the bottom of the page.
+// components/SmoothScroll.tsx puts every new page at the top (or its #hash).
+export default function IntentLink({ prefetch, scroll = false, onMouseEnter, onFocus, onTouchStart, ...rest }: Props) {
   const [intent, setIntent] = useState(false);
   const resolved = prefetch !== undefined ? prefetch : intent ? null : false;
   return (
     <NextLink
       {...rest}
       prefetch={resolved}
+      scroll={scroll}
       onMouseEnter={(e) => {
         if (!intent) setIntent(true);
         onMouseEnter?.(e);

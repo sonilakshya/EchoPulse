@@ -84,20 +84,58 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   useEffect(() => {
     // The first render is a fresh page load: the browser already placed it.
     if (firstPathRef.current) { firstPathRef.current = false; return; }
-    const lenis = lenisRef.current;
-    if (!lenis) return;
     const fromHistory = popRef.current;
     popRef.current = false;
-    requestAnimationFrame(() => {
-      lenis.resize();
-      if (fromHistory) {
-        lenis.scrollTo(window.scrollY, { immediate: true, force: true });
-        return;
-      }
+    // Back/forward: keep the browser's restored position.
+    if (fromHistory) {
+      const lenis = lenisRef.current;
+      if (lenis) requestAnimationFrame(() => { lenis.resize(); lenis.scrollTo(window.scrollY, { immediate: true, force: true }); });
+      return;
+    }
+    // Next 16.4 runs its own route scroll in a later commit than this effect
+    // and can land at the bottom of the page (it calls scrollIntoView on the
+    // page's last top-level nodes, which sit after the footer). So for a short
+    // window after a new page, any scroll the visitor did not make is undone
+    // and the page is held at the top (or at its #hash target).
+    const place = () => {
       const hash = window.location.hash;
       const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
-      lenis.scrollTo(target ?? 0, { immediate: true, force: true });
-    });
+      const lenis = lenisRef.current;
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(target ?? 0, { immediate: true, force: true });
+      } else if (target) {
+        target.scrollIntoView({ block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+    };
+    let userMoved = false;
+    const onUser = () => { userMoved = true; };
+    const onScroll = () => { if (!userMoved) place(); };
+    const opts = { passive: true } as const;
+    window.addEventListener('wheel', onUser, opts);
+    window.addEventListener('touchstart', onUser, opts);
+    window.addEventListener('keydown', onUser);
+    window.addEventListener('pointerdown', onUser, opts);
+    window.addEventListener('scroll', onScroll, opts);
+    const raf = requestAnimationFrame(place);
+    const stop = window.setTimeout(() => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', onUser);
+      window.removeEventListener('touchstart', onUser);
+      window.removeEventListener('keydown', onUser);
+      window.removeEventListener('pointerdown', onUser);
+    }, 900);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(stop);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', onUser);
+      window.removeEventListener('touchstart', onUser);
+      window.removeEventListener('keydown', onUser);
+      window.removeEventListener('pointerdown', onUser);
+    };
   }, [pathname]);
 
   useEffect(() => {
