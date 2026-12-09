@@ -174,18 +174,18 @@ export async function POST(req: Request) {
   // ── CANCELLED — don't show up to a dead meeting ──────────────────────
   if (event.triggerEvent === 'BOOKING_CANCELLED') {
     // The same card the booking made (or the earlier form card): comment, and
-    // due in 7 days for the "still interested?" check-in.
+    // due in 7 days for one follow-up that adds something new.
     const followUpOn = new Date(Date.now() + 7 * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
     const card = await noteLeadEvent(
       email,
-      `Booking cancelled: ${eventTypeName} on ${startStr} (IST).${p.cancellationReason ? `\nReason: ${p.cancellationReason}` : ''}\nFollow up on ${followUpOn} with a "still interested?" check-in.`,
+      `Booking cancelled: ${eventTypeName} on ${startStr} (IST).${p.cancellationReason ? `\nReason: ${p.cancellationReason}` : ''}\nOne follow-up on ${followUpOn}, only with something new (a fix spotted on their site, a relevant example). No "just checking in". If nothing new, close it.`,
       followUpOn,
     );
     await postToSlack({
       text: `🚫 Meeting cancelled: ${fullName} (${startStr})`,
       channel: 'leads',
       blocks: [
-        { type: 'section', text: { type: 'mrkdwn', text: `🚫 *Cancelled:* ${fullName} — ${startStr}\nFollow up in 7 days with a "still interested?" check-in.${card ? ' Due date set on the card.' : ''}` } },
+        { type: 'section', text: { type: 'mrkdwn', text: `🚫 *Cancelled:* ${fullName} — ${startStr}\nOne follow-up in 7 days, only with something new. No "just checking in".${card ? ' Due date set on the card.' : ''}` } },
         ...(card ? [{ type: 'actions' as const, elements: [{ type: 'button' as const, text: { type: 'plain_text' as const, text: 'Open Pipeline Card' }, url: card.permalink_url }] }] : []),
       ],
     });

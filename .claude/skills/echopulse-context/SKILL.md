@@ -195,3 +195,16 @@ Niche pages follow `/{buyer}/{service}`, for example https://echopulse.media/rea
 - Short sentences, plain words a business owner reads in seconds. Lead with the outcome, then what they get.
 - Prices only from `lib/pricing.ts`.
 - No notice period in blog posts.
+
+## Outreach rules (hard)
+
+Problem-led and personal, never volume. Day 0 names one visible problem you found for this person: zero links, no price, no call ask. Day 3 and Day 7 each add something new. Then stop.
+
+- No templated openers ("Hi [first name], we help companies like [company]"), and never send a message with an unfilled variable. Every message says why this person.
+- When someone says yes, offer two specific times in their time zone. The booking link is only the backup, never the whole reply.
+- Never "just following up", "just checking in" or "just bumping this". A follow-up that adds nothing new does not get sent.
+- Silence is an answer. No "any update?" or "are you there?". Every sequence has a stop point.
+- Message the person who feels the problem and signs for it, not whoever has the biggest title.
+- Do not chase herd triggers (a company that just raised money gets every agency the same week). Pick reasons only you would notice.
+- If nobody replies, fix the message, the person or the problem picked. Never blame the channel.
+
