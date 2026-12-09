@@ -108,6 +108,28 @@ export default function Cursor() {
     const INTERACTIVE = 'a,button,[data-cursor-hover]';
     const TEXT_INPUT  = 'input,textarea,select,[contenteditable="true"]';
 
+    // True when the element sits on a dark surface (a data-dark-bg ancestor or
+    // a dark, mostly opaque background close above it).
+    const onDark = (el: Element): boolean => {
+      let n: Element | null = el, depth = 0;
+      while (n && n !== document.documentElement && depth < 12) {
+        if ((n as HTMLElement).dataset?.darkBg === 'true') return true;
+        const m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+        if (m && m.length >= 3 && (m.length >= 4 ? +m[3] : 1) > 0.5) {
+          return (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255 < 0.35;
+        }
+        n = n.parentElement; depth++;
+      }
+      return false;
+    };
+    // Over a text field the native I-beam takes over, except on dark panels
+    // (the free-audit form): Windows draws a black I-beam that vanishes on a
+    // near-black field, so there the custom cursor stays visible.
+    const textField = (el: Element | null | undefined): boolean => {
+      const f = el?.closest?.(TEXT_INPUT);
+      return !!f && !onDark(f);
+    };
+
     // Restore visibility unless the pointer is genuinely over a text input.
     // Centralized so every "I'm back" path (mousemove, mouseenter, focus,
     // pageshow) reuses the same correct logic and the cursor can't get
@@ -115,7 +137,7 @@ export default function Cursor() {
     const reveal = (clientX?: number, clientY?: number) => {
       const x = clientX ?? mx, y = clientY ?? my;
       const el = (x >= 0 && y >= 0) ? document.elementFromPoint(x, y) : null;
-      const overText = !!(el && (el as Element).closest?.(TEXT_INPUT));
+      const overText = textField(el);
       // Over an embedded frame (the Cal.com calendar on /book and in the
       // booking modal): the parent page stops receiving mouse events, so the
       // custom cursor would freeze at the frame's edge. Keep it hidden there;
@@ -156,7 +178,7 @@ export default function Cursor() {
       }
       // Over a text input → hide the custom cursor entirely so the native
       // I-beam shows. Users see exactly where they'll type.
-      if (target?.closest?.(TEXT_INPUT)) {
+      if (textField(target)) {
         dot.style.opacity = '0';
         ring.style.opacity = '0';
         return;
@@ -168,10 +190,10 @@ export default function Cursor() {
     };
     const out = (e: MouseEvent) => {
       const target = e.target as Element;
-      const inText = !!target?.closest?.(TEXT_INPUT);
+      const inText = textField(target);
       const inHover = !!target?.closest?.(INTERACTIVE);
       const rt = (e as unknown as { relatedTarget?: Element | null }).relatedTarget ?? null;
-      const stillInText = !!rt?.closest?.(TEXT_INPUT);
+      const stillInText = textField(rt);
       const stillInHover = !!rt?.closest?.(INTERACTIVE);
 
       // Leaving a text input — restore the custom cursor
