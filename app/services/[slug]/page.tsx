@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // `absolute` opts out of the root layout's "%s | EchoPulse Media" template,
   // so the brand appears exactly once. serviceContent titles are written with
   // the brand at most once; the fallback carries it once.
-  const pageTitle = content?.title?.trim() || `${service.name} Services for Founders | EchoPulse`;
+  const pageTitle = content?.title?.trim() || `${service.name} Services | EchoPulse Media`;
   // `metaDescription`, never `heroSub`: heroSub runs 251 to 448 characters and
   // Google truncates around 155.
   const description = content?.metaDescription?.trim() || service.metaDescription;
@@ -60,7 +60,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       url: canonical,
       siteName: 'EchoPulse Media',
-      type: 'article',
+      // A service page is not an article; 'article' also invites engines to
+      // look for an author and publish date the page does not have.
+      type: 'website',
       images: ogImages(`service-${slug}`),
     },
     twitter: {
@@ -158,9 +160,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const guides = merged.length >= 3 ? await withCovers(merged) : [];
   const accent = service.accentColor;
 
-  // One @graph: Service (with Offers from lib/pricing.ts where the price table
-  // names a plan), BreadcrumbList (Home > Services > this service) and a
-  // FAQPage built from the exact list the page renders below.
+  // One @graph: WebPage, Service (offers point at the /pricing#offer-{key}
+  // nodes the layout emits from lib/pricing.ts, for rows that include this
+  // service), BreadcrumbList (Home > Services > this service) and a FAQPage
+  // built from the exact list the page renders below.
   const graph = serviceGraph(view, view.quickAnswer);
 
   const samples = service.slug === 'video-editing' ? sampleClips() : [];

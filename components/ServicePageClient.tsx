@@ -391,13 +391,6 @@ export type ServiceSlots = {
   faq?: ReactNode;
 };
 
-/** The free AI visibility audit, offered near the top of the pages it fits. Anchors from the /free-audit copy spec. */
-const AUDIT_ASK: Partial<Record<string, { before: string; text: string; after: string }>> = {
-  'seo-aeo': { before: 'Want to know first? Get a ', text: 'free AI visibility audit', after: ' from Lakshya.' },
-  'websites-funnels': { before: 'Not sure what your site needs? Start with a ', text: 'free website audit', after: '.' },
-  automations: { before: 'Not sure what to automate? Get a ', text: 'free audit, including what you could automate', after: '.' },
-};
-
 export default function ServicePageClient({
   service,
   guides = [],
@@ -493,13 +486,6 @@ export default function ServicePageClient({
                 <Icon d={ARROW_PATH} size={15} />
               </button>
             </div>
-            {AUDIT_ASK[service.slug] && (
-              <p className="fn-alt-ask">
-                {AUDIT_ASK[service.slug]!.before}
-                <Link href={`/free-audit?from=service_${service.slug.replace(/-/g, '_')}`}>{AUDIT_ASK[service.slug]!.text}</Link>
-                {AUDIT_ASK[service.slug]!.after}
-              </p>
-            )}
           </div>
           {slots.heroVisual ? <div className="svc-hero-visual">{slots.heroVisual}</div> : null}
         </div>
@@ -681,6 +667,9 @@ export default function ServicePageClient({
         .svc-hero .fn-alt-ask { margin-top: 20px; }
         .svc-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
         .svc-h1 { max-width: 15ch; }
+        .svc-lede + .fn-actions { margin-top: 32px; }
+        .svc-lede { margin: 22px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.6; color: rgba(242,238,231,0.74); text-wrap: pretty; }
+        @media (max-width: 768px) { .svc-lede { font-size: 16.5px; margin-top: 16px; } }
         .svc-hero-copy .sp-qa:last-child, .svc-hero-copy .sp-qa:has(+ .fn-actions) { margin-bottom: 40px; }
         .svc-hero-visual { width: 100%; max-width: 480px; justify-self: end; }
 

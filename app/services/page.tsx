@@ -16,7 +16,7 @@ import { proofCards } from '@/components/service/proof';
 import type { ServiceView } from '@/components/service/resolve';
 import { resolvedGroups } from '@/components/services-index/data';
 import ServiceGroups from '@/components/services-index/ServiceGroups';
-import StartPanel from '@/components/services-index/StartPanel';
+import HeroEngine from '@/components/services-index/HeroEngine';
 import { SERVICES_INDEX_CSS } from '@/components/services-index/styles';
 
 /**
@@ -215,17 +215,16 @@ export default function ServicesPage() {
           <div className="fn-container sx-hero-grid">
             <div>
               <h1 className="fn-h1 sx-h1">
-                {H1_REST ? <>{H1_LEAD}, <span className="sp-acc">{H1_REST}.</span></> : H1}
+                {H1_REST ? <>{H1_LEAD} <span className="sp-acc">{H1_REST}</span></> : H1}
               </h1>
               <p className="sx-lede">
                 For founders, business owners, coaches and real estate agents. We make your videos, posts and blogs, run your website, and get you found on Google and in AI answers. You work directly with Lakshya.
               </p>
               <div className="sx-asks">
                 <ICPBookButton label={BOOK_CALL_LABEL} location="services_hero_book" accent="#E8541A" className="fn-btn" />
-                <p className="sx-reassure">{BOOK_CALL_REASSURANCE} You leave with the first three things to fix.</p>
               </div>
             </div>
-            <StartPanel />
+            <HeroEngine />
           </div>
         </section>
 
@@ -235,7 +234,7 @@ export default function ServicesPage() {
             <div className="sx-answer-grid">
               <h2 id="sx-answer-h" className="sx-answer-h">What does EchoPulse Media do?</h2>
               <p className="sx-answer-p">
-                <Link href="/">EchoPulse Media</Link> is a done-for-you content marketing agency for founders, business owners, business coaches and real estate agents, based in Bhopal, India, with clients in the US, UK, Canada and Australia. It does <Link href="/services/video-editing">short-form and YouTube video editing</Link>, <Link href="/services/linkedin-ghostwriting">LinkedIn ghostwriting</Link>, <Link href="/services/blog-production">SEO blog writing</Link>, ad creatives, websites, <Link href="/services/seo-aeo">SEO and AI search optimization</Link>, automations and custom software. Clients work directly with <Link href="/about/lakshya-soni">Lakshya Soni</Link>. You can start with 2 free edited videos or a {PI} 14-day Pilot, and monthly plans run from {P} to {G} a month.
+                <Link href="/">EchoPulse Media</Link> is a done-for-you content marketing and growth partner for founders, business owners, business coaches and real estate agents. <Link href="/about/lakshya-soni">Lakshya Soni</Link> founded it in 2025 and runs it from Bhopal, India, working remotely with clients in the US, UK, Canada, Australia and Western Europe. It makes your content (<Link href="/services/video-editing">short-form and YouTube video editing</Link>, <Link href="/services/linkedin-ghostwriting">LinkedIn ghostwriting</Link>, <Link href="/services/blog-production">SEO blog writing</Link>, <Link href="/services/ad-creatives">ad creatives</Link> and <Link href="/services/personal-branding">personal branding</Link>), builds <Link href="/services/websites-funnels">websites and funnels</Link>, <Link href="/services/automations">automations</Link> and <Link href="/services/apps-software">custom software</Link>, and gets you found on Google and in AI answers through <Link href="/services/seo-aeo">SEO and AI search optimization</Link>. You work directly with Lakshya. In the published <Link href="/case-studies/magicbnb-seo-aeo">MagicBNB case study</Link>, average daily Google impressions went from 5.8 in April 2026 to 4,803 in early November 2026 (one client, not a typical result). Start with 2 free edited videos, a <Link href="/free-audit">free digital presence audit</Link> or the {PI} 14-day Pilot; monthly plans are {P} or {G} a month, month to month.
               </p>
             </div>
           </div>

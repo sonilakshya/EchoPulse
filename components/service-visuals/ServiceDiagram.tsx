@@ -47,7 +47,6 @@ function keyframes(n: number, m: number): string {
     rules.push(`@keyframes sd-node-${id}-${i} { 0%, ${pre} { transform: scale(0); } ${pct(a + 1.5)} { transform: scale(1.25); } ${pct(a + 3)}, ${pct(RESET)} { transform: scale(1); } 99%, 100% { transform: scale(0); } }`);
     rules.push(`@keyframes sd-ring-${id}-${i} { 0%, ${pre} { transform: scale(0.6); opacity: 0; } ${pct(a + 1)} { transform: scale(1); opacity: 0.8; } ${pct(a + 9)}, 100% { transform: scale(2.4); opacity: 0; } }`);
     rules.push(`@keyframes sd-act-${id}-${i} { 0%, ${pre} { opacity: 0; transform: scaleX(0.96); } ${pct(a + 2)}, ${pct(next - 1)} { opacity: 1; transform: scaleX(1); } ${pct(next + 1.5)}, 100% { opacity: 0; transform: scaleX(1); } }`);
-    rules.push(`@keyframes sd-prog-${id}-${i} { 0%, ${pct(a)} { transform: scaleX(0); } ${pct(next - 1)}, ${pct(RESET)} { transform: scaleX(1); } 99%, 100% { transform: scaleX(0); } }`);
     rules.push(`@keyframes sd-seg-${id}-${i} { 0%, ${pct(a)} { transform: scaleY(0); opacity: 1; } ${pct(next)}, ${pct(RESET)} { transform: scaleY(1); opacity: 1; } 98% { transform: scaleY(1); opacity: 0; } 100% { transform: scaleY(0); opacity: 0; } }`);
     rules.push(`@keyframes sd-head-${id}-${i} { 0%, ${pct(a)} { top: 0%; opacity: 0; } ${pct(a + 0.8)} { opacity: 1; } ${pct(next - 0.8)} { opacity: 1; } ${pct(next)}, 100% { top: 100%; opacity: 0; } }`);
     const from = i === 0 ? 0 : a;
@@ -58,7 +57,6 @@ function keyframes(n: number, m: number): string {
     anim(`${s} .sd-node-fill`, `sd-node-${id}-${i}`);
     anim(`${s} .sd-node-ring`, `sd-ring-${id}-${i}`);
     anim(`${s} .sd-act`, `sd-act-${id}-${i}`);
-    anim(`${s} .sd-prog-fill`, `sd-prog-${id}-${i}`);
     anim(`${s} .sd-seg-fill`, `sd-seg-${id}-${i}`);
     anim(`${s} .sd-seg-head`, `sd-head-${id}-${i}`);
     anim(`.sd-st-${i}`, `sd-st-${id}-${i}`);
@@ -101,6 +99,11 @@ const BASE_CSS = `
 .sd-st { grid-area: 1 / 1; line-height: 16px; white-space: nowrap; opacity: 0; }
 .sd-st-done { opacity: 1; color: #F2EEE7; }
 .sd-body { padding: 18px 20px 20px; display: grid; gap: 14px; background-image: radial-gradient(rgba(242,238,231,0.05) 1px, transparent 1px); background-size: 16px 16px; background-position: -8px -8px; }
+.sd-in { position: relative; padding-bottom: 14px; border-bottom: 1px dashed rgba(242,238,231,0.12); }
+.sd-in-chips { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sd-in-chip { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(242,238,231,0.06); border: 1px solid rgba(242,238,231,0.1); font-size: 12px; font-weight: 600; color: rgba(242,238,231,0.82); }
+.sd-in-flow { position: absolute; left: 11px; bottom: -8px; display: flex; flex-direction: column; gap: 3px; }
+.sd-in-flow i { width: 4px; height: 4px; border-radius: 50%; background: var(--sd-acc); opacity: 0.5; }
 .sd-label { margin: 0 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242,238,231,0.5); }
 .sd-stages { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; gap: 4px; }
 .sd-stage { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 10px 12px 10px 8px; margin: 0 -12px 0 -8px; }
@@ -114,12 +117,15 @@ const BASE_CSS = `
 .sd-stage-text { position: relative; display: grid; gap: 3px; }
 .sd-stage-label { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: #F2EEE7; }
 .sd-stage-detail { font-size: 13px; line-height: 1.45; color: rgba(242,238,231,0.64); }
-.sd-prog { display: block; height: 2px; margin-top: 6px; border-radius: 2px; background: rgba(242,238,231,0.08); overflow: hidden; }
-.sd-prog-fill { display: block; height: 100%; background: var(--sd-acc); transform-origin: left; }
 .sd-tail { display: block; width: 2px; height: 14px; margin: -10px 0 -4px 11px; position: relative; border-radius: 2px; background: rgba(242,238,231,0.1); }
 .sd-result { border-radius: 14px; border: 1px solid color-mix(in srgb, var(--sd-acc) 70%, transparent); background-color: color-mix(in srgb, var(--sd-acc) 9%, transparent); padding: 14px 16px 16px; }
 .sd-result-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.sd-result-head .sd-label { margin: 0; color: var(--sd-acc); }
+.sd-result-head .sd-in { position: relative; padding-bottom: 14px; border-bottom: 1px dashed rgba(242,238,231,0.12); }
+.sd-in-chips { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sd-in-chip { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(242,238,231,0.06); border: 1px solid rgba(242,238,231,0.1); font-size: 12px; font-weight: 600; color: rgba(242,238,231,0.82); }
+.sd-in-flow { position: absolute; left: 11px; bottom: -8px; display: flex; flex-direction: column; gap: 3px; }
+.sd-in-flow i { width: 4px; height: 4px; border-radius: 50%; background: var(--sd-acc); opacity: 0.5; }
+.sd-label { margin: 0; color: var(--sd-acc); }
 .sd-check { width: 22px; height: 22px; border-radius: 50%; background: var(--sd-acc); display: grid; place-items: center; flex-shrink: 0; }
 .sd-check svg { width: 12px; height: 12px; }
 .sd-check path { stroke-dasharray: 20; stroke-dashoffset: 0; }
@@ -129,6 +135,11 @@ const BASE_CSS = `
 @media (prefers-reduced-motion: no-preference) {
   .sd-frame { background: conic-gradient(from var(--sd-a), rgba(242,238,231,0.08) 0deg, rgba(242,238,231,0.08) 250deg, var(--sd-acc) 320deg, #F2EEE7 340deg, rgba(242,238,231,0.08) 360deg); animation: sd-spin 6s linear infinite, sd-float 7s ease-in-out infinite; }
   .sd-status-dot { animation: sd-dot 1.6s ease-in-out infinite; }
+  .sd-in-chip { animation: sd-in-pulse 4s ease-in-out infinite; animation-delay: calc(var(--j) * 0.5s); }
+  .sd-in-flow i { animation: sd-drop 1.2s ease-in infinite; }
+  .sd-in-flow i:nth-child(2) { animation-delay: .2s; } .sd-in-flow i:nth-child(3) { animation-delay: .4s; }
+  @keyframes sd-in-pulse { 0%, 70%, 100% { border-color: rgba(242,238,231,0.1); color: rgba(242,238,231,0.82); } 80% { border-color: color-mix(in srgb, var(--sd-acc) 70%, transparent); color: #F2EEE7; } }
+  @keyframes sd-drop { 0% { opacity: 0; transform: translateY(-4px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(6px); } }
   @keyframes sd-spin { to { --sd-a: 360deg; } }
   @keyframes sd-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
   @keyframes sd-dot { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--sd-acc) 25%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--sd-acc) 0%, transparent); } }
@@ -164,6 +175,15 @@ export default function ServiceDiagram({ diagram, accent, id }: { diagram: Diagr
             </span>
           </figcaption>
           <div className="sd-body">
+            <div className="sd-in">
+              <p className="sd-label">{diagram.input.label}</p>
+              <ul className="sd-in-chips">
+                {diagram.input.items.slice(0, 4).map((item, j) => (
+                  <li key={item} className="sd-in-chip" style={{ ['--j' as string]: j } as CSSProperties}>{item}</li>
+                ))}
+              </ul>
+              <span className="sd-in-flow" aria-hidden="true"><i /><i /><i /></span>
+            </div>
             <div>
               <p className="sd-label">What we do</p>
               <ol className="sd-stages">
@@ -183,7 +203,6 @@ export default function ServiceDiagram({ diagram, accent, id }: { diagram: Diagr
                     <span className="sd-stage-text">
                       <span className="sd-stage-label">{s.label}</span>
                       <span className="sd-stage-detail">{s.detail}</span>
-                      <span className="sd-prog" aria-hidden="true"><span className="sd-prog-fill" /></span>
                     </span>
                   </li>
                 ))}

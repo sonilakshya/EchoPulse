@@ -6,7 +6,6 @@ import Footer from '@/components/Footer';
 import FreeAuditForm from '@/components/FreeAuditForm';
 import { AuditIcon, type AuditIconName } from '@/components/freeAudit/AuditIcons';
 import {
-  AiAnswerMock,
   CallMock,
   FaceCrop,
   FounderBlock,
@@ -17,6 +16,8 @@ import {
   VISUALS_CSS,
 } from '@/components/freeAudit/Visuals';
 import { ChecksIndex, StickyAuditBar } from '@/components/freeAudit/PageMotion';
+import AiAnswerDemo from '@/components/freeAudit/AiAnswerDemo';
+import { AiLogo, AI_TOOLS } from '@/components/freeAudit/AiLogos';
 import Lit from '@/components/motion/Lit';
 import CountUp from '@/components/motion/CountUp';
 import Reveal from '@/components/icp/Reveal';
@@ -442,14 +443,14 @@ export default function FreeAuditPage() {
               <h2 id="fa-what" className="fn-h2">What is the EchoPulse free digital presence audit?</h2>
               <p className="fa-answer">{ANSWER}</p>
               <ul className="fa-tools" aria-label="AI tools checked">
-                {['ChatGPT', 'Perplexity', 'Gemini', 'Google AI Overviews'].map((t) => (
-                  <li key={t}><Check />{t}</li>
+                {AI_TOOLS.map((t) => (
+                  <li key={t.key}><AiLogo tool={t.key} size={16} />{t.long}</li>
                 ))}
               </ul>
             </Reveal>
-            <Lit className="fa-ai-wrap">
-              <AiAnswerMock />
-            </Lit>
+            <div className="fa-ai-wrap">
+              <AiAnswerDemo />
+            </div>
           </div>
         </section>
 
@@ -779,7 +780,6 @@ const PAGE_CSS = `
   .fa-answer { margin: 28px 0 0; padding-left: 22px; border-left: 3px solid #E8541A; font-size: 18px; line-height: 1.6; color: #3E3D3A; max-width: 54ch; }
   .fa-tools { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 440px; }
   .fa-tools li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(12,12,11,0.1); font-size: 14px; font-weight: 700; color: #0C0C0B; }
-  .fa-tools svg { color: #E8541A; }
   .fa-ai-wrap { margin-top: -24px; min-width: 0; }
 
   /* Shared bits */

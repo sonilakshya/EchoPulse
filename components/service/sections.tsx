@@ -41,6 +41,7 @@ export function HeroCopy({ view, tagline, accent }: { view: ServiceView; tagline
           {words.slice(0, -1).join(' ')} <span style={{ color: accent }}>{words[words.length - 1]}</span>
         </h1>
       )}
+      {view.lede ? <p className="svc-lede">{view.lede}</p> : null}
     </>
   );
 }
