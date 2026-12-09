@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ogImages } from '@/lib/ogImages';
-import { getIcp, icps, icpFaq } from '@/lib/icpData';
+import { getIcp, icps, icpFaq, icpPriceSentence } from '@/lib/icpData';
 import { videosForIcp, wallClips, cloudinaryParts, type IcpKey, type VideoEntry } from '@/lib/videos';
 import { localMedia } from '@/lib/localMedia';
 import type { HeroClip } from '@/components/service-visuals/VideoHero';
@@ -103,18 +103,30 @@ export default async function IcpLandingPage({ params }: { params: Promise<{ icp
   // Service + FAQ structured data so these outbound pages are citable by
   // answer engines and eligible for rich results. The provider points back at
   // the homepage Organization entity (#organization) for a single brand graph.
+  // A page can override the Service name, type and audience through
+  // data.schema; without it the output is the default below.
+  const s = data.schema;
   const serviceLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${url}#service`,
-    name: `Done-for-you content for ${data.name}`,
-    description: data.metaDescription,
-    serviceType: 'Done-for-you content marketing',
+    name: s ? s.serviceName : `Done-for-you content for ${data.name}`,
+    description: s ? `${data.answer} ${icpPriceSentence()}` : data.metaDescription,
+    serviceType: s ? s.serviceType : 'Done-for-you content marketing',
     url,
     provider: { '@id': `${SITE_URL}/#organization` },
-    audience: { '@type': 'Audience', audienceType: data.name },
+    audience: s
+      ? {
+          '@type': 'BusinessAudience',
+          audienceType: s.audienceType,
+          geographicArea: s.audienceCountries.map((name) => ({ '@type': 'Country', name })),
+        }
+      : { '@type': 'Audience', audienceType: data.name },
     areaServed: AREA_SERVED,
     offers: OFFER_KEYS.map((k) => ({ '@id': `${SITE_URL}/pricing#offer-${k}` })),
+    // The service pages each define a Service node at /services/{slug}#service
+    // (app/services/page.tsx).
+    ...(s && { isRelatedTo: data.services.map((x) => ({ '@id': `${SITE_URL}/services/${x.slug}#service` })) }),
   };
 
   // The page itself: who reviewed it and when it last changed (the same date
@@ -128,6 +140,8 @@ export default async function IcpLandingPage({ params }: { params: Promise<{ icp
     description: data.metaDescription,
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${url}#service` },
+    breadcrumb: { '@id': `${url}#breadcrumb` },
+    ...(s && { audience: serviceLd.audience }),
     reviewedBy: { '@id': PERSON_ID },
     dateModified: PAGES_UPDATED_ISO,
     inLanguage: 'en',
@@ -146,6 +160,7 @@ export default async function IcpLandingPage({ params }: { params: Promise<{ icp
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'EchoPulse Media', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: data.name, item: url },

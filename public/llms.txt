@@ -97,7 +97,7 @@ Hub: https://echopulse.media/services. Every service page has a price table, a p
 - Founders building a personal brand around their company: https://echopulse.media/founders
 - Coaches, consultants and course creators: https://echopulse.media/coaches
 - Real estate agents and teams: https://echopulse.media/real-estate
-- Business owners and home-service companies: https://echopulse.media/business-owners
+- Small business owners with no time for marketing (trades and home services, clinics, salons, agencies, shops, restaurants and consultancies in the US, UK, Canada and Australia): content marketing, website, Google Business Profile and AI search done for them, from $399 a month: https://echopulse.media/business-owners
 - DTC and e-commerce brands: https://echopulse.media/dtc
 
 ## Proof

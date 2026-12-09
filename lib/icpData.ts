@@ -154,6 +154,18 @@ export interface IcpData {
    * set here. The full scope is on /pricing.
    */
   planCards: IcpPlanCards;
+  /**
+   * Optional structured-data overrides for app/[icp]/page.tsx. When set, the
+   * Service node uses this name and type, a BusinessAudience with these
+   * countries, and links the /services pages in `services`. Pages without it
+   * keep the default Service output.
+   */
+  schema?: {
+    serviceName: string;
+    serviceType: string;
+    audienceType: string;
+    audienceCountries: string[];
+  };
 }
 
 export const icps: IcpData[] = [
@@ -807,122 +819,132 @@ export const icps: IcpData[] = [
     ],
   },
 
-  // ── 5. Business Owners ─────────────────────────────────────────────────────
+  // ── 5. Small Business Owners ───────────────────────────────────────────────
   {
     key: 'business-owners',
-    name: 'Business Owners',
+    // Rewritten 9 December 2026 for search and AI answers. The buyer is the
+    // owner-operator of a local or service business (trades and home
+    // services, clinics, salons, agencies, shops, restaurants,
+    // consultancies) in the US, UK, Canada or Australia, with no time for
+    // marketing. "Small business owners" is the phrase they type into Google
+    // and ask ChatGPT, so it is the name, the H1 and the section headings
+    // (ICPPage builds most headings from `name`). Consultancies are named
+    // in the answer and FAQ so a national firm still sees itself here.
+    name: 'Small Business Owners',
     icon: 'briefcase',
     accentColor: '#3b82f6',
-    // "Local" was the first word a reader saw in both the eyebrow and the
-    // meta title. A Toronto consultancy owner selling $40k engagements read
-    // it and concluded the page was not written for her, which is a real
-    // loss because the rest of the copy fits her exactly. Widened to cover a
-    // national consultancy without losing the local operator, who is still
-    // named first.
-    metaTitle: 'Inbound Leads for Service Businesses',
+    // 38 characters; the layout template adds " | EchoPulse Media" (56 total).
+    metaTitle: 'Content Marketing for Small Businesses',
     metaDescription:
-      `Content and websites for service businesses: video, posts, 2 SEO blogs and your Google profile from ${PRESENCE.priceLabel} a month. Start with 2 free edits.`,
-    eyebrow: 'For Local and National Service Businesses',
-    heroHeadline: 'Content for service businesses,',
-    heroHeadlineAccent: 'found on Google and AI.',
+      `Done-for-you content marketing for small business owners: videos, posts, SEO blogs, your website and Google profile. From ${PRESENCE.priceLabel} a month, month to month.`,
+    eyebrow: 'For small business owners',
+    heroHeadline: 'Content marketing for',
+    heroHeadlineAccent: 'small business owners.',
+    // Two sentences, the price is the hard fact on the first screen.
     heroSub:
-      'We make your videos, posts and blogs, keep your site and Google profile current, and post it all, so customers searching for what you do find you.',
+      `You run the business. We make your videos, posts and SEO blogs, post them, and keep your website and Google profile current, from ${PRESENCE.priceLabel} a month.`,
     answer:
-      'EchoPulse Media is a done-for-you content studio for business owners and service companies, local or national. We make short videos from job, shop and team footage, write SEO blogs on what your customers search for, post everything you approve, and keep your website and Google Business Profile current so customers find you on Google and in AI answers. Short-form edits come back within 48 hours, and you work directly with the founder, Lakshya Soni.',
-    priceQuestion: 'How much does content marketing for a service business cost?',
-    keywords: ['content marketing for local business', 'inbound lead content', 'content for service businesses', 'SEO lead generation'],
+      'EchoPulse Media is a done-for-you content marketing service for small business owners who have no time for marketing: trades and home services, clinics, salons, agencies, shops, restaurants and consultancies in the United States, the United Kingdom, Canada and Australia. EchoPulse makes short videos, social posts and SEO blogs, posts what you approve, and keeps your website, Google Business Profile and structured data current so customers can find you on Google, Google Maps and in AI answers like ChatGPT. You work directly with the founder, Lakshya Soni, who runs EchoPulse from Bhopal, India and works remotely with owners in those countries. Short-form edits come back within 48 hours.',
+    priceQuestion: 'How much does content marketing cost for a small business?',
+    keywords: [
+      'content marketing for small business',
+      'small business marketing services',
+      'done-for-you marketing for small business',
+      'Google Business Profile management',
+      'small business website and SEO',
+      'get my business found in ChatGPT',
+    ],
+    // Not rendered on the page today; kept true in case it is.
     whyNow: {
-      headline: 'Outbound gets more expensive every year.',
-      headlineAccent: 'Inbound is where the leads moved.',
+      headline: 'Customers search before they call.',
+      headlineAccent: 'Most small businesses go quiet online.',
       body: [
-        'The cold-outreach math keeps getting worse. Lists decay, inboxes filter harder, and the cost of chasing a lead who never asked to hear from you climbs every year. Meanwhile inbound (content that ranks, a site that converts, a system that catches the lead) costs less per lead and closes far better, because the prospect found you and already trusts you before they reach out.',
-        'The reason most owners stay stuck on the outreach treadmill is not that they think it works better. It is that inbound takes consistent content and a site built to convert, and there is never time to build either while running the business. So the phone stays quiet unless you are actively dialing.',
-        'This is a compounding gap. Content published now ranks and keeps producing leads for years, while every cold-outreach lead has to be re-earned from scratch.',
+        'Before someone books a plumber, a clinic or a consultant, they search on Google, check the Maps listing and, more and more, ask an AI tool like ChatGPT who to call.',
+        'Most owners know they should post, blog and keep the website current. There is never time while running the business, so it stops the first busy week.',
+        'EchoPulse does that work every week, so it keeps happening while you run the business.',
       ],
     },
     stats: [
-      // The four figures here (~60%, ~3x, 14.6%, <2 sec) carried loose or no
-      // sources ("HubSpot research", "CMI"), with no named report or year.
-      // Replaced with facts from lib/pricing.ts a buyer can check.
       { value: '2/mo', label: `SEO blogs on ${PRESENCE.name}, 12 on ${GROWTH.name}` },
       { value: '48 hr', label: 'turnaround on short-form edits' },
       { value: PILOT.priceLabel, label: 'Pilot, and you keep everything we make' },
     ],
     pipeline: {
-      input: { label: 'You answer our questions', detail: 'A weekly call of 20 to 30 minutes' },
+      input: { label: 'Send clips from your phone', detail: 'Job, shop or team footage, and a short weekly call' },
       outputs: [
         { label: 'Short-form video', benefit: 'Puts a face to the business', count: '8-9/mo', kind: 'reel' },
-        { label: 'Photo and carousel posts', benefit: 'Keeps you top of mind with buyers', count: '8/mo', kind: 'post' },
+        { label: 'Photo and carousel posts', benefit: 'Keeps you in front of customers', count: '8/mo', kind: 'post' },
         { label: 'Extra clips from your footage', benefit: 'Up to 5 a month, free', count: '5/mo', kind: 'video' },
-        { label: 'Site, Google profile, structured data', benefit: 'Found when buyers search', count: 'Ongoing', kind: 'site' },
+        { label: 'Site, Google profile, structured data', benefit: 'Easier to find on Google and Maps', count: 'Ongoing', kind: 'site' },
       ],
       outcomes: ['Found in search', 'Enquiries', 'Booked work'],
     },
     authority: {
-      eyebrow: 'Why inbound beats chasing',
-      headline: 'The best client is the one',
-      headlineAccent: 'who found you first.',
+      eyebrow: 'How small businesses get found',
+      headline: 'How does a small business get found',
+      headlineAccent: 'on Google and in AI answers?',
       intro: [
-        'Think about the last client who came to you by referral: no price haggling, no convincing, already sold before the first conversation. Inbound content produces that same buyer at scale. Someone who reads your article or watches your video and then calls has pre-sold themselves. You are the expert they found, not a vendor they are comparing.',
-        'Cold outreach does the opposite. It starts every relationship with you asking, which is why those leads negotiate hardest and churn fastest. And content compounds, while ads and cold lists reset to zero.',
+        'A small business gets found when three things are in place: a complete, current Google Business Profile, a website that says plainly what you do, where you work and how to book, and regular content that answers the questions customers type into Google and ask ChatGPT. Your Business Profile is the listing people see on Google Maps. AI tools answer from the pages and listings they can read.',
+        'Most owners already know this. The problem is time. Posting stops the first busy week, the website has not changed since it went live, and the last agency sent reports instead of work you could see. EchoPulse makes the content and posts it every week, so it keeps happening while you run the business.',
       ],
-      // `stats` deliberately omitted. The three figures that sat here were
-      // sourced to "HubSpot research" and "Content Marketing Institute" with
-      // no named report or year, so a reader cannot check them.
       split: {
         left: {
-          tag: 'Chasing',
-          title: 'Where your leads come from now',
+          tag: 'Doing it yourself',
+          title: 'Where most owners are now',
           points: [
-            'Cold calls and paid ads that stop producing the moment you stop paying.',
-            'Prospects who see you as one quote among three, and negotiate like it.',
-            'Feast-and-famine months, because lead flow depends on your outreach energy.',
+            'Posting stops whenever the business gets busy, which is most weeks.',
+            'A website that has not changed in years and brings in few enquiries.',
+            'Hard to find on Google Maps, and not named when someone asks ChatGPT for what you do.',
           ],
         },
         right: {
-          tag: 'Being found',
-          title: 'Where they come from after',
+          tag: 'Done for you',
+          title: 'What changes with EchoPulse',
           points: [
-            'Articles that rank for what your buyers actually search, working around the clock.',
-            'Prospects who arrive pre-sold because your content already answered their questions.',
-            'A pipeline that builds on itself: every piece published keeps producing next year.',
+            `Videos, posts and blogs made and posted every week on ${PRESENCE.name}, from one short weekly call.`,
+            'Your website, Google Business Profile and structured data kept current.',
+            'One person, Lakshya, who you talk to every week and who checks the numbers with you.',
           ],
         },
       },
       takeaway:
-        'Every month you buy leads, the meter resets. Every month you build content, the asset grows. We build the asset.',
+        'Nobody can promise you a Google ranking or a mention in ChatGPT, and we do not. What we promise is the work: made every week, redone until you would post it under your own name, and yours to keep.',
+    },
+    founderStory: {
+      heading: 'Who is behind EchoPulse Media?',
+      body: 'Lakshya Soni founded EchoPulse Media in 2025 and runs it from Bhopal, India, with Shaurya leading design and a small delivery team. Lakshya plans your content, joins your weekly call and reviews every piece. Clients are in the United States, the United Kingdom, Canada, Australia, Western Europe and India.',
+      linkLabel: 'About Lakshya Soni',
+      href: '/about/lakshya-soni',
+    },
+    resource: {
+      text: 'Want to know what Google and ChatGPT say about your business today?',
+      linkLabel: 'Get the free digital presence audit',
+      href: '/free-audit',
     },
     deliverables: [
-      { title: 'Get found by people ready to buy', desc: `Researched blogs on what your customers actually type into Google: 2 a month on ${PRESENCE.name}, 12 on ${GROWTH.name}. Every piece keeps working long after it goes live.` },
-      { title: 'Turn visits into booked work', desc: `A free website tune-up in month one on ${PRESENCE.name}, or a full rebuild with conversion tracking on ${GROWTH.name}, so the traffic your content earns becomes enquiries.` },
-      { title: 'Show up on Google and in AI answers', desc: 'Your pages, Google Business Profile and structured data kept current, so customers find you on Google and when they ask AI tools like ChatGPT.' },
-      // The meta tags were de-localised so a national consultancy would not
-      // bounce, but this card and the Social service line below still said
-      // "your area", which put the geography back three sections later. A
-      // reader who judges a vendor on whether its own copy is precise reads
-      // that as evidence, not as an oversight.
-      { title: 'Be the obvious choice in your market', desc: 'Social and credibility content that keeps your name in front of the buyers you want, whether that is one city or a national category, so prospects arrive already trusting you and negotiate like it.' },
-      { title: 'Put a face to the business', desc: 'Short-form video of you and your work. People hire people, and the operator they have watched for a month beats the stranger with a nicer logo.' },
+      { title: 'Videos and posts every week', desc: `8 to 9 short videos and 8 photo or carousel posts a month on ${PRESENCE.name}, made from job, shop or team footage you film on your phone. We schedule and post every piece you approve.` },
+      { title: 'SEO blogs on what customers search', desc: `Researched, sourced blogs that answer the questions your customers type into Google and ask ChatGPT: 2 a month on ${PRESENCE.name}, 12 on ${GROWTH.name}.` },
+      { title: 'A website that turns visits into enquiries', desc: `A free website tune-up in month one on ${PRESENCE.name}, then ongoing upgrades, or a full rebuild with conversion tracking on ${GROWTH.name}. You own the code and the domain.` },
+      { title: 'Your Google Business Profile, kept current', desc: 'Your Google Business Profile, pages and structured data kept up to date. The Business Profile is the listing customers see on Google Maps, and AI tools read your pages and listings when they answer.' },
+      { title: 'One call a week, with Lakshya', desc: `A 20 to 30 minute call every week on ${PRESENCE.name}: plan the week, go over the numbers, decide what to improve. No account manager in between.` },
+      { title: 'An audit of what AI says about you', desc: `On ${GROWTH.name}, month one starts with an audit of your site, Google profile, socials and what ChatGPT, Claude, Gemini and Perplexity say about you, with fixes ranked and tracked.` },
     ],
-    transformFrom: 'You chase leads with cold outreach and a site that does not convert the few who show up.',
+    transformFrom: 'Posting stops when you get busy, and the website brings in little.',
     transformTo:
-      'Content brings them in already warm, and the site turns them into enquiries.',
+      'Content goes out every week, and your site and Google profile stay current.',
+    // services[0] is the "How ... works" link in the answer band.
     services: [
-      { slug: 'blog-production',       name: 'Blog Production (SEO)', why: 'The inbound engine. Ranks, compounds, and is the highest-ROI channel for this segment.',          weight: 'Core' },
-      { slug: 'websites-funnels',      name: 'Websites & Funnels',    why: 'A fast, conversion-built site that turns the traffic content earns into actual leads.',            weight: 'High' },
-      { slug: 'seo-aeo',               name: 'SEO and AI Search',     why: 'Pages, structured data and sourced blogs so Google and AI tools can find and quote you.',          weight: 'High' },
-      { slug: 'automations',           name: 'Automations',           why: 'Capture and route every inbound lead so nothing slips while you are running the business.',         weight: 'High' },
-      { slug: 'linkedin-ghostwriting', name: 'Social & Credibility',  why: 'Visibility in your market and the credibility that makes the phone ring with warm prospects.',      weight: 'Medium' },
-      { slug: 'video-editing',         name: 'Short-Form Video',      why: 'Trust-building short-form to feed social and put a face to the business.',                          weight: 'Medium' },
-      { slug: 'ad-creatives',          name: 'Ad Creatives',          why: 'Paid to accelerate once the organic base is proven.',                                              weight: 'Medium' },
+      { slug: 'seo-aeo',               name: 'SEO and AI Search',     why: 'Pages, structured data and sourced blogs so Google and AI tools can find and quote you.',          weight: 'Core' },
+      { slug: 'websites-funnels',      name: 'Websites & Funnels',    why: 'A fast site that says what you do and turns visits into enquiries.',                               weight: 'High' },
+      { slug: 'blog-production',       name: 'Blog Production (SEO)', why: 'Sourced blogs on the questions your customers search for.',                                        weight: 'High' },
+      { slug: 'video-editing',         name: 'Short-Form Video',      why: 'Short videos from your phone footage that put a face to the business.',                            weight: 'High' },
+      { slug: 'automations',           name: 'Automations',           why: 'Capture and route every enquiry so nothing slips while you are on the job.',                       weight: 'Medium' },
+      { slug: 'ad-creatives',          name: 'Ad Creatives',          why: 'Static and video ads for when you run paid campaigns.',                                            weight: 'Medium' },
     ],
-    starterStack: 'Start with Blog/SEO + Websites & Funnels + Automations.',
-    // Pricing card copy: one who-line and 4 to 5 highlights per plan, each a
-    // restatement of the plan's scope in lib/pricing.ts. Prices come from
-    // lib/pricing.ts; the full scope is on /pricing.
+    starterStack: `Start with ${PRESENCE.name}: weekly content, posting, 2 SEO blogs a month and your Google profile.`,
     planCards: {
       pilot: {
-        who: 'For business owners who want to see real work before paying monthly.',
+        who: 'For small business owners who want to see real work before paying monthly.',
         points: [
           '6 short-form edits from job, shop or team footage you already have',
           '2 static or carousel posts, captions ready',
@@ -932,7 +954,7 @@ export const icps: IcpData[] = [
         ],
       },
       presence: {
-        who: 'For business owners who want to show up every week without filming more.',
+        who: 'For small business owners who want to show up every week without the work.',
         points: [
           '8 to 9 short-form videos a month',
           '8 photo or carousel posts a month, captions ready',
@@ -942,7 +964,7 @@ export const icps: IcpData[] = [
         ],
       },
       growth: {
-        who: 'For business owners ready to have content, website and search handled.',
+        who: 'For small business owners ready to have content, website and search handled.',
         points: [
           '12 SEO blogs a month, written to rank on Google and get quoted by AI',
           'Website rebuilt in month one, with conversion tracking',
@@ -952,13 +974,24 @@ export const icps: IcpData[] = [
         ],
       },
     },
+    // Phrased the way owners ask Google and AI tools; each answer's first
+    // sentence answers on its own. The pricing question (from icpFaq) comes
+    // first, so this list plus that one makes 8.
     faq: [
-      { q: 'How long until SEO content actually brings in leads?', a: 'Honest answer: SEO and blogging typically take 3 to 6 months before meaningful organic traffic. That is industry standard, not something anyone can compress. The upside is it compounds: once it ranks, it brings leads month after month at a fraction of outbound cost. We set these timelines in writing before month one.' },
-      { q: 'Will this work with the CRM and tools I already use?', a: 'Yes. We work around the tools you already run on rather than moving you onto new software. The monthly plans cover your content, site and search; they do not include CRM or lead-routing automations. Those are an Automations build, scoped and quoted in writing on a call before you pay, using Zapier, Make or a webhook where no direct integration exists.' },
-      { q: 'Why does the website matter so much?', a: 'Because content earns the click and the site has to convert it. A slow or confusing site loses the visitors your content earned, and a fast, conversion-built layout turns the traffic your content earns into actual booked leads instead of bounces.' },
-      { q: 'Is lead follow-up automation included?', a: 'Not in the monthly plans. The plans make the content that brings enquiries in and keep your site and Google profile current so customers can reach you. Catching and routing every form fill, DM or call to you or your team is an Automations build, scoped and quoted in writing on a call before you pay.' },
-      { q: 'I am sick of paying for leads that do not close. How is this different?', a: 'Inbound leads found you and already trust you before they reach out, so you are not starting from a cold ask. We make the content and keep the site and Google profile current that bring those people in, instead of you buying cold ones.' },
+      { q: 'Can someone do my small business marketing for me if I have no time?', a: `Yes. On ${PRESENCE.name}, your time is one 20 to 30 minute call a week. EchoPulse Media plans the content, sends a weekly shot list, edits the videos, writes the posts and blogs, and schedules and posts every piece you approve. The only part that needs you is filming, and footage from your phone works.` },
+      { q: 'How do I get my small business to show up on Google Maps and in ChatGPT answers?', a: `Start with a complete, current Google Business Profile, a website that says plainly what you do and where, and pages that answer the questions customers ask. On ${PRESENCE.name}, EchoPulse keeps your Google Business Profile, pages and structured data current. On ${GROWTH.name}, month one includes an audit of what ChatGPT, Claude, Gemini and Perplexity say about you. Nobody can guarantee a ranking or an AI mention, and we do not promise either. The free digital presence audit shows where you stand today.` },
+      { q: 'Why is my small business website not bringing in customers?', a: `Usually because it does not say clearly what you do, where you work and how to book, or because too few people find it. ${PRESENCE.name} includes a free website tune-up in month one, then ongoing upgrades. ${GROWTH.name} rebuilds the site in month one with conversion tracking. You own the code and the domain either way.` },
+      { q: 'How long does SEO take to bring customers to a small business?', a: 'SEO and blogging usually take 3 to 6 months before meaningful search traffic, and nobody can promise a date. For one client, MagicBNB, average daily Google impressions went from 5.8 in April 2026 to 4,803 from 1 to 16 November 2026 (Google Search Console). That is one client, not a typical result. The case study lists what is still not working too.' },
+      { q: 'I hired a marketing agency before and got nothing. How is EchoPulse different?', a: `You work with the founder, Lakshya Soni, not an account manager, and you can see the work before any monthly plan. Start with 2 free edits, or a ${PILOT.priceLabel} 14-day ${PILOT.name} where you keep everything made. Monthly plans are month to month, and a weekly call goes over what was made and what the numbers show.` },
+      { q: 'Does EchoPulse work with small businesses in the US, UK, Canada and Australia?', a: 'Yes. EchoPulse Media is based in Bhopal, India and works remotely with small business owners in the United States, the United Kingdom, Canada and Australia, as well as Western Europe. Calls are over video, and prices are the same in US dollars everywhere.' },
+      { q: 'Is CRM setup or lead follow-up automation included?', a: 'Not in the monthly plans. The plans make the content that brings enquiries in and keep your site and Google profile current. Catching and routing every form fill, DM or call to you or your team is an Automations build, scoped and quoted in writing on a call before you pay, using the tools you already have, or Zapier, Make or a webhook where there is no direct integration.' },
     ],
+    schema: {
+      serviceName: 'Content marketing for small business owners',
+      serviceType: 'Content marketing, website and local search for small businesses',
+      audienceType: 'Small business owners: owner-operators of local and service businesses, including trades and home services, clinics, salons, agencies, shops, restaurants and consultancies',
+      audienceCountries: ['United States', 'United Kingdom', 'Canada', 'Australia'],
+    },
   },
 ];
 
