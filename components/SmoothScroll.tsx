@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 
 /**
@@ -26,6 +27,10 @@ import Lenis from 'lenis';
  * have been left on <html> from a previous Lenis session (hot reload, etc.).
  */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const lenisRef = useRef<Lenis | null>(null);
+  const pathname = usePathname();
+  const popRef = useRef(false);
+  const firstPathRef = useRef(true);
   // Smooth (inertial) wheel scrolling, desktop mouse only.
   //
   // Lenis is back, set up so the old "page will not scroll" bug cannot
@@ -54,8 +59,38 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         !!node.closest?.('[data-lenis-prevent],[aria-modal="true"],[role="dialog"]'),
       virtualScroll: () => !locked(),
     });
-    return () => lenis.destroy();
+    lenisRef.current = lenis;
+    const onPop = () => { popRef.current = true; };
+    window.addEventListener('popstate', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      lenisRef.current = null;
+      lenis.destroy();
+    };
   }, []);
+
+  // New page: Lenis lives in the root layout and survives navigation, so it
+  // still holds the old page's scroll target and would glide back to it
+  // (often the footer, where the link was clicked). Reset it to the top, or
+  // to the #hash target. Back/forward keeps the browser's restored position.
+  useEffect(() => {
+    // The first render is a fresh page load: the browser already placed it.
+    if (firstPathRef.current) { firstPathRef.current = false; return; }
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    const fromHistory = popRef.current;
+    popRef.current = false;
+    requestAnimationFrame(() => {
+      lenis.resize();
+      if (fromHistory) {
+        lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+        return;
+      }
+      const hash = window.location.hash;
+      const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      lenis.scrollTo(target ?? 0, { immediate: true, force: true });
+    });
+  }, [pathname]);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;

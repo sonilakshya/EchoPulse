@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FREE_AUDIT_LABEL, FREE_EDITS_URL, freeAuditUrl } from '@/lib/links';
+import { FREE_AUDIT_LABEL, freeAuditUrl } from '@/lib/links';
 import type { ServiceSlug } from '@/lib/blogLinks';
 
 /**
@@ -67,7 +67,6 @@ export default function BlogSideCTA({
   const first = firstAreaFor(service);
   const firstLine = lineFor(first);
   const lines = [firstLine, ...(Object.keys(LINES) as Line[]).filter((l) => l !== firstLine)];
-  const video = service === 'video-editing' || service === 'ad-creatives';
   const loc = placement === 'rail' ? 'blog_side_rail' : 'blog_mid_card';
 
   return (
@@ -91,13 +90,6 @@ export default function BlogSideCTA({
       <Link href={freeAuditUrl(loc, slug)} className="btc-btn" data-track-location={loc}>
         {FREE_AUDIT_LABEL}
       </Link>
-      {video ? (
-        <p className="btc-talk">
-          <Link href={FREE_EDITS_URL} data-track-location={`${loc}_edits`}>
-            Or get 2 free video edits
-          </Link>
-        </p>
-      ) : null}
 
       <style>{`
         .btc { box-sizing: border-box; position: relative; border-radius: 20px; padding: 22px 20px 18px; background: rgba(255,255,255,0.66); border: 1px solid rgba(12,12,11,0.10); color: #0C0C0B; box-shadow: 0 14px 36px rgba(12,12,11,0.07); }

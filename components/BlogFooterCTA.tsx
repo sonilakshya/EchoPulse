@@ -30,13 +30,10 @@ import type { BlogAsk } from '@/lib/blogLinks';
 export default function BlogFooterCTA({
   ask,
   buttonHref,
-  linkHref,
 }: {
   ask: BlogAsk;
   /** ask.buttonHref with ?from=blog_footer&post= when it is the audit. */
   buttonHref: string;
-  /** ask.linkHref with ?from=blog_footer_link&post= when it is the audit. */
-  linkHref: string;
 }) {
   const sample = ask.kind === 'sample';
   const arrow = (
@@ -73,9 +70,6 @@ export default function BlogFooterCTA({
           </Link>
         )}
 
-        <Link href={linkHref} data-track-location="blog_footer_link" data-cursor-hover className="blog-cta-alt">
-          {ask.linkLabel}
-        </Link>
       </div>
 
       <style>{`

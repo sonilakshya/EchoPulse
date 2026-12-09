@@ -4,8 +4,6 @@ import {
   askHref,
   blogAskFor,
   isPricingPost,
-  nicheLinkLabel,
-  nichePageFor,
   type IcpKey,
   type ServiceSlug,
 } from '@/lib/blogLinks';
@@ -38,19 +36,7 @@ export default function BlogInlineCTA({
   const ask = blogAskFor(service, icp);
   const loc = `inline_${variant}`;
   const buttonHref = askHref(ask.buttonHref, loc, slug);
-  const linkHref = askHref(ask.linkHref, `${loc}_link`, slug);
   const compact = variant === 'mid';
-  const linkStyle: React.CSSProperties = {
-    color: '#F2EEE7',
-    fontWeight: 600,
-    fontSize: 13.5,
-    textDecoration: 'underline',
-    textUnderlineOffset: 3,
-    display: 'inline-flex',
-    alignItems: 'center',
-    minHeight: 44,
-  };
-  const quiet: React.CSSProperties = { color: '#F2EEE7', fontWeight: 600 };
   return (
     <aside
       className="blog-inline-cta"
@@ -95,26 +81,12 @@ export default function BlogInlineCTA({
         >
           {ask.buttonLabel}
         </Link>
-        <Link href={linkHref} data-track-location={`${loc}_link`} className="blog-inline-cta-link" style={linkStyle}>
-          {ask.linkLabel}
-        </Link>
       </div>
-      {!compact ? (
-        <p className="blog-inline-cta-more" style={{ margin: '10px 0 0', fontSize: 12.5, color: 'rgba(242,238,231,0.62)', lineHeight: 1.5 }}>
-          More on{' '}
-          <Link href={nichePageFor(icp, service, slug)} style={quiet}>
-            {nicheLinkLabel(icp, service, slug)}
-          </Link>
-          .
-        </p>
-      ) : null}
       <style>{`
         .blog-inline-cta { max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
         @media (max-width: 480px) {
           .blog-inline-cta { padding: 18px 16px !important; }
           .blog-inline-cta-btn { width: 100%; }
-          .blog-inline-cta-link { width: 100%; justify-content: center; }
-          .blog-inline-cta-more a { display: inline-block; padding: 8px 0; }
         }
       `}</style>
     </aside>

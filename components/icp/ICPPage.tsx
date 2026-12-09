@@ -8,7 +8,7 @@ import VideoHero, { type HeroClip } from '@/components/service-visuals/VideoHero
 import type { Guide } from '@/lib/blogLinks';
 import { type IcpData, icpFaq, icpPriceSentence } from '@/lib/icpData';
 import { type VideoEntry } from '@/lib/videos';
-import { BOOK_CALL_LABEL_LONG, FREE_EDITS_LABEL, FREE_EDITS_URL } from '@/lib/links';
+import { BOOK_CALL_LABEL_LONG, FREE_EDITS_URL } from '@/lib/links';
 import { PILOT } from '@/lib/pricing';
 import Reveal from './Reveal';
 import ICPBookButton from './ICPBookButton';
@@ -31,13 +31,6 @@ const ICP_SECTION_IDS = ['work', 'how', 'pricing', 'faq'];
 // Three short facts under the hero ask, each promised in lib/pricing.ts.
 const HERO_PROOF = ['48-hour turnaround', 'Month to month', 'Founder reviews every piece'];
 
-/** The free AI visibility audit, worded as each buyer would ask it. Anchors from the /free-audit copy spec. */
-const AUDIT_ASK: Partial<Record<string, string>> = {
-  'real-estate': 'Which agent does ChatGPT recommend in your city? Free audit',
-  coaches: 'Does ChatGPT recommend you as a coach? Free audit',
-  founders: 'What ChatGPT says about your company: free audit',
-  'business-owners': 'Who ChatGPT sends customers to in your town: free audit',
-};
 
 /** Four reasons, each one a fact a buyer can check. */
 const WHY = [
@@ -127,14 +120,6 @@ export default function ICPPage({
               <div className="fn-actions icp-hero-actions">
                 <ICPBookButton label={BOOK_CALL_LABEL_LONG} location="icp_hero" accent={accent} className="fn-btn" />
               </div>
-              <p className="fn-alt-ask">
-                Not ready for a call? <Link href={FREE_EDITS_URL}>{FREE_EDITS_LABEL}</Link> first.
-              </p>
-              {AUDIT_ASK[data.key] && (
-                <p className="fn-alt-ask">
-                  <Link href={`/free-audit?from=icp_${data.key.replace('-', '_')}`}>{AUDIT_ASK[data.key]}</Link>
-                </p>
-              )}
               <ul className="fn-proof" aria-label="What every plan includes">
                 {HERO_PROOF.map((p) => (
                   <li key={p}><Icon d={CHECK_PATH} />{p}</li>

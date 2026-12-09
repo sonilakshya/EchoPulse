@@ -13,7 +13,7 @@ import BlogOfferNote from '@/components/BlogOfferNote';
 import BlogServiceLink from '@/components/BlogServiceLink';
 import BlogSideCTA from '@/components/BlogSideCTA';
 import BlogEmailCapture from '@/components/BlogEmailCapture';
-import { askHref, audienceFor, blogAskFor } from '@/lib/blogLinks';
+import { askHref, audienceFor, blogAskFor, nicheLinkLabel, nichePageFor } from '@/lib/blogLinks';
 import TableOfContents from '@/components/TableOfContents';
 import { getPostBySlug, getAllPostSlugs, getRelatedPosts, resolveCategory, resolveAuthor, type BlogPostSummary } from '@/lib/blog';
 import { BLOG_SEO } from '@/lib/seoOverrides';
@@ -576,6 +576,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <b>Written by Lakshya Soni</b>, founder of EchoPulse Media. EchoPulse Media is a
                 done-for-you content, website and AI search studio based in Bhopal, India, working with
                 founders, coaches and service businesses in the US, UK, Canada and Australia. See{' '}
+                <Link href={nichePageFor(audience.icp, audience.service, slug)}>{nicheLinkLabel(audience.icp, audience.service, slug)}</Link>,{' '}
                 <Link href="/services">our services</Link>, <Link href="/work">our work</Link> and{' '}
                 <Link href="/pricing">pricing</Link>, or start with <Link href="/free-edits">2 free edits</Link>.
               </p>
@@ -593,7 +594,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <BlogFooterCTA
               ask={ask}
               buttonHref={askHref(ask.buttonHref, 'blog_footer', slug)}
-              linkHref={askHref(ask.linkHref, 'blog_footer_link', slug)}
             />
 
             <BlogEmailCapture />
